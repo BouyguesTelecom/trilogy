@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type RefAttributes,
@@ -50,6 +51,13 @@ export const Countdown: ForwardRefExoticComponent<
     const parts = useCountdown(deadline, format)
     const styles = useCountdownStyles()
     const { colors, mode } = useTrilogyContext()
+    const backgroundColor = background
+      ? colors[mode][getBackgroundThemeKey(background)]
+      : undefined
+    const backgroundStyle = useMemo(
+      () => (backgroundColor === undefined ? undefined : { backgroundColor }),
+      [backgroundColor]
+    )
     return (
       <View
         ref={ref}
@@ -58,9 +66,7 @@ export const Countdown: ForwardRefExoticComponent<
         style={[
           styles.base.view,
           styles.sizeView[size],
-          background && {
-            backgroundColor: colors[mode][getBackgroundThemeKey(background)],
-          },
+          backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}
       >

@@ -5,6 +5,23 @@ import { render, screen } from "@testing-library/react-native"
 import { theme } from "../../../constants/theme"
 import { CardHeader } from "./cardHeader.native"
 
+it("updates memoized content when children and theme change", async () => {
+  const { rerender } = await render(
+    <TrilogyContextProvider mode="light">
+      <CardHeader>Before</CardHeader>
+    </TrilogyContextProvider>
+  )
+  await rerender(
+    <TrilogyContextProvider mode="dark">
+      <CardHeader>After</CardHeader>
+    </TrilogyContextProvider>
+  )
+  expect(screen.queryByText("Before")).toBeNull()
+  expect(screen.getByText("After")).toHaveStyle({
+    color: theme.colors.dark.colorInverse,
+  })
+})
+
 it("renders content and themed background", async () => {
   await render(
     <CardHeader background="primary" testId="header">

@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useMemo,
   useState,
   type ComponentRef,
   type ForwardRefExoticComponent,
@@ -41,6 +42,10 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
   ) => {
     const styles = useCardGroupAddOnStyles()
     const [height, setHeight] = useState(0)
+    const overlapStyle = useMemo(
+      () => ({ marginTop: -height / 2, marginBottom: -height / 2 }),
+      [height]
+    )
     const onLayout = (event: LayoutChangeEvent) =>
       setHeight(event.nativeEvent.layout.height)
     return (
@@ -52,7 +57,7 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
         style={[
           styles.base.view,
           styles.align[align],
-          { marginTop: -height / 2, marginBottom: -height / 2 },
+          overlapStyle,
           style as StyleProp<ViewStyle>,
         ]}
       >

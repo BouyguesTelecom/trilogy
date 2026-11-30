@@ -1,6 +1,7 @@
 import {
   Children,
   forwardRef,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -46,19 +47,13 @@ export const Sticker: ForwardRefExoticComponent<
     const { colors, mode } = useTrilogyContext()
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)
-    return (
-      <View
-        ref={ref}
-        nativeID={id}
-        testID={testId}
-        style={[
-          styles.base.view,
-          styles.sizeView[size],
-          { backgroundColor },
-          style as StyleProp<ViewStyle>,
-        ]}
-      >
-        {Children.map(children, (child) =>
+    const backgroundStyle = useMemo(
+      () => ({ backgroundColor }),
+      [backgroundColor]
+    )
+    const content = useMemo(
+      () =>
+        Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
             <Text
               numberOfLines={1}
@@ -73,7 +68,29 @@ export const Sticker: ForwardRefExoticComponent<
           ) : (
             child
           )
-        )}
+        ),
+      [
+        children,
+        styles.base.text,
+        styles.sizeText,
+        styles.textColor,
+        size,
+        textColor,
+      ]
+    )
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          styles.base.view,
+          styles.sizeView[size],
+          backgroundStyle,
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
+        {content}
       </View>
     )
   }

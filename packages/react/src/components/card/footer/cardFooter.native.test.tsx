@@ -2,7 +2,25 @@ import { render, screen } from "@testing-library/react-native"
 import { StyleSheet } from "react-native"
 
 import { theme } from "../../../constants/theme"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext.native"
 import { CardFooter } from "./cardFooter.native"
+
+it("updates memoized content when children and theme change", async () => {
+  const { rerender } = await render(
+    <TrilogyContextProvider mode="light">
+      <CardFooter>Before</CardFooter>
+    </TrilogyContextProvider>
+  )
+  await rerender(
+    <TrilogyContextProvider mode="dark">
+      <CardFooter>After</CardFooter>
+    </TrilogyContextProvider>
+  )
+  expect(screen.queryByText("Before")).toBeNull()
+  expect(screen.getByText("After")).toHaveStyle({
+    color: theme.colors.dark.colorPrimary,
+  })
+})
 
 const flat = (testId: string) =>
   StyleSheet.flatten(screen.getByTestId(testId).props.style)

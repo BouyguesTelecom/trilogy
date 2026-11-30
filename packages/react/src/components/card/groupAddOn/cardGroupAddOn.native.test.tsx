@@ -35,6 +35,29 @@ it("offsets half of its measured height so it straddles the card edge", async ()
   })
 })
 
+it("reuses the overlap style until its measured height changes", async () => {
+  const { rerender } = await render(
+    <CardGroupAddOn testId="addon">
+      <Text>Badge</Text>
+    </CardGroupAddOn>
+  )
+  const initialStyle = screen.getByTestId("addon").props.style[2]
+  await rerender(
+    <CardGroupAddOn testId="addon">
+      <Text>Updated</Text>
+    </CardGroupAddOn>
+  )
+  expect(screen.getByTestId("addon").props.style[2]).toBe(initialStyle)
+  await fireEvent(screen.getByTestId("addon"), "layout", {
+    nativeEvent: { layout: { x: 0, y: 0, width: 100, height: 20 } },
+  })
+  expect(screen.getByTestId("addon")).toHaveStyle({
+    marginTop: -10,
+    marginBottom: -10,
+  })
+  expect(screen.getByTestId("addon").props.style[2]).not.toBe(initialStyle)
+})
+
 it("defaults to center and lets the caller style win", async () => {
   await render(
     <CardGroupAddOn testId="addon" style={{ zIndex: 5 }}>

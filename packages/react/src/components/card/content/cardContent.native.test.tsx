@@ -2,7 +2,25 @@ import { render, screen } from "@testing-library/react-native"
 import { StyleSheet } from "react-native"
 
 import { theme } from "../../../constants/theme"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext.native"
 import { CardContent } from "./cardContent.native"
+
+it("updates memoized content when children and theme change", async () => {
+  const { rerender } = await render(
+    <TrilogyContextProvider mode="light">
+      <CardContent>Before</CardContent>
+    </TrilogyContextProvider>
+  )
+  await rerender(
+    <TrilogyContextProvider mode="dark">
+      <CardContent>After</CardContent>
+    </TrilogyContextProvider>
+  )
+  expect(screen.queryByText("Before")).toBeNull()
+  expect(screen.getByText("After")).toHaveStyle({
+    color: theme.colors.dark.colorPrimary,
+  })
+})
 
 it("renders content and themed background", async () => {
   await render(

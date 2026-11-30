@@ -52,3 +52,22 @@ it("renders custom nodes and can hide the separator", async () => {
   )
   expect(screen.getByTestId("path").children).toHaveLength(2)
 })
+
+it("updates memoized items and separator when props change", async () => {
+  const { rerender } = await render(
+    <Breadcrumb separator="/">
+      <BreadcrumbItem>One</BreadcrumbItem>
+      <BreadcrumbItem>Two</BreadcrumbItem>
+    </Breadcrumb>
+  )
+  expect(screen.getByText("/", { includeHiddenElements: true })).toBeTruthy()
+  await rerender(
+    <Breadcrumb separator="-">
+      <BreadcrumbItem>First</BreadcrumbItem>
+      <BreadcrumbItem>Last</BreadcrumbItem>
+    </Breadcrumb>
+  )
+  expect(screen.getByText("First")).toBeTruthy()
+  expect(screen.getByText("-", { includeHiddenElements: true })).toBeTruthy()
+  expect(screen.queryByText("/", { includeHiddenElements: true })).toBeNull()
+})

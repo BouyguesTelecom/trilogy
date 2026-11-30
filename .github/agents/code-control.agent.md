@@ -44,6 +44,9 @@ Before changing a Trilogy component, read and apply:
 
 Inspect the component's public exports and types, Web and Native implementations, styles/tokens, usages, tests, and stories before editing. Determine the expected behavior and established visual contract from code and existing tests/stories. Do not infer missing requirements or turn a code fix into an unrequested redesign.
 
+Always memoize Native children mappings with `useMemo` and complete dependencies, as specified by the architecture skill.
+Never create an object inline in a Native `style` prop or its arrays; use the component's Native styles or a memoized dynamic object, as specified by the styles and tokens skill.
+
 ## Workflow
 
 1. Restate the requested outcome and classify it as a functional bug, visual regression against the existing design, code/API CRUD, non-visual prop change, or a prohibited new visual API. If the request mixes allowed and prohibited work, separate the parts and only proceed with the allowed portion when it is independently useful.

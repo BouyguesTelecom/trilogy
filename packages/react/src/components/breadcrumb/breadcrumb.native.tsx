@@ -2,6 +2,7 @@ import {
   Children,
   forwardRef,
   Fragment,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -30,16 +31,9 @@ export const Breadcrumb: ForwardRefExoticComponent<
 > = forwardRef<BreadcrumbNativeRef, PropsWithChildren<BreadcrumbProps>>(
   ({ children, separator = "›", id, testId, style }, ref) => {
     const styles = useBreadcrumbStyles()
-    const items = Children.toArray(children)
-    return (
-      <View
-        ref={ref}
-        nativeID={id}
-        testID={testId}
-        accessibilityRole="none"
-        style={[styles.root.view, style as StyleProp<ViewStyle>]}
-      >
-        {items.map((child, index) => (
+    const content = useMemo(
+      () =>
+        Children.toArray(children).map((child, index) => (
           <Fragment
             key={
               child && typeof child === "object" && "key" in child
@@ -63,7 +57,18 @@ export const Breadcrumb: ForwardRefExoticComponent<
             )}
             {child}
           </Fragment>
-        ))}
+        )),
+      [children, separator, styles.separator.view, styles.separator.text]
+    )
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        accessibilityRole="none"
+        style={[styles.root.view, style as StyleProp<ViewStyle>]}
+      >
+        {content}
       </View>
     )
   }

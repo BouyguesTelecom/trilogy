@@ -14,6 +14,29 @@ afterEach(() => {
   jest.useRealTimers()
 })
 
+it("keeps the background style stable across ticks and updates it with the theme", async () => {
+  const deadline = new Date(start.getTime() + 10_000)
+  const { rerender } = await render(
+    <TrilogyContextProvider mode="light">
+      <Countdown deadline={deadline} background="success" testId="timer" />
+    </TrilogyContextProvider>
+  )
+  const initialStyle = screen.getByTestId("timer").props.style[2]
+  await act(async () => {
+    jest.advanceTimersByTime(1000)
+  })
+  expect(screen.getByTestId("timer").props.style[2]).toBe(initialStyle)
+  await rerender(
+    <TrilogyContextProvider mode="dark">
+      <Countdown deadline={deadline} background="success" testId="timer" />
+    </TrilogyContextProvider>
+  )
+  expect(screen.getByTestId("timer")).toHaveStyle({
+    backgroundColor: theme.colors.dark.backgroundSuccess,
+  })
+  expect(screen.getByTestId("timer").props.style[2]).not.toBe(initialStyle)
+})
+
 it("updates the remaining seconds and stops at zero", async () => {
   const { unmount } = await render(
     <Countdown

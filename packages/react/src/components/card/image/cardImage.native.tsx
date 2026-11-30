@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type RefAttributes,
@@ -37,6 +38,10 @@ export const CardImage: ForwardRefExoticComponent<
       horizontal && aspectRatio === undefined
     )
     const ratio = aspectRatio ?? (horizontal ? naturalRatio : 2)
+    const ratioStyle = useMemo(
+      () => (ratio !== undefined ? { aspectRatio: ratio } : undefined),
+      [ratio]
+    )
     return (
       <Image
         ref={ref}
@@ -50,7 +55,7 @@ export const CardImage: ForwardRefExoticComponent<
           styles.base.image,
           horizontal && styles.horizontal.image,
           inset && styles.inset.image,
-          ratio !== undefined && { aspectRatio: ratio },
+          ratioStyle,
           style as StyleProp<ImageStyle>,
         ]}
       />

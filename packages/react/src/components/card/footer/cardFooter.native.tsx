@@ -1,6 +1,7 @@
 import {
   Children,
   forwardRef,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -31,6 +32,22 @@ export const CardFooter: ForwardRefExoticComponent<
   ({ children, background, padding, id, testId, style }, ref) => {
     const styles = useCardFooterStyles()
     const color = useCardBackground(background)
+    const backgroundStyle = useMemo(
+      () =>
+        color ? { backgroundColor: color, borderTopColor: color } : undefined,
+      [color]
+    )
+    const content = useMemo(
+      () =>
+        Children.map(children, (child) =>
+          typeof child === "string" || typeof child === "number" ? (
+            <Text style={styles.base.text}>{child}</Text>
+          ) : (
+            child
+          )
+        ),
+      [children, styles.base.text]
+    )
     return (
       <View
         ref={ref}
@@ -39,17 +56,11 @@ export const CardFooter: ForwardRefExoticComponent<
         style={[
           styles.base.view,
           padding && styles.padding[padding],
-          color && { backgroundColor: color, borderTopColor: color },
+          backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}
       >
-        {Children.map(children, (child) =>
-          typeof child === "string" || typeof child === "number" ? (
-            <Text style={styles.base.text}>{child}</Text>
-          ) : (
-            child
-          )
-        )}
+        {content}
       </View>
     )
   }

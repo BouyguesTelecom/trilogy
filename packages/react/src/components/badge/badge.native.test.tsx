@@ -11,6 +11,29 @@ const flat = (testId: string) =>
 const textStyle = (text: string) =>
   StyleSheet.flatten(screen.getByText(text).props.style)
 
+it("updates memoized content when size, background and theme change", async () => {
+  const { rerender } = await render(
+    <TrilogyContextProvider mode="light">
+      <Badge>Label</Badge>
+    </TrilogyContextProvider>
+  )
+  expect(textStyle("Label")).toMatchObject({
+    fontSize: theme.fonts.fontSizeSm,
+    color: theme.colors.light.colorInverse,
+  })
+  await rerender(
+    <TrilogyContextProvider mode="dark">
+      <Badge size={BadgeSize.small} background="brand">
+        Label
+      </Badge>
+    </TrilogyContextProvider>
+  )
+  expect(textStyle("Label")).toMatchObject({
+    fontSize: theme.fonts.fontSizeXs,
+    color: theme.colors.dark.colorInverse,
+  })
+})
+
 it("renders a fixed 24px secondary pill with inverse text by default", async () => {
   await render(<Badge testId="badge">5</Badge>)
   expect(flat("badge")).toMatchObject({

@@ -28,6 +28,37 @@ it("renders an accessible image and requested ratio", async () => {
   expect(screen.getByLabelText("Example")).toBeTruthy()
 })
 
+it("reuses the ratio style until the ratio changes", async () => {
+  const { rerender } = await render(
+    <CardImage
+      src="https://example.com/image.png"
+      alt="A"
+      aspectRatio={1}
+      testId="image"
+    />
+  )
+  const ratioStyle = screen.getByTestId("image").props.style[3]
+  await rerender(
+    <CardImage
+      src="https://example.com/image.png"
+      alt="B"
+      aspectRatio={1}
+      testId="image"
+    />
+  )
+  expect(screen.getByTestId("image").props.style[3]).toBe(ratioStyle)
+  await rerender(
+    <CardImage
+      src="https://example.com/image.png"
+      alt="B"
+      aspectRatio={1.5}
+      testId="image"
+    />
+  )
+  expect(screen.getByTestId("image")).toHaveStyle({ aspectRatio: 1.5 })
+  expect(screen.getByTestId("image").props.style[3]).not.toBe(ratioStyle)
+})
+
 it("defaults to a 2 ratio touching the card edges", async () => {
   await render(
     <CardImage src="https://example.com/image.png" alt="A" testId="image" />

@@ -11,6 +11,29 @@ const flat = (testId: string) =>
 const textStyle = (text: string) =>
   StyleSheet.flatten(screen.getByText(text).props.style)
 
+it("updates memoized content when size, background and theme change", async () => {
+  const { rerender } = await render(
+    <TrilogyContextProvider mode="light">
+      <Sticker>Label</Sticker>
+    </TrilogyContextProvider>
+  )
+  expect(textStyle("Label")).toMatchObject({
+    fontSize: theme.fonts.fontSizeBase,
+    color: theme.colors.light.colorInverse,
+  })
+  await rerender(
+    <TrilogyContextProvider mode="dark">
+      <Sticker size={StickerSize.small} background="brand">
+        Label
+      </Sticker>
+    </TrilogyContextProvider>
+  )
+  expect(textStyle("Label")).toMatchObject({
+    fontSize: theme.fonts.fontSizeXs,
+    color: theme.colors.dark.colorInverse,
+  })
+})
+
 it("renders a fixed 32px secondary pill with inverse text by default", async () => {
   await render(<Sticker testId="sticker">Promo</Sticker>)
   expect(flat("sticker")).toMatchObject({
