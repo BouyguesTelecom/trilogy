@@ -5,4 +5,5 @@ export const SCREEN_ROUTES = [
   "card",
   "sticker",
   "badge",
+  "breadcrumb",
 ] as const

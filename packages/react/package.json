@@ -67,5 +67,8 @@
         "default": "./dist/web/*/index.cjs"
       }
     }
+  },
+  "dependencies": {
+    "react-native-svg": "^15.16.1"
   }
 }

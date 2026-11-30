@@ -1,0 +1,1 @@
+export { IconChevronForward } from "./iconChevronForward"

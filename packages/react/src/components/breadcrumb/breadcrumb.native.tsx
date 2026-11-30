@@ -1,0 +1,71 @@
+import {
+  Children,
+  forwardRef,
+  Fragment,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+
+import { useBreadcrumbStyles } from "./breadcrumb.styles.native"
+import type { BreadcrumbProps } from "./breadcrumb.types"
+
+export type BreadcrumbNativeRef = ComponentRef<typeof View>
+/**
+ * Breadcrumb navigation.
+ * @param children {ReactNode} Ordered breadcrumb items
+ * @param separator {ReactNode} Decorative separator between items; defaults to `›`, or null to hide it
+ * @param id {string} Navigation identifier
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes; ignored on Native
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const Breadcrumb: ForwardRefExoticComponent<
+  PropsWithChildren<BreadcrumbProps> & RefAttributes<BreadcrumbNativeRef>
+> = forwardRef<BreadcrumbNativeRef, PropsWithChildren<BreadcrumbProps>>(
+  ({ children, separator = "›", id, testId, style }, ref) => {
+    const styles = useBreadcrumbStyles()
+    const items = Children.toArray(children)
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        accessibilityRole="none"
+        style={[styles.root.view, style as StyleProp<ViewStyle>]}
+      >
+        {items.map((child, index) => (
+          <Fragment
+            key={
+              child && typeof child === "object" && "key" in child
+                ? child.key
+                : index
+            }
+          >
+            {index > 0 && separator != null && separator !== false && (
+              <View
+                accessibilityElementsHidden
+                importantForAccessibility="no-hide-descendants"
+                style={styles.separator.view}
+              >
+                {typeof separator === "string" ||
+                typeof separator === "number" ? (
+                  <Text style={styles.separator.text}>{separator}</Text>
+                ) : (
+                  separator
+                )}
+              </View>
+            )}
+            {child}
+          </Fragment>
+        ))}
+      </View>
+    )
+  }
+)
+Breadcrumb.displayName = "Breadcrumb"
