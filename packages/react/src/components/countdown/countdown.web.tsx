@@ -49,13 +49,13 @@ export const Countdown: ForwardRefExoticComponent<
     const classes = useHashClass(
       clsx(
         "countdown",
-        `countdown-${size}`,
+        `countdown--${size}`,
         background && (background === "background" ? "bg" : `bg-${background}`),
         className
       )
     )
-    const numberClass = useHashClass("countdownValue")
-    const unitClass = useHashClass("countdownUnit")
+    const numberClass = useHashClass("countdown-value")
+    const unitClass = useHashClass("countdown-unit")
     return (
       <div
         ref={ref}

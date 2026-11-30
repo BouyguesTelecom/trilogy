@@ -20,7 +20,7 @@ describe("Card web", () => {
     )
     const card = screen.getByTestId("card")
     expect(ref.current).toBe(card)
-    expect(card).toHaveClass("card", "card-vertical")
+    expect(card).toHaveClass("card", "card--vertical")
     expect(card).toHaveStyle({ opacity: "0.5" })
     expect(screen.getByText("First").nextElementSibling).toBe(
       screen.getByText("Second")
@@ -36,20 +36,20 @@ describe("Card web", () => {
           Content
         </Card>
       )
-      expect(screen.getByTestId("card")).toHaveClass(`card-${appearance}`)
+      expect(screen.getByTestId("card")).toHaveClass(`card--${appearance}`)
     }
   )
 
   it("is vertical by default", () => {
     render(<Card testId="card">Content</Card>)
-    expect(screen.getByTestId("card")).toHaveClass("card-vertical")
-    expect(screen.getByTestId("card")).not.toHaveClass("card-horizontal")
+    expect(screen.getByTestId("card")).toHaveClass("card--vertical")
+    expect(screen.getByTestId("card")).not.toHaveClass("card--horizontal")
   })
 
   it("adds no appearance class by default", () => {
     render(<Card testId="card">Content</Card>)
     expect(screen.getByTestId("card").className).not.toMatch(
-      /card-(shadow|outlined|accent-start)/
+      /card--(shadow|outlined|accent-start)/
     )
   })
 
@@ -66,8 +66,8 @@ describe("Card web", () => {
         </Card>
       )
       expect(screen.getByTestId("card")).toHaveClass(
-        `card-${orientation}`,
-        "card-outlined"
+        `card--${orientation}`,
+        "card--outlined"
       )
     }
   )

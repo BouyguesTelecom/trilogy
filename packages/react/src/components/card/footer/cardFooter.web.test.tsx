@@ -23,7 +23,7 @@ describe("CardFooter web", () => {
     )
     const footer = screen.getByTestId("footer")
     expect(ref.current).toBe(footer)
-    expect(footer).toHaveClass("cardFooter", "extra")
+    expect(footer).toHaveClass("card-footer", "extra")
     expect(footer).toHaveAttribute("id", "f")
     expect(footer).toHaveStyle({ opacity: "0.5" })
     expect(screen.getByText("Footer")).toBeInTheDocument()
@@ -48,8 +48,8 @@ describe("CardFooter web", () => {
         </CardFooter>
       )
       expect(screen.getByTestId("footer")).toHaveClass(
-        "cardFooter",
-        "cardFooter-filled",
+        "card-footer",
+        "card-footer--filled",
         helper
       )
     }
@@ -69,8 +69,8 @@ describe("CardFooter web", () => {
       </TrilogyContextProvider>
     )
     expect(screen.getByTestId("footer")).toHaveClass(
-      "cardFooter_test",
-      "cardFooter-filled_test",
+      "card-footer_test",
+      "card-footer--filled_test",
       "bg-secondary_test",
       "spacing-lg_test",
       "extra_test"

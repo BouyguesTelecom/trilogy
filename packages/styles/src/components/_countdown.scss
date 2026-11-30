@@ -12,17 +12,17 @@
   font-weight: var(--font-weight-regular);
   white-space: nowrap;
 }
-.countdown-default {
+.countdown--default {
   border-radius: var(--radius-md);
   font-size: var(--font-size-md);
 }
-.countdown-small {
+.countdown--small {
   border-radius: var(--radius-sm);
   font-size: var(--font-size-base);
 }
-.countdownValue {
+.countdown-value {
   font-weight: var(--font-weight-semibold);
 }
-.countdownUnit {
+.countdown-unit {
   font-size: var(--font-size-xs);
 }

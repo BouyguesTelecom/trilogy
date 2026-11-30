@@ -25,7 +25,7 @@ describe("BreadcrumbItem web", () => {
     expect(ref.current).toBe(link)
     expect(link).toHaveAttribute("href", "/catalog")
     expect(link).toHaveAttribute("id", "item")
-    expect(link).toHaveClass("breadcrumbItem", "extra")
+    expect(link).toHaveClass("breadcrumb-item", "extra")
     expect(link).toHaveStyle({ opacity: "0.5" })
   })
   it("marks an active link as the current page and also supports plain text", () => {
@@ -35,7 +35,7 @@ describe("BreadcrumbItem web", () => {
       </BreadcrumbItem>
     )
     expect(screen.getByRole("link")).toHaveAttribute("aria-current", "page")
-    expect(screen.getByRole("link")).toHaveClass("breadcrumbItem-active")
+    expect(screen.getByRole("link")).toHaveClass("breadcrumb-item--active")
     rerender(<BreadcrumbItem active>Here</BreadcrumbItem>)
     expect(screen.getByText("Here")).toHaveAttribute("aria-current", "page")
     expect(screen.queryByRole("link")).toBeNull()
@@ -60,7 +60,7 @@ describe("BreadcrumbItem web", () => {
       </BreadcrumbItem>
     )
     expect(screen.getByRole("link")).toHaveAttribute("href", "/inside")
-    expect(screen.getByRole("link")).toHaveClass("breadcrumbItem")
+    expect(screen.getByRole("link")).toHaveClass("breadcrumb-item")
   })
 })
 

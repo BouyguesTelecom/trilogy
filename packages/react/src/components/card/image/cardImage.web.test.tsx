@@ -33,10 +33,10 @@ it("touches the card edges by default and detaches with inset", () => {
   const { rerender } = render(
     <CardImage src="/image.png" alt="Example" testId="image" />
   )
-  expect(screen.getByTestId("image")).not.toHaveClass("cardImage-inset")
+  expect(screen.getByTestId("image")).not.toHaveClass("card-image--inset")
   rerender(<CardImage src="/image.png" alt="Example" testId="image" inset />)
   expect(screen.getByTestId("image")).toHaveClass(
-    "cardImage",
-    "cardImage-inset"
+    "card-image",
+    "card-image--inset"
   )
 })

@@ -25,7 +25,7 @@ export const DropdownGroup: ForwardRefExoticComponent<
   PropsWithChildren<DropdownGroupProps> & RefAttributes<HTMLDivElement>
 > = forwardRef<HTMLDivElement, PropsWithChildren<DropdownGroupProps>>(
   ({ children, id, testId, className, style }, ref) => {
-    const classes = useHashClass(clsx("dropdownGroup", className))
+    const classes = useHashClass(clsx("dropdown-group", className))
     return (
       <div
         ref={ref}

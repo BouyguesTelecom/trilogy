@@ -35,7 +35,9 @@ export const Alert: ForwardRefExoticComponent<Props & RefAttributes<AlertRef>> =
       { status, testId, className, id, markup, style, children, ...others },
       ref
     ) => {
-      const classes = useHashClass(clsx("alert", status && status, className))
+      const classes = useHashClass(
+        clsx("alert", status && `alert--${status}`, className)
+      )
 
       const Component: ElementType =
         markup && Object.values(AlertMarkup).includes(markup as AlertMarkup)

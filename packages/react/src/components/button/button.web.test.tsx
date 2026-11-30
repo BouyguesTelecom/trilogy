@@ -10,7 +10,7 @@ describe("Button web", () => {
     const onClick = vi.fn()
     render(<Button onClick={onClick}>Valider</Button>)
     const button = screen.getByRole("button", { name: "Valider" })
-    expect(button).toHaveClass("button", "primary")
+    expect(button).toHaveClass("button", "button--primary")
     expect(button).toHaveAttribute("type", "button")
     await userEvent.click(button)
     expect(onClick).toHaveBeenCalledTimes(1)
@@ -31,7 +31,7 @@ describe("Button web", () => {
 
   it.each(Object.values(ButtonVariant))("applies the %s variant", (variant) => {
     render(<Button variant={variant}>Valider</Button>)
-    expect(screen.getByRole("button")).toHaveClass(variant)
+    expect(screen.getByRole("button")).toHaveClass(`button--${variant}`)
   })
 
   it("renders a link and keeps a disabled link inaccessible to keyboard", () => {

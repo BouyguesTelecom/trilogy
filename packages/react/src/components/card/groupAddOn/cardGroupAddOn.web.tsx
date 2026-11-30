@@ -40,7 +40,7 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
     ref
   ) => {
     const classes = useHashClass(
-      clsx("cardGroupAddOn", `cardGroupAddOn-${align}`, className)
+      clsx("card-group-add-on", `card-group-add-on--${align}`, className)
     )
     return (
       <div

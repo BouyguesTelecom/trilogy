@@ -16,10 +16,10 @@ describe("AccordionHeader web", () => {
     }
     const css = sass.compile(resolve(stylesRoot, "src/trilogy.scss")).css
     expect(css).toMatch(
-      /\.accordionHeaderIcon\[data-open\]\s*\{[^}]*transform:\s*rotate\(180deg\)/
+      /\.accordion-header-icon\[data-open\]\s*\{[^}]*transform:\s*rotate\(180deg\)/
     )
     expect(css).toMatch(
-      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.accordionHeaderIcon\s*\{[^}]*transition:\s*none/
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{\s*\.accordion-header-icon\s*\{[^}]*transition:\s*none/
     )
   })
 
@@ -34,7 +34,7 @@ describe("AccordionHeader web", () => {
     const icon = screen.getByTestId("icon").parentElement!
     const button = screen.getByRole("button", { name: "Details" })
     expect(icon).toHaveAttribute("aria-hidden", "true")
-    expect(icon).toHaveClass("accordionHeaderIcon")
+    expect(icon).toHaveClass("accordion-header-icon")
     expect(icon).not.toHaveAttribute("data-open")
     fireEvent.click(button)
     expect(icon).toHaveAttribute("data-open", "true")
@@ -51,7 +51,7 @@ describe("AccordionHeader web", () => {
     expect(
       screen
         .getByRole("button", { name: "Details" })
-        .querySelector(".accordionHeaderIcon")
+        .querySelector(".accordion-header-icon")
     ).toBeNull()
   })
 
@@ -66,7 +66,7 @@ describe("AccordionHeader web", () => {
       </TrilogyContextProvider>
     )
     const icon = screen.getByTestId("icon").parentElement!
-    expect(icon).toHaveClass("accordionHeaderIcon_test")
+    expect(icon).toHaveClass("accordion-header-icon_test")
     fireEvent.click(screen.getByRole("button", { name: "Details" }))
     expect(icon).not.toHaveAttribute("data-open")
   })

@@ -48,7 +48,7 @@ export const Badge: ForwardRefExoticComponent<
     const classes = useHashClass(
       clsx(
         "badge",
-        `badge-${size}`,
+        `badge--${size}`,
         background === "background" ? "bg" : `bg-${background}`,
         `text-${textColor}`,
         className

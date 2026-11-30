@@ -12,7 +12,7 @@ describe("AlertTitle web", () => {
       </AlertTitle>
     )
     expect(screen.getByTestId("title").tagName.toLowerCase()).toBe(markup)
-    expect(screen.getByTestId("title")).toHaveClass("title", "title-size-base")
+    expect(screen.getByTestId("title")).toHaveClass("title", "title--size-base")
   })
   it("falls back to a paragraph for invalid markup", () => {
     render(

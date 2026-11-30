@@ -28,7 +28,7 @@ export const CardHeader: ForwardRefExoticComponent<
   ({ children, background, id, testId, className, style }, ref) => {
     const classes = useHashClass(
       clsx(
-        "cardHeader",
+        "card-header",
         background && (background === "background" ? "bg" : `bg-${background}`),
         className
       )

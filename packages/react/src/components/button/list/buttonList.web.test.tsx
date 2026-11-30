@@ -20,7 +20,7 @@ describe("ButtonList web", () => {
     )
     const list = screen.getByTestId("list")
     expect(list).toHaveClass(
-      "buttonList",
+      "button-list",
       "align-items-center",
       "flex-direction-column",
       "justify-content-center"

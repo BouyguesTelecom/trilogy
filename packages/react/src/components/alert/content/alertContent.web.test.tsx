@@ -19,7 +19,7 @@ describe("AlertContent web", () => {
       </AlertContent>
     )
     const content = screen.getByTestId("content")
-    expect(content).toHaveClass("alertContent", "extra")
+    expect(content).toHaveClass("alert-content", "extra")
     expect(content).toHaveAttribute("id", "content-id")
     expect(content).toHaveTextContent("PremierSecond")
     expect(ref.current).toBe(content)

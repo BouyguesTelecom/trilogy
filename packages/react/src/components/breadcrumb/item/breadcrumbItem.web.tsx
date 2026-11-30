@@ -44,7 +44,7 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
     ref
   ) => {
     const classes = useHashClass(
-      clsx("breadcrumbItem", active && "breadcrumbItem-active", className)
+      clsx("breadcrumb-item", active && "breadcrumb-item--active", className)
     )
     const Component: ElementType = href ? (routerLink ?? "a") : "span"
     return (

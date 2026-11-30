@@ -10,7 +10,7 @@ it("renders its children with the group class, id and style", () => {
     </CardGroup>
   )
   const group = screen.getByTestId("group")
-  expect(group).toHaveClass("cardGroup", "extra")
+  expect(group).toHaveClass("card-group", "extra")
   expect(group).toHaveAttribute("id", "g")
   expect(group).toHaveStyle({ opacity: "0.5" })
   expect(screen.getByText("Child").parentElement).toBe(group)

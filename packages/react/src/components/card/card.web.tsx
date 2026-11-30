@@ -45,8 +45,8 @@ export const Card: ForwardRefExoticComponent<
     const classes = useHashClass(
       clsx(
         "card",
-        appearance && `card-${appearance}`,
-        `card-${orientation}`,
+        appearance && `card--${appearance}`,
+        `card--${orientation}`,
         borderRadius && `radius-${borderRadius}`,
         padding && `spacing-${padding}`,
         className

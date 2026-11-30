@@ -29,8 +29,8 @@ export const CardFooter: ForwardRefExoticComponent<
   ({ children, background, padding, id, testId, className, style }, ref) => {
     const classes = useHashClass(
       clsx(
-        "cardFooter",
-        background && "cardFooter-filled",
+        "card-footer",
+        background && "card-footer--filled",
         background && (background === "background" ? "bg" : `bg-${background}`),
         padding && `spacing-${padding}`,
         className

@@ -1,4 +1,4 @@
-.breadcrumbList {
+.breadcrumb-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -7,19 +7,19 @@
   padding: 0;
   list-style: none;
 }
-.breadcrumbList > li {
+.breadcrumb-list > li {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
 }
-.breadcrumbSeparator {
+.breadcrumb-separator {
   flex: none;
   color: var(--color-primary);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
 }
-.breadcrumbItem {
+.breadcrumb-item {
   color: var(--color-primary);
   font-family: var(--font-family-primary);
   font-size: var(--font-size-base);
@@ -27,6 +27,6 @@
   text-decoration: underline 2px solid;
   text-underline-offset: 4px;
 }
-.breadcrumbItem-active {
+.breadcrumb-item--active {
   text-decoration: none;
 }

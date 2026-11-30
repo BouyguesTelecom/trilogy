@@ -23,7 +23,7 @@ export const DropdownSeparator: ForwardRefExoticComponent<
   DropdownSeparatorProps & RefAttributes<HTMLDivElement>
 > = forwardRef<HTMLDivElement, DropdownSeparatorProps>(
   ({ id, testId, className, style }, ref) => {
-    const classes = useHashClass(clsx("dropdownSeparator", className))
+    const classes = useHashClass(clsx("dropdown-separator", className))
     return (
       <div
         ref={ref}

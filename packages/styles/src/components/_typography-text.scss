@@ -6,7 +6,7 @@ $text-sizes: (xs, sm, base, md, lg, xl, xxl, xxxl, xxxxl);
 }
 
 @each $size in $text-sizes {
-  .text-size-#{$size} {
+  .text--size-#{$size} {
     font-size: var(--font-size-#{$size});
     @if $size == xxxl or $size == xxxxl {
       font-family: var(--font-family-secondary);

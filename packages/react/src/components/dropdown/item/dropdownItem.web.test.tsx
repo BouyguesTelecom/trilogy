@@ -37,8 +37,8 @@ it("hashes the item and active classes", () => {
     </TrilogyContextProvider>
   )
   expect(screen.getByTestId("item")).toHaveClass(
-    "dropdownItem_x",
-    "dropdownItem-active_x"
+    "dropdown-item_x",
+    "dropdown-item--active_x"
   )
 })
 

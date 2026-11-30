@@ -56,7 +56,7 @@ export const Title: ForwardRefExoticComponent<Props & RefAttributes<TitleRef>> =
       const classes = useHashClass(
         clsx(
           "title",
-          `title-size-${safeSize}`,
+          `title--size-${safeSize}`,
           color && `text-${color}`,
           fontWeight && `font-weight-${fontWeight}`,
           className

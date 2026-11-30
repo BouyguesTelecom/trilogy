@@ -11,7 +11,7 @@ describe("Text web", () => {
     render(<Text>Bonjour</Text>)
     const text = screen.getByText("Bonjour")
     expect(text.tagName).toBe("P")
-    expect(text).toHaveClass("text", "text-size-xxxxl")
+    expect(text).toHaveClass("text", "text--size-xxxxl")
     expect(text).not.toHaveClass(
       "font-size-xxxxl",
       "text-primary",
@@ -20,15 +20,15 @@ describe("Text web", () => {
   })
 
   it.each([
-    [TextSize.xs, "text-size-xs"],
-    [TextSize.sm, "text-size-sm"],
-    [TextSize.base, "text-size-base"],
-    [TextSize.md, "text-size-md"],
-    [TextSize.lg, "text-size-lg"],
-    [TextSize.xl, "text-size-xl"],
-    [TextSize.xxl, "text-size-xxl"],
-    [TextSize.xxxl, "text-size-xxxl"],
-    [TextSize.xxxxl, "text-size-xxxxl"],
+    [TextSize.xs, "text--size-xs"],
+    [TextSize.sm, "text--size-sm"],
+    [TextSize.base, "text--size-base"],
+    [TextSize.md, "text--size-md"],
+    [TextSize.lg, "text--size-lg"],
+    [TextSize.xl, "text--size-xl"],
+    [TextSize.xxl, "text--size-xxl"],
+    [TextSize.xxxl, "text--size-xxxl"],
+    [TextSize.xxxxl, "text--size-xxxxl"],
   ])("maps size %s to its variant class", (size, sizeClass) => {
     render(<Text size={size}>Texte</Text>)
     expect(screen.getByText("Texte")).toHaveClass(sizeClass)
@@ -80,7 +80,7 @@ describe("Text web", () => {
         Texte
       </Text>
     )
-    expect(screen.getByText("Texte")).toHaveClass("text-size-xxxxl")
+    expect(screen.getByText("Texte")).toHaveClass("text--size-xxxxl")
     expect(screen.getByText("Texte").tagName).toBe("P")
   })
 
@@ -99,7 +99,7 @@ describe("Text web", () => {
     )
     expect(screen.getByText("Texte")).toHaveClass(
       "text_test",
-      "text-size-xxl_test",
+      "text--size-xxl_test",
       "text-error_test",
       "font-weight-bold_test",
       "extra_test"

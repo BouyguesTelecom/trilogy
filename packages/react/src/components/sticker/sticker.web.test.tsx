@@ -33,7 +33,7 @@ describe("Sticker web", () => {
   it("is a default size sticker with the secondary background by default", () => {
     render(<Sticker testId="sticker">Promo</Sticker>)
     expect(screen.getByTestId("sticker")).toHaveClass(
-      "sticker-default",
+      "sticker--default",
       "bg-secondary",
       "text-inverse"
     )
@@ -45,8 +45,8 @@ describe("Sticker web", () => {
         Promo
       </Sticker>
     )
-    expect(screen.getByTestId("sticker")).toHaveClass("sticker-small")
-    expect(screen.getByTestId("sticker")).not.toHaveClass("sticker-default")
+    expect(screen.getByTestId("sticker")).toHaveClass("sticker--small")
+    expect(screen.getByTestId("sticker")).not.toHaveClass("sticker--default")
   })
 
   it.each([
@@ -98,7 +98,7 @@ describe("Sticker web", () => {
     )
     expect(screen.getByTestId("sticker")).toHaveClass(
       "sticker_test",
-      "sticker-small_test",
+      "sticker--small_test",
       "bg-accent_test",
       "text-inverse_test",
       "extra_test"

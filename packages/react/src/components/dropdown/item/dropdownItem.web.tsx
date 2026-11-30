@@ -43,7 +43,7 @@ export const DropdownItem: ForwardRefExoticComponent<
   ) => {
     const state = useDropdown()
     const classes = useHashClass(
-      clsx("dropdownItem", active && "dropdownItem-active", className)
+      clsx("dropdown-item", active && "dropdown-item--active", className)
     )
     return (
       <button

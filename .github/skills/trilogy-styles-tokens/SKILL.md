@@ -17,3 +17,13 @@ description: "Design Trilogy component styles with semantic variables, modes, an
 4. On Native, use the existing context, `makeStyle`, semantic tokens, and custom modes/themes. Place each component's styles in its own colocated `<name>.styles.native.ts`; each styled subcomponent owns and imports its own style file, never the parent's file. Do not create empty style files. Verify platform differences in cascade, fonts, and behavior. Do not change functional logic to fix appearance.
    - Never construct a style object directly in a Native `style` prop, including inside arrays or style callbacks. Prefer existing or themed styles in the component's own `.styles.native.ts`; if a value depends on runtime props or measurements and cannot be expressed there, memoize the style object with `useMemo` and all relevant dependencies. Preserve conditional behavior and apply caller styles last. Arrays of existing style references are allowed.
 5. For Figma, follow the `design-figma` skill: bind visual properties to appropriate semantic variables, never directly to primitives. Preserve aliases, values, and modes; do not change shared tokens for one component without authorization. Never create a variable collection, mode, or variable (the file only has Primitives, Dimensions, Colors, and Fonts): express token choices as variant or instance properties bound to existing semantic variables, as the `design-figma` skill defines. Do not reproduce unverified values or behavior. Report hardcoded values, missing tokens, or differences between code and Figma.
+
+## CSS class naming convention
+
+- Public React component names remain `PascalCase`, but DOM classes use `kebab-case`.
+- Use the block form `.dropdown-menu`, `.card-header` or `.badge-anchor` for component roots and subcomponents.
+- Use BEM-style explicit modifiers for structural variants and appearance variants: `.button--primary`, `.card--horizontal`, `.badge--small`, `.dropdown-item--active`.
+- Prefer HTML/ARIA state attributes for states: `:disabled`, `[aria-disabled="true"]`, `[aria-expanded="true"]`, `[aria-current="page"]`, `[aria-current="true"]`, `[hidden]` and `[data-disabled]`.
+- Use helper classes unchanged for explicit visual overrides. Do not convert helpers or add helper classes for defaults: existing helpers such as `bg-primary`, `text-primary`, `spacing-md`, `radius-md`, `font-weight-bold` and `fullwidth` remain in their established form.
+- Every block, modifier and subcomponent emitted by a React Web implementation must map to an actual selector in component SCSS. Helpers remain shared and come from helper SCSS.
+- Update hashed-class expectations to use the same kebab-case block/modifier names; hash suffixes remain `_hash`.

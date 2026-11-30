@@ -70,7 +70,7 @@ export const Button: ForwardRefExoticComponent<
     const classes = useHashClass(
       clsx(
         "button",
-        variant && variant,
+        variant && `button--${variant}`,
         loading && "loading",
         fullwidth && "fullwidth",
         className

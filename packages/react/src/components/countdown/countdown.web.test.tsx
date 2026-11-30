@@ -112,7 +112,7 @@ describe("Countdown web", () => {
     expect(timer).toHaveStyle({ opacity: "0.5" })
     expect(timer).toHaveClass(
       "countdown_x",
-      "countdown-small_x",
+      "countdown--small_x",
       "bg-success_x",
       "extra_x"
     )

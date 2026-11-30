@@ -15,7 +15,7 @@ describe("Alert web", () => {
         Message
       </Alert>
     )
-    expect(screen.getByTestId("alert")).toHaveClass("alert", status)
+    expect(screen.getByTestId("alert")).toHaveClass("alert", `alert--${status}`)
   })
 
   it("composes content and preserves id, class and ref", () => {
@@ -31,7 +31,7 @@ describe("Alert web", () => {
     const alert = screen.getByTestId("alert")
     expect(alert).toHaveAttribute("id", "alert-id")
     expect(alert).toHaveClass("alert", "extra")
-    expect(alert).not.toHaveClass("information")
+    expect(alert).not.toHaveClass("alert--information")
     expect(alert).toHaveTextContent("TitreDescription")
     expect(ref.current).toBe(alert)
   })

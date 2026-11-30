@@ -10,67 +10,67 @@
 :where(.card) {
   border-radius: var(--radius-lg);
 }
-.card-horizontal {
+.card--horizontal {
   flex-direction: row;
 }
-.card-horizontal > .cardContent,
-.card-horizontal > .cardImage {
+.card--horizontal > .card-content,
+.card--horizontal > .card-image {
   flex: 1 1 0;
   min-width: 0;
 }
-.card-shadow {
+.card--shadow {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
-.card-outlined {
+.card--outlined {
   outline: var(--border-width-sm) solid var(--border-main);
   outline-offset: 0;
 }
-.card-accent-start {
+.card--accent-start {
   box-shadow: calc(-1 * var(--border-width-lg)) 0 0 var(--border-main);
 }
-.card-accent-start:dir(rtl) {
+.card--accent-start:dir(rtl) {
   box-shadow: var(--border-width-lg) 0 0 var(--border-main);
 }
-:where(.cardHeader) {
+:where(.card-header) {
   padding: var(--spacing-md);
   background-color: var(--background-secondary);
   color: var(--color-inverse);
 }
-:where(.cardContent) {
+:where(.card-content) {
   padding: var(--spacing-md);
   background-color: var(--background-primary);
 }
-:where(.cardFooter) {
+:where(.card-footer) {
   padding: var(--spacing-md);
   background-color: var(--background-primary);
   border-top: var(--border-width-sm) solid var(--border-primary);
 }
 /* A transparent border lets the footer background show through, so the border matches it. */
-.cardFooter-filled {
+.card-footer--filled {
   border-top-color: transparent;
 }
 
-.cardImage {
+.card-image {
   display: block;
   box-sizing: border-box;
   max-width: 100%;
   aspect-ratio: 2;
   object-fit: cover;
 }
-.card-horizontal > .cardImage {
+.card--horizontal > .card-image {
   aspect-ratio: auto;
 }
-.cardImage-inset {
+.card-image--inset {
   margin: var(--spacing-md);
   border-radius: var(--radius-md);
 }
 
-.cardGroup {
+.card-group {
   display: flex;
   flex-direction: column;
 }
 /* Zero height keeps the add-on in the flow while its content straddles the card edge. */
-.cardGroupAddOn {
+.card-group-add-on {
   position: relative;
   z-index: 1;
   display: flex;
@@ -78,12 +78,12 @@
   height: 0;
   padding-inline: var(--spacing-md);
 }
-.cardGroupAddOn-center {
+.card-group-add-on-center {
   justify-content: center;
 }
-.cardGroupAddOn-start {
+.card-group-add-on-start {
   justify-content: flex-start;
 }
-.cardGroupAddOn-end {
+.card-group-add-on-end {
   justify-content: flex-end;
 }

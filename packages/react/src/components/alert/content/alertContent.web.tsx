@@ -30,7 +30,7 @@ export const AlertContent: ForwardRefExoticComponent<
   Props & RefAttributes<AlertContentRef>
 > = forwardRef<AlertContentRef, Props>(
   ({ testId, className, id, style, children, ...others }, ref) => {
-    const classes = useHashClass(clsx("alertContent", className))
+    const classes = useHashClass(clsx("alert-content", className))
 
     return (
       <div

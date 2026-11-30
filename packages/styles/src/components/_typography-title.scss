@@ -5,7 +5,7 @@ $title-sizes: (xs, sm, base, md, lg, xl, xxl, xxxl, xxxxl);
 }
 
 @each $size in $title-sizes {
-  .title-size-#{$size} {
+  .title--size-#{$size} {
     font-size: var(--font-size-#{$size});
     @if $size == xxxl or $size == xxxxl {
       font-family: var(--font-family-secondary);

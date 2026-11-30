@@ -55,7 +55,7 @@ export const ButtonList: ForwardRefExoticComponent<
   ) => {
     const classes = useHashClass(
       clsx(
-        "buttonList",
+        "button-list",
         alignItems && getClassName("align-items", alignItems),
         direction && getClassName("flex-direction", direction),
         justifyContent && getClassName("justify-content", justifyContent),

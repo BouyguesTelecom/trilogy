@@ -13,7 +13,7 @@ it("renders content and semantic background", () => {
     </CardContent>
   )
   expect(screen.getByTestId("content")).toHaveClass(
-    "cardContent",
+    "card-content",
     "bg-secondary"
   )
 })
@@ -40,7 +40,7 @@ it("maps padding to its helper class and hashes it once", () => {
     </TrilogyContextProvider>
   )
   expect(screen.getByTestId("content")).toHaveClass(
-    "cardContent_test",
+    "card-content_test",
     "spacing-md_test",
     "extra_test"
   )

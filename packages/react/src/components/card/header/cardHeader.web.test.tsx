@@ -9,7 +9,10 @@ it("renders content and semantic background", () => {
       Header
     </CardHeader>
   )
-  expect(screen.getByTestId("header")).toHaveClass("cardHeader", "bg-secondary")
+  expect(screen.getByTestId("header")).toHaveClass(
+    "card-header",
+    "bg-secondary"
+  )
 })
 it("uses the base background helper and keeps defaults free of overrides", () => {
   const { rerender } = render(<CardHeader testId="header">Header</CardHeader>)

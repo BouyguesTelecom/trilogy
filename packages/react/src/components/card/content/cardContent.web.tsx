@@ -29,7 +29,7 @@ export const CardContent: ForwardRefExoticComponent<
   ({ children, background, padding, id, testId, className, style }, ref) => {
     const classes = useHashClass(
       clsx(
-        "cardContent",
+        "card-content",
         background && (background === "background" ? "bg" : `bg-${background}`),
         padding && `spacing-${padding}`,
         className

@@ -51,7 +51,7 @@ $button-variants: (
   border-radius: var(--radius-sm);
 
   @each $variant, $properties in $button-variants {
-    &.#{$variant} {
+    &.button--#{$variant} {
       background-color: map.get($properties, background);
       border-color: map.get($properties, border);
       color: map.get($properties, text);
@@ -84,7 +84,7 @@ $button-variants: (
   }
 }
 
-.buttonList {
+.button-list {
   display: flex;
   gap: var(--spacing-md);
 }

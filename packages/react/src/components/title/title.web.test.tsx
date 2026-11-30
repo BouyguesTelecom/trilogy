@@ -13,15 +13,15 @@ import { Title } from "./title.web"
 
 describe("Title web", () => {
   it.each([
-    [TitleSize.xs, "title-size-xs"],
-    [TitleSize.sm, "title-size-sm"],
-    [TitleSize.base, "title-size-base"],
-    [TitleSize.md, "title-size-md"],
-    [TitleSize.lg, "title-size-lg"],
-    [TitleSize.xl, "title-size-xl"],
-    [TitleSize.xxl, "title-size-xxl"],
-    [TitleSize.xxxl, "title-size-xxxl"],
-    [TitleSize.xxxxl, "title-size-xxxxl"],
+    [TitleSize.xs, "title--size-xs"],
+    [TitleSize.sm, "title--size-sm"],
+    [TitleSize.base, "title--size-base"],
+    [TitleSize.md, "title--size-md"],
+    [TitleSize.lg, "title--size-lg"],
+    [TitleSize.xl, "title--size-xl"],
+    [TitleSize.xxl, "title--size-xxl"],
+    [TitleSize.xxxl, "title--size-xxxl"],
+    [TitleSize.xxxxl, "title--size-xxxxl"],
   ])("renders size %s with no implicit helper", (size, sizeClass) => {
     render(<Title size={size}>Titre</Title>)
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass(
@@ -71,7 +71,7 @@ describe("Title web", () => {
   it("falls back to size xxxxl", () => {
     render(<Title size={99 as unknown as TitleSize}>Titre</Title>)
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass(
-      "title-size-xxxxl"
+      "title--size-xxxxl"
     )
   })
 
@@ -90,7 +90,7 @@ describe("Title web", () => {
     )
     expect(screen.getByText("Titre")).toHaveClass(
       "title_test",
-      "title-size-xxl_test",
+      "title--size-xxl_test",
       "text-error_test",
       "font-weight-bold_test",
       "extra_test"

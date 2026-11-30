@@ -28,19 +28,19 @@ describe("Breadcrumb web", () => {
     expect(nav).toHaveStyle({ opacity: "0.5" })
     expect(screen.getAllByRole("listitem")).toHaveLength(2)
     expect(
-      container.querySelectorAll(".breadcrumbSeparator[aria-hidden=true]")
+      container.querySelectorAll(".breadcrumb-separator[aria-hidden=true]")
     ).toHaveLength(1)
     expect(nav).toHaveTextContent("Home›Here")
   })
   it("omits separators for empty or single content", () => {
     const { container, rerender } = render(<Breadcrumb />)
-    expect(container.querySelector(".breadcrumbSeparator")).toBeNull()
+    expect(container.querySelector(".breadcrumb-separator")).toBeNull()
     rerender(
       <Breadcrumb>
         <BreadcrumbItem>Only</BreadcrumbItem>
       </Breadcrumb>
     )
-    expect(container.querySelector(".breadcrumbSeparator")).toBeNull()
+    expect(container.querySelector(".breadcrumb-separator")).toBeNull()
   })
   it("renders the default separator between each pair of items", () => {
     render(
@@ -69,7 +69,7 @@ describe("Breadcrumb web", () => {
         <BreadcrumbItem>Two</BreadcrumbItem>
       </Breadcrumb>
     )
-    expect(container.querySelector(".breadcrumbSeparator")).toBeNull()
+    expect(container.querySelector(".breadcrumb-separator")).toBeNull()
   })
   it("hashes structural classes", () => {
     render(
@@ -81,7 +81,7 @@ describe("Breadcrumb web", () => {
       </TrilogyContextProvider>
     )
     expect(screen.getByTestId("nav")).toHaveClass("breadcrumb_test")
-    expect(screen.getByRole("list")).toHaveClass("breadcrumbList_test")
-    expect(screen.getByText("›")).toHaveClass("breadcrumbSeparator_test")
+    expect(screen.getByRole("list")).toHaveClass("breadcrumb-list_test")
+    expect(screen.getByText("›")).toHaveClass("breadcrumb-separator_test")
   })
 })

@@ -21,12 +21,12 @@ describe("AccordionItem web", () => {
     }
     const stylesheet = document.createElement("style")
     const css = sass.compile(resolve(stylesRoot, "src/trilogy.scss")).css
-    expect(css).toContain(".accordionItem:hover:not([data-disabled])")
+    expect(css).toContain(".accordion-item:hover:not([data-disabled])")
     // jsdom does not update :hover from pointer events; preserve the cascade
     // while substituting a controllable selector for this computed-style test.
     stylesheet.textContent = css.replace(
-      ".accordionItem:hover:not([data-disabled])",
-      ".accordionItem[data-test-hover]:not([data-disabled])"
+      ".accordion-item:hover:not([data-disabled])",
+      ".accordion-item[data-test-hover]:not([data-disabled])"
     )
     document.head.append(stylesheet)
     try {
@@ -105,8 +105,8 @@ describe("AccordionItem web", () => {
     )
     const item = screen.getByTestId("item")
     const header = screen.getByRole("button")
-    expect(item).toHaveClass("accordionItem_test", "custom_test")
-    expect(header).toHaveClass("accordionHeader_test", "trigger_test")
+    expect(item).toHaveClass("accordion-item_test", "custom_test")
+    expect(header).toHaveClass("accordion-header_test", "trigger_test")
     expect(item).not.toHaveAttribute("data-hovered")
     expect(item.tagName).toBe("DETAILS")
     expect(header.tagName).toBe("SUMMARY")

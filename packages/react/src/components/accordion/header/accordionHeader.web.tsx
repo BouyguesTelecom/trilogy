@@ -34,8 +34,8 @@ export const AccordionHeader: ForwardRefExoticComponent<
     ref
   ) => {
     const state = useAccordionItem()
-    const classes = useHashClass(clsx("accordionHeader", className))
-    const iconClasses = useHashClass("accordionHeaderIcon")
+    const classes = useHashClass(clsx("accordion-header", className))
+    const iconClasses = useHashClass("accordion-header-icon")
     return (
       <summary
         ref={ref}

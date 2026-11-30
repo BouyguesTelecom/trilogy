@@ -29,8 +29,8 @@ export const Breadcrumb: ForwardRefExoticComponent<
 > = forwardRef<HTMLElement, PropsWithChildren<BreadcrumbProps>>(
   ({ children, separator = "›", id, testId, className, style }, ref) => {
     const classes = useHashClass(clsx("breadcrumb", className))
-    const listClass = useHashClass("breadcrumbList")
-    const separatorClass = useHashClass("breadcrumbSeparator")
+    const listClass = useHashClass("breadcrumb-list")
+    const separatorClass = useHashClass("breadcrumb-separator")
     const items = Children.toArray(children)
     return (
       <nav

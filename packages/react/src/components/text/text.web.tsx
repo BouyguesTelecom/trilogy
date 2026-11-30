@@ -58,7 +58,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
       const classes = useHashClass(
         clsx(
           "text",
-          `text-size-${safeSize}`,
+          `text--size-${safeSize}`,
           color && `text-${color}`,
           fontWeight && `font-weight-${fontWeight}`,
           className

@@ -25,7 +25,7 @@ export const CardGroup: ForwardRefExoticComponent<
   PropsWithChildren<CardGroupProps> & RefAttributes<HTMLDivElement>
 > = forwardRef<HTMLDivElement, PropsWithChildren<CardGroupProps>>(
   ({ children, id, testId, className, style }, ref) => {
-    const classes = useHashClass(clsx("cardGroup", className))
+    const classes = useHashClass(clsx("card-group", className))
     return (
       <div
         ref={ref}

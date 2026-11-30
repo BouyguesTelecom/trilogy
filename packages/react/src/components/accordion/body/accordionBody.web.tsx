@@ -29,7 +29,7 @@ export const AccordionBody: ForwardRefExoticComponent<
 > = forwardRef<HTMLDivElement, PropsWithChildren<AccordionBodyProps>>(
   ({ children, id, testId, className, style }, ref) => {
     const state = useAccordionItem()
-    const classes = useHashClass(clsx("accordionBody", className))
+    const classes = useHashClass(clsx("accordion-body", className))
     const { defaultBodyId, setBodyId } = state
     useEffect(() => {
       setBodyId(id ?? defaultBodyId)

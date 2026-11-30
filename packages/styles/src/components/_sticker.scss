@@ -18,13 +18,13 @@
   vertical-align: middle;
 }
 /* Fixed sizes: neither the content nor the surrounding layout can change the height. */
-.sticker-default {
+.sticker--default {
   height: var(--size-sm);
   padding-inline: var(--spacing-md);
   gap: var(--spacing-xs);
   font-size: var(--font-size-base);
 }
-.sticker-small {
+.sticker--small {
   height: var(--spacing-lg);
   padding-inline: var(--spacing-sm);
   gap: var(--spacing-xxs);

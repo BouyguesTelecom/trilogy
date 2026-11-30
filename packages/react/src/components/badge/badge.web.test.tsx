@@ -33,7 +33,7 @@ describe("Badge web", () => {
   it("is a default size badge with the secondary background by default", () => {
     render(<Badge testId="badge">5</Badge>)
     const badge = screen.getByTestId("badge")
-    expect(badge).toHaveClass("badge-default", "bg-secondary", "text-inverse")
+    expect(badge).toHaveClass("badge--default", "bg-secondary", "text-inverse")
   })
 
   it("maps the small size", () => {
@@ -43,8 +43,8 @@ describe("Badge web", () => {
       </Badge>
     )
     const badge = screen.getByTestId("badge")
-    expect(badge).toHaveClass("badge-small")
-    expect(badge).not.toHaveClass("badge-default")
+    expect(badge).toHaveClass("badge--small")
+    expect(badge).not.toHaveClass("badge--default")
   })
 
   it.each([
@@ -92,7 +92,7 @@ describe("Badge web", () => {
     )
     expect(screen.getByTestId("badge")).toHaveClass(
       "badge_test",
-      "badge-small_test",
+      "badge--small_test",
       "bg-error_test",
       "text-inverse_test",
       "extra_test"

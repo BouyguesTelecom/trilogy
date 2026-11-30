@@ -31,7 +31,7 @@ $alert-variants: (
   color: var(--color-primary);
 
   @each $variant, $properties in $alert-variants {
-    &.#{$variant} {
+    &.alert--#{$variant} {
       background-color: map.get($properties, background);
       border-color: map.get($properties, border);
     }
@@ -43,7 +43,7 @@ $alert-variants: (
   }
 }
 
-.alertContent {
+.alert-content {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

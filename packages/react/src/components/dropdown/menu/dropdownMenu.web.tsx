@@ -31,7 +31,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
     const state = useDropdown()
     const { setMenuId, open } = state
     const node = useRef<HTMLDivElement>(null)
-    const classes = useHashClass(clsx("dropdownMenu", className))
+    const classes = useHashClass(clsx("dropdown-menu", className))
     useEffect(() => {
       setMenuId(id)
       return () => setMenuId(undefined)

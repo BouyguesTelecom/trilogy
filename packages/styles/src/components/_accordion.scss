@@ -4,7 +4,7 @@
   gap: var(--spacing-sm);
 }
 
-.accordionItem {
+.accordion-item {
   border: var(--border-width-sm) solid var(--border-primary);
   border-radius: var(--radius-md);
   background: var(--background-primary);
@@ -21,7 +21,7 @@
   }
 }
 
-.accordionHeader {
+.accordion-header {
   display: flex;
   width: 100%;
   align-items: center;
@@ -52,7 +52,7 @@
   }
 }
 
-.accordionBody {
+.accordion-body {
   padding: 0 var(--spacing-md) var(--spacing-md);
 
   &[hidden] {
@@ -60,7 +60,7 @@
   }
 }
 
-.accordionHeaderIcon {
+.accordion-header-icon {
   display: inline-flex;
   flex: none;
   margin-left: auto;
@@ -72,7 +72,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .accordionHeaderIcon {
+  .accordion-header-icon {
     transition: none;
   }
 }

@@ -31,7 +31,7 @@ export const CardImage: ForwardRefExoticComponent<
     ref
   ) => {
     const classes = useHashClass(
-      clsx("cardImage", inset && "cardImage-inset", className)
+      clsx("card-image", inset && "card-image--inset", className)
     )
     return (
       <img

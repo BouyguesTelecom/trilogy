@@ -48,7 +48,7 @@ export const Sticker: ForwardRefExoticComponent<
     const classes = useHashClass(
       clsx(
         "sticker",
-        `sticker-${size}`,
+        `sticker--${size}`,
         background === "background" ? "bg" : `bg-${background}`,
         `text-${textColor}`,
         className

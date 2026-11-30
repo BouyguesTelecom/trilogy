@@ -7,8 +7,8 @@ describe("CardGroupAddOn web", () => {
   it("defaults to center and renders its children", () => {
     render(<CardGroupAddOn testId="addon">Badge</CardGroupAddOn>)
     expect(screen.getByTestId("addon")).toHaveClass(
-      "cardGroupAddOn",
-      "cardGroupAddOn-center"
+      "card-group-add-on",
+      "card-group-add-on--center"
     )
     expect(screen.getByText("Badge")).toBeInTheDocument()
   })
@@ -20,7 +20,7 @@ describe("CardGroupAddOn web", () => {
       </CardGroupAddOn>
     )
     expect(screen.getByTestId("addon")).toHaveClass(
-      `cardGroupAddOn-${align}`,
+      `card-group-add-on--${align}`,
       "extra"
     )
   })

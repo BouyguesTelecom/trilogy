@@ -54,7 +54,7 @@ export const AccordionItem: ForwardRefExoticComponent<
       onOpenChange,
       disabled,
     })
-    const classes = useHashClass(clsx("accordionItem", className))
+    const classes = useHashClass(clsx("accordion-item", className))
     return (
       <AccordionItemContext.Provider value={state}>
         <details

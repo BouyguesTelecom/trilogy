@@ -37,7 +37,7 @@ export const BadgeAnchor: ForwardRefExoticComponent<
     ref
   ) => {
     const classes = useHashClass(
-      clsx("badgeAnchor", `badgeAnchor-${position}`, className)
+      clsx("badge-anchor", `badge-anchor--${position}`, className)
     )
     return (
       <div

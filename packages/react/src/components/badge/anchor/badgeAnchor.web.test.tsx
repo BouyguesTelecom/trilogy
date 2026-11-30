@@ -25,7 +25,7 @@ describe("BadgeAnchor web", () => {
     )
     const anchor = screen.getByTestId("anchor")
     expect(ref.current).toBe(anchor)
-    expect(anchor).toHaveClass("badgeAnchor", "extra")
+    expect(anchor).toHaveClass("badge-anchor", "extra")
     expect(anchor).toHaveAttribute("id", "a")
     expect(anchor).toHaveStyle({ opacity: "0.5" })
     expect(screen.getByText("Avatar")).toBeInTheDocument()
@@ -33,7 +33,7 @@ describe("BadgeAnchor web", () => {
 
   it("sits on the top right corner by default", () => {
     render(<BadgeAnchor testId="anchor" />)
-    expect(screen.getByTestId("anchor")).toHaveClass("badgeAnchor-top-right")
+    expect(screen.getByTestId("anchor")).toHaveClass("badge-anchor--top-right")
   })
 
   it.each(Object.values(BadgeAnchorPosition))(
@@ -41,7 +41,7 @@ describe("BadgeAnchor web", () => {
     (position) => {
       render(<BadgeAnchor testId="anchor" position={position} />)
       expect(screen.getByTestId("anchor")).toHaveClass(
-        `badgeAnchor-${position}`
+        `badge-anchor--${position}`
       )
     }
   )
@@ -57,8 +57,8 @@ describe("BadgeAnchor web", () => {
       </TrilogyContextProvider>
     )
     expect(screen.getByTestId("anchor")).toHaveClass(
-      "badgeAnchor_test",
-      "badgeAnchor-bottom-left_test",
+      "badge-anchor_test",
+      "badge-anchor--bottom-left_test",
       "extra_test"
     )
   })
