@@ -1,0 +1,82 @@
+import {
+  Children,
+  forwardRef,
+  useMemo,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { Pressable, Text, type StyleProp, type ViewStyle } from "react-native"
+
+import { useDropdown } from "../dropdownContext"
+import { useDropdownItemStyles } from "./dropdownItem.styles.native"
+import type { DropdownItemProps } from "./dropdownItem.types"
+
+/** DropdownItem selects an action and closes the menu.
+ * @param children {ReactNode} Item content
+ * @param active {boolean} Current selection; defaults to false
+ * @param disabled {boolean} Prevents selection; defaults to false
+ * @param onSelect {Function} Selection callback
+ * @param id {string} Element identifier
+ * @param testId {string} Test identifier
+ * @param style {StyleProp<ViewStyle>} Style override
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Ignored on Native
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const DropdownItem: ForwardRefExoticComponent<
+  PropsWithChildren<DropdownItemProps> &
+    RefAttributes<ComponentRef<typeof Pressable>>
+> = forwardRef<
+  ComponentRef<typeof Pressable>,
+  PropsWithChildren<DropdownItemProps>
+>(
+  (
+    { children, active = false, disabled = false, onSelect, id, testId, style },
+    ref
+  ) => {
+    const state = useDropdown()
+    const styles = useDropdownItemStyles()
+    const content = useMemo(
+      () =>
+        Children.map(children, (child) =>
+          typeof child === "string" || typeof child === "number" ? (
+            <Text
+              style={[styles.base.text, disabled && styles.state.disabledText]}
+            >
+              {child}
+            </Text>
+          ) : (
+            child
+          )
+        ),
+      [children, disabled, styles.base.text, styles.state.disabledText]
+    )
+    return (
+      <Pressable
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        accessibilityRole="menuitem"
+        accessibilityState={{ selected: active, disabled }}
+        disabled={disabled}
+        onPress={() => {
+          if (!disabled) {
+            onSelect?.()
+            state.setOpen(false)
+          }
+        }}
+        style={[
+          styles.base.view,
+          active && styles.state.active,
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
+        {content}
+      </Pressable>
+    )
+  }
+)
+DropdownItem.displayName = "DropdownItem"

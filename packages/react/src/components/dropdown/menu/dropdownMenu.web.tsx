@@ -1,0 +1,96 @@
+import {
+  forwardRef,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { clsx } from "@/utils/clsx"
+
+import { useHashClass } from "@/hooks/useHashClass.web"
+
+import { useDropdown } from "../dropdownContext"
+import type { DropdownMenuProps } from "./dropdownMenu.types"
+
+/** DropdownMenu displays the available items.
+ * @param children {ReactNode} Groups, items and separators
+ * @param id {string} Menu identifier
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties} Style override
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const DropdownMenu: ForwardRefExoticComponent<
+  PropsWithChildren<DropdownMenuProps> & RefAttributes<HTMLDivElement>
+> = forwardRef<HTMLDivElement, PropsWithChildren<DropdownMenuProps>>(
+  ({ children, id, testId, className, style }, ref) => {
+    const state = useDropdown()
+    const { setMenuId, open } = state
+    const node = useRef<HTMLDivElement>(null)
+    const classes = useHashClass(clsx("dropdownMenu", className))
+    useEffect(() => {
+      setMenuId(id)
+      return () => setMenuId(undefined)
+    }, [id, setMenuId])
+    useEffect(() => {
+      if (open)
+        node.current
+          ?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')
+          ?.focus()
+    }, [open])
+    if (!state.open) return null
+    return (
+      <div
+        ref={(el) => {
+          node.current = el
+          if (typeof ref === "function") ref(el)
+          else if (ref) ref.current = el
+        }}
+        id={id ?? state.menuId}
+        data-testid={testId}
+        className={classes}
+        style={style as CSSProperties}
+        role="menu"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault()
+            state.setOpen(false)
+            node.current?.parentElement
+              ?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')
+              ?.focus()
+            return
+          }
+          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
+            return
+          const items = Array.from(
+            node.current?.querySelectorAll<HTMLButtonElement>(
+              '[role="menuitem"]:not(:disabled)'
+            ) ?? []
+          )
+          if (!items.length) return
+          event.preventDefault()
+          const current = items.indexOf(
+            document.activeElement as HTMLButtonElement
+          )
+          const next =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? items.length - 1
+                : (current +
+                    (event.key === "ArrowDown" ? 1 : -1) +
+                    items.length) %
+                  items.length
+          items[next]?.focus()
+        }}
+      >
+        {children}
+      </div>
+    )
+  }
+)
+DropdownMenu.displayName = "DropdownMenu"
