@@ -1,0 +1,70 @@
+import { act, render, screen } from "@testing-library/react-native"
+
+import { theme } from "../../constants/theme"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { Countdown } from "./countdown.native"
+import { CountdownFormat, CountdownSize } from "./countdown.types"
+
+const start = new Date("2030-01-01T00:00:00Z")
+beforeEach(() => {
+  jest.useFakeTimers()
+  jest.setSystemTime(start)
+})
+afterEach(() => {
+  jest.useRealTimers()
+})
+
+it("updates the remaining seconds and stops at zero", async () => {
+  const { unmount } = await render(
+    <Countdown
+      deadline={new Date(start.getTime() + 2000)}
+      format={CountdownFormat.SEC}
+      testId="timer"
+    />
+  )
+  expect(screen.getByText("02S")).toBeTruthy()
+  await act(async () => {
+    jest.advanceTimersByTime(1000)
+  })
+  expect(screen.getByText("01S")).toBeTruthy()
+  await act(async () => {
+    jest.advanceTimersByTime(2000)
+  })
+  expect(screen.getByText("00S")).toBeTruthy()
+  await unmount()
+  expect(jest.getTimerCount()).toBe(0)
+})
+
+it("renders the selected units and the active theme's background", async () => {
+  await render(
+    <TrilogyContextProvider mode="dark">
+      <Countdown
+        testId="timer"
+        deadline={new Date(start.getTime() + 90000000)}
+        format={CountdownFormat.DAY_HOUR}
+        background="success"
+        size={CountdownSize.small}
+      />
+    </TrilogyContextProvider>
+  )
+  expect(screen.getByTestId("timer")).toHaveStyle({
+    backgroundColor: theme.colors.dark.backgroundSuccess,
+    borderRadius: theme.radius.radiusSm,
+  })
+  expect(screen.getByText("01J:01H")).toBeTruthy()
+})
+
+it("keeps caller styles last and shows zero for an expired deadline", async () => {
+  await render(
+    <Countdown
+      id="clock"
+      testId="timer"
+      deadline={new Date(start.getTime() - 1)}
+      format={CountdownFormat.SEC}
+      style={{ backgroundColor: "red" }}
+    />
+  )
+  expect(screen.getByTestId("timer").props.nativeID).toBe("clock")
+  expect(screen.getByTestId("timer")).toHaveStyle({ backgroundColor: "red" })
+  expect(screen.getByText("00S")).toBeTruthy()
+})

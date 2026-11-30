@@ -6,4 +6,5 @@ export const SCREEN_ROUTES = [
   "sticker",
   "badge",
   "breadcrumb",
+  "countdown",
 ] as const

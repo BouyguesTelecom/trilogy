@@ -1,0 +1,28 @@
+:where(.countdown) {
+  background-color: var(--background-accent-subtle);
+}
+.countdown {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+}
+.countdown-default {
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+}
+.countdown-small {
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-base);
+}
+.countdownValue {
+  font-weight: var(--font-weight-semibold);
+}
+.countdownUnit {
+  font-size: var(--font-size-xs);
+}
