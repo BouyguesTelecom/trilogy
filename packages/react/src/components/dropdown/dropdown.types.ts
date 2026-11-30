@@ -8,4 +8,6 @@ export interface DropdownProps extends CommonProps, OnClickProps {
   defaultOpen?: boolean
   /** Reports a requested visibility change. */
   onOpenChange?: (open: boolean) => void
+  /** Prevents page scrolling while the menu is open on Web. */
+  scrollLock?: boolean
 }

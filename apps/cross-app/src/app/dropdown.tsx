@@ -17,7 +17,7 @@ export default function DropdownScreen() {
     <ScrollView>
       <Wrapper title="Dropdown">
         <Dropdown>
-          <DropdownTrigger>
+          <DropdownTrigger scrollLock>
             <Button>Ouvrir le menu</Button>
           </DropdownTrigger>
           <DropdownMenu>

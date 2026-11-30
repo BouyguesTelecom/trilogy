@@ -14,11 +14,15 @@ import { useHashClass } from "@/hooks/useHashClass.web"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
 
+let scrollLockCount = 0
+let previousBodyOverflow = ""
+
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
  * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param scrollLock {boolean} Prevents page scrolling while open
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
@@ -31,11 +35,44 @@ import { DropdownContext, useDropdownState } from "./dropdownContext"
 export const Dropdown: ForwardRefExoticComponent<
   PropsWithChildren<DropdownProps> & RefAttributes<HTMLDivElement>
 > = forwardRef<HTMLDivElement, PropsWithChildren<DropdownProps>>(
-  (props, ref) => {
-    const { children, id, testId, className, style } = props
-    const state = useDropdownState(props)
+  (
+    {
+      children,
+      id,
+      testId,
+      className,
+      style,
+      scrollLock,
+      open,
+      defaultOpen,
+      onOpenChange,
+      onClick,
+    },
+    ref
+  ) => {
+    const state = useDropdownState({
+      open,
+      defaultOpen,
+      onOpenChange,
+      onClick,
+    })
     const root = useRef<HTMLDivElement>(null)
     const classes = useHashClass(clsx("dropdown", className))
+    useEffect(() => {
+      if (!state.open || !scrollLock) return
+      if (scrollLockCount === 0) {
+        previousBodyOverflow = document.body.style.overflow
+        document.body.style.overflow = "hidden"
+      }
+      scrollLockCount += 1
+      return () => {
+        scrollLockCount -= 1
+        if (scrollLockCount === 0) {
+          document.body.style.overflow = previousBodyOverflow
+          previousBodyOverflow = ""
+        }
+      }
+    }, [scrollLock, state.open])
     useEffect(() => {
       if (!state.open) return
       const outside = (event: PointerEvent) => {

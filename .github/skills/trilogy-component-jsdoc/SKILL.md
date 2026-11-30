@@ -17,6 +17,9 @@ Apply this skill to every public component or subcomponent whose code is created
 3. Separate platform-specific sections with clear divider lines. Omit a platform section only when that platform has no unique props; if both platforms share the same API, state that explicitly.
 4. In the component's own colocated `<name>.types.ts` file (each component and each subcomponent has its own), add a brief JSDoc comment to every directly declared prop so its effect appears in IntelliSense. Do not create artificial Web/Native interfaces or reorganize exports and types solely for documentation.
 5. If a shared prop behaves differently by platform, preserve the contract and document both behaviors and defaults accurately.
+6. Implementation prop destructuring must use the public parameter signature. Document props in JSDoc and in the component's own types file; do not add an inferred second `const { ... } = props` block after entering the component body.
+
+- Destructure props directly in the public forwardRef/render parameter. Never introduce a separate `const { prop } = props` block merely to split prop extraction from the parameter. For opt-in booleans, do not synthesize a default such as `false` in the destructuring unless that default is a documented component behavior.
 
 ## Component JSDoc template
 

@@ -192,4 +192,45 @@ describe("Dropdown web", () => {
       stylesheet.remove()
     }
   })
+  it("locks page scrolling only when requested", () => {
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "auto"
+
+    const { rerender } = render(
+      <Dropdown defaultOpen scrollLock>
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Open</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+    expect(document.body.style.overflow).toBe("hidden")
+
+    rerender(
+      <Dropdown open={false} scrollLock>
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Open</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+    expect(document.body.style.overflow).toBe("auto")
+
+    rerender(
+      <Dropdown defaultOpen scrollLock={undefined}>
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Open</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+    expect(document.body.style.overflow).toBe("auto")
+    document.body.style.overflow = previous
+  })
 })
