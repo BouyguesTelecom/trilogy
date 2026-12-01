@@ -43,7 +43,8 @@
   "scripts": {
     "start:mobile": "EXPO_UNSAFE_DOTENV_KEYS=NODE_TLS_REJECT_UNAUTHORIZED expo start",
     "start:android": "expo start --android",
-    "start:ios": "expo start --ios",
+    "start:ios-27": " EXPO_UNSAFE_DOTENV_KEYS=NODE_TLS_REJECT_UNAUTHORIZED expo run:ios --device 'iphone 18 pro 27.2'",
+    "start:ios-18": " EXPO_UNSAFE_DOTENV_KEYS=NODE_TLS_REJECT_UNAUTHORIZED expo run:ios --device 'iphone 16e 18.6'",
     "ios:trust-ca": "bash scripts/trust-simulator-ca.sh",
     "start:web": "vite --host 0.0.0.0",
     "web:build": "vite build",

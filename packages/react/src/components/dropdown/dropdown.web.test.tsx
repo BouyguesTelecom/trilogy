@@ -152,6 +152,21 @@ describe("Dropdown web", () => {
     fireEvent.pointerDown(screen.getByRole("button", { name: "Neighbor" }))
     expect(screen.queryByRole("menu")).toBeNull()
   })
+  it("does not dismiss on pointer presses inside the dropdown", () => {
+    render(
+      <Dropdown defaultOpen>
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Inside</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+
+    fireEvent.pointerDown(screen.getByRole("menuitem", { name: "Inside" }))
+    expect(screen.getByRole("menu")).toBeInTheDocument()
+  })
   it("lays out the menu vertically and keeps items full width", () => {
     const stylesRoot = resolve(process.cwd(), "../styles")
     const sass = createRequire(resolve(stylesRoot, "package.json"))("sass") as {
@@ -310,6 +325,76 @@ describe("Dropdown web", () => {
           <DropdownItem>Open</DropdownItem>
         </DropdownMenu>
       </Dropdown>
+    )
+    expect(document.body.style.overflow).toBe("auto")
+    document.body.style.overflow = previous
+  })
+  it("keeps page scrolling locked until every open Dropdown releases it", () => {
+    const previous = document.body.style.overflow
+    document.body.style.overflow = "auto"
+    const { rerender } = render(
+      <>
+        <Dropdown open>
+          <DropdownTrigger>
+            <button type="button">First</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>First action</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        <Dropdown open>
+          <DropdownTrigger>
+            <button type="button">Second</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>Second action</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </>
+    )
+    expect(document.body.style.overflow).toBe("hidden")
+
+    rerender(
+      <>
+        <Dropdown open={false}>
+          <DropdownTrigger>
+            <button type="button">First</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>First action</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        <Dropdown open>
+          <DropdownTrigger>
+            <button type="button">Second</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>Second action</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </>
+    )
+    expect(document.body.style.overflow).toBe("hidden")
+
+    rerender(
+      <>
+        <Dropdown open={false}>
+          <DropdownTrigger>
+            <button type="button">First</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>First action</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+        <Dropdown open={false}>
+          <DropdownTrigger>
+            <button type="button">Second</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>Second action</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </>
     )
     expect(document.body.style.overflow).toBe("auto")
     document.body.style.overflow = previous

@@ -1,6 +1,6 @@
 import {
   forwardRef,
-  useEffect,
+  useCallback,
   useRef,
   type CSSProperties,
   type ForwardRefExoticComponent,
@@ -9,13 +9,12 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
+import { useClickOutside } from "@/hooks/useClickOutside.web"
 import { useHashClass } from "@/hooks/useHashClass.web"
+import { useScrollLock } from "@/hooks/useScrollLock.web"
 
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
-
-let scrollLockCount = 0
-let previousBodyOverflow = ""
 
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu
@@ -58,29 +57,11 @@ export const Dropdown: ForwardRefExoticComponent<
     })
     const root = useRef<HTMLDivElement>(null)
     const classes = useHashClass(clsx("dropdown", className))
-    useEffect(() => {
-      if (!state.open || scrollLock === false) return
-      if (scrollLockCount === 0) {
-        previousBodyOverflow = document.body.style.overflow
-        document.body.style.overflow = "hidden"
-      }
-      scrollLockCount += 1
-      return () => {
-        scrollLockCount -= 1
-        if (scrollLockCount === 0) {
-          document.body.style.overflow = previousBodyOverflow
-          previousBodyOverflow = ""
-        }
-      }
-    }, [scrollLock, state.open])
-    useEffect(() => {
-      if (!state.open) return
-      const outside = (event: PointerEvent) => {
-        if (!root.current?.contains(event.target as Node)) state.setOpen(false)
-      }
-      document.addEventListener("pointerdown", outside)
-      return () => document.removeEventListener("pointerdown", outside)
-    }, [state])
+    const handleClickOutside = useCallback(() => state.setOpen(false), [state])
+
+    useScrollLock(state.open && scrollLock !== false)
+    useClickOutside(root, state.open, handleClickOutside)
+
     return (
       <DropdownContext.Provider value={state}>
         <div
