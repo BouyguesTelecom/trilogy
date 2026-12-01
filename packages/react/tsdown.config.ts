@@ -16,7 +16,8 @@ const ext = (platform: "web" | "native") => [
   ".js",
 ]
 
-const CLIENT_DIRS = /[\\/]src[\\/](components|contexts|hooks)[\\/]/
+const CLIENT_DIRS =
+  /[\\/]src(?:[\\/](?:components|contexts|hooks)(?:[\\/]|$)|[\\/]index\.(?:ts|tsx)$)/
 
 // Les bundlers RSC lisent la directive en tête de chaque fichier émis (mode unbundle)
 const useClient = {

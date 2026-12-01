@@ -78,12 +78,12 @@
   height: 0;
   padding-inline: var(--spacing-md);
 }
-.card-group-add-on-center {
+.card-group-add-on--center {
   justify-content: center;
 }
-.card-group-add-on-start {
+.card-group-add-on--start {
   justify-content: flex-start;
 }
-.card-group-add-on-end {
+.card-group-add-on--end {
   justify-content: flex-end;
 }
