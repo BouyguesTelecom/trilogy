@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useEffect,
+  useRef,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -11,6 +12,7 @@ import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 import { useDropdownStyles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
+import { DropdownNativeAnchorContext } from "./dropdownNativeAnchorContext.native"
 
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu
@@ -33,6 +35,7 @@ export const Dropdown: ForwardRefExoticComponent<
     const { children, id, testId, style } = props
     const state = useDropdownState(props)
     const styles = useDropdownStyles()
+    const anchorRef = useRef<ComponentRef<typeof View>>(null)
     useEffect(() => {
       if (!state.open) return
       const subscription = BackHandler.addEventListener(
@@ -46,14 +49,16 @@ export const Dropdown: ForwardRefExoticComponent<
     }, [state])
     return (
       <DropdownContext.Provider value={state}>
-        <View
-          ref={ref}
-          nativeID={id}
-          testID={testId}
-          style={[styles.root.view, style as StyleProp<ViewStyle>]}
-        >
-          {children}
-        </View>
+        <DropdownNativeAnchorContext.Provider value={anchorRef}>
+          <View
+            ref={ref}
+            nativeID={id}
+            testID={testId}
+            style={[styles.root.view, style as StyleProp<ViewStyle>]}
+          >
+            {children}
+          </View>
+        </DropdownNativeAnchorContext.Provider>
       </DropdownContext.Provider>
     )
   }

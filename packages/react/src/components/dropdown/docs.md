@@ -31,7 +31,7 @@ Compose a trigger and a menu with independent actions.
 
 `onSelect` belongs to each item. Selection requests closing the menu; a controlled parent must update `open` in `onOpenChange`.
 
-On Web, outside pointer presses and Escape close the menu. Its position is recalculated from the trigger and viewport: it opens above when below-space is insufficient and above has more room, clamps horizontally to the viewport, and scrolls internally when necessary. Page scrolling is locked by default while open; set `scrollLock={false}` to opt out. On Native, outside taps do not close the menu and `scrollLock` is ignored. The Native menu is positioned within its parent and may be clipped by ancestors.
+On Web, outside pointer presses and Escape close the menu. Its position is recalculated from the trigger and viewport: it opens above when below-space is insufficient and above has more room, clamps horizontally to the viewport, and scrolls internally when necessary. Page scrolling is locked by default while open; set `scrollLock={false}` to opt out. On Native, the menu is rendered in a transparent full-screen modal, so it escapes clipping and z-index constraints from parent cards, lists, and modals. Its width may grow to the available screen width and its position is anchored to the trigger. Tapping outside or using Android back closes it; `scrollLock` is Web-only.
 
 | Prop                                 | Type                      | Default | Support      | Description                                               |
 | ------------------------------------ | ------------------------- | ------- | ------------ | --------------------------------------------------------- |

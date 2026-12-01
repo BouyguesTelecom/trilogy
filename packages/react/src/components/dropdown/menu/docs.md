@@ -16,6 +16,8 @@ Place items inside the menu.
 
 On Web, the menu flips above the trigger when needed, clamps to the viewport edges, and uses internal scrolling when its content is taller than the available space.
 
+On Native, the menu opens in a transparent full-screen modal anchored to the trigger, so parent containers cannot clip it; the panel can use the available screen width.
+
 ```tsx
 <Dropdown defaultOpen>
   <DropdownTrigger>

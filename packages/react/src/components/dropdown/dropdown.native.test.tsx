@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native"
-import { BackHandler, Pressable, Text } from "react-native"
+import { BackHandler, Pressable, Text, View } from "react-native"
 
+import { Button } from "../button/button.native"
 import { Dropdown } from "./dropdown.native"
 import { DropdownItem } from "./item/dropdownItem.native"
 import { DropdownMenu } from "./menu/dropdownMenu.native"
@@ -59,6 +60,46 @@ it("supports controlled visibility", async () => {
   await fireEvent.press(screen.getByRole("menuitem", { name: "Open" }))
   expect(change).toHaveBeenCalledWith(false)
   expect(screen.getByText("Open")).toBeTruthy()
+})
+
+it("opens when the trigger child is a Trilogy Button", async () => {
+  await render(
+    <Dropdown>
+      <DropdownTrigger>
+        <Button testId="trigger-button">Open actions</Button>
+      </DropdownTrigger>
+      <DropdownMenu>
+        <DropdownItem>Action</DropdownItem>
+      </DropdownMenu>
+    </Dropdown>
+  )
+
+  await fireEvent.press(screen.getByTestId("trigger-button"))
+
+  expect(screen.getByRole("menuitem", { name: "Action" })).toBeTruthy()
+})
+
+it("renders the menu above a clipping parent", async () => {
+  await render(
+    <View style={{ height: 48, overflow: "hidden" }}>
+      <Dropdown>
+        <DropdownTrigger>
+          <Pressable>
+            <Text>Actions in card</Text>
+          </Pressable>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Visible outside card</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    </View>
+  )
+
+  await fireEvent.press(screen.getByRole("button", { name: "Actions in card" }))
+
+  expect(
+    screen.getByRole("menuitem", { name: "Visible outside card" })
+  ).toBeTruthy()
 })
 
 it("closes on hardware back and removes its listener", async () => {

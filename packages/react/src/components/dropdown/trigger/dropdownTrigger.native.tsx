@@ -2,42 +2,54 @@ import {
   cloneElement,
   forwardRef,
   isValidElement,
+  type ComponentRef,
   type ForwardRefExoticComponent,
   type ReactElement,
   type Ref,
   type RefAttributes,
 } from "react"
-import { type GestureResponderEvent, type PressableProps } from "react-native"
+import {
+  View,
+  type GestureResponderEvent,
+  type PressableProps,
+} from "react-native"
 
 import { useDropdown } from "../dropdownContext"
+import { useDropdownNativeAnchor } from "../dropdownNativeAnchorContext.native"
 import type { DropdownTriggerProps } from "./dropdownTrigger.types"
 
 interface TriggerElementProps {
   onPress?: (event: GestureResponderEvent) => void
+  onClick?: (event: GestureResponderEvent) => void
   ref?: Ref<unknown>
   accessibilityRole?: PressableProps["accessibilityRole"]
   accessibilityState?: PressableProps["accessibilityState"]
 }
 
-/** DropdownTrigger toggles its menu.
- * @param children {ReactElement} Single element cloned as the trigger
+/** DropdownTrigger clones its child and exposes it as the native menu anchor.
+ * @param children {ReactElement} Single element rendered as the trigger
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param None. {—}
+ * @param None.
  * - ------------------------- NATIVE PROPERTIES -----------------------------
- * @param None. {—}
+ * @param None.
  */
 export const DropdownTrigger: ForwardRefExoticComponent<
   DropdownTriggerProps & RefAttributes<unknown>
-> = forwardRef<unknown, DropdownTriggerProps>((props, ref) => {
+> = forwardRef<unknown, DropdownTriggerProps>(({ children }, ref) => {
   const state = useDropdown()
-  const { children } = props
+  const anchorRef = useDropdownNativeAnchor()
+  const validChild = isValidElement(children)
+  const childProps = (validChild ? children.props : {}) as TriggerElementProps
+  const childType = validChild
+    ? (children.type as { displayName?: string })
+    : undefined
+  const isTrilogyButton = childType?.displayName === "Button"
 
-  if (!isValidElement(children)) {
+  if (!validChild)
     throw new Error("DropdownTrigger requires one React element as children")
-  }
 
-  const childProps = children.props as TriggerElementProps
   const setRef = (node: unknown) => {
+    anchorRef.current = node as ComponentRef<typeof View> | null
     if (typeof ref === "function") ref(node)
     else if (ref) ref.current = node
 
@@ -45,17 +57,25 @@ export const DropdownTrigger: ForwardRefExoticComponent<
     else if (childProps.ref) childProps.ref.current = node
   }
 
+  const handleTriggerPress = (event: GestureResponderEvent) => {
+    childProps.onPress?.(event)
+    childProps.onClick?.(event)
+    ;(state.onClick as ((event: GestureResponderEvent) => void) | undefined)?.(
+      event
+    )
+    state.setOpen(!state.open)
+  }
+
   return cloneElement(children as ReactElement<TriggerElementProps>, {
     ref: setRef,
     accessibilityRole: "button",
-    accessibilityState: { expanded: state.open },
-    onPress: (event: GestureResponderEvent) => {
-      childProps.onPress?.(event)
-      ;(
-        state.onClick as ((event: GestureResponderEvent) => void) | undefined
-      )?.(event)
-      state.setOpen(!state.open)
+    accessibilityState: {
+      ...childProps.accessibilityState,
+      expanded: state.open,
     },
+    ...(isTrilogyButton
+      ? { onClick: handleTriggerPress }
+      : { onPress: handleTriggerPress }),
   })
 })
 DropdownTrigger.displayName = "DropdownTrigger"
