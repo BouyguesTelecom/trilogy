@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from "@testing-library/react-native"
+import { fireEvent, screen } from "@testing-library/react-native"
 import { Pressable, Text } from "react-native"
 
+import { renderDropdownNative as render } from "../../../../tests/renderDropdownNative"
 import { Dropdown } from "../dropdown.native"
 import { DropdownTrigger } from "./dropdownTrigger.native"
 

@@ -15,6 +15,7 @@ interface DropdownState {
   setMenuId: (id: string | undefined) => void
   setOpen: (open: boolean) => void
   onClick: DropdownProps["onClick"]
+  scrollLock?: boolean
 }
 
 export const DropdownContext: Context<DropdownState | null> =
@@ -25,6 +26,7 @@ export function useDropdownState({
   defaultOpen = false,
   onOpenChange,
   onClick,
+  scrollLock,
 }: DropdownProps): DropdownState {
   const [uncontrolled, setUncontrolled] = useState(defaultOpen)
   const generatedMenuId = useId()
@@ -37,12 +39,13 @@ export function useDropdownState({
       menuId,
       setMenuId,
       onClick,
+      scrollLock,
       setOpen: (next: boolean) => {
         if (open === undefined) setUncontrolled(next)
         if (next !== visible) onOpenChange?.(next)
       },
     }),
-    [visible, menuId, onClick, open, onOpenChange]
+    [visible, menuId, onClick, open, onOpenChange, scrollLock]
   )
 }
 

@@ -1,15 +1,18 @@
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import { Portal } from "@gorhom/portal"
 import {
-  Modal,
+  Platform,
   Pressable,
   ScrollView,
   useWindowDimensions,
@@ -17,22 +20,16 @@ import {
   type StyleProp,
   type ViewStyle,
 } from "react-native"
+import { FullWindowOverlay } from "react-native-screens"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useDropdown } from "../dropdownContext"
+import { DropdownContext, useDropdown } from "../dropdownContext"
 import { useDropdownNativeAnchor } from "../dropdownNativeAnchorContext.native"
 import { useDropdownMenuStyles } from "./dropdownMenu.styles.native"
 import type { DropdownMenuProps } from "./dropdownMenu.types"
 
-interface AnchorFrame {
-  x: number
-  y: number
-  width: number
-  height: number
-}
-
-/** DropdownMenu renders above native parent bounds in a transparent full-screen modal.
+/** DropdownMenu portals its contents above Native parents while preserving background scrolling by default.
  * @param children {ReactNode} Menu items and separators
  * @param id {string} Element identifier
  * @param testId {string} Menu test identifier
@@ -48,20 +45,21 @@ export const DropdownMenu: ForwardRefExoticComponent<
 > = forwardRef<
   ComponentRef<typeof ScrollView>,
   PropsWithChildren<DropdownMenuProps>
->(({ children, id, testId, style }, ref) => {
+>(({ children, id, testId, style }, forwardedRef) => {
   const state = useDropdown()
-  const anchorRef = useDropdownNativeAnchor()
+  const anchor = useDropdownNativeAnchor()
+  const { setMenuFrame, setTriggerFrame, triggerFrame, triggerRef } = anchor
   const styles = useDropdownMenuStyles()
   const { spacings } = useTrilogyContext()
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
-  const [anchorFrame, setAnchorFrame] = useState<AnchorFrame | null>(null)
+  const menuRef = useRef<ComponentRef<typeof ScrollView>>(null)
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 })
 
   const gutter = spacings.spacingSm
   const gap = spacings.spacingXxs
   const padding = spacings.spacingXs
   const availableWidth = Math.max(0, screenWidth - gutter * 2)
-  const positionAnchor = anchorFrame ?? {
+  const positionAnchor = triggerFrame ?? {
     x: gutter,
     y: gutter,
     width: 0,
@@ -99,12 +97,18 @@ export const DropdownMenu: ForwardRefExoticComponent<
     [availableHeight, availableWidth, left, positionAnchor.width, top]
   )
 
+  const measureMenu = useCallback(() => {
+    menuRef.current?.measureInWindow((x, y, width, height) => {
+      setMenuFrame({ x, y, width, height })
+    })
+  }, [setMenuFrame])
+
   useEffect(() => {
     if (!state.open) return
-    anchorRef.current?.measureInWindow((x, y, width, height) => {
-      setAnchorFrame({ x, y, width, height })
+    triggerRef.current?.measureInWindow((x, y, width, height) => {
+      setTriggerFrame({ x, y, width, height })
     })
-  }, [anchorRef, screenHeight, screenWidth, state.open])
+  }, [screenHeight, screenWidth, setTriggerFrame, state.open, triggerRef])
 
   const handleContentSizeChange = (width: number, height: number) => {
     setContentSize((current) =>
@@ -113,41 +117,51 @@ export const DropdownMenu: ForwardRefExoticComponent<
         : { width, height }
     )
   }
-  const handleBackdropPress = () => state.setOpen(false)
-  const handleRequestClose = () => state.setOpen(false)
+  const setMenuRef = useCallback(
+    (node: ComponentRef<typeof ScrollView> | null) => {
+      menuRef.current = node
+      if (typeof forwardedRef === "function") forwardedRef(node)
+      else if (forwardedRef) forwardedRef.current = node
+    },
+    [forwardedRef]
+  )
 
-  return (
-    <Modal
-      visible={state.open}
-      transparent
-      animationType="none"
-      presentationStyle="overFullScreen"
-      statusBarTranslucent
-      onRequestClose={handleRequestClose}
-    >
-      <View style={styles.overlay.view}>
+  if (!state.open) return null
+
+  const menuLayer = (
+    <View pointerEvents="box-none" style={styles.overlay.view}>
+      {state.scrollLock && (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close dropdown menu"
-          onPress={handleBackdropPress}
+          onPress={() => state.setOpen(false)}
           style={styles.backdrop.view}
         />
-        <ScrollView
-          ref={ref}
-          nativeID={id ?? state.menuId}
-          testID={testId}
-          accessibilityRole="menu"
-          onContentSizeChange={handleContentSizeChange}
-          style={[
-            styles.menu.view,
-            panelPosition,
-            style as StyleProp<ViewStyle>,
-          ]}
-        >
-          {children}
-        </ScrollView>
-      </View>
-    </Modal>
+      )}
+      <ScrollView
+        ref={setMenuRef}
+        nativeID={id ?? state.menuId}
+        testID={testId}
+        accessibilityRole="menu"
+        onLayout={measureMenu}
+        onContentSizeChange={handleContentSizeChange}
+        style={[styles.menu.view, panelPosition, style as StyleProp<ViewStyle>]}
+      >
+        {children}
+      </ScrollView>
+    </View>
+  )
+
+  return (
+    <Portal>
+      <DropdownContext.Provider value={state}>
+        {Platform.OS === "ios" ? (
+          <FullWindowOverlay>{menuLayer}</FullWindowOverlay>
+        ) : (
+          menuLayer
+        )}
+      </DropdownContext.Provider>
+    </Portal>
   )
 })
 DropdownMenu.displayName = "DropdownMenu"

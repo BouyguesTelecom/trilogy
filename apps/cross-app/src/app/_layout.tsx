@@ -1,6 +1,7 @@
 import { useEffect } from "react"
 import { nativeThemeFonts } from "@/theme/native-fonts"
 import { nativeIconFonts } from "@/theme/native-icons"
+import { DropdownPortalProvider } from "@trilogy-ds/react"
 import { useFonts } from "expo-font"
 import { Stack } from "expo-router"
 import * as SplashScreen from "expo-splash-screen"
@@ -25,13 +26,14 @@ export default function TabLayout() {
   if (!loaded) return null
 
   return (
-    <Stack
-      screenOptions={{
-        headerShown: false,
-        contentStyle: {
-          paddingTop: top,
-        },
-      }}
-    ></Stack>
+    <DropdownPortalProvider>
+      <Stack
+        screenOptions={{
+          contentStyle: {
+            paddingTop: top,
+          },
+        }}
+      />
+    </DropdownPortalProvider>
   )
 }

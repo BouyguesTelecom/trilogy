@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react-native"
+import { screen } from "@testing-library/react-native"
 import { Text } from "react-native"
 
+import { renderDropdownNative as render } from "../../../../tests/renderDropdownNative"
 import { Dropdown } from "../dropdown.native"
 import { DropdownMenu } from "./dropdownMenu.native"
 

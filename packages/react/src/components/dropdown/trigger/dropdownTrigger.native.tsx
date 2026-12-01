@@ -2,6 +2,7 @@ import {
   cloneElement,
   forwardRef,
   isValidElement,
+  useCallback,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type ReactElement,
@@ -48,14 +49,20 @@ export const DropdownTrigger: ForwardRefExoticComponent<
   if (!validChild)
     throw new Error("DropdownTrigger requires one React element as children")
 
-  const setRef = (node: unknown) => {
-    anchorRef.current = node as ComponentRef<typeof View> | null
-    if (typeof ref === "function") ref(node)
-    else if (ref) ref.current = node
+  const { triggerRef } = anchorRef
+  const childRef = childProps.ref
+  const setRef = useCallback(
+    (node: unknown) => {
+      const nativeAnchor = node as ComponentRef<typeof View> | null
+      triggerRef.current = nativeAnchor
+      if (typeof ref === "function") ref(node)
+      else if (ref) ref.current = node
 
-    if (typeof childProps.ref === "function") childProps.ref(node)
-    else if (childProps.ref) childProps.ref.current = node
-  }
+      if (typeof childRef === "function") childRef(node)
+      else if (childRef) childRef.current = node
+    },
+    [childRef, ref, triggerRef]
+  )
 
   const handleTriggerPress = (event: GestureResponderEvent) => {
     childProps.onPress?.(event)

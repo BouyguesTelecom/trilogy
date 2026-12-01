@@ -1,6 +1,7 @@
-import { act, fireEvent, render, screen } from "@testing-library/react-native"
-import { BackHandler, Pressable, Text, View } from "react-native"
+import { act, fireEvent, screen } from "@testing-library/react-native"
+import { BackHandler, Pressable, ScrollView, Text, View } from "react-native"
 
+import { renderDropdownNative as render } from "../../../tests/renderDropdownNative"
 import { Button } from "../button/button.native"
 import { Dropdown } from "./dropdown.native"
 import { DropdownItem } from "./item/dropdownItem.native"
@@ -100,6 +101,79 @@ it("renders the menu above a clipping parent", async () => {
   expect(
     screen.getByRole("menuitem", { name: "Visible outside card" })
   ).toBeTruthy()
+})
+
+it("dismisses on outside touch while leaving background scrolling available", async () => {
+  const change = jest.fn()
+  const onScroll = jest.fn()
+  await render(
+    <View>
+      <ScrollView testID="background" onScroll={onScroll}>
+        <Text>Page content</Text>
+      </ScrollView>
+      <Dropdown defaultOpen onOpenChange={change}>
+        <DropdownTrigger>
+          <Pressable>
+            <Text>Actions</Text>
+          </Pressable>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Open</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    </View>
+  )
+
+  await fireEvent(
+    screen.getByTestId("dropdown-portal-root"),
+    "touchStartCapture",
+    {
+      nativeEvent: { pageX: 300, pageY: 500 },
+    }
+  )
+  await fireEvent.scroll(screen.getByTestId("background"), {
+    nativeEvent: {
+      contentOffset: { x: 0, y: 30 },
+      contentSize: { height: 900, width: 300 },
+      layoutMeasurement: { height: 400, width: 300 },
+    },
+  })
+
+  expect(change).toHaveBeenCalledWith(false)
+  expect(screen.queryByText("Open")).toBeNull()
+  expect(onScroll).toHaveBeenCalled()
+})
+
+it("keeps the menu open on outside touch when scrollLock is enabled", async () => {
+  const change = jest.fn()
+  await render(
+    <View>
+      <Pressable testID="background">
+        <Text>Page content</Text>
+      </Pressable>
+      <Dropdown defaultOpen scrollLock onOpenChange={change}>
+        <DropdownTrigger>
+          <Pressable>
+            <Text>Actions</Text>
+          </Pressable>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>Open</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    </View>
+  )
+
+  await fireEvent(
+    screen.getByTestId("dropdown-portal-root"),
+    "touchStartCapture",
+    {
+      nativeEvent: { pageX: 300, pageY: 500 },
+    }
+  )
+
+  expect(change).not.toHaveBeenCalledWith(false)
+  expect(screen.getByText("Open")).toBeTruthy()
 })
 
 it("closes on hardware back and removes its listener", async () => {

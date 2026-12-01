@@ -1,7 +1,9 @@
 import {
   forwardRef,
   useEffect,
+  useMemo,
   useRef,
+  useState,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -12,13 +14,18 @@ import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 import { useDropdownStyles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
-import { DropdownNativeAnchorContext } from "./dropdownNativeAnchorContext.native"
+import {
+  DropdownNativeAnchorContext,
+  type DropdownNativeFrame,
+} from "./dropdownNativeAnchorContext.native"
+import { useDropdownPortalRegistry } from "./portalProvider/dropdownPortalProviderContext.native"
 
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
  * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param scrollLock {boolean} Locks background scrolling while open; defaults to false
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
@@ -31,11 +38,58 @@ import { DropdownNativeAnchorContext } from "./dropdownNativeAnchorContext.nativ
 export const Dropdown: ForwardRefExoticComponent<
   PropsWithChildren<DropdownProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<DropdownProps>>(
-  (props, ref) => {
-    const { children, id, testId, style } = props
-    const state = useDropdownState(props)
+  (
+    {
+      children,
+      id,
+      testId,
+      style,
+      open,
+      defaultOpen,
+      onOpenChange,
+      onClick,
+      scrollLock,
+    },
+    ref
+  ) => {
+    const state = useDropdownState({
+      open,
+      defaultOpen,
+      onOpenChange,
+      onClick,
+      scrollLock: scrollLock ?? false,
+    })
     const styles = useDropdownStyles()
     const anchorRef = useRef<ComponentRef<typeof View>>(null)
+    const [triggerFrame, setTriggerFrame] =
+      useState<DropdownNativeFrame | null>(null)
+    const [menuFrame, setMenuFrame] = useState<DropdownNativeFrame | null>(null)
+    const anchorContext = useMemo(
+      () => ({
+        triggerRef: anchorRef,
+        triggerFrame,
+        setTriggerFrame,
+        menuFrame,
+        setMenuFrame,
+      }),
+      [menuFrame, triggerFrame]
+    )
+    const { registerOutsideTouchHandler } = useDropdownPortalRegistry()
+
+    useEffect(() => {
+      if (!state.open) return
+      return registerOutsideTouchHandler(({ pageX, pageY }) => {
+        if (state.scrollLock) return
+        const contains = (frame: DropdownNativeFrame | null) =>
+          frame !== null &&
+          pageX >= frame.x &&
+          pageX <= frame.x + frame.width &&
+          pageY >= frame.y &&
+          pageY <= frame.y + frame.height
+        if (contains(triggerFrame) || contains(menuFrame)) return
+        state.setOpen(false)
+      })
+    }, [menuFrame, registerOutsideTouchHandler, state, triggerFrame])
     useEffect(() => {
       if (!state.open) return
       const subscription = BackHandler.addEventListener(
@@ -49,7 +103,7 @@ export const Dropdown: ForwardRefExoticComponent<
     }, [state])
     return (
       <DropdownContext.Provider value={state}>
-        <DropdownNativeAnchorContext.Provider value={anchorRef}>
+        <DropdownNativeAnchorContext.Provider value={anchorContext}>
           <View
             ref={ref}
             nativeID={id}

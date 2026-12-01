@@ -69,6 +69,8 @@
     }
   },
   "dependencies": {
+    "@gorhom/portal": "1.0.14",
+    "react-native-screens": "4.30.1",
     "react-native-svg": "^15.16.1"
   }
 }
