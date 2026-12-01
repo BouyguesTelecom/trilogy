@@ -23,7 +23,9 @@ export default function DropdownScreen() {
             <DropdownItem>
               <IconCamera /> Item name
             </DropdownItem>
-            <DropdownItem active>Active</DropdownItem>
+            <DropdownItem active>
+              ActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActivevActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActivevActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActivevActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActiveActivev
+            </DropdownItem>
             <DropdownSeparator />
             <DropdownItem>Another action</DropdownItem>
             <DropdownItem disabled>Unavailable</DropdownItem>

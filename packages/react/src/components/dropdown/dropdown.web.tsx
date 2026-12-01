@@ -22,7 +22,7 @@ let previousBodyOverflow = ""
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
  * @param onOpenChange {(open: boolean) => void} Visibility change request
- * @param scrollLock {boolean} Prevents page scrolling while open
+ * @param scrollLock {boolean} Prevents page scrolling while open; defaults to true
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
@@ -59,7 +59,7 @@ export const Dropdown: ForwardRefExoticComponent<
     const root = useRef<HTMLDivElement>(null)
     const classes = useHashClass(clsx("dropdown", className))
     useEffect(() => {
-      if (!state.open || !scrollLock) return
+      if (!state.open || scrollLock === false) return
       if (scrollLockCount === 0) {
         previousBodyOverflow = document.body.style.overflow
         document.body.style.overflow = "hidden"

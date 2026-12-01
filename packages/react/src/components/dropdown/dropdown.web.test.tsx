@@ -1,6 +1,6 @@
 import { createRequire } from "node:module"
 import { resolve } from "node:path"
-import { fireEvent, render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 import { Dropdown } from "./dropdown.web"
@@ -189,12 +189,96 @@ describe("Dropdown web", () => {
       stylesheet.remove()
     }
   })
-  it("locks page scrolling only when requested", () => {
+  it("opens above near the bottom and stays within the right viewport edge", () => {
+    const originalHeight = window.innerHeight
+    const originalWidth = window.innerWidth
+    Object.defineProperty(window, "innerHeight", {
+      configurable: true,
+      value: 400,
+    })
+    Object.defineProperty(window, "innerWidth", {
+      configurable: true,
+      value: 1024,
+    })
+
+    const rect = (
+      top: number,
+      bottom: number,
+      left: number,
+      width: number
+    ) => ({
+      top,
+      bottom,
+      left,
+      right: left + width,
+      width,
+      height: bottom - top,
+      x: left,
+      y: top,
+      toJSON: () => ({}),
+    })
+    const getRect = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(function (this: HTMLElement) {
+        if (this.matches(".dropdown")) return rect(300, 340, 900, 40)
+        if (this.matches('[aria-haspopup="menu"]'))
+          return rect(300, 340, 900, 40)
+        if (this.matches('[role="menu"]')) return rect(0, 300, 0, 200)
+        return rect(0, 0, 0, 0)
+      })
+
+    const { container } = render(
+      <Dropdown defaultOpen>
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>One</DropdownItem>
+          <DropdownItem>Two</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+
+    try {
+      const menu = container.querySelector<HTMLElement>('[role="menu"]')!
+      Object.defineProperty(menu, "scrollHeight", {
+        configurable: true,
+        value: 600,
+      })
+      Object.defineProperty(menu, "scrollWidth", {
+        configurable: true,
+        value: 1200,
+      })
+      act(() => window.dispatchEvent(new Event("resize")))
+
+      expect(menu).toHaveAttribute("data-placement", "above")
+      expect(menu.style.position).toBe("absolute")
+      expect(menu.style.top).toBe("-290px")
+      expect(menu.style.left).toBe("-890px")
+      expect(menu.style.width).toBe("1004px")
+      expect(Number.parseFloat(menu.style.width)).toBeLessThanOrEqual(
+        window.innerWidth - 20
+      )
+      expect(menu.style.maxHeight).toBe("286px")
+      expect(menu.style.overflowY).toBe("auto")
+    } finally {
+      getRect.mockRestore()
+      Object.defineProperty(window, "innerHeight", {
+        configurable: true,
+        value: originalHeight,
+      })
+      Object.defineProperty(window, "innerWidth", {
+        configurable: true,
+        value: originalWidth,
+      })
+    }
+  })
+  it("locks page scrolling by default and restores it when closed", () => {
     const previous = document.body.style.overflow
     document.body.style.overflow = "auto"
 
     const { rerender } = render(
-      <Dropdown defaultOpen scrollLock>
+      <Dropdown defaultOpen>
         <DropdownTrigger>
           <button type="button">Actions</button>
         </DropdownTrigger>
@@ -206,7 +290,7 @@ describe("Dropdown web", () => {
     expect(document.body.style.overflow).toBe("hidden")
 
     rerender(
-      <Dropdown open={false} scrollLock>
+      <Dropdown open={false}>
         <DropdownTrigger>
           <button type="button">Actions</button>
         </DropdownTrigger>
@@ -218,7 +302,7 @@ describe("Dropdown web", () => {
     expect(document.body.style.overflow).toBe("auto")
 
     rerender(
-      <Dropdown defaultOpen scrollLock={undefined}>
+      <Dropdown defaultOpen scrollLock={false}>
         <DropdownTrigger>
           <button type="button">Actions</button>
         </DropdownTrigger>

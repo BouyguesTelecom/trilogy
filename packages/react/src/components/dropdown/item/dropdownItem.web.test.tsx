@@ -69,7 +69,44 @@ it("applies active and disabled styles from compiled CSS", () => {
     expect(getComputedStyle(screen.getByTestId("disabled")).color).toBe(
       "rgb(98, 110, 129)"
     )
+    expect(getComputedStyle(screen.getByTestId("active")).fontWeight).toBe(
+      "600"
+    )
+    expect(getComputedStyle(screen.getByTestId("active")).padding).toBe("12px")
+    expect(getComputedStyle(screen.getByTestId("active")).borderRadius).toBe(
+      "8px"
+    )
   } finally {
     style.remove()
+  }
+})
+
+it("wraps long item labels instead of overflowing horizontally", () => {
+  const stylesRoot = resolve(process.cwd(), "../styles")
+  const sass = createRequire(resolve(stylesRoot, "package.json"))("sass") as {
+    compile: (path: string) => { css: string }
+  }
+  const stylesheet = document.createElement("style")
+  stylesheet.textContent = sass.compile(
+    resolve(stylesRoot, "src/trilogy.scss")
+  ).css
+  document.head.append(stylesheet)
+  try {
+    render(
+      <Dropdown defaultOpen>
+        <DropdownMenu>
+          <DropdownItem testId="long-item">
+            ThisIsAnExtremelyLongUnbrokenLabelThatMustWrapInsideTheDropdownItemWithoutCausingHorizontalScrolling
+          </DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+    const item = getComputedStyle(screen.getByTestId("long-item"))
+    expect(item.whiteSpace).toBe("normal")
+    expect(item.overflowWrap).toBe("anywhere")
+    expect(item.minWidth).toBe("0px")
+    expect(getComputedStyle(screen.getByRole("menu")).overflowX).toBe("hidden")
+  } finally {
+    stylesheet.remove()
   }
 })

@@ -14,6 +14,8 @@ description: Contains the dropdown actions.
 
 Place items inside the menu.
 
+On Web, the menu flips above the trigger when needed, clamps to the viewport edges, and uses internal scrolling when its content is taller than the available space.
+
 ```tsx
 <Dropdown defaultOpen>
   <DropdownTrigger>

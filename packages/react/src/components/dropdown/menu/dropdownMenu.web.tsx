@@ -9,6 +9,7 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
+import { useAnchoredPosition } from "@/hooks/useAnchoredPosition.web"
 import { useHashClass } from "@/hooks/useHashClass.web"
 
 import { useDropdown } from "../dropdownContext"
@@ -31,7 +32,9 @@ export const DropdownMenu: ForwardRefExoticComponent<
     const state = useDropdown()
     const { setMenuId, open } = state
     const node = useRef<HTMLDivElement>(null)
+    const anchor = useRef<HTMLElement | null>(null)
     const classes = useHashClass(clsx("dropdown-menu", className))
+    const position = useAnchoredPosition(anchor, node, open, { offset: 4 })
     useEffect(() => {
       setMenuId(id)
       return () => setMenuId(undefined)
@@ -47,14 +50,19 @@ export const DropdownMenu: ForwardRefExoticComponent<
       <div
         ref={(el) => {
           node.current = el
+          anchor.current =
+            el?.parentElement?.querySelector<HTMLElement>(
+              '[aria-haspopup="menu"]'
+            ) ?? null
           if (typeof ref === "function") ref(el)
           else if (ref) ref.current = el
         }}
         id={id ?? state.menuId}
         data-testid={testId}
         className={classes}
-        style={style as CSSProperties}
+        style={{ ...position.style, ...(style as CSSProperties) }}
         role="menu"
+        data-placement={position.placement ?? undefined}
         onKeyDown={(event) => {
           if (event.key === "Escape") {
             event.preventDefault()

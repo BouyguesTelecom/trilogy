@@ -44,7 +44,11 @@ export const DropdownItem: ForwardRefExoticComponent<
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
             <Text
-              style={[styles.base.text, disabled && styles.state.disabledText]}
+              style={[
+                styles.base.text,
+                active && styles.state.activeText,
+                disabled && styles.state.disabledText,
+              ]}
             >
               {child}
             </Text>
@@ -52,7 +56,14 @@ export const DropdownItem: ForwardRefExoticComponent<
             child
           )
         ),
-      [children, disabled, styles.base.text, styles.state.disabledText]
+      [
+        active,
+        children,
+        disabled,
+        styles.base.text,
+        styles.state.activeText,
+        styles.state.disabledText,
+      ]
     )
     return (
       <Pressable
