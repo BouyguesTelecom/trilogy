@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build": "turbo run build",
+    "pack:local": "pnpm --filter @trilogy-ds/styles build && pnpm --filter @trilogy-ds/react build && node scripts/pack-local-packages.mjs",
     "test": "pnpm --filter @trilogy-ds/react test",
     "test:coverage": "pnpm --filter @trilogy-ds/react test:coverage",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",

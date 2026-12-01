@@ -27,6 +27,8 @@ out/
 build
 dist
 storybook-static/
+/trilogy-ds-react-local.tgz
+/trilogy-ds-styles-local.tgz
 
 
 # Debug

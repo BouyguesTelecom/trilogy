@@ -24,15 +24,15 @@ export type TextNativeRef = ComponentRef<typeof NativeText>
 /**
  * Text Component
  * @param children {ReactNode} Text content
- * @param size {TextSize} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `xxxxl`
- * @param color {TextColor} Text color; defaults to `primary`
- * @param fontWeight {TextFontWeight} Font weight: `regular`, `medium`, `semibold`, or `bold`; defaults to `regular`
+ * @param size {TextSize | `${TextSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `xxxxl`
+ * @param color {TextColor | `${TextColor}`} Text color; defaults to `primary`
+ * @param fontWeight {TextFontWeight | `${TextFontWeight}`} Font weight: `regular`, `medium`, `semibold`, or `bold`; defaults to `regular`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
  * @param id {string} Custom native text identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param markup {TextMarkup} HTML element: `h1`–`h6`, `p`, `span`, or `div`; defaults to `p`
+ * @param markup {TextMarkup | `${TextMarkup}`} HTML element: `h1`–`h6`, `p`, `span`, or `div`; defaults to `p`
  * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.

@@ -21,7 +21,7 @@ type Props = PropsWithChildren<ButtonProps>
 /**
  * Button Component
  * @param children {ReactNode} Button label or content
- * @param variant {ButtonVariant} Visual variant: `primary`, `secondary`, `ghost`, or `conversion`; defaults to `primary`
+ * @param variant {ButtonVariant | `${ButtonVariant}`} Visual variant: `primary`, `secondary`, `ghost`, or `conversion`; defaults to `primary`
  * @param disabled {boolean} Prevents activation; defaults to `false`
  * @param onClick {(event: ClickEvent) => void} Activation handler
  * @param accessibilityLabel {string} Accessible label announced by assistive technology

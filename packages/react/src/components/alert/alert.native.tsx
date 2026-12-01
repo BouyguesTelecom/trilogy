@@ -18,13 +18,13 @@ export type AlertNativeRef = ComponentRef<typeof View>
 /**
  * Alert Component
  * @param children {ReactNode} Alert content
- * @param status {AlertStatus} Status variant: `information`, `warning`, `success`, or `error`; defaults to `information`
+ * @param status {AlertStatus | `${AlertStatus}`} Status variant: `information`, `warning`, `success`, or `error`; defaults to `information`
  * @param id {string} Custom native view identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
  * - -------------------------- WEB PROPERTIES -------------------------------
  * @param className {string} Additional CSS classes
- * @param markup {AlertMarkup} HTML element: `p`, `h2`, `h3`, `h4`, `h5`, or `h6`; defaults to `div`
+ * @param markup {AlertMarkup | `${AlertMarkup}`} HTML element: `p`, `h2`, `h3`, `h4`, `h5`, or `h6`; defaults to `div`
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

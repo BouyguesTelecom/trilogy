@@ -18,6 +18,16 @@ describe("Alert web", () => {
     expect(screen.getByTestId("alert")).toHaveClass("alert", `alert--${status}`)
   })
 
+  it("accepts enum values as JSX string literals", () => {
+    render(
+      <Alert status="success" markup="h2" testId="literal-alert">
+        Message
+      </Alert>
+    )
+    expect(screen.getByTestId("literal-alert")).toHaveClass("alert--success")
+    expect(screen.getByTestId("literal-alert").tagName).toBe("H2")
+  })
+
   it("composes content and preserves id, class and ref", () => {
     const ref = createRef<HTMLElement>()
     render(

@@ -46,6 +46,19 @@ describe("Title web", () => {
     expect(screen.getByText("Titre")).toHaveClass(`font-weight-${fontWeight}`)
   })
 
+  it("accepts enum values as JSX string literals", () => {
+    render(
+      <Title size="lg" color="accent" fontWeight="bold" markup="h2">
+        Titre littéral
+      </Title>
+    )
+    expect(screen.getByRole("heading", { level: 2 })).toHaveClass(
+      "title--size-lg",
+      "text-accent",
+      "font-weight-bold"
+    )
+  })
+
   it("preserves custom markup, identifiers, accessibility and ref", () => {
     const ref = createRef<HTMLHeadingElement>()
     render(

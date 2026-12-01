@@ -58,6 +58,24 @@ describe("ButtonList web", () => {
     }
   )
 
+  it("accepts enum values as JSX string literals", () => {
+    render(
+      <ButtonList
+        testId="literal-list"
+        alignItems="flex-end"
+        justifyContent="space-between"
+        direction="row"
+        wrap="wrap"
+      />
+    )
+    expect(screen.getByTestId("literal-list")).toHaveClass(
+      "align-items-flex-end",
+      "justify-content-space-between",
+      "flex-direction-row",
+      "flex-wrap-wrap"
+    )
+  })
+
   it("forwards a custom inline style", () => {
     render(<ButtonList testId="list" style={{ opacity: 0.5 }} />)
     expect(screen.getByTestId("list")).toHaveStyle({ opacity: "0.5" })

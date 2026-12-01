@@ -34,6 +34,13 @@ describe("Button web", () => {
     expect(screen.getByRole("button")).toHaveClass(`button--${variant}`)
   })
 
+  it("accepts enum values as JSX string literals", () => {
+    render(<Button variant="secondary">Secondaire</Button>)
+    expect(screen.getByRole("button", { name: "Secondaire" })).toHaveClass(
+      "button--secondary"
+    )
+  })
+
   it("renders a link and keeps a disabled link inaccessible to keyboard", () => {
     const { rerender } = render(<Button href="/suite">Suite</Button>)
     expect(screen.getByRole("link", { name: "Suite" })).toHaveAttribute(

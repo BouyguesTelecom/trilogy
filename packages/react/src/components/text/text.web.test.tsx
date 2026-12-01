@@ -50,6 +50,20 @@ describe("Text web", () => {
     }
   )
 
+  it("accepts enum values as JSX string literals", () => {
+    render(
+      <Text size="sm" color="error" fontWeight="bold" markup="span">
+        Texte littéral
+      </Text>
+    )
+    expect(screen.getByText("Texte littéral")).toHaveClass(
+      "text--size-sm",
+      "text-error",
+      "font-weight-bold"
+    )
+    expect(screen.getByText("Texte littéral").tagName).toBe("SPAN")
+  })
+
   it("preserves markup, accessibility, id, class and ref", () => {
     const ref = createRef<HTMLElement>()
     render(

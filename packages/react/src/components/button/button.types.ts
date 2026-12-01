@@ -12,7 +12,7 @@ export enum ButtonVariant {
 
 export interface ButtonUiProps {
   /** Selects the visual variant. Values: `primary`, `secondary`, `ghost`, `conversion`. Default: `primary`. */
-  variant?: ButtonVariant
+  variant?: ButtonVariant | `${ButtonVariant}`
   /** Prevents activation and applies disabled styling. Default: `false`. */
   disabled?: boolean
   /** Adds the `fullwidth` class on Web; no built-in full-width style is defined. Default: `false`; ignored on Native. */

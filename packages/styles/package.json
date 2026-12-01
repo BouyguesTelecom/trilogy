@@ -2,6 +2,9 @@
   "name": "@trilogy-ds/styles",
   "version": "1.0.0",
   "description": "",
+  "files": [
+    "dist"
+  ],
   "main": "index.js",
   "scripts": {
     "build": "sass --no-source-map src/trilogy.scss dist/default/trilogy.css",

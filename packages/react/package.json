@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "lint": "expo lint",
-    "build": "tsdown",
+    "build": "tsdown && node scripts/generate-exports.js",
     "check-docs": "node ../../apps/doc/scripts/check-component-docs.mjs",
     "test": "pnpm test:web && pnpm test:native",
     "test:web": "vitest run",

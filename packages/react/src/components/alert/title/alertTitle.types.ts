@@ -10,5 +10,5 @@ export enum AlertTitleMarkup {
 }
 export interface AlertTitleProps extends CommonProps {
   /** Selects the HTML element on Web. Values: `p`, `h2`–`h6`. Default: `p`; ignored on Native. */
-  markup?: AlertTitleMarkup
+  markup?: AlertTitleMarkup | `${AlertTitleMarkup}`
 }

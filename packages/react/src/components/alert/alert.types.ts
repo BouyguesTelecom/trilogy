@@ -9,7 +9,7 @@ export enum AlertStatus {
 
 export interface AlertUiProps {
   /** Selects the alert status. Values: `information`, `warning`, `success`, `error`. Default: unset on Web; `information` on Native. */
-  status?: AlertStatus
+  status?: AlertStatus | `${AlertStatus}`
 }
 
 export enum AlertMarkup {
@@ -23,5 +23,5 @@ export enum AlertMarkup {
 
 export interface AlertProps extends AlertUiProps, CommonProps {
   /** Selects the HTML element on Web. Values: `p`, `h2`–`h6`. Default: `div`; ignored on Native. */
-  markup?: AlertMarkup
+  markup?: AlertMarkup | `${AlertMarkup}`
 }

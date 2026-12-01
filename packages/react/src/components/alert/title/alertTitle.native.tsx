@@ -19,7 +19,7 @@ export type AlertTitleNativeRef = ComponentRef<typeof Text>
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param markup {AlertTitleMarkup} HTML element: `p`, `h2`, `h3`, `h4`, `h5`, or `h6`; defaults to `p`
+ * @param markup {AlertTitleMarkup | `${AlertTitleMarkup}`} HTML element: `p`, `h2`, `h3`, `h4`, `h5`, or `h6`; defaults to `p`
  * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.

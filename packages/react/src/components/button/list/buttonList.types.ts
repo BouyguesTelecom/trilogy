@@ -28,11 +28,11 @@ export enum ButtonListWrap {
 
 export interface ButtonListUiProps {
   /** Aligns children on the cross axis. Values: `center`, `flex-start`, `flex-end`, `stretch`. Defaults: `center` on Web, `stretch` on Native. */
-  alignItems?: ButtonListAlignItems
+  alignItems?: ButtonListAlignItems | `${ButtonListAlignItems}`
   /** Distributes children on the main axis. Values: `center`, `flex-start`, `flex-end`, `space-between`, `space-around`. Defaults: `center` on Web, `flex-start` on Native. */
-  justifyContent?: ButtonListJustifyContent
+  justifyContent?: ButtonListJustifyContent | `${ButtonListJustifyContent}`
   /** Sets the layout direction. Values: `column`, `row`. Default: `column` on both platforms. */
-  direction?: ButtonListDirection
+  direction?: ButtonListDirection | `${ButtonListDirection}`
 }
 
 export interface ButtonListProps
