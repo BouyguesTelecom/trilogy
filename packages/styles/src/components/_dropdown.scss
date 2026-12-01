@@ -23,11 +23,6 @@
   background: var(--background-primary);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
-.dropdown-group {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
 .dropdown-item {
   box-sizing: border-box;
   display: flex;

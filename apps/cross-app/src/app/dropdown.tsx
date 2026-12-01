@@ -1,7 +1,6 @@
 import {
   Button,
   Dropdown,
-  DropdownGroup,
   DropdownItem,
   DropdownMenu,
   DropdownSeparator,
@@ -21,17 +20,13 @@ export default function DropdownScreen() {
             <Button>Ouvrir le menu</Button>
           </DropdownTrigger>
           <DropdownMenu>
-            <DropdownGroup>
-              <DropdownItem>
-                <IconCamera /> Item name
-              </DropdownItem>
-              <DropdownItem active>Active</DropdownItem>
-            </DropdownGroup>
+            <DropdownItem>
+              <IconCamera /> Item name
+            </DropdownItem>
+            <DropdownItem active>Active</DropdownItem>
             <DropdownSeparator />
-            <DropdownGroup>
-              <DropdownItem>Another action</DropdownItem>
-              <DropdownItem disabled>Unavailable</DropdownItem>
-            </DropdownGroup>
+            <DropdownItem>Another action</DropdownItem>
+            <DropdownItem disabled>Unavailable</DropdownItem>
           </DropdownMenu>
         </Dropdown>
       </Wrapper>

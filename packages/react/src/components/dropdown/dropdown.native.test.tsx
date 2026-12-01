@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen } from "@testing-library/react-native"
 import { BackHandler, Pressable, Text } from "react-native"
 
 import { Dropdown } from "./dropdown.native"
-import { DropdownGroup } from "./group/dropdownGroup.native"
 import { DropdownItem } from "./item/dropdownItem.native"
 import { DropdownMenu } from "./menu/dropdownMenu.native"
 import { DropdownSeparator } from "./separator/dropdownSeparator.native"
@@ -20,10 +19,8 @@ it("opens, selects an item and closes", async () => {
         </Pressable>
       </DropdownTrigger>
       <DropdownMenu>
-        <DropdownGroup>
-          <DropdownItem onSelect={select}>Edit</DropdownItem>
-          <DropdownItem disabled>Disabled</DropdownItem>
-        </DropdownGroup>
+        <DropdownItem onSelect={select}>Edit</DropdownItem>
+        <DropdownItem disabled>Disabled</DropdownItem>
         <DropdownSeparator testId="divider" />
       </DropdownMenu>
     </Dropdown>

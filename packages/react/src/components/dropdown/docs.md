@@ -19,10 +19,8 @@ Compose a trigger and a menu with independent actions.
     <button type="button">Actions</button>
   </DropdownTrigger>
   <DropdownMenu>
-    <DropdownGroup>
-      <DropdownItem onSelect={() => console.log("Edit")}>Edit</DropdownItem>
-      <DropdownItem disabled>Delete</DropdownItem>
-    </DropdownGroup>
+    <DropdownItem onSelect={() => console.log("Edit")}>Edit</DropdownItem>
+    <DropdownItem disabled>Delete</DropdownItem>
     <DropdownSeparator />
     <DropdownItem active>Current</DropdownItem>
   </DropdownMenu>
