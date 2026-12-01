@@ -49,8 +49,12 @@ export const DropdownTrigger: ForwardRefExoticComponent<
   if (!validChild)
     throw new Error("DropdownTrigger requires one React element as children")
 
+  const { open, setOpen, onClick } = state
   const { triggerRef } = anchorRef
   const childRef = childProps.ref
+  const childOnPress = childProps.onPress
+  const childOnClick = childProps.onClick
+
   const setRef = useCallback(
     (node: unknown) => {
       const nativeAnchor = node as ComponentRef<typeof View> | null
@@ -64,21 +68,27 @@ export const DropdownTrigger: ForwardRefExoticComponent<
     [childRef, ref, triggerRef]
   )
 
-  const handleTriggerPress = (event: GestureResponderEvent) => {
-    childProps.onPress?.(event)
-    childProps.onClick?.(event)
-    ;(state.onClick as ((event: GestureResponderEvent) => void) | undefined)?.(
-      event
-    )
-    state.setOpen(!state.open)
-  }
+  const handleTriggerPress = useCallback(
+    (event: GestureResponderEvent) => {
+      childOnPress?.(event)
+      childOnClick?.(event)
+      if (typeof onClick === "function") {
+        const nativeOnClick = onClick as unknown as (
+          event: GestureResponderEvent
+        ) => void
+        nativeOnClick(event)
+      }
+      setOpen(!open)
+    },
+    [childOnPress, childOnClick, onClick, open, setOpen]
+  )
 
   return cloneElement(children as ReactElement<TriggerElementProps>, {
     ref: setRef,
     accessibilityRole: "button",
     accessibilityState: {
       ...childProps.accessibilityState,
-      expanded: state.open,
+      expanded: open,
     },
     ...(isTrilogyButton
       ? { onClick: handleTriggerPress }

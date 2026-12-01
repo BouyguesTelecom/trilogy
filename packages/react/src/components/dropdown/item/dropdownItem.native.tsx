@@ -1,6 +1,7 @@
 import {
   Children,
   forwardRef,
+  useCallback,
   useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
@@ -38,6 +39,7 @@ export const DropdownItem: ForwardRefExoticComponent<
     ref
   ) => {
     const state = useDropdown()
+    const { setOpen } = state
     const styles = useDropdownItemStyles()
     const content = useMemo(
       () =>
@@ -65,6 +67,12 @@ export const DropdownItem: ForwardRefExoticComponent<
         styles.state.disabledText,
       ]
     )
+    const handlePress = useCallback(() => {
+      if (!disabled) {
+        onSelect?.()
+        setOpen(false)
+      }
+    }, [disabled, onSelect, setOpen])
     return (
       <Pressable
         ref={ref}
@@ -73,12 +81,7 @@ export const DropdownItem: ForwardRefExoticComponent<
         accessibilityRole="menuitem"
         accessibilityState={{ selected: active, disabled }}
         disabled={disabled}
-        onPress={() => {
-          if (!disabled) {
-            onSelect?.()
-            state.setOpen(false)
-          }
-        }}
+        onPress={handlePress}
         style={[
           styles.base.view,
           active && styles.state.active,

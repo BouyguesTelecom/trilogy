@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -8,6 +9,7 @@ import {
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
+  type SetStateAction,
 } from "react"
 import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
@@ -15,6 +17,7 @@ import { useDropdownStyles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
 import {
+  areDropdownNativeFramesEqual,
   DropdownNativeAnchorContext,
   type DropdownNativeFrame,
 } from "./dropdownNativeAnchorContext.native"
@@ -61,9 +64,38 @@ export const Dropdown: ForwardRefExoticComponent<
     })
     const styles = useDropdownStyles()
     const anchorRef = useRef<ComponentRef<typeof View>>(null)
-    const [triggerFrame, setTriggerFrame] =
+    const [triggerFrame, setTriggerFrameState] =
       useState<DropdownNativeFrame | null>(null)
-    const [menuFrame, setMenuFrame] = useState<DropdownNativeFrame | null>(null)
+    const [menuFrame, setMenuFrameState] = useState<DropdownNativeFrame | null>(
+      null
+    )
+
+    const setTriggerFrame = useCallback(
+      (next: SetStateAction<DropdownNativeFrame | null>) => {
+        setTriggerFrameState((current) => {
+          const frame = typeof next === "function" ? next(current) : next
+          if (areDropdownNativeFramesEqual(current, frame)) {
+            return current
+          }
+          return frame
+        })
+      },
+      []
+    )
+
+    const setMenuFrame = useCallback(
+      (next: SetStateAction<DropdownNativeFrame | null>) => {
+        setMenuFrameState((current) => {
+          const frame = typeof next === "function" ? next(current) : next
+          if (areDropdownNativeFramesEqual(current, frame)) {
+            return current
+          }
+          return frame
+        })
+      },
+      []
+    )
+
     const anchorContext = useMemo(
       () => ({
         triggerRef: anchorRef,
@@ -72,14 +104,22 @@ export const Dropdown: ForwardRefExoticComponent<
         menuFrame,
         setMenuFrame,
       }),
-      [menuFrame, triggerFrame]
+      [menuFrame, setMenuFrame, triggerFrame, setTriggerFrame]
     )
     const { registerOutsideTouchHandler } = useDropdownPortalRegistry()
 
+    const { open: isOpen, scrollLock: stateScrollLock, setOpen } = state
+
     useEffect(() => {
-      if (!state.open) return
-      return registerOutsideTouchHandler(({ pageX, pageY }) => {
-        if (state.scrollLock) return
+      if (!isOpen) return
+      const handleOutsideTouch = ({
+        pageX,
+        pageY,
+      }: {
+        pageX: number
+        pageY: number
+      }) => {
+        if (stateScrollLock) return
         const contains = (frame: DropdownNativeFrame | null) =>
           frame !== null &&
           pageX >= frame.x &&
@@ -87,20 +127,29 @@ export const Dropdown: ForwardRefExoticComponent<
           pageY >= frame.y &&
           pageY <= frame.y + frame.height
         if (contains(triggerFrame) || contains(menuFrame)) return
-        state.setOpen(false)
-      })
-    }, [menuFrame, registerOutsideTouchHandler, state, triggerFrame])
+        setOpen(false)
+      }
+      return registerOutsideTouchHandler(handleOutsideTouch)
+    }, [
+      menuFrame,
+      registerOutsideTouchHandler,
+      isOpen,
+      stateScrollLock,
+      setOpen,
+      triggerFrame,
+    ])
     useEffect(() => {
-      if (!state.open) return
+      if (!isOpen) return
+      const handleHardwareBack = () => {
+        setOpen(false)
+        return true
+      }
       const subscription = BackHandler.addEventListener(
         "hardwareBackPress",
-        () => {
-          state.setOpen(false)
-          return true
-        }
+        handleHardwareBack
       )
       return () => subscription.remove()
-    }, [state])
+    }, [isOpen, setOpen])
     return (
       <DropdownContext.Provider value={state}>
         <DropdownNativeAnchorContext.Provider value={anchorContext}>

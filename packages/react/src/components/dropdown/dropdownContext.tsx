@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useId,
   useMemo,
@@ -33,6 +34,13 @@ export function useDropdownState({
   const [customMenuId, setMenuId] = useState<string | undefined>()
   const menuId = customMenuId ?? generatedMenuId
   const visible = open ?? uncontrolled
+  const setOpen = useCallback(
+    (next: boolean) => {
+      if (open === undefined) setUncontrolled(next)
+      if (next !== visible) onOpenChange?.(next)
+    },
+    [open, onOpenChange, visible]
+  )
   return useMemo(
     () => ({
       open: visible,
@@ -40,12 +48,9 @@ export function useDropdownState({
       setMenuId,
       onClick,
       scrollLock,
-      setOpen: (next: boolean) => {
-        if (open === undefined) setUncontrolled(next)
-        if (next !== visible) onOpenChange?.(next)
-      },
+      setOpen,
     }),
-    [visible, menuId, onClick, open, onOpenChange, scrollLock]
+    [visible, menuId, onClick, setOpen, scrollLock]
   )
 }
 

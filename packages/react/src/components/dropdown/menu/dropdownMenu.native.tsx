@@ -110,13 +110,21 @@ export const DropdownMenu: ForwardRefExoticComponent<
     })
   }, [screenHeight, screenWidth, setTriggerFrame, state.open, triggerRef])
 
-  const handleContentSizeChange = (width: number, height: number) => {
-    setContentSize((current) =>
-      current.width === width && current.height === height
-        ? current
-        : { width, height }
-    )
-  }
+  const handleContentSizeChange = useCallback(
+    (width: number, height: number) => {
+      setContentSize((current) =>
+        current.width === width && current.height === height
+          ? current
+          : { width, height }
+      )
+    },
+    []
+  )
+
+  const handleMenuClose = useCallback(() => {
+    state.setOpen(false)
+  }, [state])
+
   const setMenuRef = useCallback(
     (node: ComponentRef<typeof ScrollView> | null) => {
       menuRef.current = node
@@ -134,7 +142,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close dropdown menu"
-          onPress={() => state.setOpen(false)}
+          onPress={handleMenuClose}
           style={styles.backdrop.view}
         />
       )}

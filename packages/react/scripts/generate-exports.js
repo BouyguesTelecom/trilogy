@@ -4,7 +4,10 @@ import { fileURLToPath } from "node:url"
 
 import { collectEntries } from "./entries.js"
 
-const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const packageRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  ".."
+)
 const packageJsonPath = path.join(packageRoot, "package.json")
 const distRoot = path.join(packageRoot, "dist")
 const distPackageJsonPath = path.join(distRoot, "package.json")
@@ -31,7 +34,9 @@ function createConditionalExport(entry) {
 
 const webEntries = collectEntries("web")
 const nativeEntries = collectEntries("native")
-const entryNames = [...new Set([...Object.keys(webEntries), ...Object.keys(nativeEntries)])]
+const entryNames = [
+  ...new Set([...Object.keys(webEntries), ...Object.keys(nativeEntries)]),
+]
 const platformMismatches = entryNames.filter(
   (entry) => !webEntries[entry] || !nativeEntries[entry]
 )

@@ -2,11 +2,14 @@ import { execFile } from "node:child_process"
 import { mkdtemp, rename, rm } from "node:fs/promises"
 import os from "node:os"
 import path from "node:path"
-import { promisify } from "node:util"
 import { fileURLToPath } from "node:url"
+import { promisify } from "node:util"
 
 const execFileAsync = promisify(execFile)
-const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  ".."
+)
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), "trilogy-local-pack-"))
 
 const packages = [

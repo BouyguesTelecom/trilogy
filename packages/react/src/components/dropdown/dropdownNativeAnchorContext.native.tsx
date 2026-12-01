@@ -34,3 +34,17 @@ export function useDropdownNativeAnchor(): DropdownNativeAnchorState {
   if (!value) throw new Error("Dropdown parts must be inside a Dropdown")
   return value
 }
+
+export function areDropdownNativeFramesEqual(
+  first: DropdownNativeFrame | null,
+  second: DropdownNativeFrame | null
+): boolean {
+  if (first === second) return true
+  if (!first || !second) return false
+  return (
+    first.x === second.x &&
+    first.y === second.y &&
+    first.width === second.width &&
+    first.height === second.height
+  )
+}
