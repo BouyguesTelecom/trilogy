@@ -1,0 +1,144 @@
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { Portal } from "@gorhom/portal"
+import {
+  Platform,
+  useWindowDimensions,
+  View,
+  type LayoutChangeEvent,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
+import { FullWindowOverlay } from "react-native-screens"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { PopoverContext, usePopover } from "../popoverContext"
+import { usePopoverNativeAnchor } from "../popoverNativeAnchorContext.native"
+import { usePopoverContentStyles } from "./popoverContent.styles.native"
+import type { PopoverContentProps } from "./popoverContent.types"
+
+/** PopoverContent portals its panel above Native parents, anchored to the trigger.
+ * @param children {ReactNode} Panel content
+ * @param id {string} Element identifier
+ * @param testId {string} Panel test identifier
+ * @param style {StyleProp<ViewStyle>} Native panel style override
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Ignored on Native
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const PopoverContent: ForwardRefExoticComponent<
+  PropsWithChildren<PopoverContentProps> &
+    RefAttributes<ComponentRef<typeof View>>
+> = forwardRef<
+  ComponentRef<typeof View>,
+  PropsWithChildren<PopoverContentProps>
+>(({ children, id, testId, style }, forwardedRef) => {
+  const state = usePopover()
+  const { setContentFrame, setTriggerFrame, triggerFrame, triggerRef } =
+    usePopoverNativeAnchor()
+  const styles = usePopoverContentStyles()
+  const { spacings } = useTrilogyContext()
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions()
+  const contentRef = useRef<ComponentRef<typeof View>>(null)
+  const [size, setSize] = useState({ width: 0, height: 0 })
+
+  const gutter = spacings.spacingSm
+  const gap = spacings.spacingXxs
+  const anchor = triggerFrame ?? { x: gutter, y: gutter, width: 0, height: 0 }
+  const availableWidth = Math.max(0, screenWidth - gutter * 2)
+  const width = Math.min(size.width, availableWidth)
+  const spaceBelow = Math.max(
+    0,
+    screenHeight - anchor.y - anchor.height - gap - gutter
+  )
+  const spaceAbove = Math.max(0, anchor.y - gap - gutter)
+  const opensAbove = size.height > spaceBelow && spaceAbove > spaceBelow
+  const availableHeight = opensAbove ? spaceAbove : spaceBelow
+  const height = Math.min(size.height, availableHeight)
+  const left =
+    anchor.x + width > screenWidth - gutter
+      ? Math.max(gutter, anchor.x + anchor.width - width)
+      : Math.max(gutter, anchor.x)
+  const top = opensAbove
+    ? Math.max(gutter, anchor.y - gap - height)
+    : anchor.y + anchor.height + gap
+  const panelPosition = useMemo<ViewStyle>(
+    () => ({ left, top, maxWidth: availableWidth, maxHeight: availableHeight }),
+    [availableHeight, availableWidth, left, top]
+  )
+
+  useEffect(() => {
+    if (!state.open) return
+    triggerRef.current?.measureInWindow((x, y, frameWidth, frameHeight) => {
+      setTriggerFrame({ x, y, width: frameWidth, height: frameHeight })
+    })
+  }, [screenHeight, screenWidth, setTriggerFrame, state.open, triggerRef])
+
+  const handleLayout = useCallback(
+    ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
+      setSize((current) =>
+        current.width === layout.width && current.height === layout.height
+          ? current
+          : { width: layout.width, height: layout.height }
+      )
+      contentRef.current?.measureInWindow((x, y, frameWidth, frameHeight) => {
+        setContentFrame({ x, y, width: frameWidth, height: frameHeight })
+      })
+    },
+    [setContentFrame]
+  )
+
+  const setRef = useCallback(
+    (node: ComponentRef<typeof View> | null) => {
+      contentRef.current = node
+      if (typeof forwardedRef === "function") forwardedRef(node)
+      else if (forwardedRef) forwardedRef.current = node
+    },
+    [forwardedRef]
+  )
+
+  if (!state.open) return null
+
+  const layer = (
+    <View pointerEvents="box-none" style={styles.overlay.view}>
+      <View
+        ref={setRef}
+        nativeID={id ?? state.contentId}
+        testID={testId}
+        onLayout={handleLayout}
+        style={[
+          styles.content.view,
+          panelPosition,
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
+        {children}
+      </View>
+    </View>
+  )
+
+  return (
+    <Portal>
+      <PopoverContext.Provider value={state}>
+        {Platform.OS === "ios" ? (
+          <FullWindowOverlay>{layer}</FullWindowOverlay>
+        ) : (
+          layer
+        )}
+      </PopoverContext.Provider>
+    </Portal>
+  )
+})
+PopoverContent.displayName = "PopoverContent"

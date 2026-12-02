@@ -41,6 +41,7 @@ Before changing a Trilogy component, read and apply:
 - [Trilogy Styles and Tokens](../skills/trilogy-styles-tokens/SKILL.md) for Web/Native styles, SCSS, helpers, themes, and tokens.
 - [Trilogy Component JSDoc](../skills/trilogy-component-jsdoc/SKILL.md) to keep public documentation accurate and in English.
 - [Trilogy Component Tests](../skills/trilogy-component-tests/SKILL.md) for test, story, and verification requirements.
+- [Trilogy Cross-App Examples](../skills/trilogy-cross-app-examples/SKILL.md) to add, update, or remove the `apps/cross-app` examples whenever a public component is added or removed, or a prop is added, modified, or removed.
 
 Inspect the component's public exports and types, Web and Native implementations, styles/tokens, usages, tests, and stories before editing. Determine the expected behavior and established visual contract from code and existing tests/stories. Do not infer missing requirements or turn a code fix into an unrequested redesign.
 
@@ -52,7 +53,7 @@ Never create an object inline in a Native `style` prop or its arrays; use the co
 1. Restate the requested outcome and classify it as a functional bug, visual regression against the existing design, code/API CRUD, non-visual prop change, or a prohibited new visual API. If the request mixes allowed and prohibited work, separate the parts and only proceed with the allowed portion when it is independently useful.
 2. Identify affected platforms and usages. Preserve shared contracts and Web/Native parity unless the request explicitly calls for a platform-specific difference. For prop/interface edits, inspect consumers and avoid accidental breaking changes.
 3. Make a focused change in source files. Reuse existing semantic tokens and helpers; do not hardcode a value when an established token/helper is appropriate. Do not edit generated files until their generator and source are identified.
-4. Add or update tests for the changed behavior and affected platforms. Update stories when useful to demonstrate a new functional API or corrected behavior. Add or update JSDoc in English for every public component/subcomponent or prop contract changed, following the JSDoc skill.
+4. Add or update tests for the changed behavior and affected platforms. Update stories when useful to demonstrate a new functional API or corrected behavior. Update the `apps/cross-app` examples for every public component or prop CRUD change, as the cross-app examples skill defines. Add or update JSDoc in English for every public component/subcomponent or prop contract changed, following the JSDoc skill.
 5. Run relevant tests, the React package typecheck, and useful lint/style checks. Do not declare completion while relevant tests fail. Diagnose failures introduced by the change; distinguish pre-existing failures and environment blockers clearly.
 6. Review the final diff to ensure it contains no Figma/Code Connect changes and no newly introduced named visual design option. A requested shared `style` escape hatch is allowed under the exception above.
 

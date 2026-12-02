@@ -1,0 +1,36 @@
+import {
+  Button,
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  Text,
+} from "@trilogy-ds/react"
+
+import { ScrollView } from "../components"
+import { Wrapper } from "../components/wrapper"
+
+export default function PopoverScreen() {
+  return (
+    <ScrollView>
+      <Wrapper title="Popover">
+        <Popover>
+          <PopoverTrigger>Open Popover</PopoverTrigger>
+          <PopoverContent>
+            <Text size="sm">Popover content</Text>
+          </PopoverContent>
+        </Popover>
+      </Wrapper>
+
+      <Wrapper title="Popover with Button trigger">
+        <Popover>
+          <PopoverTrigger>
+            <Button>Ouvrir le popover</Button>
+          </PopoverTrigger>
+          <PopoverContent>
+            <Text size="sm">lorem ipsum</Text>
+          </PopoverContent>
+        </Popover>
+      </Wrapper>
+    </ScrollView>
+  )
+}

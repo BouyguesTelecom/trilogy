@@ -32,7 +32,10 @@ export const DropdownTrigger: ForwardRefExoticComponent<
         else if (ref) ref.current = target
       }}
       style={{ display: "contents" }}
-      onClick={(event: MouseEvent<HTMLSpanElement>) => {
+      // Capture : Button arrête la propagation de son clic, un onClick de bubbling ne serait jamais appelé.
+      onClickCapture={(event: MouseEvent<HTMLSpanElement>) => {
+        const target = event.currentTarget.firstElementChild
+        if (target?.matches(':disabled, [aria-disabled="true"]')) return
         state.onClick?.(event as unknown as MouseEvent<HTMLElement>)
         state.setOpen(!state.open)
       }}
