@@ -1,0 +1,117 @@
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type FocusEvent,
+  type ForwardRefExoticComponent,
+  type KeyboardEvent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { clsx } from "@/utils/clsx"
+
+import { useHashClass } from "@/hooks/useHashClass.web"
+
+import type { TooltipProps } from "./tooltip.types"
+import { TooltipContext, useTooltipState } from "./tooltipContext"
+
+/** Tooltip container: opens its content when the trigger is hovered or focused.
+ * @param children {ReactNode} Trigger and content
+ * @param open {boolean} Controlled visibility
+ * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
+ * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param placement {TooltipPlacement} Side of the trigger: `top`, `right`, `bottom` or `left`; defaults to `bottom`
+ * @param delay {number} Milliseconds before the content opens after a hover or focus; no delay by default
+ * @param timeout {number} Milliseconds after which the open content closes by itself; stays open by default
+ * @param id {string} Element identifier
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties} Style override
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const Tooltip: ForwardRefExoticComponent<
+  PropsWithChildren<TooltipProps> & RefAttributes<HTMLDivElement>
+> = forwardRef<HTMLDivElement, PropsWithChildren<TooltipProps>>(
+  (
+    {
+      children,
+      id,
+      testId,
+      className,
+      style,
+      open,
+      defaultOpen,
+      onOpenChange,
+      placement,
+      delay,
+      timeout,
+    },
+    ref
+  ) => {
+    const state = useTooltipState({
+      open,
+      defaultOpen,
+      onOpenChange,
+      placement,
+      delay,
+      timeout,
+    })
+    const { open: isOpen, setOpen } = state
+    const classes = useHashClass(clsx("tooltip", className))
+    const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
+    const cancel = useCallback(() => {
+      if (pending.current) clearTimeout(pending.current)
+      pending.current = null
+    }, [])
+    const show = useCallback(() => {
+      cancel()
+      if (!delay) return setOpen(true)
+      pending.current = setTimeout(() => {
+        pending.current = null
+        setOpen(true)
+      }, delay)
+    }, [cancel, delay, setOpen])
+    const hide = useCallback(() => {
+      cancel()
+      setOpen(false)
+    }, [cancel, setOpen])
+    useEffect(() => cancel, [cancel])
+    const handleBlur = useCallback(
+      (event: FocusEvent<HTMLDivElement>) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null))
+          hide()
+      },
+      [hide]
+    )
+    const handleKeyDown = useCallback(
+      (event: KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === "Escape" && isOpen) hide()
+      },
+      [isOpen, hide]
+    )
+
+    return (
+      <TooltipContext.Provider value={state}>
+        <div
+          ref={ref}
+          id={id}
+          data-testid={testId}
+          className={classes}
+          style={style as CSSProperties}
+          onMouseEnter={show}
+          onMouseLeave={hide}
+          onFocus={show}
+          onBlur={handleBlur}
+          onKeyDown={handleKeyDown}
+        >
+          {children}
+        </div>
+      </TooltipContext.Provider>
+    )
+  }
+)
+Tooltip.displayName = "Tooltip"

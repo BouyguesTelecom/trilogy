@@ -9,4 +9,5 @@ export const SCREEN_ROUTES = [
   "countdown",
   "dropdown",
   "popover",
+  "tooltip",
 ] as const

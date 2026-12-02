@@ -1,0 +1,84 @@
+.tooltip {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  align-self: flex-start;
+}
+
+.tooltip-trigger {
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+}
+
+/* The background comes from the `bg-*` helper; the arrow inherits it. */
+.tooltip-content {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: 320px;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+}
+.tooltip-content::before {
+  content: "";
+  position: absolute;
+  background: inherit;
+}
+
+.tooltip-content--bottom {
+  top: calc(100% + var(--spacing-xs));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tooltip-content--bottom::before {
+  top: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 6px;
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+}
+
+.tooltip-content--top {
+  bottom: calc(100% + var(--spacing-xs));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.tooltip-content--top::before {
+  bottom: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 6px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.tooltip-content--right {
+  left: calc(100% + var(--spacing-xs));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tooltip-content--right::before {
+  left: -6px;
+  top: calc(50% - 6px);
+  width: 6px;
+  height: 12px;
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+.tooltip-content--left {
+  right: calc(100% + var(--spacing-xs));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.tooltip-content--left::before {
+  right: -6px;
+  top: calc(50% - 6px);
+  width: 6px;
+  height: 12px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
