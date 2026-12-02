@@ -35,7 +35,7 @@ import {
  * @param testId {string} Test identifier
  * @param style {StyleProp<ViewStyle>} Style override
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Ignored on Native
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

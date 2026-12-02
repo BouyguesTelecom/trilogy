@@ -17,13 +17,12 @@ import {
 
 /** Hosts overlay portals (Dropdown, Popover, ...) and tracks outside touches on the Native application root.
  * @param children {ReactNode} Application subtree
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Not applied: the provider renders no element on Web
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
  * @param id {string} Root view identifier
  * @param testId {string} Root view test identifier
  * @param style {StyleProp<ViewStyle>} Native root view style
- * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Ignored on Native
- * - ------------------------- NATIVE PROPERTIES -----------------------------
- * None.
  */
 export function OverlayPortalProvider({
   children,

@@ -102,7 +102,7 @@ function getPosition({
  * @param testId {string} Panel test identifier
  * @param style {StyleProp<ViewStyle>} Native panel style override
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Ignored on Native
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

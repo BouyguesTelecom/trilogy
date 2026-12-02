@@ -18,3 +18,7 @@ A button or link for a single action. It supports the established visual variant
 ### ButtonList
 
 A flex container for composing action controls. It does not impose a required child component; compose Buttons or other suitable controls.
+
+### Slider
+
+Selects a value or a range of values by dragging a thumb, with optional marks below the track.

@@ -74,7 +74,6 @@ const PaginationControl = ({
  * @param previousContent {ReactNode} Content of the previous control; defaults
 to `<`
  * @param nextContent {ReactNode} Content of the next control; defaults to `>`
- * @param getHref {(page: number) => string} Ignored on Native
  * @param label {string} Accessible name of the navigation; defaults to
 `Pagination`
  * @param previousLabel {string} Accessible name of the previous control;
@@ -88,7 +87,9 @@ defaults to `Page <number>`
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style overrid
 e
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS classes; ignored on Native
+ * @param getHref {(page: number) => string} Builds a page destination; renders
+anchors instead of buttons
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

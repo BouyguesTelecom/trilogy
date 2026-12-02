@@ -21,7 +21,7 @@ export type BreadcrumbItemNativeRef = ComponentRef<typeof Text>
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS classes; ignored on Native
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

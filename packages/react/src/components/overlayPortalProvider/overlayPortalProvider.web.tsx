@@ -4,13 +4,12 @@ import type { OverlayPortalProviderProps } from "./overlayPortalProvider.types"
 
 /** No-op on Web; Native applications use this component to host overlay portals (Dropdown, Popover, ...).
  * @param children {ReactNode} Application subtree
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Not applied: the provider renders no element on Web
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
  * @param id {string} Root view identifier
  * @param testId {string} Root view test identifier
- * @param style {CSSProperties} Ignored on Web
- * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Ignored on Web
- * - ------------------------- NATIVE PROPERTIES -----------------------------
- * None.
+ * @param style {StyleProp<ViewStyle>} Native root view style
  */
 export function OverlayPortalProvider({
   children,

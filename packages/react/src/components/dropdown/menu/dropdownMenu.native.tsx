@@ -35,7 +35,7 @@ import type { DropdownMenuProps } from "./dropdownMenu.types"
  * @param testId {string} Menu test identifier
  * @param style {StyleProp<ViewStyle>} Native menu panel style override
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Ignored on Native
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

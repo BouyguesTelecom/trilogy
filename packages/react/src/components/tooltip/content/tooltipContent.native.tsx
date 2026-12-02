@@ -116,7 +116,7 @@ function getPosition({
  * @param testId {string} Content test identifier
  * @param style {StyleProp<ViewStyle>} Native content style override
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Ignored on Native
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */

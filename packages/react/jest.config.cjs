@@ -1,5 +1,6 @@
 module.exports = {
   preset: "jest-expo",
+  setupFiles: ["<rootDir>/tests/setup.native.ts"],
   testMatch: ["<rootDir>/src/components/**/*.native.test.[jt]s?(x)"],
   moduleFileExtensions: [
     "native.tsx",

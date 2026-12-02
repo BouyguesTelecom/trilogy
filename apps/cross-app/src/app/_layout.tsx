@@ -6,6 +6,7 @@ import { useFonts } from "expo-font"
 import { Stack } from "expo-router"
 import * as SplashScreen from "expo-splash-screen"
 import { Text } from "react-native"
+import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 SplashScreen.preventAutoHideAsync()
@@ -26,14 +27,16 @@ export default function TabLayout() {
   if (!loaded) return null
 
   return (
-    <OverlayPortalProvider>
-      <Stack
-        screenOptions={{
-          contentStyle: {
-            paddingTop: top,
-          },
-        }}
-      />
-    </OverlayPortalProvider>
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <OverlayPortalProvider>
+        <Stack
+          screenOptions={{
+            contentStyle: {
+              paddingTop: top,
+            },
+          }}
+        />
+      </OverlayPortalProvider>
+    </GestureHandlerRootView>
   )
 }

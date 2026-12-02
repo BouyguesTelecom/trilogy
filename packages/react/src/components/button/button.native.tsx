@@ -33,16 +33,18 @@ export type ButtonNativeRef = PressableRef
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param markup {ButtonMarkup} HTML element: `button`, `input`, `a`, or `div`
- * @param loading {boolean} Adds a `loading` class; ignored on Native
- * @param fullWidth {boolean} Adds a `fullwidth` class; ignored on Native
- * @param href {string} Link destination; ignored on Native
- * @param to {string} Router destination; ignored on Native
- * @param name {string} HTML element name; ignored on Native
- * @param routerLink {ElementType} Router link component; ignored on Native
- * @param type {ButtonType} HTML button type; ignored on Native
- * @param id {string} Custom element identifier; ignored on Native
- * @param className {string} Additional CSS classes; ignored on Native
+ * @param markup {ButtonMarkup} HTML element: `button`, `input`, `a`, or `div`;
+defaults to `button` unless `href` or `to` selects a link
+ * @param loading {boolean} Adds a `loading` class without disabling activation;
+ defaults to `false`
+ * @param fullWidth {boolean} Adds a `fullwidth` class; defaults to `false`
+ * @param href {string} Link destination
+ * @param to {string} Router destination
+ * @param name {string} HTML element name
+ * @param routerLink {ElementType} Router link component used with `to`
+ * @param type {ButtonType} HTML button type: `button`, `reset`, or `submit`; defaults to `button` (`submit` for `input`)
+ * @param id {string} Custom element identifier
+ * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */
