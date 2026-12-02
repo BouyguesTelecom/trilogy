@@ -22,6 +22,6 @@ export enum AlertMarkup {
 }
 
 export interface AlertProps extends AlertUiProps, CommonProps {
-  /** Selects the HTML element on Web. Values: `p`, `h2`–`h6`. Default: `div`; ignored on Native. */
+  /** Selects the HTML element on Web. Values: `p`, `h2`–`h6`. Default: `div`. The alert exposes `role="alert"` unless a heading element is selected, which keeps its heading role. Not applied on Native. */
   markup?: AlertMarkup | `${AlertMarkup}`
 }

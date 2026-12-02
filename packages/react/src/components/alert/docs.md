@@ -81,6 +81,8 @@ Place a decorative Lucide success icon above the grouped title and description.
 
 ## API Reference
 
+The alert is announced by screen readers (`role="alert"` on Web, `accessibilityRole="alert"` on Mobile) when it is added to the page. On Web, selecting a heading `markup` keeps the heading role instead. Decorative icons must be hidden from assistive technologies with `aria-hidden="true"`.
+
 | Prop        | Type                                                  | Default                               | Support      | Description                                                                   |
 | ----------- | ----------------------------------------------------- | ------------------------------------- | ------------ | ----------------------------------------------------------------------------- |
 | `status`    | `AlertStatus`                                         | unset on Web; `information` on Mobile | Web · Mobile | Visual status: `information`, `warning`, `success`, or `error`.               |

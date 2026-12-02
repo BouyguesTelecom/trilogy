@@ -33,6 +33,17 @@ describe("Countdown web", () => {
     render(<Countdown deadline={deadline} format={format} testId="timer" />)
     expect(screen.getByTestId("timer")).toHaveTextContent(expected)
   })
+  it("exposes a named timer without live announcements and hides separators", () => {
+    const { rerender } = render(
+      <Countdown deadline={deadline} testId="timer" />
+    )
+    const timer = screen.getByRole("timer", { name: "Countdown" })
+    expect(timer).toBe(screen.getByTestId("timer"))
+    expect(timer).not.toHaveAttribute("aria-live", "assertive")
+    expect(timer.querySelectorAll('[aria-hidden="true"]')).toHaveLength(3)
+    rerender(<Countdown deadline={deadline} label="Offer ends in" />)
+    expect(screen.getByRole("timer", { name: "Offer ends in" })).toBeTruthy()
+  })
   it("updates immediately, clamps to zero, and cleans up the timer", () => {
     const { unmount } = render(
       <Countdown

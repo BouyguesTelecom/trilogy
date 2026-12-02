@@ -19,6 +19,7 @@ export default function CountdownScreen() {
           format={CountdownFormat.MIN_SEC}
           background="brand-subtle"
         />
+        <Countdown deadline={deadline} label="Offer ends in" />
       </Wrapper>
     </ScrollView>
   )

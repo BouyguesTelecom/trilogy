@@ -37,6 +37,33 @@ it("keeps the background style stable across ticks and updates it with the theme
   expect(screen.getByTestId("timer").props.style[2]).not.toBe(initialStyle)
 })
 
+it("exposes an accessible timer with a label and the remaining time as value", async () => {
+  const deadline = new Date(start.getTime() + 90_000)
+  const { rerender } = await render(
+    <Countdown
+      deadline={deadline}
+      format={CountdownFormat.MIN_SEC}
+      testId="timer"
+    />
+  )
+  const timer = screen.getByTestId("timer")
+  expect(timer.props.accessible).toBe(true)
+  expect(timer.props.accessibilityRole).toBe("timer")
+  expect(timer.props.accessibilityLabel).toBe("Countdown")
+  expect(timer.props.accessibilityValue).toEqual({ text: "01M 30S" })
+  await rerender(
+    <Countdown
+      deadline={deadline}
+      format={CountdownFormat.MIN_SEC}
+      label="Offer ends in"
+      testId="timer"
+    />
+  )
+  expect(screen.getByTestId("timer").props.accessibilityLabel).toBe(
+    "Offer ends in"
+  )
+})
+
 it("updates the remaining seconds and stops at zero", async () => {
   const { unmount } = await render(
     <Countdown

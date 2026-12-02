@@ -21,6 +21,7 @@ import { useCountdown } from "./countdownTimer"
  * @param format {CountdownFormat} Visible units; defaults to `dd-hh-mm-ss`
  * @param size {CountdownSize} Display size; defaults to `default`
  * @param background {BackgroundColors} Optional semantic background override
+ * @param label {string} Accessible name of the timer (`role="timer"`, not announced every second); defaults to `Countdown`
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -38,6 +39,7 @@ export const Countdown: ForwardRefExoticComponent<
       format = CountdownFormat.DAY_HOUR_MIN_SEC,
       size = CountdownSize.default,
       background,
+      label = "Countdown",
       id,
       testId,
       className,
@@ -60,13 +62,19 @@ export const Countdown: ForwardRefExoticComponent<
       <div
         ref={ref}
         id={id}
+        role="timer"
+        aria-label={label}
         data-testid={testId}
         className={classes}
         style={style as CSSProperties}
       >
         {parts.map(({ value, label }, i) => (
           <span key={label}>
-            {i > 0 && <span className={unitClass}>:</span>}
+            {i > 0 && (
+              <span className={unitClass} aria-hidden="true">
+                :
+              </span>
+            )}
             <span className={numberClass}>{value}</span>
             <span className={unitClass}>{label}</span>
           </span>

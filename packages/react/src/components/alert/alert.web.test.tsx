@@ -61,6 +61,26 @@ describe("Alert web", () => {
     expect(screen.getByTestId("alert").tagName).toBe("DIV")
   })
 
+  it("exposes the alert role, except on a heading which keeps its role", () => {
+    const { rerender } = render(<Alert testId="alert">Message</Alert>)
+    expect(screen.getByRole("alert")).toBe(screen.getByTestId("alert"))
+    rerender(
+      <Alert markup="p" testId="alert">
+        Message
+      </Alert>
+    )
+    expect(screen.getByRole("alert")).toBe(screen.getByTestId("alert"))
+    rerender(
+      <Alert markup="h2" testId="alert">
+        Message
+      </Alert>
+    )
+    expect(screen.queryByRole("alert")).toBeNull()
+    expect(screen.getByRole("heading", { level: 2 })).toBe(
+      screen.getByTestId("alert")
+    )
+  })
+
   it("forwards a custom inline style", () => {
     render(
       <Alert testId="alert" style={{ color: "red" }}>

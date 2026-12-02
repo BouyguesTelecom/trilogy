@@ -28,4 +28,6 @@ export interface CountdownUiProps {
 export interface CountdownProps extends CountdownUiProps, CommonProps {
   /** Date and time at which the countdown reaches zero. */
   deadline: Date
+  /** Sets the accessible name of the timer, announced by screen readers. Defaults to `Countdown`. */
+  label?: string
 }

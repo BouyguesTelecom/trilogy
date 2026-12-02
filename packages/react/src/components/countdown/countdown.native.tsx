@@ -25,6 +25,7 @@ export type CountdownNativeRef = ComponentRef<typeof View>
  * @param format {CountdownFormat} Visible units; defaults to `dd-hh-mm-ss`
  * @param size {CountdownSize} Display size; defaults to `default`
  * @param background {BackgroundColors} Optional semantic background override
+ * @param label {string} Accessible name of the timer (`accessibilityRole="timer"`); the remaining time is its accessibility value; defaults to `Countdown`
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -42,6 +43,7 @@ export const Countdown: ForwardRefExoticComponent<
       format = CountdownFormat.DAY_HOUR_MIN_SEC,
       size = CountdownSize.default,
       background,
+      label = "Countdown",
       id,
       testId,
       style,
@@ -58,11 +60,21 @@ export const Countdown: ForwardRefExoticComponent<
       () => (backgroundColor === undefined ? undefined : { backgroundColor }),
       [backgroundColor]
     )
+    const accessibilityValue = useMemo(
+      () => ({
+        text: parts.map(({ value, label: unit }) => value + unit).join(" "),
+      }),
+      [parts]
+    )
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
+        accessible
+        accessibilityRole="timer"
+        accessibilityLabel={label}
+        accessibilityValue={accessibilityValue}
         style={[
           styles.base.view,
           styles.sizeView[size],
