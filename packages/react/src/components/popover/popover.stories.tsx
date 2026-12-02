@@ -15,6 +15,18 @@ export const Basic: { render: () => React.JSX.Element } = {
     </Popover>
   ),
 }
+export const Directions: { render: () => React.JSX.Element } = {
+  render: () => (
+    <div style={{ display: "flex", gap: 160, padding: 160 }}>
+      {(["top", "right", "bottom", "left"] as const).map((direction) => (
+        <Popover key={direction} defaultOpen direction={direction}>
+          <PopoverTrigger>{direction}</PopoverTrigger>
+          <PopoverContent>Popover content</PopoverContent>
+        </Popover>
+      ))}
+    </div>
+  ),
+}
 export const ElementTrigger: { render: () => React.JSX.Element } = {
   render: () => (
     <Popover defaultOpen>

@@ -33,14 +33,26 @@ Use any element as the trigger; it receives the ARIA attributes and the toggle b
 </Popover>
 ```
 
+### Direction
+
+Force the side of the trigger where the content opens with `direction`: `top`, `right`, `bottom` or `left`. On Web the content is anchored to the trigger and follows it on scroll.
+
+```tsx
+<Popover direction="right">
+  <PopoverTrigger>Open Popover</PopoverTrigger>
+  <PopoverContent>Popover content</PopoverContent>
+</Popover>
+```
+
 ## API Reference
 
-On Web, outside pointer presses and Escape close the popover; Escape returns focus to the trigger. The content is positioned from the trigger and viewport, opens above when below-space is insufficient, and does not lock page scrolling. On Native, the content is portaled above its parents and anchored to the trigger. Tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
+On Web, outside pointer presses and Escape close the popover; Escape returns focus to the trigger. Without `direction`, the content is positioned from the trigger and viewport and opens above when below-space is insufficient; with `direction`, it is anchored to the trigger in CSS, never flips and is not clamped to the viewport. Page scrolling is not locked. On Native, the content is portaled above its parents and anchored to the trigger. Tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
 
-| Prop                                 | Type                      | Default | Support      | Description                           |
-| ------------------------------------ | ------------------------- | ------- | ------------ | ------------------------------------- |
-| `open`                               | `boolean`                 | —       | Web · Mobile | Controlled visibility.                |
-| `defaultOpen`                        | `boolean`                 | `false` | Web · Mobile | Initial uncontrolled visibility.      |
-| `onOpenChange`                       | `(open: boolean) => void` | —       | Web · Mobile | Reports requested visibility changes. |
-| `children`                           | `ReactNode`               | —       | Web · Mobile | Trigger and content.                  |
-| `id`, `testId`, `className`, `style` | `CommonProps`             | —       | Web · Mobile | Identifiers and style overrides.      |
+| Prop                                 | Type                      | Default | Support      | Description                                        |
+| ------------------------------------ | ------------------------- | ------- | ------------ | -------------------------------------------------- |
+| `open`                               | `boolean`                 | —       | Web · Mobile | Controlled visibility.                             |
+| `defaultOpen`                        | `boolean`                 | `false` | Web · Mobile | Initial uncontrolled visibility.                   |
+| `onOpenChange`                       | `(open: boolean) => void` | —       | Web · Mobile | Reports requested visibility changes.              |
+| `direction`                          | `PopoverDirection`        | auto    | Web · Mobile | Forces the side: `top`, `right`, `bottom`, `left`. |
+| `children`                           | `ReactNode`               | —       | Web · Mobile | Trigger and content.                               |
+| `id`, `testId`, `className`, `style` | `CommonProps`             | —       | Web · Mobile | Identifiers and style overrides.                   |

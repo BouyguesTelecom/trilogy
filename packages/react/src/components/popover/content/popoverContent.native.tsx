@@ -23,10 +23,78 @@ import { FullWindowOverlay } from "react-native-screens"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
+import type { PopoverProps } from "../popover.types"
 import { PopoverContext, usePopover } from "../popoverContext"
-import { usePopoverNativeAnchor } from "../popoverNativeAnchorContext.native"
+import {
+  usePopoverNativeAnchor,
+  type PopoverNativeFrame,
+} from "../popoverNativeAnchorContext.native"
 import { usePopoverContentStyles } from "./popoverContent.styles.native"
 import type { PopoverContentProps } from "./popoverContent.types"
+
+interface PositionInput {
+  anchor: PopoverNativeFrame
+  size: { width: number; height: number }
+  screenWidth: number
+  screenHeight: number
+  gutter: number
+  gap: number
+  direction: PopoverProps["direction"]
+}
+
+// Sans direction : sous le trigger, retournée au-dessus s'il manque de la place.
+function getPosition({
+  anchor,
+  size,
+  screenWidth,
+  screenHeight,
+  gutter,
+  gap,
+  direction,
+}: PositionInput): {
+  left: number
+  top: number
+  maxWidth: number
+  maxHeight: number
+} {
+  const maxWidth = Math.max(0, screenWidth - gutter * 2)
+  const width = Math.min(size.width, maxWidth)
+  if (direction === "left" || direction === "right") {
+    const maxHeight = Math.max(0, screenHeight - gutter * 2)
+    const height = Math.min(size.height, maxHeight)
+    const side =
+      direction === "left"
+        ? anchor.x - gap - width
+        : anchor.x + anchor.width + gap
+    return {
+      left: Math.max(gutter, Math.min(side, screenWidth - gutter - width)),
+      top: Math.max(gutter, Math.min(anchor.y, screenHeight - gutter - height)),
+      maxWidth,
+      maxHeight,
+    }
+  }
+  const spaceBelow = Math.max(
+    0,
+    screenHeight - anchor.y - anchor.height - gap - gutter
+  )
+  const spaceAbove = Math.max(0, anchor.y - gap - gutter)
+  const opensAbove = direction
+    ? direction === "top"
+    : size.height > spaceBelow && spaceAbove > spaceBelow
+  const maxHeight = opensAbove ? spaceAbove : spaceBelow
+  const height = Math.min(size.height, maxHeight)
+  return {
+    left:
+      anchor.x + width > screenWidth - gutter
+        ? Math.max(gutter, anchor.x + anchor.width - width)
+        : Math.max(gutter, anchor.x),
+    top: opensAbove
+      ? Math.max(gutter, anchor.y - gap - height)
+      : anchor.y + anchor.height + gap,
+    maxWidth,
+    maxHeight,
+  }
+}
 
 /** PopoverContent portals its panel above Native parents, anchored to the trigger.
  * @param children {ReactNode} Panel content
@@ -57,26 +125,18 @@ export const PopoverContent: ForwardRefExoticComponent<
   const gutter = spacings.spacingSm
   const gap = spacings.spacingXxs
   const anchor = triggerFrame ?? { x: gutter, y: gutter, width: 0, height: 0 }
-  const availableWidth = Math.max(0, screenWidth - gutter * 2)
-  const width = Math.min(size.width, availableWidth)
-  const spaceBelow = Math.max(
-    0,
-    screenHeight - anchor.y - anchor.height - gap - gutter
-  )
-  const spaceAbove = Math.max(0, anchor.y - gap - gutter)
-  const opensAbove = size.height > spaceBelow && spaceAbove > spaceBelow
-  const availableHeight = opensAbove ? spaceAbove : spaceBelow
-  const height = Math.min(size.height, availableHeight)
-  const left =
-    anchor.x + width > screenWidth - gutter
-      ? Math.max(gutter, anchor.x + anchor.width - width)
-      : Math.max(gutter, anchor.x)
-  const top = opensAbove
-    ? Math.max(gutter, anchor.y - gap - height)
-    : anchor.y + anchor.height + gap
+  const { left, top, maxWidth, maxHeight } = getPosition({
+    anchor,
+    size,
+    screenWidth,
+    screenHeight,
+    gutter,
+    gap,
+    direction: state.direction,
+  })
   const panelPosition = useMemo<ViewStyle>(
-    () => ({ left, top, maxWidth: availableWidth, maxHeight: availableHeight }),
-    [availableHeight, availableWidth, left, top]
+    () => ({ left, top, maxWidth, maxHeight }),
+    [left, maxHeight, maxWidth, top]
   )
 
   useEffect(() => {

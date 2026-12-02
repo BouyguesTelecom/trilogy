@@ -31,6 +31,17 @@ export default function PopoverScreen() {
           </PopoverContent>
         </Popover>
       </Wrapper>
+
+      {(["top", "right", "bottom", "left"] as const).map((direction) => (
+        <Wrapper key={direction} title={`Popover direction ${direction}`}>
+          <Popover direction={direction}>
+            <PopoverTrigger>{direction}</PopoverTrigger>
+            <PopoverContent>
+              <Text size="sm">Popover content</Text>
+            </PopoverContent>
+          </Popover>
+        </Wrapper>
+      ))}
     </ScrollView>
   )
 }

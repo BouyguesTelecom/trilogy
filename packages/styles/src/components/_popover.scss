@@ -20,7 +20,6 @@
   position: absolute;
   z-index: 2;
   box-sizing: border-box;
-  max-width: 100%;
   width: max-content;
   overflow-x: hidden;
   padding: var(--spacing-md);
@@ -31,4 +30,22 @@
   font-family: var(--font-family-primary);
   font-size: var(--font-size-base);
   font-weight: var(--font-weight-regular);
+}
+
+/* A forced direction is anchored to the trigger box, so it follows the trigger on scroll. */
+.popover-content--top {
+  bottom: calc(100% + var(--spacing-xxs));
+  left: 0;
+}
+.popover-content--bottom {
+  top: calc(100% + var(--spacing-xxs));
+  left: 0;
+}
+.popover-content--left {
+  top: 0;
+  right: calc(100% + var(--spacing-xxs));
+}
+.popover-content--right {
+  top: 0;
+  left: calc(100% + var(--spacing-xxs));
 }

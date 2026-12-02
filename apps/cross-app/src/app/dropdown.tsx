@@ -3,10 +3,8 @@ import {
   Dropdown,
   DropdownItem,
   DropdownMenu,
-  DropdownSeparator,
   DropdownTrigger,
 } from "@trilogy-ds/react"
-import { Pressable, Text } from "react-native"
 
 import { IconCamera, ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
