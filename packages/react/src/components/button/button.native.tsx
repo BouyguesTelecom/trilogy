@@ -35,7 +35,7 @@ export type ButtonNativeRef = PressableRef
  * - -------------------------- WEB PROPERTIES -------------------------------
  * @param markup {ButtonMarkup} HTML element: `button`, `input`, `a`, or `div`
  * @param loading {boolean} Adds a `loading` class; ignored on Native
- * @param fullwidth {boolean} Adds a `fullwidth` class; ignored on Native
+ * @param fullWidth {boolean} Adds a `fullwidth` class; ignored on Native
  * @param href {string} Link destination; ignored on Native
  * @param to {string} Router destination; ignored on Native
  * @param name {string} HTML element name; ignored on Native

@@ -15,7 +15,7 @@ description: Arranges related actions in a configurable flex layout.
 Group related secondary and primary actions in a horizontal row.
 
 ```tsx
-<ButtonList direction="row" justifyContent="flex-end">
+<ButtonList orientation="horizontal" justifyContent="flex-end">
   <Button variant="secondary">Cancel</Button>
   <Button>Save</Button>
 </ButtonList>
@@ -27,7 +27,7 @@ Group secondary and primary actions together and let them wrap when needed.
 
 ```tsx
 <ButtonList
-  direction="row"
+  orientation="horizontal"
   alignItems="center"
   justifyContent="flex-end"
   wrap="wrap"
@@ -54,7 +54,7 @@ The shared `style` prop accepts a React Native `StyleProp<ViewStyle>` on Native 
 | -------------------- | ----------------------------------------------------- | --------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------- |
 | `alignItems`         | `ButtonListAlignItems`                                | `center` on Web; `stretch` on Mobile    | Web · Mobile | Cross-axis alignment: `center`, `flex-start`, `flex-end`, or `stretch`.                         |
 | `justifyContent`     | `ButtonListJustifyContent`                            | `center` on Web; `flex-start` on Mobile | Web · Mobile | Main-axis distribution: `center`, `flex-start`, `flex-end`, `space-between`, or `space-around`. |
-| `direction`          | `ButtonListDirection`                                 | `column` on both                        | Web · Mobile | Layout direction: `column` or `row`.                                                            |
+| `orientation`        | `ButtonListOrientation`                               | `vertical` on both                      | Web · Mobile | Layout axis: `vertical` or `horizontal`.                                                        |
 | `wrap`               | `ButtonListWrap`                                      | `nowrap` on Web; unset on Mobile        | Web · Mobile | Controls whether children wrap.                                                                 |
 | `children`           | `ReactNode`                                           | —                                       | Web · Mobile | Actions or other content to arrange.                                                            |
 | `id`                 | `string`                                              | —                                       | Web · Mobile | Container identifier.                                                                           |

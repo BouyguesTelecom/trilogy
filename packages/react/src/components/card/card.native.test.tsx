@@ -3,7 +3,7 @@ import { Image, StyleSheet, Text } from "react-native"
 
 import { theme } from "../../constants/theme"
 import { Card } from "./card.native"
-import { CardAppearance, CardOrientation } from "./card.types"
+import { CardOrientation, CardVariant } from "./card.types"
 import { CardContent } from "./content/cardContent.native"
 import { CardImage } from "./image/cardImage.native"
 
@@ -134,21 +134,18 @@ it("shares the horizontal orientation with its image and content", async () => {
 })
 
 it.each([
-  [CardAppearance.shadow, "boxShadow"],
-  [CardAppearance.outlined, "boxShadow"],
-  [CardAppearance.accentStart, "boxShadow"],
-] as const)(
-  "renders content with the %s appearance",
-  async (appearance, key) => {
-    await render(
-      <Card testId="card" appearance={appearance}>
-        <Text>Content</Text>
-      </Card>
-    )
-    expect(screen.getByText("Content")).toBeTruthy()
-    expect(screen.getByTestId("card")).toHaveStyle({ overflow: "hidden" })
-    expect(
-      StyleSheet.flatten(screen.getByTestId("card").props.style)[key]
-    ).toBeTruthy()
-  }
-)
+  [CardVariant.shadow, "boxShadow"],
+  [CardVariant.outlined, "boxShadow"],
+  [CardVariant.accentStart, "boxShadow"],
+] as const)("renders content with the %s variant", async (variant, key) => {
+  await render(
+    <Card testId="card" variant={variant}>
+      <Text>Content</Text>
+    </Card>
+  )
+  expect(screen.getByText("Content")).toBeTruthy()
+  expect(screen.getByTestId("card")).toHaveStyle({ overflow: "hidden" })
+  expect(
+    StyleSheet.flatten(screen.getByTestId("card").props.style)[key]
+  ).toBeTruthy()
+})

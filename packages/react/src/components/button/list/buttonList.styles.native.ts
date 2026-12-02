@@ -30,10 +30,10 @@ export const buttonListStyles: ButtonListStyles = StyleSheet.create({
   ["justifyspace-around"]: {
     justifyContent: "space-around",
   },
-  ["directionrow"]: {
+  ["orientationhorizontal"]: {
     flexDirection: "row",
   },
-  ["directioncolumn"]: {
+  ["orientationvertical"]: {
     flexDirection: "column",
   },
   ["wrapwrap"]: {

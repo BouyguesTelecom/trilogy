@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from "react"
 
 import { BackgroundColors } from "../../interfaces/backgroundColors"
-import { BadgeAnchorPosition } from "./anchor/badgeAnchor.types"
+import { BadgeAnchorPlacement } from "./anchor/badgeAnchor.types"
 import { BadgeAnchor } from "./anchor/badgeAnchor.web"
 import { BadgeSize } from "./badge.types"
 import { Badge } from "./badge.web"
@@ -38,7 +38,7 @@ export const Error: BadgeStory = {
 
 export const OnAnElement: BadgeStory = {
   render: () => (
-    <BadgeAnchor position={BadgeAnchorPosition.topRight}>
+    <BadgeAnchor placement={BadgeAnchorPlacement.topRight}>
       <span
         style={{
           display: "block",

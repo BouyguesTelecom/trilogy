@@ -16,7 +16,7 @@ export interface ButtonUiProps {
   /** Prevents activation and applies disabled styling. Default: `false`. */
   disabled?: boolean
   /** Adds the `fullwidth` class on Web; no built-in full-width style is defined. Default: `false`; ignored on Native. */
-  fullwidth?: boolean
+  fullWidth?: boolean
 }
 
 export enum ButtonMarkup {

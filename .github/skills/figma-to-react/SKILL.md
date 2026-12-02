@@ -20,6 +20,7 @@ argument-hint: "Figma component link, UI props, and compatibility requirements"
 Load and fully apply:
 
 - [Trilogy Component Architecture](../trilogy-component-architecture/SKILL.md) for contracts, structure, composition, and compatibility.
+- [Trilogy Prop Naming](../trilogy-prop-naming/SKILL.md) so every prop and event handler uses the canonical name for its concept; map Figma property names to the canonical React names and report deviations.
 - [Trilogy Component JSDoc](../trilogy-component-jsdoc/SKILL.md) to add or update documentation for every modified public component and subcomponent.
 - [Trilogy Styles and Tokens](../trilogy-styles-tokens/SKILL.md) for component styles, Native styles, and semantic variables.
 - [Trilogy Component Tests](../trilogy-component-tests/SKILL.md) for tests, stories, and verification of created or modified components.

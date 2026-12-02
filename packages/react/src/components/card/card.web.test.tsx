@@ -5,7 +5,7 @@ import { render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
 import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
-import { CardAppearance, CardOrientation } from "./card.types"
+import { CardOrientation, CardVariant } from "./card.types"
 import { Card } from "./card.web"
 import { CardContent } from "./content/cardContent.web"
 
@@ -28,17 +28,14 @@ describe("Card web", () => {
     expect(screen.getByText("First").parentElement).toBe(card)
   })
 
-  it.each(Object.values(CardAppearance))(
-    "renders the %s appearance",
-    (appearance) => {
-      render(
-        <Card appearance={appearance} testId="card">
-          Content
-        </Card>
-      )
-      expect(screen.getByTestId("card")).toHaveClass(`card--${appearance}`)
-    }
-  )
+  it.each(Object.values(CardVariant))("renders the %s variant", (variant) => {
+    render(
+      <Card variant={variant} testId="card">
+        Content
+      </Card>
+    )
+    expect(screen.getByTestId("card")).toHaveClass(`card--${variant}`)
+  })
 
   it("is vertical by default", () => {
     render(<Card testId="card">Content</Card>)
@@ -46,7 +43,7 @@ describe("Card web", () => {
     expect(screen.getByTestId("card")).not.toHaveClass("card--horizontal")
   })
 
-  it("adds no appearance class by default", () => {
+  it("adds no variant class by default", () => {
     render(<Card testId="card">Content</Card>)
     expect(screen.getByTestId("card").className).not.toMatch(
       /card--(shadow|outlined|accent-start)/
@@ -54,12 +51,12 @@ describe("Card web", () => {
   })
 
   it.each(Object.values(CardOrientation))(
-    "renders the %s orientation without changing the appearance",
+    "renders the %s orientation without changing the variant",
     (orientation) => {
       render(
         <Card
           orientation={orientation}
-          appearance={CardAppearance.outlined}
+          variant={CardVariant.outlined}
           testId="card"
         >
           Content

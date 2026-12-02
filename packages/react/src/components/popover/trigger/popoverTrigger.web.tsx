@@ -20,7 +20,7 @@ import type { PopoverTriggerProps } from "./popoverTrigger.types"
 export const PopoverTrigger: ForwardRefExoticComponent<
   PopoverTriggerProps & RefAttributes<HTMLElement>
 > = forwardRef<HTMLElement, PopoverTriggerProps>(({ children }, ref) => {
-  const { open, contentId, setOpen } = usePopover()
+  const { open, contentId, onClick, setOpen } = usePopover()
   const anchor = usePopoverAnchor()
   const classes = useHashClass("popover-trigger")
 
@@ -40,7 +40,10 @@ export const PopoverTrigger: ForwardRefExoticComponent<
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-controls={contentId}
-        onClick={toggle}
+        onClick={(event) => {
+          onClick?.(event)
+          toggle()
+        }}
       >
         {children}
       </button>
@@ -65,6 +68,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
       onClickCapture={(event) => {
         const target = event.currentTarget.firstElementChild
         if (target?.matches(':disabled, [aria-disabled="true"]')) return
+        onClick?.(event)
         toggle()
       }}
     >

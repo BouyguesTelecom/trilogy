@@ -3,7 +3,7 @@ import { StyleSheet, Text } from "react-native"
 
 import { Badge } from "../badge.native"
 import { BadgeAnchor } from "./badgeAnchor.native"
-import { BadgeAnchorPosition } from "./badgeAnchor.types"
+import { BadgeAnchorPlacement } from "./badgeAnchor.types"
 
 const flat = (testId: string) =>
   StyleSheet.flatten(screen.getByTestId(testId).props.style)
@@ -40,14 +40,14 @@ it("positions the badge on the top right corner by default", async () => {
 })
 
 it.each([
-  [BadgeAnchorPosition.topLeft, { top: 0, left: 0 }, "-25%", "-25%"],
-  [BadgeAnchorPosition.bottomLeft, { bottom: 0, left: 0 }, "-25%", "25%"],
-  [BadgeAnchorPosition.bottomRight, { bottom: 0, right: 0 }, "25%", "25%"],
+  [BadgeAnchorPlacement.topLeft, { top: 0, left: 0 }, "-25%", "-25%"],
+  [BadgeAnchorPlacement.bottomLeft, { bottom: 0, left: 0 }, "-25%", "25%"],
+  [BadgeAnchorPlacement.bottomRight, { bottom: 0, right: 0 }, "25%", "25%"],
 ] as const)(
   "positions the badge on the %s corner",
-  async (position, edges, x, y) => {
+  async (placement, edges, x, y) => {
     await render(
-      <BadgeAnchor position={position}>
+      <BadgeAnchor placement={placement}>
         <Badge testId="badge">5</Badge>
       </BadgeAnchor>
     )

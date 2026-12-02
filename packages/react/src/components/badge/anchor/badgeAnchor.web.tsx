@@ -9,11 +9,14 @@ import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass.web"
 
-import { BadgeAnchorPosition, type BadgeAnchorProps } from "./badgeAnchor.types"
+import {
+  BadgeAnchorPlacement,
+  type BadgeAnchorProps,
+} from "./badgeAnchor.types"
 
 /** BadgeAnchor Component.
  * @param children {ReactNode} The element that receives the badge, followed by the Badge
- * @param position {BadgeAnchorPosition} Corner where the Badge sits: `top-left`, `top-right`, `bottom-left` or `bottom-right`; defaults to `top-right`
+ * @param placement {BadgeAnchorPlacement} Corner where the Badge sits: `top-left`, `top-right`, `bottom-left` or `bottom-right`; defaults to `top-right`
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -28,7 +31,7 @@ export const BadgeAnchor: ForwardRefExoticComponent<
   (
     {
       children,
-      position = BadgeAnchorPosition.topRight,
+      placement = BadgeAnchorPlacement.topRight,
       id,
       testId,
       className,
@@ -37,7 +40,7 @@ export const BadgeAnchor: ForwardRefExoticComponent<
     ref
   ) => {
     const classes = useHashClass(
-      clsx("badge-anchor", `badge-anchor--${position}`, className)
+      clsx("badge-anchor", `badge-anchor--${placement}`, className)
     )
     return (
       <div

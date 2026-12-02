@@ -2,7 +2,7 @@ import type { theme } from "@/constants/theme"
 import type { CommonProps } from "@/interfaces/commonProps"
 import type { ThemeTokenSuffix } from "@/interfaces/themeTokens"
 
-export enum CardAppearance {
+export enum CardVariant {
   shadow = "shadow",
   outlined = "outlined",
   accentStart = "accent-start",
@@ -22,8 +22,8 @@ export type CardPadding = ThemeTokenSuffix<
   "spacing"
 >
 export interface CardUiProps {
-  /** Surface treatment; omitted adds none. */
-  appearance?: CardAppearance | `${CardAppearance}`
+  /** Surface treatment. Values: `shadow`, `outlined`, `accent-start`; omitted adds none. */
+  variant?: CardVariant | `${CardVariant}`
   /** Stacks sections top to bottom (`vertical`) or side by side (`horizontal`); defaults to vertical. */
   orientation?: CardOrientation | `${CardOrientation}`
 }

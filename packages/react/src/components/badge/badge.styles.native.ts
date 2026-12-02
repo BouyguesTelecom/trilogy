@@ -2,14 +2,14 @@ import type { TextStyle, ViewStyle } from "react-native"
 
 import { makeStyle } from "@/hooks/useMakeStyle.native"
 
-import type { BadgeAnchorPosition } from "./anchor/badgeAnchor.types"
+import type { BadgeAnchorPlacement } from "./anchor/badgeAnchor.types"
 import type { BadgeSize } from "./badge.types"
 
 type BadgeStyles = {
   base: { view: ViewStyle; text: TextStyle }
   sizeView: Record<BadgeSize, ViewStyle>
   sizeText: Record<BadgeSize, TextStyle>
-  anchored: Record<BadgeAnchorPosition, ViewStyle>
+  anchored: Record<BadgeAnchorPlacement, ViewStyle>
   textColor: Record<"primary" | "inverse", TextStyle>
 }
 

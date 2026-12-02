@@ -30,7 +30,7 @@ type Props = PropsWithChildren<ButtonProps>
  * - -------------------------- WEB PROPERTIES -------------------------------
  * @param markup {ButtonMarkup} HTML element: `button`, `input`, `a`, or `div`; defaults to `button` unless `href` or `to` selects a link
  * @param loading {boolean} Adds a `loading` class without disabling activation; defaults to `false`
- * @param fullwidth {boolean} Adds a `fullwidth` class; defaults to `false`
+ * @param fullWidth {boolean} Adds a `fullwidth` class; defaults to `false`
  * @param href {string} Link destination
  * @param to {string} Router destination
  * @param name {string} HTML element name
@@ -52,7 +52,7 @@ export const Button: ForwardRefExoticComponent<
       disabled = false,
       href,
       id,
-      fullwidth,
+      fullWidth,
       children,
       className,
       style,
@@ -72,7 +72,7 @@ export const Button: ForwardRefExoticComponent<
         "button",
         variant && `button--${variant}`,
         loading && "loading",
-        fullwidth && "fullwidth",
+        fullWidth && "fullwidth",
         className
       )
     )

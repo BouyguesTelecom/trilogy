@@ -1,6 +1,6 @@
 import type { CommonProps } from "@/interfaces/commonProps"
 
-export enum BadgeAnchorPosition {
+export enum BadgeAnchorPlacement {
   topLeft = "top-left",
   topRight = "top-right",
   bottomLeft = "bottom-left",
@@ -8,6 +8,6 @@ export enum BadgeAnchorPosition {
 }
 export interface BadgeAnchorUiProps {
   /** Corner of the wrapped element where the Badge sits; defaults to `top-right`. */
-  position?: BadgeAnchorPosition | `${BadgeAnchorPosition}`
+  placement?: BadgeAnchorPlacement | `${BadgeAnchorPlacement}`
 }
 export interface BadgeAnchorProps extends BadgeAnchorUiProps, CommonProps {}

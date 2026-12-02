@@ -72,4 +72,20 @@ describe("Button web", () => {
       color: "rgb(255, 0, 0)",
     })
   })
+
+  it("adds the fullwidth class from fullWidth", () => {
+    render(
+      <>
+        <Button fullWidth>New</Button>
+        <Button>None</Button>
+      </>
+    )
+    expect(screen.getByRole("button", { name: "New" })).toHaveClass("fullwidth")
+    expect(screen.getByRole("button", { name: "None" })).not.toHaveClass(
+      "fullwidth"
+    )
+    expect(screen.getByRole("button", { name: "New" })).not.toHaveAttribute(
+      "fullWidth"
+    )
+  })
 })

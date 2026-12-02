@@ -21,16 +21,16 @@ Place the element and the Badge inside the anchor. The badge sits on the top rig
 </BadgeAnchor>
 ```
 
-### Position
+### Placement
 
-Choose the corner with `position`.
+Choose the corner with `placement`.
 
 ```tsx
-<BadgeAnchor position="top-left">
+<BadgeAnchor placement="top-left">
   <Avatar />
   <Badge background="error">5</Badge>
 </BadgeAnchor>
-<BadgeAnchor position="bottom-right">
+<BadgeAnchor placement="bottom-right">
   <Avatar />
   <Badge background="success" size="small">
     1
@@ -44,7 +44,7 @@ The anchor hugs the size of the wrapped element. The badge is taken out of the l
 
 | Prop        | Type                                                      | Default     | Support      | Description                                  |
 | ----------- | --------------------------------------------------------- | ----------- | ------------ | -------------------------------------------- |
-| `position`  | `top-left` / `top-right` / `bottom-left` / `bottom-right` | `top-right` | Web · Mobile | Corner of the wrapped element for the Badge. |
+| `placement` | `top-left` / `top-right` / `bottom-left` / `bottom-right` | `top-right` | Web · Mobile | Corner of the wrapped element for the Badge. |
 | `children`  | `ReactNode`                                               | —           | Web · Mobile | The wrapped element, followed by the Badge.  |
 | `style`     | `CSSProperties` / `StyleProp<ViewStyle>`                  | —           | Web · Mobile | Style override.                              |
 | `className` | `string`                                                  | —           | Web          | Additional CSS classes.                      |

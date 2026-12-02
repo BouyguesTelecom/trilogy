@@ -28,7 +28,8 @@ import {
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
  * @param onOpenChange {(open: boolean) => void} Visibility change request
- * @param direction {PopoverDirection} Forces the side of the trigger: `top`, `right`, `bottom` or `left`; automatic by default
+ * @param placement {PopoverPlacement} Forces the side of the trigger: `top`, `right`, `bottom` or `left`; automatic by default
+ * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {StyleProp<ViewStyle>} Style override
@@ -41,14 +42,25 @@ export const Popover: ForwardRefExoticComponent<
   PropsWithChildren<PopoverProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<PopoverProps>>(
   (
-    { children, id, testId, style, open, defaultOpen, onOpenChange, direction },
+    {
+      children,
+      id,
+      testId,
+      style,
+      open,
+      defaultOpen,
+      onOpenChange,
+      placement,
+      onClick,
+    },
     ref
   ) => {
     const state = usePopoverState({
       open,
       defaultOpen,
       onOpenChange,
-      direction,
+      placement,
+      onClick,
     })
     const { open: isOpen, setOpen } = state
     const styles = usePopoverStyles()

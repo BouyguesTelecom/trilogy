@@ -43,7 +43,7 @@ Change the color with a semantic background. The text color is picked automatica
 Wrap the element and the badge in a [BadgeAnchor](/components/badge-anchor) to place the badge on one of its corners.
 
 ```tsx
-<BadgeAnchor position="top-right">
+<BadgeAnchor placement="top-right">
   <Avatar />
   <Badge background="error">5</Badge>
 </BadgeAnchor>

@@ -39,9 +39,9 @@ it.each([
   ["right", (left: number, top: number) => left > top],
 ] as const)(
   "places the content on the %s side of the anchor",
-  async (direction, matches) => {
+  async (placement, matches) => {
     await render(
-      <Popover defaultOpen direction={direction}>
+      <Popover defaultOpen placement={placement}>
         <PopoverContent testId="panel">
           <Text>Details</Text>
         </PopoverContent>

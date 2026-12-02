@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
 import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
 import { Badge } from "../badge.web"
-import { BadgeAnchorPosition } from "./badgeAnchor.types"
+import { BadgeAnchorPlacement } from "./badgeAnchor.types"
 import { BadgeAnchor } from "./badgeAnchor.web"
 
 describe("BadgeAnchor web", () => {
@@ -36,12 +36,12 @@ describe("BadgeAnchor web", () => {
     expect(screen.getByTestId("anchor")).toHaveClass("badge-anchor--top-right")
   })
 
-  it.each(Object.values(BadgeAnchorPosition))(
-    "maps the %s position",
-    (position) => {
-      render(<BadgeAnchor testId="anchor" position={position} />)
+  it.each(Object.values(BadgeAnchorPlacement))(
+    "maps the %s placement",
+    (placement) => {
+      render(<BadgeAnchor testId="anchor" placement={placement} />)
       expect(screen.getByTestId("anchor")).toHaveClass(
-        `badge-anchor--${position}`
+        `badge-anchor--${placement}`
       )
     }
   )
@@ -51,7 +51,7 @@ describe("BadgeAnchor web", () => {
       <TrilogyContextProvider mangled hash="test">
         <BadgeAnchor
           testId="anchor"
-          position={BadgeAnchorPosition.bottomLeft}
+          placement={BadgeAnchorPlacement.bottomLeft}
           className="extra"
         />
       </TrilogyContextProvider>
@@ -98,14 +98,19 @@ describe("BadgeAnchor web compiled styles", () => {
   })
 
   it.each([
-    [BadgeAnchorPosition.topLeft, "top", "left", "translate(-25%, -25%)"],
-    [BadgeAnchorPosition.bottomLeft, "bottom", "left", "translate(-25%, 25%)"],
-    [BadgeAnchorPosition.bottomRight, "bottom", "right", "translate(25%, 25%)"],
+    [BadgeAnchorPlacement.topLeft, "top", "left", "translate(-25%, -25%)"],
+    [BadgeAnchorPlacement.bottomLeft, "bottom", "left", "translate(-25%, 25%)"],
+    [
+      BadgeAnchorPlacement.bottomRight,
+      "bottom",
+      "right",
+      "translate(25%, 25%)",
+    ],
   ] as const)(
     "places the badge on the %s corner",
-    (position, vertical, horizontal, transform) => {
+    (placement, vertical, horizontal, transform) => {
       render(
-        <BadgeAnchor testId="anchor" position={position}>
+        <BadgeAnchor testId="anchor" placement={placement}>
           <Badge testId="badge">5</Badge>
         </BadgeAnchor>
       )

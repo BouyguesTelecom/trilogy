@@ -41,7 +41,7 @@ interface TriggerElementProps {
 export const PopoverTrigger: ForwardRefExoticComponent<
   PopoverTriggerProps & RefAttributes<unknown>
 > = forwardRef<unknown, PopoverTriggerProps>(({ children }, ref) => {
-  const { open, setOpen } = usePopover()
+  const { open, onClick, setOpen } = usePopover()
   const { triggerRef } = usePopoverNativeAnchor()
   const styles = usePopoverTriggerStyles()
   const isText = typeof children === "string" || typeof children === "number"
@@ -73,9 +73,10 @@ export const PopoverTrigger: ForwardRefExoticComponent<
     (event: GestureResponderEvent) => {
       childOnPress?.(event)
       childOnClick?.(event)
+      onClick?.(event as unknown as Parameters<NonNullable<typeof onClick>>[0])
       setOpen(!open)
     },
-    [childOnPress, childOnClick, open, setOpen]
+    [childOnPress, childOnClick, onClick, open, setOpen]
   )
 
   const accessibilityState = useMemo(

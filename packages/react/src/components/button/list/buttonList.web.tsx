@@ -12,10 +12,15 @@ import { useHashClass } from "@/hooks/useHashClass.web"
 
 import {
   ButtonListAlignItems,
-  ButtonListDirection,
   ButtonListJustifyContent,
+  ButtonListOrientation,
   ButtonListProps,
 } from "./buttonList.types"
+
+const FLEX_DIRECTION: Record<ButtonListOrientation, string> = {
+  [ButtonListOrientation.horizontal]: "row",
+  [ButtonListOrientation.vertical]: "column",
+}
 
 export type ButtonListRef = HTMLDivElement
 type Props = PropsWithChildren<ButtonListProps>
@@ -25,7 +30,7 @@ type Props = PropsWithChildren<ButtonListProps>
  * @param children {ReactNode} Actions arranged in the list
  * @param alignItems {ButtonListAlignItems | `${ButtonListAlignItems}`} Cross-axis alignment; defaults to `center` on Web
  * @param justifyContent {ButtonListJustifyContent | `${ButtonListJustifyContent}`} Main-axis distribution; defaults to `center` on Web
- * @param direction {ButtonListDirection | `${ButtonListDirection}`} Layout direction: `column` or `row`; defaults to `column`
+ * @param orientation {ButtonListOrientation | `${ButtonListOrientation}`} Layout axis: `vertical` or `horizontal`; defaults to `vertical`
  * @param wrap {ButtonListWrap} Whether children wrap; defaults to `nowrap`
  * @param accessibilityLabel {string} Accepted by the type but not forwarded on either platform
  * @param id {string} Custom element identifier
@@ -42,7 +47,7 @@ export const ButtonList: ForwardRefExoticComponent<
   (
     {
       alignItems = ButtonListAlignItems.center,
-      direction = ButtonListDirection.column,
+      orientation = ButtonListOrientation.vertical,
       justifyContent = ButtonListJustifyContent.center,
       className,
       style,
@@ -57,7 +62,7 @@ export const ButtonList: ForwardRefExoticComponent<
       clsx(
         "button-list",
         alignItems && getClassName("align-items", alignItems),
-        direction && getClassName("flex-direction", direction),
+        getClassName("flex-direction", FLEX_DIRECTION[orientation]),
         justifyContent && getClassName("justify-content", justifyContent),
         wrap && getClassName("flex-wrap", wrap),
         className

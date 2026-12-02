@@ -39,10 +39,10 @@ interface PositionInput {
   screenHeight: number
   gutter: number
   gap: number
-  direction: PopoverProps["direction"]
+  placement: PopoverProps["placement"]
 }
 
-// Sans direction : sous le trigger, retournée au-dessus s'il manque de la place.
+// Sans placement : sous le trigger, retournée au-dessus s'il manque de la place.
 function getPosition({
   anchor,
   size,
@@ -50,7 +50,7 @@ function getPosition({
   screenHeight,
   gutter,
   gap,
-  direction,
+  placement,
 }: PositionInput): {
   left: number
   top: number
@@ -59,11 +59,11 @@ function getPosition({
 } {
   const maxWidth = Math.max(0, screenWidth - gutter * 2)
   const width = Math.min(size.width, maxWidth)
-  if (direction === "left" || direction === "right") {
+  if (placement === "left" || placement === "right") {
     const maxHeight = Math.max(0, screenHeight - gutter * 2)
     const height = Math.min(size.height, maxHeight)
     const side =
-      direction === "left"
+      placement === "left"
         ? anchor.x - gap - width
         : anchor.x + anchor.width + gap
     return {
@@ -78,8 +78,8 @@ function getPosition({
     screenHeight - anchor.y - anchor.height - gap - gutter
   )
   const spaceAbove = Math.max(0, anchor.y - gap - gutter)
-  const opensAbove = direction
-    ? direction === "top"
+  const opensAbove = placement
+    ? placement === "top"
     : size.height > spaceBelow && spaceAbove > spaceBelow
   const maxHeight = opensAbove ? spaceAbove : spaceBelow
   const height = Math.min(size.height, maxHeight)
@@ -132,7 +132,7 @@ export const PopoverContent: ForwardRefExoticComponent<
     screenHeight,
     gutter,
     gap,
-    direction: state.direction,
+    placement: state.placement,
   })
   const panelPosition = useMemo<ViewStyle>(
     () => ({ left, top, maxWidth, maxHeight }),

@@ -28,10 +28,10 @@ it("shows a dialog panel with its placement when open", () => {
 })
 
 it.each(["top", "right", "bottom", "left"] as const)(
-  "anchors the %s direction in CSS without inline positioning",
-  (direction) => {
+  "anchors the %s placement in CSS without inline positioning",
+  (placement) => {
     render(
-      <Popover defaultOpen direction={direction}>
+      <Popover defaultOpen placement={placement}>
         <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent style={{ opacity: 0.5 }}>Details</PopoverContent>
       </Popover>
@@ -39,19 +39,19 @@ it.each(["top", "right", "bottom", "left"] as const)(
     const panel = screen.getByRole("dialog")
     expect(panel).toHaveClass(
       "popover-content",
-      `popover-content--${direction}`
+      `popover-content--${placement}`
     )
-    expect(panel).toHaveAttribute("data-placement", direction)
+    expect(panel).toHaveAttribute("data-placement", placement)
     expect(panel.style.top).toBe("")
     expect(panel.style.left).toBe("")
     expect(panel).toHaveStyle({ opacity: "0.5" })
   }
 )
 
-it("hashes the direction modifier class", () => {
+it("hashes the placement modifier class", () => {
   render(
     <TrilogyContextProvider mangled hash="x">
-      <Popover defaultOpen direction="top">
+      <Popover defaultOpen placement="top">
         <PopoverContent>Details</PopoverContent>
       </Popover>
     </TrilogyContextProvider>
@@ -62,7 +62,7 @@ it("hashes the direction modifier class", () => {
   )
 })
 
-it("keeps the automatic placement without a direction", () => {
+it("keeps the automatic placement without a placement prop", () => {
   render(
     <Popover defaultOpen>
       <PopoverTrigger>Open</PopoverTrigger>

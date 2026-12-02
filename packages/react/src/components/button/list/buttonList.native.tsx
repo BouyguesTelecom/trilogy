@@ -17,7 +17,7 @@ type Props = PropsWithChildren<ButtonListProps>
  * @param children {ReactNode} Actions arranged in the list
  * @param alignItems {ButtonListAlignItems | `${ButtonListAlignItems}`} Cross-axis alignment; React Native default is `stretch`
  * @param justifyContent {ButtonListJustifyContent | `${ButtonListJustifyContent}`} Main-axis distribution; React Native default is `flex-start`
- * @param direction {ButtonListDirection | `${ButtonListDirection}`} Layout direction: `column` or `row`; defaults to `column`
+ * @param orientation {ButtonListOrientation | `${ButtonListOrientation}`} Layout axis: `vertical` or `horizontal`; defaults to `vertical`
  * @param wrap {ButtonListWrap} Whether children wrap; defaults to `nowrap`
  * @param accessibilityLabel {string} Accepted by the type but not forwarded on either platform
  * @param id {string} Custom native view identifier
@@ -34,7 +34,7 @@ export const ButtonList: ForwardRefExoticComponent<
   (
     {
       alignItems,
-      direction,
+      orientation,
       justifyContent,
       id,
       testId,
@@ -53,7 +53,7 @@ export const ButtonList: ForwardRefExoticComponent<
         style={[
           alignItems && buttonListStyles[`align${alignItems}`],
           justifyContent && buttonListStyles[`justify${justifyContent}`],
-          direction && buttonListStyles[`direction${direction}`],
+          orientation && buttonListStyles[`orientation${orientation}`],
           wrap && buttonListStyles[`wrap${wrap}`],
           style as StyleProp<ViewStyle>,
         ]}

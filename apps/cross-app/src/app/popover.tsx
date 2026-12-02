@@ -32,10 +32,10 @@ export default function PopoverScreen() {
         </Popover>
       </Wrapper>
 
-      {(["top", "right", "bottom", "left"] as const).map((direction) => (
-        <Wrapper key={direction} title={`Popover direction ${direction}`}>
-          <Popover direction={direction}>
-            <PopoverTrigger>{direction}</PopoverTrigger>
+      {(["top", "right", "bottom", "left"] as const).map((placement) => (
+        <Wrapper key={placement} title={`Popover placement ${placement}`}>
+          <Popover placement={placement}>
+            <PopoverTrigger>{placement}</PopoverTrigger>
             <PopoverContent>
               <Text size="sm">Popover content</Text>
             </PopoverContent>

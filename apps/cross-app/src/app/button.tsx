@@ -26,7 +26,7 @@ export default function ButtonScreen() {
       </Wrapper>
 
       <Wrapper title="Buttons List Row">
-        <ButtonList direction="row">
+        <ButtonList orientation="horizontal">
           <Button variant="primary">Primary</Button>
           <Button variant="secondary">Secondary</Button>
           <Button variant="ghost">Ghost</Button>
@@ -35,7 +35,7 @@ export default function ButtonScreen() {
       </Wrapper>
 
       <Wrapper title="Disabled Buttons">
-        <ButtonList direction="row">
+        <ButtonList orientation="horizontal">
           <Button variant="primary" disabled>
             Primary
           </Button>

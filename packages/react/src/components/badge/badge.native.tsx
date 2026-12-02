@@ -13,7 +13,7 @@ import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useBadgeAnchorPosition } from "./anchor/badgeAnchorPosition.native"
+import { useBadgeAnchorPlacement } from "./anchor/badgeAnchorPlacement.native"
 import { useBadgeStyles } from "./badge.styles.native"
 import { BadgeSize, type BadgeProps } from "./badge.types"
 
@@ -45,7 +45,7 @@ export const Badge: ForwardRefExoticComponent<
     ref
   ) => {
     const styles = useBadgeStyles()
-    const position = useBadgeAnchorPosition()
+    const position = useBadgeAnchorPlacement()
     const { colors, mode } = useTrilogyContext()
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)

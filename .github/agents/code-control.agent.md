@@ -38,6 +38,7 @@ This boundary does not prevent fixing the implementation of an **existing** visu
 Before changing a Trilogy component, read and apply:
 
 - [Trilogy Component Architecture](../skills/trilogy-component-architecture/SKILL.md) for component contracts, composition, and compatibility.
+- [Trilogy Prop Naming](../skills/trilogy-prop-naming/SKILL.md) so every prop and event handler created or modified uses the canonical name for its concept (`variant`, `orientation`, `placement`, `on<State>Change`, `onClick`, ...). Report known deviations; rename a released prop only with approval and a deprecated alias.
 - [Trilogy Styles and Tokens](../skills/trilogy-styles-tokens/SKILL.md) for Web/Native styles, SCSS, helpers, themes, and tokens.
 - [Trilogy Component JSDoc](../skills/trilogy-component-jsdoc/SKILL.md) to keep public documentation accurate and in English.
 - [Trilogy Component Tests](../skills/trilogy-component-tests/SKILL.md) for test, story, and verification requirements.

@@ -18,7 +18,7 @@ const meta: {
     children: "Button",
     variant: ButtonVariant.primary,
     disabled: false,
-    fullwidth: false,
+    fullWidth: false,
   },
   argTypes: {
     variant: {
@@ -26,7 +26,7 @@ const meta: {
       options: Object.values(ButtonVariant),
     },
     disabled: { control: "boolean" },
-    fullwidth: { control: "boolean" },
+    fullWidth: { control: "boolean" },
   },
 }
 

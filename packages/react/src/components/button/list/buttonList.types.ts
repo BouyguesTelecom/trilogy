@@ -16,9 +16,9 @@ export enum ButtonListJustifyContent {
   spaceAround = "space-around",
 }
 
-export enum ButtonListDirection {
-  column = "column",
-  row = "row",
+export enum ButtonListOrientation {
+  horizontal = "horizontal",
+  vertical = "vertical",
 }
 
 export enum ButtonListWrap {
@@ -31,8 +31,8 @@ export interface ButtonListUiProps {
   alignItems?: ButtonListAlignItems | `${ButtonListAlignItems}`
   /** Distributes children on the main axis. Values: `center`, `flex-start`, `flex-end`, `space-between`, `space-around`. Defaults: `center` on Web, `flex-start` on Native. */
   justifyContent?: ButtonListJustifyContent | `${ButtonListJustifyContent}`
-  /** Sets the layout direction. Values: `column`, `row`. Default: `column` on both platforms. */
-  direction?: ButtonListDirection | `${ButtonListDirection}`
+  /** Sets the layout axis. Values: `vertical`, `horizontal`. Default: `vertical` on both platforms. */
+  orientation?: ButtonListOrientation | `${ButtonListOrientation}`
 }
 
 export interface ButtonListProps

@@ -19,13 +19,13 @@ export default function CardScreen() {
   return (
     <ScrollView>
       <Wrapper title="Card">
-        <Card borderRadius="sm" appearance="shadow">
+        <Card borderRadius="sm" variant="shadow">
           <CardContent padding="md">
             <Text size="sm">borderRadius sm + padding md</Text>
           </CardContent>
         </Card>
 
-        <Card orientation="horizontal" appearance="shadow">
+        <Card orientation="horizontal" variant="shadow">
           <CardContent>
             <Text size="sm">image collée au bord</Text>
           </CardContent>
@@ -35,7 +35,7 @@ export default function CardScreen() {
           />
         </Card>
 
-        <Card orientation="horizontal" padding="none" appearance="shadow">
+        <Card orientation="horizontal" padding="none" variant="shadow">
           <CardContent>
             <Text size="sm">image inset</Text>
           </CardContent>
@@ -46,7 +46,7 @@ export default function CardScreen() {
           />
         </Card>
 
-        <Card appearance="outlined">
+        <Card variant="outlined">
           <CardContent>
             <Text size="sm">lorem ipsum</Text>
           </CardContent>
@@ -56,7 +56,7 @@ export default function CardScreen() {
           <CardGroupAddOn>
             <Sticker background="accent">Black friday</Sticker>
           </CardGroupAddOn>
-          <Card appearance="shadow">
+          <Card variant="shadow">
             <CardImage
               src="https://www.bouyguestelecom.fr/static/wbm/media/hub/Actu-1-WiFi-N1.webp"
               alt="Wi-Fi"
@@ -72,7 +72,7 @@ export default function CardScreen() {
           <CardGroupAddOn>
             <Title size="base">Black friday</Title>
           </CardGroupAddOn>
-          <Card appearance="outlined">
+          <Card variant="outlined">
             <CardImage
               src="https://via.placeholder.com/150"
               alt="Black friday"
@@ -84,7 +84,7 @@ export default function CardScreen() {
           </Card>
         </CardGroup>
 
-        <Card appearance="accent-start">
+        <Card variant="accent-start">
           <CardContent>
             <Text size="sm">lorem ipsum</Text>
           </CardContent>
@@ -94,7 +94,7 @@ export default function CardScreen() {
           <CardGroupAddOn>
             <Title size="base">Black friday</Title>
           </CardGroupAddOn>
-          <Card appearance="accent-start">
+          <Card variant="accent-start">
             <CardImage
               src="https://via.placeholder.com/150"
               alt="Black friday"
@@ -110,7 +110,7 @@ export default function CardScreen() {
           <CardGroupAddOn>
             <Title size="base">Black friday</Title>
           </CardGroupAddOn>
-          <Card appearance="accent-start">
+          <Card variant="accent-start">
             <CardContent>
               <Text size="sm">lorem ipsum</Text>
             </CardContent>
@@ -130,7 +130,7 @@ export default function CardScreen() {
           </CardContent>
         </Card>
 
-        <Card appearance="shadow">
+        <Card variant="shadow">
           <CardContent>
             <Text size="sm">lorem ipsum</Text>
           </CardContent>
@@ -139,7 +139,7 @@ export default function CardScreen() {
           </CardFooter>
         </Card>
 
-        <Card appearance="shadow">
+        <Card variant="shadow">
           <CardContent>
             <Text size="sm">lorem ipsum</Text>
           </CardContent>

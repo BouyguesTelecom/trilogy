@@ -4,8 +4,8 @@ import { Text } from "react-native"
 import { ButtonList } from "./buttonList.native"
 import {
   ButtonListAlignItems,
-  ButtonListDirection,
   ButtonListJustifyContent,
+  ButtonListOrientation,
 } from "./buttonList.types"
 
 describe("ButtonList native", () => {
@@ -15,7 +15,7 @@ describe("ButtonList native", () => {
         testId="list"
         alignItems={ButtonListAlignItems.flexEnd}
         justifyContent={ButtonListJustifyContent.spaceBetween}
-        direction={ButtonListDirection.row}
+        orientation={ButtonListOrientation.horizontal}
         wrap="wrap"
       >
         <Text>Un</Text>
@@ -45,18 +45,18 @@ describe("ButtonList native", () => {
       expect(screen.getByTestId("list")).toHaveStyle({ justifyContent })
     }
   )
-  it.each(Object.values(ButtonListDirection))(
-    "maps direction %s",
-    async (direction) => {
-      await render(
-        <ButtonList testId="list" direction={direction} wrap="nowrap" />
-      )
-      expect(screen.getByTestId("list")).toHaveStyle({
-        flexDirection: direction,
-        flexWrap: "nowrap",
-      })
-    }
-  )
+  it.each([
+    [ButtonListOrientation.horizontal, "row"],
+    [ButtonListOrientation.vertical, "column"],
+  ] as const)("maps orientation %s", async (orientation, flexDirection) => {
+    await render(
+      <ButtonList testId="list" orientation={orientation} wrap="nowrap" />
+    )
+    expect(screen.getByTestId("list")).toHaveStyle({
+      flexDirection,
+      flexWrap: "nowrap",
+    })
+  })
 
   it("applies a caller-provided native style", async () => {
     await render(<ButtonList testId="list" style={{ opacity: 0.5 }} />)

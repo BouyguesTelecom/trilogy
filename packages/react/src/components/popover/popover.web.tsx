@@ -22,7 +22,8 @@ import { PopoverContext, usePopoverState } from "./popoverContext"
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
  * @param onOpenChange {(open: boolean) => void} Visibility change request
- * @param direction {PopoverDirection} Forces the side of the trigger: `top`, `right`, `bottom` or `left`; automatic by default
+ * @param placement {PopoverPlacement} Forces the side of the trigger: `top`, `right`, `bottom` or `left`; automatic by default
+ * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties} Style override
@@ -44,7 +45,8 @@ export const Popover: ForwardRefExoticComponent<
       open,
       defaultOpen,
       onOpenChange,
-      direction,
+      placement,
+      onClick,
     },
     ref
   ) => {
@@ -52,7 +54,8 @@ export const Popover: ForwardRefExoticComponent<
       open,
       defaultOpen,
       onOpenChange,
-      direction,
+      placement,
+      onClick,
     })
     const { open: isOpen, setOpen } = state
     const root = useRef<HTMLDivElement | null>(null)

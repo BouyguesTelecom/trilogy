@@ -30,18 +30,18 @@ export const PopoverContent: ForwardRefExoticComponent<
   PropsWithChildren<PopoverContentProps> & RefAttributes<HTMLDivElement>
 > = forwardRef<HTMLDivElement, PropsWithChildren<PopoverContentProps>>(
   ({ children, id, testId, className, style }, ref) => {
-    const { open, contentId, direction, setContentId } = usePopover()
+    const { open, contentId, placement, setContentId } = usePopover()
     const anchor = usePopoverAnchor()
     const node = useRef<HTMLDivElement | null>(null)
     const classes = useHashClass(
       clsx(
         "popover-content",
-        direction && `popover-content--${direction}`,
+        placement && `popover-content--${placement}`,
         className
       )
     )
-    // Une direction forcée est ancrée en CSS : le contenu suit le trigger au scroll.
-    const position = useAnchoredPosition(anchor, node, open && !direction, {
+    // Un placement forcé est ancré en CSS : le contenu suit le trigger au scroll.
+    const position = useAnchoredPosition(anchor, node, open && !placement, {
       offset: 4,
     })
 
@@ -62,12 +62,12 @@ export const PopoverContent: ForwardRefExoticComponent<
         data-testid={testId}
         className={classes}
         style={
-          direction
+          placement
             ? (style as CSSProperties)
             : { ...position.style, ...(style as CSSProperties) }
         }
         role="dialog"
-        data-placement={direction ?? position.placement ?? undefined}
+        data-placement={placement ?? position.placement ?? undefined}
       >
         {children}
       </div>

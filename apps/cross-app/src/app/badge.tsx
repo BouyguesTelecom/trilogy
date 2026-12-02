@@ -37,19 +37,19 @@ export default function BadgeScreen() {
             5
           </Badge>
         </BadgeAnchor>
-        <BadgeAnchor position="top-left">
+        <BadgeAnchor placement="top-left">
           <IconCamera />
           <Badge background="accent" size="small">
             New
           </Badge>
         </BadgeAnchor>
-        <BadgeAnchor position="bottom-left">
+        <BadgeAnchor placement="bottom-left">
           <IconCamera />
           <Badge background="success" size="small">
             1
           </Badge>
         </BadgeAnchor>
-        <BadgeAnchor position="bottom-right">
+        <BadgeAnchor placement="bottom-right">
           <IconCamera />
           <Badge background="information" size="small">
             99+

@@ -1,4 +1,4 @@
-import { CardAppearance, CardOrientation } from "./card.types"
+import { CardOrientation, CardVariant } from "./card.types"
 import { Card } from "./card.web"
 import { CardContent } from "./content/cardContent.web"
 import { CardGroup } from "./group/cardGroup.web"
@@ -35,7 +35,7 @@ export const Horizontal: { render: () => React.JSX.Element } = {
 }
 export const Outlined: { render: () => React.JSX.Element } = {
   render: () => (
-    <Card appearance={CardAppearance.outlined}>
+    <Card variant={CardVariant.outlined}>
       <CardHeader>Header</CardHeader>
       <CardContent>Content</CardContent>
     </Card>
@@ -43,7 +43,7 @@ export const Outlined: { render: () => React.JSX.Element } = {
 }
 export const AccentStart: { render: () => React.JSX.Element } = {
   render: () => (
-    <Card appearance={CardAppearance.accentStart}>
+    <Card variant={CardVariant.accentStart}>
       <CardHeader>Header</CardHeader>
       <CardContent>Content</CardContent>
     </Card>

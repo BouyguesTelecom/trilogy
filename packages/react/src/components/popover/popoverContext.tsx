@@ -13,7 +13,8 @@ import type { PopoverProps } from "./popover.types"
 interface PopoverState {
   open: boolean
   contentId: string
-  direction: PopoverProps["direction"]
+  placement: PopoverProps["placement"]
+  onClick: PopoverProps["onClick"]
   setContentId: (id: string | undefined) => void
   setOpen: (open: boolean) => void
 }
@@ -25,7 +26,8 @@ export function usePopoverState({
   open,
   defaultOpen = false,
   onOpenChange,
-  direction,
+  placement,
+  onClick,
 }: PopoverProps): PopoverState {
   const [uncontrolled, setUncontrolled] = useState(defaultOpen)
   const generatedId = useId()
@@ -40,8 +42,15 @@ export function usePopoverState({
     [open, onOpenChange, visible]
   )
   return useMemo(
-    () => ({ open: visible, contentId, direction, setContentId, setOpen }),
-    [visible, contentId, direction, setOpen]
+    () => ({
+      open: visible,
+      contentId,
+      placement,
+      onClick,
+      setContentId,
+      setOpen,
+    }),
+    [visible, contentId, placement, onClick, setOpen]
   )
 }
 

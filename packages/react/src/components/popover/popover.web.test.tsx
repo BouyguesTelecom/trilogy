@@ -31,6 +31,25 @@ describe("Popover web", () => {
     expect(change.mock.calls).toEqual([[true], [false]])
   })
 
+  it("calls onClick on every trigger activation, for text and element triggers", () => {
+    const click = vi.fn()
+    render(
+      <>
+        <Popover onClick={click}>
+          <PopoverTrigger>Text</PopoverTrigger>
+        </Popover>
+        <Popover onClick={click}>
+          <PopoverTrigger>
+            <button type="button">Element</button>
+          </PopoverTrigger>
+        </Popover>
+      </>
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Text" }))
+    fireEvent.click(screen.getByRole("button", { name: "Element" }))
+    expect(click).toHaveBeenCalledTimes(2)
+  })
+
   it("uses an element child as the trigger", () => {
     render(
       <Popover>

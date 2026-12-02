@@ -4,8 +4,8 @@ import { describe, expect, it } from "vitest"
 
 import {
   ButtonListAlignItems,
-  ButtonListDirection,
   ButtonListJustifyContent,
+  ButtonListOrientation,
 } from "./buttonList.types"
 import { ButtonList } from "./buttonList.web"
 
@@ -47,16 +47,16 @@ describe("ButtonList web", () => {
       )
     }
   )
-  it.each(Object.values(ButtonListDirection))(
-    "maps direction %s",
-    (direction) => {
-      render(<ButtonList testId="list" direction={direction} wrap="wrap" />)
-      expect(screen.getByTestId("list")).toHaveClass(
-        `flex-direction-${direction}`,
-        "flex-wrap-wrap"
-      )
-    }
-  )
+  it.each([
+    [ButtonListOrientation.horizontal, "row"],
+    [ButtonListOrientation.vertical, "column"],
+  ] as const)("maps orientation %s", (orientation, flexDirection) => {
+    render(<ButtonList testId="list" orientation={orientation} wrap="wrap" />)
+    expect(screen.getByTestId("list")).toHaveClass(
+      `flex-direction-${flexDirection}`,
+      "flex-wrap-wrap"
+    )
+  })
 
   it("accepts enum values as JSX string literals", () => {
     render(
@@ -64,7 +64,7 @@ describe("ButtonList web", () => {
         testId="literal-list"
         alignItems="flex-end"
         justifyContent="space-between"
-        direction="row"
+        orientation="horizontal"
         wrap="wrap"
       />
     )
