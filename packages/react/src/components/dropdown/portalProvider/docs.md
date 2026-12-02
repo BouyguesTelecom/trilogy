@@ -4,14 +4,14 @@ name: DropdownPortalProvider
 family: Actions
 familyOrder: 1
 order: 14
-description: Hosts native dropdown menus above application content.
+description: Deprecated alias of OverlayPortalProvider.
 ---
 
 ## Examples
 
 ### Basic
 
-Wrap the Native application root once so dropdown menus can render outside clipped parents.
+Wrap the Native application root once so dropdown menus can render outside clipped parents. This component is a deprecated alias of `OverlayPortalProvider`; prefer `OverlayPortalProvider`, which also hosts Popover content.
 
 ```tsx
 <DropdownPortalProvider>
@@ -19,7 +19,7 @@ Wrap the Native application root once so dropdown menus can render outside clipp
 </DropdownPortalProvider>
 ```
 
-On Web this component is a no-op. On Native it must wrap the app root and should also wrap separately presented native modal content that contains a Dropdown.
+Native only: there is no portal on Web, where this component renders its children unchanged.
 
 ## API Reference
 

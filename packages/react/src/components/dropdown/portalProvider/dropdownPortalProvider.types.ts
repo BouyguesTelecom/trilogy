@@ -1,4 +1,4 @@
-import type { CommonProps } from "@/interfaces/commonProps"
+import type { OverlayPortalProviderProps } from "../../overlayPortalProvider"
 
-/** Props for the Native dropdown portal host. */
-export interface DropdownPortalProviderProps extends CommonProps {}
+/** Props for the Native dropdown portal host. Alias of `OverlayPortalProviderProps`. */
+export interface DropdownPortalProviderProps extends OverlayPortalProviderProps {}

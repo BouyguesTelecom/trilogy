@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react-native"
 import { Text } from "react-native"
 
-import { renderDropdownNative as render } from "../../../../tests/renderDropdownNative"
+import { renderOverlayNative as render } from "../../../../tests/renderOverlayNative"
 import { Dropdown } from "../dropdown.native"
 import { DropdownMenu } from "./dropdownMenu.native"
 

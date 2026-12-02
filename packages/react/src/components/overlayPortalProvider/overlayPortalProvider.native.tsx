@@ -7,15 +7,15 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { usePopoverPortalProviderStyles } from "./popoverPortalProvider.styles.native"
-import type { PopoverPortalProviderProps } from "./popoverPortalProvider.types"
+import { useOverlayPortalProviderStyles } from "./overlayPortalProvider.styles.native"
+import type { OverlayPortalProviderProps } from "./overlayPortalProvider.types"
 import {
-  PopoverPortalRegistryContext,
-  type PopoverOutsideTouchHandler,
-  type PopoverPortalRegistry,
-} from "./popoverPortalProviderContext.native"
+  OverlayPortalRegistryContext,
+  type OverlayOutsideTouchHandler,
+  type OverlayPortalRegistry,
+} from "./overlayPortalProviderContext.native"
 
-/** Hosts popover portals and tracks outside touches on the Native application root.
+/** Hosts overlay portals (Dropdown, Popover, ...) and tracks outside touches on the Native application root.
  * @param children {ReactNode} Application subtree
  * @param id {string} Root view identifier
  * @param testId {string} Root view test identifier
@@ -25,23 +25,23 @@ import {
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */
-export function PopoverPortalProvider({
+export function OverlayPortalProvider({
   children,
   id,
   testId,
   style,
-}: PropsWithChildren<PopoverPortalProviderProps>): React.JSX.Element {
-  const handlers = useRef(new Set<PopoverOutsideTouchHandler>())
-  const styles = usePopoverPortalProviderStyles()
+}: PropsWithChildren<OverlayPortalProviderProps>): React.JSX.Element {
+  const handlers = useRef(new Set<OverlayOutsideTouchHandler>())
+  const styles = useOverlayPortalProviderStyles()
 
   const registerOutsideTouchHandler = useCallback(
-    (handler: PopoverOutsideTouchHandler) => {
+    (handler: OverlayOutsideTouchHandler) => {
       handlers.current.add(handler)
       return () => handlers.current.delete(handler)
     },
     []
   )
-  const registry = useMemo<PopoverPortalRegistry>(
+  const registry = useMemo<OverlayPortalRegistry>(
     () => ({ registerOutsideTouchHandler }),
     [registerOutsideTouchHandler]
   )
@@ -55,7 +55,7 @@ export function PopoverPortalProvider({
 
   return (
     <PortalProvider>
-      <PopoverPortalRegistryContext.Provider value={registry}>
+      <OverlayPortalRegistryContext.Provider value={registry}>
         <View
           nativeID={id}
           testID={testId}
@@ -64,7 +64,7 @@ export function PopoverPortalProvider({
         >
           {children}
         </View>
-      </PopoverPortalRegistryContext.Provider>
+      </OverlayPortalRegistryContext.Provider>
     </PortalProvider>
   )
 }

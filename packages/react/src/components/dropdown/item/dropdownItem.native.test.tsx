@@ -1,7 +1,7 @@
 import { fireEvent, screen } from "@testing-library/react-native"
 import { type TextStyle } from "react-native"
 
-import { renderDropdownNative as render } from "../../../../tests/renderDropdownNative"
+import { renderOverlayNative as render } from "../../../../tests/renderOverlayNative"
 import { theme } from "../../../constants/theme"
 import { Dropdown } from "../dropdown.native"
 import { DropdownMenu } from "../menu/dropdownMenu.native"

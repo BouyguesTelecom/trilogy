@@ -13,6 +13,7 @@ import {
 } from "react"
 import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
+import { useOverlayPortalRegistry } from "../overlayPortalProvider/overlayPortalProviderContext.native"
 import { usePopoverStyles } from "./popover.styles.native"
 import type { PopoverProps } from "./popover.types"
 import { PopoverContext, usePopoverState } from "./popoverContext"
@@ -21,9 +22,8 @@ import {
   PopoverNativeAnchorContext,
   type PopoverNativeFrame,
 } from "./popoverNativeAnchorContext.native"
-import { usePopoverPortalRegistry } from "./portalProvider/popoverPortalProviderContext.native"
 
-/** Popover container. Requires `PopoverPortalProvider` at the application root.
+/** Popover container. Requires `OverlayPortalProvider` at the application root.
  * @param children {ReactNode} Trigger and content
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
@@ -48,7 +48,7 @@ export const Popover: ForwardRefExoticComponent<
       useState<PopoverNativeFrame | null>(null)
     const [contentFrame, setContentFrameState] =
       useState<PopoverNativeFrame | null>(null)
-    const { registerOutsideTouchHandler } = usePopoverPortalRegistry()
+    const { registerOutsideTouchHandler } = useOverlayPortalRegistry()
 
     const setTriggerFrame = useCallback(
       (next: SetStateAction<PopoverNativeFrame | null>) => {

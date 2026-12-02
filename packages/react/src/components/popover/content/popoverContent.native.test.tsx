@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react-native"
 import { Text } from "react-native"
 
-import { renderPopoverNative as render } from "../../../../tests/renderPopoverNative"
+import { renderOverlayNative as render } from "../../../../tests/renderOverlayNative"
 import { Popover } from "../popover.native"
 import { PopoverContent } from "./popoverContent.native"
 

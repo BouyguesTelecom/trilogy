@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from "@testing-library/react-native"
 import { BackHandler, Pressable, ScrollView, Text, View } from "react-native"
 
-import { renderDropdownNative as render } from "../../../tests/renderDropdownNative"
+import { renderOverlayNative as render } from "../../../tests/renderOverlayNative"
 import { Button } from "../button/button.native"
 import { Dropdown } from "./dropdown.native"
 import { DropdownItem } from "./item/dropdownItem.native"
@@ -125,7 +125,7 @@ it("dismisses on outside touch while leaving background scrolling available", as
   )
 
   await fireEvent(
-    screen.getByTestId("dropdown-portal-root"),
+    screen.getByTestId("overlay-portal-root"),
     "touchStartCapture",
     {
       nativeEvent: { pageX: 300, pageY: 500 },
@@ -165,7 +165,7 @@ it("keeps the menu open on outside touch when scrollLock is enabled", async () =
   )
 
   await fireEvent(
-    screen.getByTestId("dropdown-portal-root"),
+    screen.getByTestId("overlay-portal-root"),
     "touchStartCapture",
     {
       nativeEvent: { pageX: 300, pageY: 500 },

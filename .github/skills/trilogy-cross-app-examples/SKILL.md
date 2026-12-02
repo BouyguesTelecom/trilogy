@@ -23,7 +23,7 @@ Skip it for changes with no public API effect (internal refactors, bug fixes, st
 - Model a new screen on an existing one (`button.tsx`, `dropdown.tsx`, `card.tsx`): default export `<Family>Screen`, root `ScrollView` from `../components`, one `Wrapper` (from `../components/wrapper`) per example with a short `title`.
 - Import Trilogy components only from `@trilogy-ds/react` (public exports, never deep or relative `packages/react/src` paths). Reuse the cross-app helpers (`IconCamera`, `ScrollView`, `Wrapper`). Do not add dependencies.
 - Examples are static and must render on Web and Native; use `react-native` primitives for non-Trilogy elements.
-- If a component needs an app-level provider (for example `DropdownPortalProvider` in `apps/cross-app/src/app/_layout.tsx`), add or keep it there, and in `apps/cross-app/index.tsx` for Web when needed.
+- If a component needs an app-level provider (for example `OverlayPortalProvider` in `apps/cross-app/src/app/_layout.tsx`), add or keep it there, and in `apps/cross-app/index.tsx` for Web when needed.
 
 ## What to do
 

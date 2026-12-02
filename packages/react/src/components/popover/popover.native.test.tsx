@@ -1,7 +1,7 @@
 import { act, fireEvent, screen } from "@testing-library/react-native"
 import { BackHandler, Pressable, Text, View } from "react-native"
 
-import { renderPopoverNative as render } from "../../../tests/renderPopoverNative"
+import { renderOverlayNative as render } from "../../../tests/renderOverlayNative"
 import { Button } from "../button/button.native"
 import { PopoverContent } from "./content/popoverContent.native"
 import { Popover } from "./popover.native"

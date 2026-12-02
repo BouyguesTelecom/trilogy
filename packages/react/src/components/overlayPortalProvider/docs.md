@@ -1,26 +1,25 @@
 ---
-slug: popover-portal-provider
-name: PopoverPortalProvider
+slug: overlay-portal-provider
+name: OverlayPortalProvider
 family: Actions
 familyOrder: 1
 order: 14
-parent: popover
-description: Hosts native popovers above application content.
+description: Hosts native Dropdown and Popover overlays above application content.
 ---
 
 ## Examples
 
 ### Basic
 
-Wrap the Native application root once so popover content can render outside clipped parents.
+Wrap the Native application root once so Dropdown menus and Popover content can render outside clipped parents. A single provider serves every overlay component.
 
 ```tsx
-<PopoverPortalProvider>
+<OverlayPortalProvider>
   <AppNavigation />
-</PopoverPortalProvider>
+</OverlayPortalProvider>
 ```
 
-On Web this component is a no-op. On Native it must wrap the app root and should also wrap separately presented native modal content that contains a Popover.
+Native only: there is no portal on Web, where the component renders its children unchanged. It must wrap the app root and should also wrap separately presented native modal content that contains a Dropdown or Popover. `DropdownPortalProvider` is kept as an alias of this component.
 
 ## API Reference
 

@@ -1,8 +1,8 @@
 import type { PropsWithChildren } from "react"
 
-import type { PopoverPortalProviderProps } from "./popoverPortalProvider.types"
+import type { OverlayPortalProviderProps } from "./overlayPortalProvider.types"
 
-/** No-op on Web; Native applications use this component to host popover portals.
+/** No-op on Web; Native applications use this component to host overlay portals (Dropdown, Popover, ...).
  * @param children {ReactNode} Application subtree
  * @param id {string} Root view identifier
  * @param testId {string} Root view test identifier
@@ -12,8 +12,8 @@ import type { PopoverPortalProviderProps } from "./popoverPortalProvider.types"
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */
-export function PopoverPortalProvider({
+export function OverlayPortalProvider({
   children,
-}: PropsWithChildren<PopoverPortalProviderProps>): React.JSX.Element {
+}: PropsWithChildren<OverlayPortalProviderProps>): React.JSX.Element {
   return <>{children}</>
 }

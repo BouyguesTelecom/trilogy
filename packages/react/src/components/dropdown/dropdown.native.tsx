@@ -13,6 +13,7 @@ import {
 } from "react"
 import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
+import { useOverlayPortalRegistry } from "../overlayPortalProvider/overlayPortalProviderContext.native"
 import { useDropdownStyles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
@@ -21,7 +22,6 @@ import {
   DropdownNativeAnchorContext,
   type DropdownNativeFrame,
 } from "./dropdownNativeAnchorContext.native"
-import { useDropdownPortalRegistry } from "./portalProvider/dropdownPortalProviderContext.native"
 
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu
@@ -106,7 +106,7 @@ export const Dropdown: ForwardRefExoticComponent<
       }),
       [menuFrame, setMenuFrame, triggerFrame, setTriggerFrame]
     )
-    const { registerOutsideTouchHandler } = useDropdownPortalRegistry()
+    const { registerOutsideTouchHandler } = useOverlayPortalRegistry()
 
     const { open: isOpen, scrollLock: stateScrollLock, setOpen } = state
 
