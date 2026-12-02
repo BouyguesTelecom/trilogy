@@ -44,7 +44,7 @@ Wrap the element and the badge in a [BadgeAnchor](/components/badge-anchor) to p
 
 ```tsx
 <BadgeAnchor placement="top-right">
-  <Avatar />
+  <Button variant="secondary">Inbox</Button>
   <Badge background="error">5</Badge>
 </BadgeAnchor>
 ```

@@ -1,6 +1,5 @@
 export { Dropdown } from "./dropdown"
 export * from "./dropdown.types"
-export * from "./portalProvider"
 export * from "./trigger"
 export * from "./menu"
 export * from "./item"

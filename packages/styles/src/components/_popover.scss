@@ -18,7 +18,7 @@
 
 .popover-content {
   position: absolute;
-  z-index: 2;
+  z-index: 1000;
   box-sizing: border-box;
   width: max-content;
   overflow-x: hidden;
@@ -32,20 +32,11 @@
   font-weight: var(--font-weight-regular);
 }
 
-/* A forced direction is anchored to the trigger box, so it follows the trigger on scroll. */
+/* Rendered in a portal: a forced direction opens from an anchor point set inline; the transform moves
+   the box off it. */
 .popover-content--top {
-  bottom: calc(100% + var(--spacing-xxs));
-  left: 0;
-}
-.popover-content--bottom {
-  top: calc(100% + var(--spacing-xxs));
-  left: 0;
+  transform: translateY(-100%);
 }
 .popover-content--left {
-  top: 0;
-  right: calc(100% + var(--spacing-xxs));
-}
-.popover-content--right {
-  top: 0;
-  left: calc(100% + var(--spacing-xxs));
+  transform: translateX(-100%);
 }

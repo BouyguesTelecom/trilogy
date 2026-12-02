@@ -15,11 +15,11 @@ Wrap the Native application root once so Dropdown menus and Popover content can 
 
 ```tsx
 <OverlayPortalProvider>
-  <AppNavigation />
+  <Text>Application content</Text>
 </OverlayPortalProvider>
 ```
 
-Native only: there is no portal on Web, where the component renders its children unchanged. It must wrap the app root and should also wrap separately presented native modal content that contains a Dropdown or Popover. `DropdownPortalProvider` is kept as an alias of this component.
+Native only: on Web the component renders its children unchanged, because Dropdown, Popover and Tooltip content already renders in a portal on `document.body`. It must wrap the app root and should also wrap separately presented native modal content that contains a Dropdown or Popover.
 
 ## API Reference
 

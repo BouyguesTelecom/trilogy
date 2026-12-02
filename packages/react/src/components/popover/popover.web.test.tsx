@@ -184,4 +184,56 @@ describe("Popover web", () => {
     )
     error.mockRestore()
   })
+
+  it("moves the focus into the panel on open and keeps it open on inside presses", () => {
+    render(
+      <Popover>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverContent>
+          <button type="button">Inside</button>
+        </PopoverContent>
+      </Popover>
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Open" }))
+    const panel = screen.getByRole("dialog")
+    expect(panel).toHaveFocus()
+    fireEvent.pointerDown(screen.getByRole("button", { name: "Inside" }))
+    expect(screen.getByRole("dialog")).toBeInTheDocument()
+    fireEvent.pointerDown(document.body)
+    expect(screen.queryByRole("dialog")).toBeNull()
+  })
+
+  it("closes and returns the focus to the trigger when tabbing out of the panel", () => {
+    render(
+      <Popover>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverContent>
+          <button type="button">Inside</button>
+        </PopoverContent>
+      </Popover>
+    )
+    const trigger = screen.getByRole("button", { name: "Open" })
+    fireEvent.click(trigger)
+    screen.getByRole("button", { name: "Inside" }).focus()
+    fireEvent.keyDown(screen.getByRole("button", { name: "Inside" }), {
+      key: "Tab",
+    })
+    expect(screen.queryByRole("dialog")).toBeNull()
+    expect(trigger).toHaveFocus()
+  })
+
+  it("closes on Escape pressed inside the portal content", () => {
+    render(
+      <Popover defaultOpen>
+        <PopoverTrigger>Open</PopoverTrigger>
+        <PopoverContent>
+          <button type="button">Inside</button>
+        </PopoverContent>
+      </Popover>
+    )
+    fireEvent.keyDown(screen.getByRole("button", { name: "Inside" }), {
+      key: "Escape",
+    })
+    expect(screen.queryByRole("dialog")).toBeNull()
+  })
 })

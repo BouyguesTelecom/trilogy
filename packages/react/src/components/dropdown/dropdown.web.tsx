@@ -60,7 +60,7 @@ export const Dropdown: ForwardRefExoticComponent<
     const handleClickOutside = useCallback(() => state.setOpen(false), [state])
 
     useScrollLock(state.open && scrollLock !== false)
-    useClickOutside(root, state.open, handleClickOutside)
+    useClickOutside([root, state.menuRef], state.open, handleClickOutside)
 
     return (
       <DropdownContext.Provider value={state}>

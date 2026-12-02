@@ -42,7 +42,7 @@ Children can contain an icon next to the text.
 
 ```tsx
 <Sticker background="success">
-  <IconCheck />
+  <CheckCircle2 />
   Confirmed
 </Sticker>
 ```

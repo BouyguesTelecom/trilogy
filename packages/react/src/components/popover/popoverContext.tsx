@@ -4,8 +4,10 @@ import {
   useContext,
   useId,
   useMemo,
+  useRef,
   useState,
   type Context,
+  type MutableRefObject,
 } from "react"
 
 import type { PopoverProps } from "./popover.types"
@@ -17,6 +19,8 @@ interface PopoverState {
   onClick: PopoverProps["onClick"]
   setContentId: (id: string | undefined) => void
   setOpen: (open: boolean) => void
+  /** Web: the content element, rendered in a portal outside the popover root. */
+  contentRef: MutableRefObject<HTMLElement | null>
 }
 
 export const PopoverContext: Context<PopoverState | null> =
@@ -32,6 +36,7 @@ export function usePopoverState({
   const [uncontrolled, setUncontrolled] = useState(defaultOpen)
   const generatedId = useId()
   const [customId, setContentId] = useState<string | undefined>()
+  const contentRef = useRef<HTMLElement | null>(null)
   const contentId = customId ?? generatedId
   const visible = open ?? uncontrolled
   const setOpen = useCallback(
@@ -49,8 +54,9 @@ export function usePopoverState({
       onClick,
       setContentId,
       setOpen,
+      contentRef,
     }),
-    [visible, contentId, placement, onClick, setOpen]
+    [visible, contentId, placement, onClick, setOpen, contentRef]
   )
 }
 

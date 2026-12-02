@@ -8,6 +8,7 @@ import {
   type RefAttributes,
 } from "react"
 import { clsx } from "@/utils/clsx"
+import { OverlayPortal } from "@/utils/overlayPortal.web"
 
 import { useAnchoredPosition } from "@/hooks/useAnchoredPosition.web"
 import { useHashClass } from "@/hooks/useHashClass.web"
@@ -30,11 +31,10 @@ export const DropdownMenu: ForwardRefExoticComponent<
 > = forwardRef<HTMLDivElement, PropsWithChildren<DropdownMenuProps>>(
   ({ children, id, testId, className, style }, ref) => {
     const state = useDropdown()
-    const { setMenuId, open } = state
+    const { setMenuId, open, triggerRef, menuRef } = state
     const node = useRef<HTMLDivElement>(null)
-    const anchor = useRef<HTMLElement | null>(null)
     const classes = useHashClass(clsx("dropdown-menu", className))
-    const position = useAnchoredPosition(anchor, node, open, { offset: 4 })
+    const position = useAnchoredPosition(triggerRef, node, open, { offset: 4 })
     useEffect(() => {
       setMenuId(id)
       return () => setMenuId(undefined)
@@ -47,57 +47,54 @@ export const DropdownMenu: ForwardRefExoticComponent<
     }, [open])
     if (!state.open) return null
     return (
-      <div
-        ref={(el) => {
-          node.current = el
-          anchor.current =
-            el?.parentElement?.querySelector<HTMLElement>(
-              '[aria-haspopup="menu"]'
-            ) ?? null
-          if (typeof ref === "function") ref(el)
-          else if (ref) ref.current = el
-        }}
-        id={id ?? state.menuId}
-        data-testid={testId}
-        className={classes}
-        style={{ ...position.style, ...(style as CSSProperties) }}
-        role="menu"
-        data-placement={position.placement ?? undefined}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") {
+      <OverlayPortal anchor={triggerRef}>
+        <div
+          ref={(el) => {
+            node.current = el
+            menuRef.current = el
+            if (typeof ref === "function") ref(el)
+            else if (ref) ref.current = el
+          }}
+          id={id ?? state.menuId}
+          data-testid={testId}
+          className={classes}
+          style={{ ...position.style, ...(style as CSSProperties) }}
+          role="menu"
+          data-placement={position.placement ?? undefined}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" || event.key === "Tab") {
+              event.preventDefault()
+              state.setOpen(false)
+              triggerRef.current?.focus()
+              return
+            }
+            if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
+              return
+            const items = Array.from(
+              node.current?.querySelectorAll<HTMLButtonElement>(
+                '[role="menuitem"]:not(:disabled)'
+              ) ?? []
+            )
+            if (!items.length) return
             event.preventDefault()
-            state.setOpen(false)
-            node.current?.parentElement
-              ?.querySelector<HTMLButtonElement>('[aria-haspopup="menu"]')
-              ?.focus()
-            return
-          }
-          if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key))
-            return
-          const items = Array.from(
-            node.current?.querySelectorAll<HTMLButtonElement>(
-              '[role="menuitem"]:not(:disabled)'
-            ) ?? []
-          )
-          if (!items.length) return
-          event.preventDefault()
-          const current = items.indexOf(
-            document.activeElement as HTMLButtonElement
-          )
-          const next =
-            event.key === "Home"
-              ? 0
-              : event.key === "End"
-                ? items.length - 1
-                : (current +
-                    (event.key === "ArrowDown" ? 1 : -1) +
-                    items.length) %
-                  items.length
-          items[next]?.focus()
-        }}
-      >
-        {children}
-      </div>
+            const current = items.indexOf(
+              document.activeElement as HTMLButtonElement
+            )
+            const next =
+              event.key === "Home"
+                ? 0
+                : event.key === "End"
+                  ? items.length - 1
+                  : (current +
+                      (event.key === "ArrowDown" ? 1 : -1) +
+                      items.length) %
+                    items.length
+            items[next]?.focus()
+          }}
+        >
+          {children}
+        </div>
+      </OverlayPortal>
     )
   }
 )

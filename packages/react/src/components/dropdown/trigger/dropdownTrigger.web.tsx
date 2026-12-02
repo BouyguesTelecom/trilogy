@@ -25,6 +25,7 @@ export const DropdownTrigger: ForwardRefExoticComponent<
       ref={(node) => {
         const target = node?.firstElementChild as HTMLElement | null
         if (!target) return
+        state.triggerRef.current = target
         target.setAttribute("aria-haspopup", "menu")
         target.setAttribute("aria-expanded", String(state.open))
         target.setAttribute("aria-controls", state.menuId)

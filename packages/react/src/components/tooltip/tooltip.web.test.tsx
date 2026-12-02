@@ -253,4 +253,19 @@ describe("Tooltip web delay and timeout", () => {
     })
     expect(screen.getByRole("tooltip")).toBeInTheDocument()
   })
+
+  it("renders the content in a portal on document.body, anchored with a point", () => {
+    render(
+      <Tooltip testId="tooltip" defaultOpen placement="top">
+        <TooltipTrigger>Hover me</TooltipTrigger>
+        <TooltipContent testId="content">Lorem ipsum</TooltipContent>
+      </Tooltip>
+    )
+    const content = screen.getByRole("tooltip")
+    expect(screen.getByTestId("tooltip")).not.toContainElement(content)
+    expect(document.body).toContainElement(content)
+    expect(content.style.position).toBe("absolute")
+    expect(content.style.top).toBe("-8px")
+    expect(content.style.left).toBe("0px")
+  })
 })

@@ -15,6 +15,7 @@ import { clsx } from "@/utils/clsx"
 import { useHashClass } from "@/hooks/useHashClass.web"
 
 import type { TooltipProps } from "./tooltip.types"
+import { TooltipAnchorContext } from "./tooltipAnchorContext.web"
 import { TooltipContext, useTooltipState } from "./tooltipContext"
 
 /** Tooltip container: opens its content when the trigger is hovered or focused.
@@ -62,6 +63,16 @@ export const Tooltip: ForwardRefExoticComponent<
     })
     const { open: isOpen, setOpen } = state
     const classes = useHashClass(clsx("tooltip", className))
+    const anchor = useRef<HTMLDivElement | null>(null)
+    // A stable callback keeps the anchor attached while the content's layout effect measures it.
+    const setRoot = useCallback(
+      (node: HTMLDivElement | null) => {
+        anchor.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
     const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
     const cancel = useCallback(() => {
       if (pending.current) clearTimeout(pending.current)
@@ -96,20 +107,22 @@ export const Tooltip: ForwardRefExoticComponent<
 
     return (
       <TooltipContext.Provider value={state}>
-        <div
-          ref={ref}
-          id={id}
-          data-testid={testId}
-          className={classes}
-          style={style as CSSProperties}
-          onMouseEnter={show}
-          onMouseLeave={hide}
-          onFocus={show}
-          onBlur={handleBlur}
-          onKeyDown={handleKeyDown}
-        >
-          {children}
-        </div>
+        <TooltipAnchorContext.Provider value={anchor}>
+          <div
+            ref={setRoot}
+            id={id}
+            data-testid={testId}
+            className={classes}
+            style={style as CSSProperties}
+            onMouseEnter={show}
+            onMouseLeave={hide}
+            onFocus={show}
+            onBlur={handleBlur}
+            onKeyDown={handleKeyDown}
+          >
+            {children}
+          </div>
+        </TooltipAnchorContext.Provider>
       </TooltipContext.Provider>
     )
   }

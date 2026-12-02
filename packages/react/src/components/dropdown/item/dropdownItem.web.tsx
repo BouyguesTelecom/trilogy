@@ -57,16 +57,13 @@ export const DropdownItem: ForwardRefExoticComponent<
         data-testid={testId}
         className={classes}
         style={style as CSSProperties}
-        onClick={(event) => {
+        onClick={() => {
           if (!disabled) {
-            const item = event.currentTarget
-            const menu = item.closest('[role="menu"]')
-            const trigger =
-              menu?.parentElement?.querySelector<HTMLButtonElement>(
-                '[aria-haspopup="menu"]'
-              )
+            const trigger = state.triggerRef.current
             onSelect?.()
-            const restoreFocus = menu?.contains(document.activeElement)
+            const restoreFocus = state.menuRef.current?.contains(
+              document.activeElement
+            )
             state.setOpen(false)
             if (restoreFocus && trigger?.isConnected) trigger.focus()
           }

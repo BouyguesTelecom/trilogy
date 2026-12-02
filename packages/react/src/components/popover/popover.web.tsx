@@ -72,7 +72,7 @@ export const Popover: ForwardRefExoticComponent<
       [isOpen, setOpen]
     )
 
-    useClickOutside(root, isOpen, handleClickOutside)
+    useClickOutside([root, state.contentRef], isOpen, handleClickOutside)
 
     return (
       <PopoverContext.Provider value={state}>

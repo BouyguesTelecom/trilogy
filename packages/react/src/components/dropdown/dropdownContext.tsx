@@ -4,8 +4,10 @@ import {
   useContext,
   useId,
   useMemo,
+  useRef,
   useState,
   type Context,
+  type MutableRefObject,
 } from "react"
 
 import type { DropdownProps } from "./dropdown.types"
@@ -17,6 +19,10 @@ interface DropdownState {
   setOpen: (open: boolean) => void
   onClick: DropdownProps["onClick"]
   scrollLock?: boolean
+  /** Web: the trigger element, which anchors the menu and gets the focus back. */
+  triggerRef: MutableRefObject<HTMLElement | null>
+  /** Web: the menu element, rendered in a portal outside the dropdown root. */
+  menuRef: MutableRefObject<HTMLElement | null>
 }
 
 export const DropdownContext: Context<DropdownState | null> =
@@ -32,6 +38,8 @@ export function useDropdownState({
   const [uncontrolled, setUncontrolled] = useState(defaultOpen)
   const generatedMenuId = useId()
   const [customMenuId, setMenuId] = useState<string | undefined>()
+  const triggerRef = useRef<HTMLElement | null>(null)
+  const menuRef = useRef<HTMLElement | null>(null)
   const menuId = customMenuId ?? generatedMenuId
   const visible = open ?? uncontrolled
   const setOpen = useCallback(
@@ -49,8 +57,10 @@ export function useDropdownState({
       onClick,
       scrollLock,
       setOpen,
+      triggerRef,
+      menuRef,
     }),
-    [visible, menuId, onClick, setOpen, scrollLock]
+    [visible, menuId, onClick, setOpen, scrollLock, triggerRef, menuRef]
   )
 }
 

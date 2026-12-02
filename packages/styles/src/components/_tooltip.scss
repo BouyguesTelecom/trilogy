@@ -12,10 +12,11 @@
   font-weight: var(--font-weight-regular);
 }
 
-/* The background comes from the `bg-*` helper; the arrow inherits it. */
+/* Rendered in a portal: the position is the anchor point set inline, the transform moves the box off it.
+   The background comes from the `bg-*` helper; the arrow inherits it. */
 .tooltip-content {
   position: absolute;
-  z-index: 3;
+  z-index: 1010;
   box-sizing: border-box;
   width: max-content;
   max-width: 320px;
@@ -32,8 +33,6 @@
 }
 
 .tooltip-content--bottom {
-  top: calc(100% + var(--spacing-xs));
-  left: 50%;
   transform: translateX(-50%);
 }
 .tooltip-content--bottom::before {
@@ -45,9 +44,7 @@
 }
 
 .tooltip-content--top {
-  bottom: calc(100% + var(--spacing-xs));
-  left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -100%);
 }
 .tooltip-content--top::before {
   bottom: -6px;
@@ -58,8 +55,6 @@
 }
 
 .tooltip-content--right {
-  left: calc(100% + var(--spacing-xs));
-  top: 50%;
   transform: translateY(-50%);
 }
 .tooltip-content--right::before {
@@ -71,9 +66,7 @@
 }
 
 .tooltip-content--left {
-  right: calc(100% + var(--spacing-xs));
-  top: 50%;
-  transform: translateY(-50%);
+  transform: translate(-100%, -50%);
 }
 .tooltip-content--left::before {
   right: -6px;

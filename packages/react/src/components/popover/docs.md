@@ -35,7 +35,7 @@ Use any element as the trigger; it receives the ARIA attributes and the toggle b
 
 ### Placement
 
-Force the side of the trigger where the content opens with `placement`: `top`, `right`, `bottom` or `left`. On Web the content is anchored to the trigger and follows it on scroll.
+Force the side of the trigger where the content opens with `placement`: `top`, `right`, `bottom` or `left`. On Web the content opens from the matching edge of the trigger and follows it on scroll.
 
 ```tsx
 <Popover placement="right">
@@ -46,7 +46,7 @@ Force the side of the trigger where the content opens with `placement`: `top`, `
 
 ## API Reference
 
-On Web, outside pointer presses and Escape close the popover; Escape returns focus to the trigger. Without `placement`, the content is positioned from the trigger and viewport and opens above when below-space is insufficient; with `placement`, it is anchored to the trigger in CSS, never flips and is not clamped to the viewport. Page scrolling is not locked. On Native, the content is portaled above its parents and anchored to the trigger. Tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
+On Web, the content is rendered in a portal on `document.body`, so no parent can clip it, and keeps the theme of its trigger. Focus moves into the content when it opens; outside pointer presses and Escape close the popover, Escape and tabbing out of the content return focus to the trigger. Without `placement`, the content is positioned from the trigger and viewport and opens above when below-space is insufficient; with `placement`, it opens from the trigger edge, never flips and is not clamped to the viewport. Page scrolling is not locked. On Native, the content is portaled above its parents and anchored to the trigger. Tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
 
 | Prop                                 | Type                      | Default | Support      | Description                                        |
 | ------------------------------------ | ------------------------- | ------- | ------------ | -------------------------------------------------- |

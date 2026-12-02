@@ -4,6 +4,7 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react"
+import { getPortalOrigin } from "@/utils/portalOrigin.web"
 
 export interface AnchoredPositionOptions {
   /** Minimum distance from viewport edges, in pixels. Defaults to 10. */
@@ -17,7 +18,7 @@ export interface AnchoredPosition {
   placement: "above" | "below" | null
 }
 
-/** Keeps a floating element visible in the viewport relative to its anchor. */
+/** Keeps a floating element visible in the viewport relative to its anchor. The element must be `position: absolute` in a portal on `document.body`. */
 export function useAnchoredPosition(
   anchorRef: RefObject<HTMLElement | null>,
   floatingRef: RefObject<HTMLElement | null>,
@@ -69,29 +70,15 @@ export function useAnchoredPosition(
         anchorRect.left + menuWidth > viewportWidth - gutter
           ? Math.max(gutter, Math.min(anchorRect.right - menuWidth, maxLeft))
           : Math.max(gutter, anchorRect.left)
-      const containingBlock =
-        (floating.offsetParent as HTMLElement | null) ?? floating.parentElement
-      const containingRect = containingBlock?.getBoundingClientRect() ?? {
-        top: 0,
-        left: 0,
-      }
-      const absoluteTop =
-        top -
-        containingRect.top -
-        (containingBlock?.clientTop ?? 0) +
-        (containingBlock?.scrollTop ?? 0)
-      const absoluteLeft =
-        viewportLeft -
-        containingRect.left -
-        (containingBlock?.clientLeft ?? 0) +
-        (containingBlock?.scrollLeft ?? 0)
+
+      const origin = getPortalOrigin()
 
       setPosition({
         placement: opensAbove ? "above" : "below",
         style: {
           position: "absolute",
-          top: absoluteTop,
-          left: absoluteLeft,
+          top: top - origin.top,
+          left: viewportLeft - origin.left,
           width: menuWidth,
           maxHeight,
           overflowY: naturalHeight > maxHeight ? "auto" : undefined,

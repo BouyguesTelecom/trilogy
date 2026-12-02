@@ -1,4 +1,5 @@
 export { useAnchoredPosition } from "./useAnchoredPosition.web"
+export { useAnchorPoint } from "./useAnchorPoint.web"
 export { useClickOutside } from "./useClickOutside.web"
 export { useHashClass } from "./useHashClass.web"
 export { useScrollLock } from "./useScrollLock.web"

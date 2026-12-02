@@ -68,7 +68,7 @@ By default the content opens immediately and stays open until dismissed. Use `de
 
 ## API Reference
 
-On Web, the content opens on hover or focus of the tooltip area, closes on leave, blur or Escape, and is anchored to the trigger in CSS, so it follows it on scroll. On Native there is no hover: a long press on the trigger opens the content, and tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
+On Web, the content opens on hover or focus of the tooltip area, closes on leave, blur or Escape, and is rendered in a portal on `document.body`, anchored to the trigger so it follows it on scroll. On Native there is no hover: a long press on the trigger opens the content, and tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
 
 | Prop                                 | Type                      | Default  | Support      | Description                                                                |
 | ------------------------------------ | ------------------------- | -------- | ------------ | -------------------------------------------------------------------------- |

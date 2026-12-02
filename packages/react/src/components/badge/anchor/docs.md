@@ -16,7 +16,7 @@ Place the element and the Badge inside the anchor. The badge sits on the top rig
 
 ```tsx
 <BadgeAnchor>
-  <Avatar />
+  <Button variant="secondary">Inbox</Button>
   <Badge background="error">5</Badge>
 </BadgeAnchor>
 ```
@@ -27,11 +27,11 @@ Choose the corner with `placement`.
 
 ```tsx
 <BadgeAnchor placement="top-left">
-  <Avatar />
+  <Button variant="secondary">Inbox</Button>
   <Badge background="error">5</Badge>
 </BadgeAnchor>
 <BadgeAnchor placement="bottom-right">
-  <Avatar />
+  <Button variant="secondary">Inbox</Button>
   <Badge background="success" size="small">
     1
   </Badge>

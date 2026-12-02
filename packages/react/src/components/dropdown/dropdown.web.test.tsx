@@ -192,8 +192,8 @@ describe("Dropdown web", () => {
 
     try {
       const dropdown = getComputedStyle(container.querySelector(".dropdown")!)
-      const menu = getComputedStyle(container.querySelector(".dropdown-menu")!)
-      const item = getComputedStyle(container.querySelector(".dropdown-item")!)
+      const menu = getComputedStyle(document.querySelector(".dropdown-menu")!)
+      const item = getComputedStyle(document.querySelector(".dropdown-item")!)
 
       expect(dropdown.position).toBe("relative")
       expect(dropdown.width).not.toBe("100%")
@@ -242,7 +242,7 @@ describe("Dropdown web", () => {
         return rect(0, 0, 0, 0)
       })
 
-    const { container } = render(
+    render(
       <Dropdown defaultOpen>
         <DropdownTrigger>
           <button type="button">Actions</button>
@@ -255,7 +255,7 @@ describe("Dropdown web", () => {
     )
 
     try {
-      const menu = container.querySelector<HTMLElement>('[role="menu"]')!
+      const menu = screen.getByRole("menu")
       Object.defineProperty(menu, "scrollHeight", {
         configurable: true,
         value: 600,
@@ -268,8 +268,8 @@ describe("Dropdown web", () => {
 
       expect(menu).toHaveAttribute("data-placement", "above")
       expect(menu.style.position).toBe("absolute")
-      expect(menu.style.top).toBe("-290px")
-      expect(menu.style.left).toBe("-890px")
+      expect(menu.style.top).toBe("10px")
+      expect(menu.style.left).toBe("10px")
       expect(menu.style.width).toBe("1004px")
       expect(Number.parseFloat(menu.style.width)).toBeLessThanOrEqual(
         window.innerWidth - 20
@@ -398,5 +398,67 @@ describe("Dropdown web", () => {
     )
     expect(document.body.style.overflow).toBe("auto")
     document.body.style.overflow = previous
+  })
+
+  it("renders the menu in a portal on document.body and keeps it open on inside presses", () => {
+    render(
+      <Dropdown testId="root">
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>One</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Actions" }))
+    const menu = screen.getByRole("menu")
+    expect(screen.getByTestId("root")).not.toContainElement(menu)
+    expect(menu.parentElement?.parentElement).toBe(document.body)
+    fireEvent.pointerDown(menu)
+    expect(screen.getByRole("menu")).toBeInTheDocument()
+    fireEvent.pointerDown(document.body)
+    expect(screen.queryByRole("menu")).toBeNull()
+  })
+
+  it("closes on Escape and Tab and returns the focus to the trigger", () => {
+    render(
+      <Dropdown>
+        <DropdownTrigger>
+          <button type="button">Actions</button>
+        </DropdownTrigger>
+        <DropdownMenu>
+          <DropdownItem>One</DropdownItem>
+        </DropdownMenu>
+      </Dropdown>
+    )
+    const trigger = screen.getByRole("button", { name: "Actions" })
+    fireEvent.click(trigger)
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Escape" })
+    expect(screen.queryByRole("menu")).toBeNull()
+    expect(trigger).toHaveFocus()
+    fireEvent.click(trigger)
+    fireEvent.keyDown(screen.getByRole("menu"), { key: "Tab" })
+    expect(screen.queryByRole("menu")).toBeNull()
+    expect(trigger).toHaveFocus()
+  })
+
+  it("forwards the theme of the trigger to the portal", () => {
+    render(
+      <div data-theme="dark">
+        <Dropdown defaultOpen>
+          <DropdownTrigger>
+            <button type="button">Actions</button>
+          </DropdownTrigger>
+          <DropdownMenu>
+            <DropdownItem>One</DropdownItem>
+          </DropdownMenu>
+        </Dropdown>
+      </div>
+    )
+    expect(screen.getByRole("menu").closest("[data-theme]")).toHaveAttribute(
+      "data-theme",
+      "dark"
+    )
   })
 })

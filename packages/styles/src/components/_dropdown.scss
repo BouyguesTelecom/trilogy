@@ -10,7 +10,7 @@
 }
 .dropdown-menu {
   position: absolute;
-  z-index: 2;
+  z-index: 1000;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;

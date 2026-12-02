@@ -10,9 +10,12 @@ import { theme } from "@/constants/theme"
 import { clsx } from "@/utils/clsx"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
+import { OverlayPortal } from "@/utils/overlayPortal.web"
 
+import { useAnchorPoint } from "@/hooks/useAnchorPoint.web"
 import { useHashClass } from "@/hooks/useHashClass.web"
 
+import { useTooltipAnchor } from "../tooltipAnchorContext.web"
 import { useTooltip } from "../tooltipContext"
 import type { TooltipContentProps } from "./tooltipContent.types"
 
@@ -35,6 +38,11 @@ export const TooltipContent: ForwardRefExoticComponent<
     ref
   ) => {
     const { open, contentId, placement, setContentId } = useTooltip()
+    const anchor = useTooltipAnchor()
+    const point = useAnchorPoint(anchor, open, placement, {
+      offset: 8,
+      align: "center",
+    })
     // Web has no JS theme mode, so the text color is computed from the light theme colors.
     const textColor = getTextColorFromBackground(
       theme.colors.light[getBackgroundThemeKey(background)]
@@ -56,17 +64,19 @@ export const TooltipContent: ForwardRefExoticComponent<
 
     if (!open) return null
     return (
-      <div
-        ref={ref}
-        id={id ?? contentId}
-        data-testid={testId}
-        className={classes}
-        style={style as CSSProperties}
-        role="tooltip"
-        data-placement={placement}
-      >
-        {children}
-      </div>
+      <OverlayPortal anchor={anchor}>
+        <div
+          ref={ref}
+          id={id ?? contentId}
+          data-testid={testId}
+          className={classes}
+          style={{ ...point, ...(style as CSSProperties) }}
+          role="tooltip"
+          data-placement={placement}
+        >
+          {children}
+        </div>
+      </OverlayPortal>
     )
   }
 )

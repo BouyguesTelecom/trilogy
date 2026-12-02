@@ -27,9 +27,14 @@ it("shows a dialog panel with its placement when open", () => {
   expect(panel).toHaveStyle({ position: "absolute" })
 })
 
-it.each(["top", "right", "bottom", "left"] as const)(
-  "anchors the %s placement in CSS without inline positioning",
-  (placement) => {
+it.each([
+  ["top", "-4px", "0px"],
+  ["right", "0px", "4px"],
+  ["bottom", "4px", "0px"],
+  ["left", "0px", "-4px"],
+] as const)(
+  "opens the %s placement from the trigger edge with a CSS transform",
+  (placement, top, left) => {
     render(
       <Popover defaultOpen placement={placement}>
         <PopoverTrigger>Open</PopoverTrigger>
@@ -42,16 +47,30 @@ it.each(["top", "right", "bottom", "left"] as const)(
       `popover-content--${placement}`
     )
     expect(panel).toHaveAttribute("data-placement", placement)
-    expect(panel.style.top).toBe("")
-    expect(panel.style.left).toBe("")
+    expect(panel.style.position).toBe("absolute")
+    expect(panel.style.top).toBe(top)
+    expect(panel.style.left).toBe(left)
     expect(panel).toHaveStyle({ opacity: "0.5" })
   }
 )
+
+it("renders in a portal on document.body, outside the popover root", () => {
+  render(
+    <Popover defaultOpen testId="root">
+      <PopoverTrigger>Open</PopoverTrigger>
+      <PopoverContent>Details</PopoverContent>
+    </Popover>
+  )
+  const panel = screen.getByRole("dialog")
+  expect(screen.getByTestId("root")).not.toContainElement(panel)
+  expect(document.body).toContainElement(panel)
+})
 
 it("hashes the placement modifier class", () => {
   render(
     <TrilogyContextProvider mangled hash="x">
       <Popover defaultOpen placement="top">
+        <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent>Details</PopoverContent>
       </Popover>
     </TrilogyContextProvider>
