@@ -11,9 +11,10 @@
     "check-types": "turbo run check-types",
     "changeset": "changeset",
     "version": "changeset version",
-    "start:web": "pnpm --filter @trilogy-ds/cross-app start:web",
-    "start:ios-27": "pnpm --filter @trilogy-ds/cross-app start:ios-27",
-    "start:ios-18": "pnpm --filter @trilogy-ds/cross-app start:ios-18",
+    "start": "pnpm --filter @trilogy-ds/cross-app start:web",
+    "ios-27": "pnpm --filter @trilogy-ds/cross-app ios-27",
+    "ios-18": "pnpm --filter @trilogy-ds/cross-app ios-18",
+    "android": "pnpm --filter @trilogy-ds/cross-app android",
     "docs:dev": "pnpm --filter @trilogy-ds/doc dev",
     "docs:build": "pnpm --filter @trilogy-ds/doc build",
     "generate:scss": "pnpm --filter @trilogy-ds/styles generate:scss",
@@ -21,8 +22,7 @@
     "figma:fetch": "pnpm --filter @trilogy-ds/figma fetch",
     "storybook": "npm run storybook --prefix packages/storybook",
     "build-storybook": "npm run build-storybook --prefix packages/storybook",
-    "release": "turbo build && changeset publish",
-    "start": "pnpm start:web"
+    "release": "turbo build && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.3",

@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from "react-native"
 
+import { ScrollView } from "../components/scrollView"
 import { SCREEN_ROUTES } from "../data/screenRoutes"
 import { useRouter } from "../libs/router"
 
@@ -7,7 +8,7 @@ export default function HomeScreen() {
   const router = useRouter()
 
   return (
-    <View style={styles.container}>
+    <ScrollView>
       <Text style={styles.title}>Trilogy Explorer</Text>
       {SCREEN_ROUTES.map((screen) => (
         <Pressable
@@ -18,7 +19,7 @@ export default function HomeScreen() {
           <Text style={styles.buttonText}>{screen}</Text>
         </Pressable>
       ))}
-    </View>
+    </ScrollView>
   )
 }
 

@@ -5,7 +5,7 @@ import { OverlayPortalProvider } from "@trilogy-ds/react"
 import { useFonts } from "expo-font"
 import { Stack } from "expo-router"
 import * as SplashScreen from "expo-splash-screen"
-import { Text } from "react-native"
+import { Platform, Text } from "react-native"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import { useSafeAreaInsets } from "react-native-safe-area-context"
 
@@ -31,9 +31,8 @@ export default function TabLayout() {
       <OverlayPortalProvider>
         <Stack
           screenOptions={{
-            contentStyle: {
-              paddingTop: top,
-            },
+            // iOS insets the content under its native header itself.
+            contentStyle: { paddingTop: Platform.OS === "ios" ? 0 : top },
           }}
         />
       </OverlayPortalProvider>

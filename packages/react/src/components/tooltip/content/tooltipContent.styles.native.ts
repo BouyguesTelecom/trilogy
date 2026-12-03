@@ -14,7 +14,9 @@ type TooltipContentStyles = {
 // The arrow is a border triangle drawn on the content edge facing the trigger.
 export const useTooltipContentStyles: () => TooltipContentStyles = makeStyle(
   (theme) => ({
-    overlay: { view: { flex: 1 } },
+    overlay: {
+      view: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+    },
     content: {
       view: {
         position: "absolute",

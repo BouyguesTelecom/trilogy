@@ -121,6 +121,7 @@ export const PopoverContent: ForwardRefExoticComponent<
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const contentRef = useRef<ComponentRef<typeof View>>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
+  const [placed, setPlaced] = useState(false)
 
   const gutter = spacings.spacingSm
   const gap = spacings.spacingXxs
@@ -134,16 +135,19 @@ export const PopoverContent: ForwardRefExoticComponent<
     gap,
     placement: state.placement,
   })
+  const visible = placed && size.width > 0
   const panelPosition = useMemo<ViewStyle>(
-    () => ({ left, top, maxWidth, maxHeight }),
-    [left, maxHeight, maxWidth, top]
+    () => ({ left, top, maxWidth, maxHeight, opacity: visible ? 1 : 0 }),
+    [left, maxHeight, maxWidth, top, visible]
   )
 
   useEffect(() => {
     if (!state.open) return
     triggerRef.current?.measureInWindow((x, y, frameWidth, frameHeight) => {
       setTriggerFrame({ x, y, width: frameWidth, height: frameHeight })
+      setPlaced(true)
     })
+    return () => setPlaced(false)
   }, [screenHeight, screenWidth, setTriggerFrame, state.open, triggerRef])
 
   const handleLayout = useCallback(

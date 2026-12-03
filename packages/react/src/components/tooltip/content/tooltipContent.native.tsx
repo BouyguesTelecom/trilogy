@@ -136,6 +136,7 @@ export const TooltipContent: ForwardRefExoticComponent<
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const contentRef = useRef<ComponentRef<typeof View>>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
+  const [placed, setPlaced] = useState(false)
 
   const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
   const textColor = getTextColorFromBackground(backgroundColor)
@@ -151,9 +152,10 @@ export const TooltipContent: ForwardRefExoticComponent<
     gap,
     placement,
   })
+  const visible = placed && size.width > 0
   const contentPosition = useMemo<ViewStyle>(
-    () => ({ left, top, maxWidth, backgroundColor }),
-    [backgroundColor, left, maxWidth, top]
+    () => ({ left, top, maxWidth, backgroundColor, opacity: visible ? 1 : 0 }),
+    [backgroundColor, left, maxWidth, top, visible]
   )
   const arrowStyle = useMemo<ViewStyle>(() => {
     const colorKey = {
@@ -187,7 +189,9 @@ export const TooltipContent: ForwardRefExoticComponent<
     if (!state.open) return
     triggerRef.current?.measureInWindow((x, y, frameWidth, frameHeight) => {
       setTriggerFrame({ x, y, width: frameWidth, height: frameHeight })
+      setPlaced(true)
     })
+    return () => setPlaced(false)
   }, [screenHeight, screenWidth, setTriggerFrame, state.open, triggerRef])
 
   const handleLayout = useCallback(

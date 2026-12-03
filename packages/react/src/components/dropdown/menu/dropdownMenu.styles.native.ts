@@ -7,7 +7,9 @@ export const useDropdownMenuStyles: () => {
   backdrop: { view: ViewStyle }
   menu: { view: ViewStyle }
 } = makeStyle((theme) => ({
-  overlay: { view: { flex: 1 } },
+  overlay: {
+    view: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+  },
   backdrop: {
     view: {
       position: "absolute",

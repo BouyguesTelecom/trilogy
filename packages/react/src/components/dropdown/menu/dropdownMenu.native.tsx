@@ -54,6 +54,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const menuRef = useRef<ComponentRef<typeof ScrollView>>(null)
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 })
+  const [placed, setPlaced] = useState(false)
 
   const gutter = spacings.spacingSm
   const gap = spacings.spacingXxs
@@ -86,6 +87,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
   const top = opensAbove
     ? Math.max(gutter, positionAnchor.y - gap - menuHeight)
     : positionAnchor.y + positionAnchor.height + gap
+  const visible = placed && contentSize.height > 0
   const panelPosition = useMemo<ViewStyle>(
     () => ({
       left,
@@ -93,8 +95,9 @@ export const DropdownMenu: ForwardRefExoticComponent<
       minWidth: Math.max(200, positionAnchor.width),
       maxWidth: availableWidth,
       maxHeight: availableHeight,
+      opacity: visible ? 1 : 0,
     }),
-    [availableHeight, availableWidth, left, positionAnchor.width, top]
+    [availableHeight, availableWidth, left, positionAnchor.width, top, visible]
   )
 
   const measureMenu = useCallback(() => {
@@ -107,7 +110,9 @@ export const DropdownMenu: ForwardRefExoticComponent<
     if (!state.open) return
     triggerRef.current?.measureInWindow((x, y, width, height) => {
       setTriggerFrame({ x, y, width, height })
+      setPlaced(true)
     })
+    return () => setPlaced(false)
   }, [screenHeight, screenWidth, setTriggerFrame, state.open, triggerRef])
 
   const handleContentSizeChange = useCallback(
