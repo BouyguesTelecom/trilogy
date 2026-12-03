@@ -23,4 +23,8 @@ export const useSharedValue = <T,>(initial: T): SharedValue<T> => {
 
 export const useAnimatedStyle = <T,>(factory: () => T): T => factory()
 
+export const withTiming = <T,>(value: T): T => value
+
+export const useReducedMotion = (): boolean => false
+
 export default { View }

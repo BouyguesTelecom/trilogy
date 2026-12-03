@@ -12,4 +12,5 @@ export const SCREEN_ROUTES = [
   "tooltip",
   "pagination",
   "slider",
+  "fab",
 ] as const
