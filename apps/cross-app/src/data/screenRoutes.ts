@@ -15,4 +15,5 @@ export const SCREEN_ROUTES = [
   "fab",
   "link",
   "price",
+  "progress-bar",
 ] as const

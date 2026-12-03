@@ -1,0 +1,53 @@
+import {
+  forwardRef,
+  useMemo,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { View, type StyleProp, type ViewStyle } from "react-native"
+
+import { useProgressBar } from "../progressBarContext"
+import { useProgressBarMarksStyles } from "./progressBarMarks.styles.native"
+import type { ProgressBarMarksProps } from "./progressBarMarks.types"
+
+export type ProgressBarMarksNativeRef = ComponentRef<typeof View>
+type Props = PropsWithChildren<ProgressBarMarksProps>
+
+/**
+ * ProgressBarMarks is the row below the track of a progress bar. It holds `ProgressBarMark` children and is hidden from assistive technologies.
+ * @param children {ReactNode} `ProgressBarMark` children
+ * @param id {string} Element identifier
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * None.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const ProgressBarMarks: ForwardRefExoticComponent<
+  Props & RefAttributes<ProgressBarMarksNativeRef>
+> = forwardRef<ProgressBarMarksNativeRef, Props>(
+  ({ id, testId, style, children }, ref) => {
+    useProgressBar()
+    const styles = useProgressBarMarksStyles()
+    const marksStyle = useMemo(
+      () => [styles.marks.view, style as StyleProp<ViewStyle>],
+      [styles, style]
+    )
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={marksStyle}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
+        {children}
+      </View>
+    )
+  }
+)
+ProgressBarMarks.displayName = "ProgressBarMarks"

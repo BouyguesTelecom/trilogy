@@ -1,0 +1,74 @@
+$progress-bar-colors: (
+  primary,
+  secondary,
+  information,
+  accent,
+  success,
+  warning,
+  error,
+  brand,
+  inverse
+);
+
+.progress-bar {
+  --progress-bar-size: var(--spacing-xs);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-xs);
+  width: 100%;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+}
+
+.progress-bar-label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.progress-bar-value {
+  margin-left: auto;
+  font-weight: var(--font-weight-bold);
+}
+
+.progress-bar-track {
+  display: flex;
+  overflow: hidden;
+  flex: 0 0 100%;
+  height: var(--progress-bar-size);
+  border-radius: var(--radius-full);
+  background: var(--border-primary);
+}
+
+.progress-bar-fill {
+  display: flex;
+  height: 100%;
+}
+
+.progress-bar-item {
+  flex-basis: 0;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+@each $color in $progress-bar-colors {
+  .progress-bar-item--color-#{$color} {
+    background: var(--color-#{$color});
+  }
+}
+
+.progress-bar-marks {
+  position: relative;
+  flex: 0 0 100%;
+  height: 1.5em;
+}
+
+.progress-bar-mark {
+  position: absolute;
+  top: 0;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}

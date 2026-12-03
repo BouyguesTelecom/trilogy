@@ -1,0 +1,44 @@
+import {
+  forwardRef,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { Text, type StyleProp, type TextStyle } from "react-native"
+
+import { useProgressBarLabelStyles } from "./progressBarLabel.styles.native"
+import type { ProgressBarLabelProps } from "./progressBarLabel.types"
+
+export type ProgressBarLabelNativeRef = ComponentRef<typeof Text>
+type Props = PropsWithChildren<ProgressBarLabelProps>
+
+/**
+ * ProgressBarLabel is the visible label at the top left of a progress bar; it names the progress bar.
+ * @param children {ReactNode} Label content
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * None.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const ProgressBarLabel: ForwardRefExoticComponent<
+  Props & RefAttributes<ProgressBarLabelNativeRef>
+> = forwardRef<ProgressBarLabelNativeRef, Props>(
+  ({ testId, style, children }, ref) => {
+    const styles = useProgressBarLabelStyles()
+    return (
+      <Text
+        ref={ref}
+        testID={testId}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.label.text, style as StyleProp<TextStyle>]}
+      >
+        {children}
+      </Text>
+    )
+  }
+)
+ProgressBarLabel.displayName = "ProgressBarLabel"
