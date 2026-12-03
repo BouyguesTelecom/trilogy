@@ -1,0 +1,59 @@
+$link-colors: (
+  primary,
+  secondary,
+  information,
+  accent,
+  success,
+  warning,
+  error,
+  brand,
+  inverse
+);
+$link-sizes: (xs, sm, base, md, lg, xl, xxl, xxxl, xxxxl);
+
+// The font is inherited so that a link sits seamlessly inside a text.
+.link {
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-decoration: underline var(--border-width-md) solid;
+  text-underline-offset: var(--spacing-xxs);
+  cursor: pointer;
+
+  // The reset makes svg and img blocks, which would drop the icon under the text.
+  svg,
+  img {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.125em;
+  }
+
+  svg:first-child,
+  img:first-child {
+    margin-right: var(--spacing-xxs);
+  }
+
+  svg:last-child,
+  img:last-child {
+    margin-left: var(--spacing-xxs);
+  }
+}
+
+@each $color in $link-colors {
+  .link--color-#{$color} {
+    color: var(--color-#{$color});
+  }
+}
+
+@each $size in $link-sizes {
+  .link--size-#{$size} {
+    font-size: var(--font-size-#{$size});
+    @if $size == xxxl or $size == xxxxl {
+      font-family: var(--font-family-secondary);
+    } @else {
+      font-family: var(--font-family-primary);
+    }
+  }
+}
