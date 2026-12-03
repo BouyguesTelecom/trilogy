@@ -28,7 +28,7 @@ it("opens on a long press of a text trigger", async () => {
   expect(screen.queryByText("Lorem ipsum")).toBeNull()
   await longPress("Hover me")
   expect(screen.getByText("Lorem ipsum")).toBeTruthy()
-  expect(change).toHaveBeenCalledWith(true)
+  expect(change).toHaveBeenCalledWith(true, undefined)
 })
 
 it("does not open when the touch ends before the long press delay", async () => {
@@ -71,7 +71,7 @@ it("supports controlled visibility and defaultOpen", async () => {
     </Tooltip>
   )
   await longPress("Hover me")
-  expect(change).toHaveBeenCalledWith(true)
+  expect(change).toHaveBeenCalledWith(true, undefined)
   expect(screen.queryByText("Lorem ipsum")).toBeNull()
 })
 
@@ -89,7 +89,7 @@ it("shows defaultOpen content and closes on a touch outside", async () => {
     "touchStartCapture",
     { nativeEvent: { pageX: 900, pageY: 900 } }
   )
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, expect.anything())
   expect(screen.queryByText("Lorem ipsum")).toBeNull()
 })
 
@@ -109,7 +109,7 @@ it("closes on Android back", async () => {
   await act(async () => {
     expect(handler()).toBe(true)
   })
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, undefined)
   expect(remove).toHaveBeenCalled()
   add.mockRestore()
 })
@@ -227,7 +227,10 @@ it("closes by itself after the timeout and reports it", async () => {
     jest.advanceTimersByTime(1)
   })
   expect(screen.queryByText("Lorem ipsum")).toBeNull()
-  expect(change.mock.calls).toEqual([[true], [false]])
+  expect(change.mock.calls).toEqual([
+    [true, undefined],
+    [false, undefined],
+  ])
 })
 
 it("keeps the content open without a timeout", async () => {

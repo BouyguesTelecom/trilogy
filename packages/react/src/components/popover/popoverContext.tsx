@@ -9,6 +9,7 @@ import {
   type Context,
   type MutableRefObject,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import type { PopoverProps } from "./popover.types"
 
@@ -18,7 +19,7 @@ interface PopoverState {
   placement: PopoverProps["placement"]
   onClick: PopoverProps["onClick"]
   setContentId: (id: string | undefined) => void
-  setOpen: (open: boolean) => void
+  setOpen: (open: boolean, event?: InteractionEvent) => void
   /** Web: the content element, rendered in a portal outside the popover root. */
   contentRef: MutableRefObject<HTMLElement | null>
 }
@@ -40,9 +41,9 @@ export function usePopoverState({
   const contentId = customId ?? generatedId
   const visible = open ?? uncontrolled
   const setOpen = useCallback(
-    (next: boolean) => {
+    (next: boolean, event?: InteractionEvent) => {
       if (open === undefined) setUncontrolled(next)
-      if (next !== visible) onOpenChange?.(next)
+      if (next !== visible) onOpenChange?.(next, event)
     },
     [open, onOpenChange, visible]
   )

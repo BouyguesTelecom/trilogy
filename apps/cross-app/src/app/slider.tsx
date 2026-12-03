@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Slider, Text } from "@trilogy-ds/react"
+import { InteractionEvent, Slider, Text } from "@trilogy-ds/react"
 
 import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
@@ -12,6 +12,7 @@ const TEMPERATURES = [
 ]
 
 export default function SliderScreen() {
+  const [last, setLast] = useState("No change yet")
   const [range, setRange] = useState([25, 75])
   return (
     <ScrollView>
@@ -55,6 +56,25 @@ export default function SliderScreen() {
       <Wrapper title="Slider (controlled)">
         <Slider value={range} onValueChange={setRange} label="Range" />
         <Text>{range.join(" - ")}</Text>
+      </Wrapper>
+      <Wrapper title="Slider onValueChange and onValueCommit receive the event">
+        <Slider
+          defaultValue={[40]}
+          label="Volume"
+          onValueChange={(value: number[], event?: InteractionEvent) => {
+            console.log("Slider value change event:", event)
+            setLast(
+              `change: ${value.join(" - ")}, ${event ? "with event" : "without event"}`
+            )
+          }}
+          onValueCommit={(value: number[], event?: InteractionEvent) => {
+            console.log("Slider value commit event:", event)
+            setLast(
+              `commit: ${value.join(" - ")}, ${event ? "with event" : "without event"}`
+            )
+          }}
+        />
+        <Text>{last}</Text>
       </Wrapper>
     </ScrollView>
   )

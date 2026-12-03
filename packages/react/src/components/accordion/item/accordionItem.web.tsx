@@ -20,7 +20,7 @@ import type { AccordionItemProps } from "./accordionItem.types"
  * @param children {ReactNode} Header and expandable body
  * @param open {boolean} Controlled open state
  * @param defaultOpen {boolean} Initial uncontrolled open state; defaults to false
- * @param onOpenChange {(open: boolean) => void} Called when the user requests a state change
+ * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Called when the user requests a state change; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param disabled {boolean} Prevents activation; defaults to false
  * @param testId {string} Test identifier
  * @param id {string} Element identifier on Web

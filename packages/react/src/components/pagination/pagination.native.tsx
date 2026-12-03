@@ -6,10 +6,12 @@ import {
   type ReactNode,
   type RefAttributes,
 } from "react"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Pressable,
   Text,
   View,
+  type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
@@ -28,7 +30,7 @@ type PaginationControlProps = {
   arrow?: boolean
   disabled?: boolean
   current?: boolean
-  onPress: () => void
+  onPress: (event: GestureResponderEvent) => void
   children: ReactNode
 }
 
@@ -68,7 +70,7 @@ const PaginationControl = ({
  * @param pageCount {number} Total number of pages; nothing is rendered below 1
  * @param page {number} Controls the current page (1-based)
  * @param defaultPage {number} Initial page when uncontrolled; defaults to 1
- * @param onPageChange {(page: number) => void} Reports a requested page change
+ * @param onPageChange {(page: number, event: ClickEvent) => void} Reports a requested page change
  * @param showFirst {boolean} Keeps the first page visible; defaults to false
  * @param showLast {boolean} Keeps the last page visible; defaults to false
  * @param previousContent {ReactNode} Content of the previous control; defaults
@@ -154,7 +156,9 @@ export const Pagination: ForwardRefExoticComponent<
           testId="pagination-previous"
           label={previousLabel}
           disabled={isFirst}
-          onPress={() => select(current - 1)}
+          onPress={(event) =>
+            select(current - 1, event as unknown as ClickEvent)
+          }
         >
           {arrowText(previousContent ?? "<", isFirst)}
         </PaginationControl>,
@@ -165,7 +169,7 @@ export const Pagination: ForwardRefExoticComponent<
               testId={`pagination-page-${entry}`}
               label={pageLabel(entry)}
               current={entry === current}
-              onPress={() => select(entry)}
+              onPress={(event) => select(entry, event as unknown as ClickEvent)}
             >
               <Text
                 style={[
@@ -193,7 +197,9 @@ export const Pagination: ForwardRefExoticComponent<
           testId="pagination-next"
           label={nextLabel}
           disabled={isLast}
-          onPress={() => select(current + 1)}
+          onPress={(event) =>
+            select(current + 1, event as unknown as ClickEvent)
+          }
         >
           {arrowText(nextContent ?? ">", isLast)}
         </PaginationControl>,

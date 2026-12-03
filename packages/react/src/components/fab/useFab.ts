@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import type { FabProps } from "./fab.types"
 
@@ -9,12 +10,12 @@ type UseFabOptions = Pick<
 
 interface FabState {
   extended: boolean
-  /** Expands after `delay`. */
-  expand: () => void
+  /** Expands after `delay`; the event is reported only when there is no delay. */
+  expand: (event?: InteractionEvent) => void
   /** Expands now, whatever `delay`. */
-  expandNow: () => void
+  expandNow: (event?: InteractionEvent) => void
   /** Cancels a pending expansion and collapses. */
-  collapse: () => void
+  collapse: (event?: InteractionEvent) => void
 }
 
 /** Shared controlled/uncontrolled expansion, delay and timeout of Web and Native Fabs. */
@@ -28,9 +29,9 @@ export function useFab({
   const [uncontrolled, setUncontrolled] = useState(defaultExtended)
   const visible = extended ?? uncontrolled
   const setExtended = useCallback(
-    (next: boolean) => {
+    (next: boolean, event?: InteractionEvent) => {
       if (extended === undefined) setUncontrolled(next)
-      if (next !== visible) onExtendedChange?.(next)
+      if (next !== visible) onExtendedChange?.(next, event)
     },
     [extended, onExtendedChange, visible]
   )
@@ -39,22 +40,31 @@ export function useFab({
     if (pending.current) clearTimeout(pending.current)
     pending.current = null
   }, [])
-  const expandNow = useCallback(() => {
-    cancel()
-    setExtended(true)
-  }, [cancel, setExtended])
-  const expand = useCallback(() => {
-    if (!delay) return expandNow()
-    cancel()
-    pending.current = setTimeout(() => {
-      pending.current = null
-      setExtended(true)
-    }, delay)
-  }, [cancel, delay, expandNow, setExtended])
-  const collapse = useCallback(() => {
-    cancel()
-    setExtended(false)
-  }, [cancel, setExtended])
+  const expandNow = useCallback(
+    (event?: InteractionEvent) => {
+      cancel()
+      setExtended(true, event)
+    },
+    [cancel, setExtended]
+  )
+  const expand = useCallback(
+    (event?: InteractionEvent) => {
+      if (!delay) return expandNow(event)
+      cancel()
+      pending.current = setTimeout(() => {
+        pending.current = null
+        setExtended(true)
+      }, delay)
+    },
+    [cancel, delay, expandNow, setExtended]
+  )
+  const collapse = useCallback(
+    (event?: InteractionEvent) => {
+      cancel()
+      setExtended(false, event)
+    },
+    [cancel, setExtended]
+  )
   useEffect(() => cancel, [cancel])
 
   // The ref keeps the timer stable when onExtendedChange changes on every render.

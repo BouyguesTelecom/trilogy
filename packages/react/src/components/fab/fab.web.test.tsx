@@ -42,7 +42,10 @@ describe("Fab web", () => {
     expect(fab).toHaveClass("fab--extended")
     fireEvent.mouseLeave(fab)
     expect(fab).not.toHaveClass("fab--extended")
-    expect(onExtendedChange.mock.calls).toEqual([[true], [false]])
+    expect(onExtendedChange.mock.calls).toEqual([
+      [true, expect.objectContaining({ type: "mouseenter" })],
+      [false, expect.objectContaining({ type: "mouseleave" })],
+    ])
   })
 
   it("expands on focus, collapses on blur and on Escape", () => {
@@ -107,7 +110,7 @@ describe("Fab web", () => {
     const fab = screen.getByTestId("fab")
     expect(fab).not.toHaveClass("fab--extended")
     fireEvent.mouseEnter(fab)
-    expect(onExtendedChange).toHaveBeenCalledWith(true)
+    expect(onExtendedChange).toHaveBeenCalledWith(true, expect.anything())
     expect(fab).not.toHaveClass("fab--extended")
     rerender(
       <Fab extended testId="fab">
@@ -188,5 +191,17 @@ describe("Fab web", () => {
     expect(fab).toHaveClass("fab", "extra")
     expect(fab).toHaveStyle({ opacity: "0.5" })
     expect(ref.current).toBe(fab)
+  })
+
+  it("reports no event when the timeout collapses it", () => {
+    const onExtendedChange = vi.fn()
+    render(
+      <Fab timeout={1000} onExtendedChange={onExtendedChange} testId="fab">
+        Label
+      </Fab>
+    )
+    fireEvent.mouseEnter(screen.getByTestId("fab"))
+    act(() => vi.advanceTimersByTime(1000))
+    expect(onExtendedChange).toHaveBeenLastCalledWith(false, undefined)
   })
 })

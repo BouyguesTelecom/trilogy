@@ -79,7 +79,7 @@ export const PopoverContent: ForwardRefExoticComponent<
         : !focusables.length || active === focusables[focusables.length - 1]
       if (!leaving) return
       event.preventDefault()
-      setOpen(false)
+      setOpen(false, event)
       anchor.current?.focus()
     }
 

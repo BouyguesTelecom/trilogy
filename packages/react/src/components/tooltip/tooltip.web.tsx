@@ -10,6 +10,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass.web"
@@ -22,7 +23,7 @@ import { TooltipContext, useTooltipState } from "./tooltipContext"
  * @param children {ReactNode} Trigger and content
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param placement {TooltipPlacement} Side of the trigger: `top`, `right`, `bottom` or `left`; defaults to `bottom`
  * @param delay {number} Milliseconds before the content opens after a hover or focus; no delay by default
  * @param timeout {number} Milliseconds after which the open content closes by itself; stays open by default
@@ -78,29 +79,35 @@ export const Tooltip: ForwardRefExoticComponent<
       if (pending.current) clearTimeout(pending.current)
       pending.current = null
     }, [])
-    const show = useCallback(() => {
-      cancel()
-      if (!delay) return setOpen(true)
-      pending.current = setTimeout(() => {
-        pending.current = null
-        setOpen(true)
-      }, delay)
-    }, [cancel, delay, setOpen])
-    const hide = useCallback(() => {
-      cancel()
-      setOpen(false)
-    }, [cancel, setOpen])
+    const show = useCallback(
+      (event?: InteractionEvent) => {
+        cancel()
+        if (!delay) return setOpen(true, event)
+        pending.current = setTimeout(() => {
+          pending.current = null
+          setOpen(true)
+        }, delay)
+      },
+      [cancel, delay, setOpen]
+    )
+    const hide = useCallback(
+      (event?: InteractionEvent) => {
+        cancel()
+        setOpen(false, event)
+      },
+      [cancel, setOpen]
+    )
     useEffect(() => cancel, [cancel])
     const handleBlur = useCallback(
       (event: FocusEvent<HTMLDivElement>) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null))
-          hide()
+          hide(event)
       },
       [hide]
     )
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLDivElement>) => {
-        if (event.key === "Escape" && isOpen) hide()
+        if (event.key === "Escape" && isOpen) hide(event)
       },
       [isOpen, hide]
     )

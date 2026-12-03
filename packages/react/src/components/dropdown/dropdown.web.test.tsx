@@ -40,8 +40,14 @@ describe("Dropdown web", () => {
     )
     fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }))
     expect(select).toHaveBeenCalledTimes(1)
+    expect(select).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
     expect(trigger).toHaveFocus()
-    expect(change.mock.calls).toEqual([[true], [false]])
+    expect(change.mock.calls).toEqual([
+      [true, expect.anything()],
+      [false, expect.anything()],
+    ])
     expect(screen.queryByRole("menu")).toBeNull()
   })
   it("preserves controlled visibility and reports requests", () => {
@@ -57,7 +63,7 @@ describe("Dropdown web", () => {
       </Dropdown>
     )
     fireEvent.click(screen.getByRole("button"))
-    expect(change).toHaveBeenCalledWith(true)
+    expect(change).toHaveBeenCalledWith(true, expect.anything())
     expect(screen.queryByRole("menu")).toBeNull()
     rerender(
       <Dropdown open onOpenChange={change}>

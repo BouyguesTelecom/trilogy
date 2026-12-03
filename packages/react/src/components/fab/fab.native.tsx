@@ -9,6 +9,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { Portal } from "@gorhom/portal"
 import {
   Text,
@@ -47,7 +48,7 @@ const EXPAND_DURATION = 200
  * @param icon {ReactNode} Always visible content, usually an icon
  * @param extended {boolean} Controls the expansion; defaults to uncontrolled
  * @param defaultExtended {boolean} Initial uncontrolled expansion; defaults to false
- * @param onExtendedChange {(extended: boolean) => void} Expansion change request
+ * @param onExtendedChange {(extended: boolean, event?: InteractionEvent) => void} Expansion change request with the next value, then the causing event; `event` is `undefined` when the timeout causes it
  * @param disabled {boolean} Prevents activation; defaults to false
  * @param placement {FabPlacement} Edge offsets (`top`, `right`, `bottom`, `left`) that position the Fab inside the closest positioned parent, or in the screen with `fixed`; the Fab stays in the normal flow by default
  * @param fixed {boolean} Pins the Fab to the screen so it stays in place while the content scrolls; renders it in the overlay portal, so it requires `OverlayPortalProvider` at the application root; applies with `placement`; defaults to false
@@ -159,9 +160,12 @@ export const Fab: ForwardRefExoticComponent<
       },
       []
     )
-    const handleLongPress = useCallback(() => {
-      if (!disabled) expandNow()
-    }, [disabled, expandNow])
+    const handleLongPress = useCallback(
+      (event: GestureResponderEvent) => {
+        if (!disabled) expandNow(event as unknown as InteractionEvent)
+      },
+      [disabled, expandNow]
+    )
     const handlePress = useCallback(
       (event: GestureResponderEvent) => {
         if (disabled) return
@@ -169,7 +173,7 @@ export const Fab: ForwardRefExoticComponent<
           onClick as unknown as
             ((event: GestureResponderEvent) => void) | undefined
         )?.(event)
-        if (isExtended) collapse()
+        if (isExtended) collapse(event as unknown as InteractionEvent)
       },
       [disabled, onClick, isExtended, collapse]
     )

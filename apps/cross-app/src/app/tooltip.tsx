@@ -1,5 +1,7 @@
+import { useState } from "react"
 import {
   Button,
+  InteractionEvent,
   Text,
   Tooltip,
   TooltipContent,
@@ -10,6 +12,7 @@ import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 export default function TooltipScreen() {
+  const [status, setStatus] = useState("Nothing yet")
   return (
     <ScrollView>
       <Wrapper title="Tooltip (long press on mobile)">
@@ -60,6 +63,20 @@ export default function TooltipScreen() {
           </Wrapper>
         )
       )}
+      <Wrapper title="Tooltip onOpenChange (no event on a timer or long press)">
+        <Tooltip
+          onOpenChange={(open: boolean, event?: InteractionEvent) => {
+            console.log("Tooltip open change event:", event)
+            setStatus(
+              `open: ${open}, ${event ? "with event" : "without event"}`
+            )
+          }}
+        >
+          <TooltipTrigger>Hover me</TooltipTrigger>
+          <TooltipContent>Lorem ipsum</TooltipContent>
+        </Tooltip>
+        <Text>{status}</Text>
+      </Wrapper>
     </ScrollView>
   )
 }

@@ -8,7 +8,15 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Pressable, Text, type StyleProp, type ViewStyle } from "react-native"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import {
+  Pressable,
+  Text,
+  type GestureResponderEvent,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import { useDropdown } from "../dropdownContext"
 import { useDropdownItemStyles } from "./dropdownItem.styles.native"
@@ -18,7 +26,7 @@ import type { DropdownItemProps } from "./dropdownItem.types"
  * @param children {ReactNode} Item content
  * @param active {boolean} Current selection; defaults to false
  * @param disabled {boolean} Prevents selection; defaults to false
- * @param onSelect {Function} Selection callback
+ * @param onSelect {(event: ClickEvent) => void} Called with the event that selected the item
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {StyleProp<ViewStyle>} Style override
@@ -67,12 +75,15 @@ export const DropdownItem: ForwardRefExoticComponent<
         styles.state.disabledText,
       ]
     )
-    const handlePress = useCallback(() => {
-      if (!disabled) {
-        onSelect?.()
-        setOpen(false)
-      }
-    }, [disabled, onSelect, setOpen])
+    const handlePress = useCallback(
+      (event: GestureResponderEvent) => {
+        if (!disabled) {
+          onSelect?.(event as unknown as ClickEvent)
+          setOpen(false, event as unknown as InteractionEvent)
+        }
+      },
+      [disabled, onSelect, setOpen]
+    )
     return (
       <Pressable
         ref={ref}

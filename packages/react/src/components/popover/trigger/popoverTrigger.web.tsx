@@ -1,6 +1,7 @@
 import {
   forwardRef,
   type ForwardRefExoticComponent,
+  type MouseEvent,
   type RefAttributes,
 } from "react"
 
@@ -29,7 +30,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
     if (typeof ref === "function") ref(node)
     else if (ref) ref.current = node
   }
-  const toggle = () => setOpen(!open)
+  const toggle = (event: MouseEvent<HTMLElement>) => setOpen(!open, event)
 
   if (typeof children === "string" || typeof children === "number") {
     return (
@@ -42,7 +43,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
         aria-controls={contentId}
         onClick={(event) => {
           onClick?.(event)
-          toggle()
+          toggle(event)
         }}
       >
         {children}
@@ -64,12 +65,12 @@ export const PopoverTrigger: ForwardRefExoticComponent<
         setAnchor(target)
       }}
       style={{ display: "contents" }}
-      // Capture : Button arrête la propagation de son clic, un onClick de bubbling ne serait jamais appelé.
+      // Capture : s'exécute avant le onClick de l'enfant, qui peut arrêter la propagation.
       onClickCapture={(event) => {
         const target = event.currentTarget.firstElementChild
         if (target?.matches(':disabled, [aria-disabled="true"]')) return
         onClick?.(event)
-        toggle()
+        toggle(event)
       }}
     >
       {children}

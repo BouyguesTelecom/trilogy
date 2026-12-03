@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import type { CommonProps } from "@/interfaces/commonProps"
 
 export interface PaginationProps extends CommonProps {
@@ -8,8 +9,8 @@ export interface PaginationProps extends CommonProps {
   page?: number
   /** Initial page when uncontrolled; defaults to 1. */
   defaultPage?: number
-  /** Reports a requested page change. */
-  onPageChange?: (page: number) => void
+  /** Reports a requested page change with the next page, then the click or press event that caused it. */
+  onPageChange?: (page: number, event: ClickEvent) => void
   /** Keeps the first page visible when the window moves away from it. Default: `false`. */
   showFirst?: boolean
   /** Keeps the last page visible when the window is away from it. Default: `false`. */

@@ -10,6 +10,7 @@ import {
   type Ref,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
   Text,
@@ -74,7 +75,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
       childOnPress?.(event)
       childOnClick?.(event)
       onClick?.(event as unknown as Parameters<NonNullable<typeof onClick>>[0])
-      setOpen(!open)
+      setOpen(!open, event as unknown as InteractionEvent)
     },
     [childOnPress, childOnClick, onClick, open, setOpen]
   )

@@ -150,7 +150,7 @@ describe("AccordionItem web", () => {
       </AccordionItem>
     )
     fireEvent.click(screen.getByRole("button"))
-    expect(onOpenChange).toHaveBeenCalledWith(true)
+    expect(onOpenChange).toHaveBeenCalledWith(true, expect.anything())
     expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false")
     rerender(
       <AccordionItem open disabled onOpenChange={onOpenChange}>

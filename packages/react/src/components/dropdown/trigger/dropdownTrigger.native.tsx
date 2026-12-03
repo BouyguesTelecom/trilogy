@@ -9,6 +9,7 @@ import {
   type Ref,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   View,
   type GestureResponderEvent,
@@ -78,7 +79,7 @@ export const DropdownTrigger: ForwardRefExoticComponent<
         ) => void
         nativeOnClick(event)
       }
-      setOpen(!open)
+      setOpen(!open, event as unknown as InteractionEvent)
     },
     [childOnPress, childOnClick, onClick, open, setOpen]
   )

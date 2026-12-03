@@ -24,7 +24,10 @@ describe("Tooltip web", () => {
     expect(screen.getByRole("tooltip")).toHaveTextContent("Lorem ipsum")
     fireEvent.mouseLeave(screen.getByTestId("tooltip"))
     expect(screen.queryByRole("tooltip")).toBeNull()
-    expect(change.mock.calls).toEqual([[true], [false]])
+    expect(change.mock.calls).toEqual([
+      [true, expect.anything()],
+      [false, expect.anything()],
+    ])
   })
 
   it("opens on focus and closes when focus leaves", () => {
@@ -77,7 +80,7 @@ describe("Tooltip web", () => {
     const change = vi.fn()
     renderTooltip({ open: false, onOpenChange: change })
     fireEvent.mouseEnter(screen.getByTestId("tooltip"))
-    expect(change).toHaveBeenCalledWith(true)
+    expect(change).toHaveBeenCalledWith(true, expect.anything())
     expect(screen.queryByRole("tooltip")).toBeNull()
   })
 
@@ -228,7 +231,10 @@ describe("Tooltip web delay and timeout", () => {
       vi.advanceTimersByTime(1)
     })
     expect(screen.queryByRole("tooltip")).toBeNull()
-    expect(change.mock.calls).toEqual([[true], [false]])
+    expect(change.mock.calls).toEqual([
+      [true, expect.anything()],
+      [false, undefined],
+    ])
   })
 
   it("starts the timeout again on each opening and does not close by itself without it", () => {

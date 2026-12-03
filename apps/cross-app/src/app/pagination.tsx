@@ -1,10 +1,11 @@
 import { useState } from "react"
-import { Pagination, Text } from "@trilogy-ds/react"
+import { ClickEvent, Pagination, Text } from "@trilogy-ds/react"
 
 import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 export default function PaginationScreen() {
+  const [last, setLast] = useState("No change yet")
   const [page, setPage] = useState(10)
   return (
     <ScrollView>
@@ -38,6 +39,16 @@ export default function PaginationScreen() {
 
       <Wrapper title="Pagination (few pages)">
         <Pagination pageCount={4} defaultPage={2} />
+      </Wrapper>
+      <Wrapper title="Pagination onPageChange receives the event">
+        <Pagination
+          pageCount={20}
+          onPageChange={(page: number, event: ClickEvent) => {
+            console.log(page, event)
+            setLast(`page: ${page}, ${event ? "with event" : "without event"}`)
+          }}
+        />
+        <Text>{last}</Text>
       </Wrapper>
     </ScrollView>
   )

@@ -88,4 +88,28 @@ describe("Button web", () => {
       "fullWidth"
     )
   })
+
+  it("passes the click event and lets the consumer stop its propagation", async () => {
+    const parent = vi.fn()
+    const onClick = vi.fn((event: { stopPropagation: () => void }) =>
+      event.stopPropagation()
+    )
+    const { rerender } = render(
+      <div onClick={parent}>
+        <Button>Valider</Button>
+      </div>
+    )
+    await userEvent.click(screen.getByRole("button"))
+    expect(parent).toHaveBeenCalledTimes(1)
+    rerender(
+      <div onClick={parent}>
+        <Button onClick={onClick}>Valider</Button>
+      </div>
+    )
+    await userEvent.click(screen.getByRole("button"))
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
+    expect(parent).toHaveBeenCalledTimes(1)
+  })
 })

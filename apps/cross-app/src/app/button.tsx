@@ -1,9 +1,11 @@
-import { Button, ButtonList } from "@trilogy-ds/react"
+import { useState } from "react"
+import { Button, ButtonList, ClickEvent, Text } from "@trilogy-ds/react"
 
 import { IconCamera, ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 export default function ButtonScreen() {
+  const [clicked, setClicked] = useState("No click yet")
   return (
     <ScrollView>
       <Wrapper title="Buttons">
@@ -49,6 +51,17 @@ export default function ButtonScreen() {
             Conversion
           </Button>
         </ButtonList>
+      </Wrapper>
+      <Wrapper title="Button onClick receives the event">
+        <Button
+          onClick={(event: ClickEvent) => {
+            console.log("Button click event:", event)
+            setClicked(event ? "Clicked, event received" : "Clicked, no event")
+          }}
+        >
+          Click me
+        </Button>
+        <Text>{clicked}</Text>
       </Wrapper>
     </ScrollView>
   )

@@ -9,6 +9,7 @@ import {
   type Context,
   type MutableRefObject,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import type { DropdownProps } from "./dropdown.types"
 
@@ -16,7 +17,7 @@ interface DropdownState {
   open: boolean
   menuId: string
   setMenuId: (id: string | undefined) => void
-  setOpen: (open: boolean) => void
+  setOpen: (open: boolean, event?: InteractionEvent) => void
   onClick: DropdownProps["onClick"]
   scrollLock?: boolean
   /** Web: the trigger element, which anchors the menu and gets the focus back. */
@@ -43,9 +44,9 @@ export function useDropdownState({
   const menuId = customMenuId ?? generatedMenuId
   const visible = open ?? uncontrolled
   const setOpen = useCallback(
-    (next: boolean) => {
+    (next: boolean, event?: InteractionEvent) => {
       if (open === undefined) setUncontrolled(next)
-      if (next !== visible) onOpenChange?.(next)
+      if (next !== visible) onOpenChange?.(next, event)
     },
     [open, onOpenChange, visible]
   )

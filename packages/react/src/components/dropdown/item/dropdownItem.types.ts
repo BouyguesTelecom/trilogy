@@ -1,3 +1,4 @@
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import type { CommonProps } from "@/interfaces/commonProps"
 
 export interface DropdownItemProps extends CommonProps {
@@ -5,6 +6,6 @@ export interface DropdownItemProps extends CommonProps {
   active?: boolean
   /** Prevents selection. Defaults to false. */
   disabled?: boolean
-  /** Called when this item is selected. */
-  onSelect?: () => void
+  /** Called with the event that selected this item. */
+  onSelect?: (event: ClickEvent) => void
 }

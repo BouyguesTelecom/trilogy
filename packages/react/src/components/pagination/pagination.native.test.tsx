@@ -55,14 +55,14 @@ it("moves in uncontrolled mode and reports changes", async () => {
     <Pagination pageCount={20} defaultPage={10} onPageChange={change} />
   )
   await fireEvent.press(screen.getByLabelText("Next page"))
-  expect(change).toHaveBeenLastCalledWith(11)
+  expect(change).toHaveBeenLastCalledWith(11, expect.anything())
   expect(screen.getByLabelText("Page 11").props.accessibilityState).toEqual(
     expect.objectContaining({ selected: true })
   )
   await fireEvent.press(screen.getByLabelText("Previous page"))
-  expect(change).toHaveBeenLastCalledWith(10)
+  expect(change).toHaveBeenLastCalledWith(10, expect.anything())
   await fireEvent.press(screen.getByLabelText("Page 9"))
-  expect(change).toHaveBeenLastCalledWith(9)
+  expect(change).toHaveBeenLastCalledWith(9, expect.anything())
 })
 
 it("does not report a press on the current page", async () => {
@@ -80,7 +80,7 @@ it("stays on the controlled page until it changes", async () => {
     <Pagination pageCount={20} page={5} onPageChange={change} />
   )
   await fireEvent.press(screen.getByLabelText("Next page"))
-  expect(change).toHaveBeenCalledWith(6)
+  expect(change).toHaveBeenCalledWith(6, expect.anything())
   expect(screen.getByLabelText("Page 5").props.accessibilityState).toEqual(
     expect.objectContaining({ selected: true })
   )

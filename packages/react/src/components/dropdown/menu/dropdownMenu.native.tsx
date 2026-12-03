@@ -10,6 +10,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { Portal } from "@gorhom/portal"
 import {
   Platform,
@@ -17,6 +18,7 @@ import {
   ScrollView,
   useWindowDimensions,
   View,
+  type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
@@ -126,9 +128,12 @@ export const DropdownMenu: ForwardRefExoticComponent<
     []
   )
 
-  const handleMenuClose = useCallback(() => {
-    state.setOpen(false)
-  }, [state])
+  const handleMenuClose = useCallback(
+    (event: GestureResponderEvent) => {
+      state.setOpen(false, event as unknown as InteractionEvent)
+    },
+    [state]
+  )
 
   const setMenuRef = useCallback(
     (node: ComponentRef<typeof ScrollView> | null) => {

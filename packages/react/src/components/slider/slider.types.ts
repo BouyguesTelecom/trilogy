@@ -1,5 +1,6 @@
 import type { AccessibilityProps } from "@/interfaces/accessibilityProps"
 import type { CommonProps } from "@/interfaces/commonProps"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 export enum SliderSize {
   default = "default",
@@ -26,10 +27,10 @@ export interface SliderProps
   value?: number[]
   /** Initial thumb values when uncontrolled; defaults to `[min]`. Add items to get a range or more thumbs. */
   defaultValue?: number[]
-  /** Reports the new values while a thumb moves. */
-  onValueChange?: (value: number[]) => void
-  /** Reports the final values when a drag ends or a key is pressed. */
-  onValueCommit?: (value: number[]) => void
+  /** Reports the values while a thumb moves, then the event that moved it (`undefined` while a gesture drags a thumb on Native). */
+  onValueChange?: (value: number[], event?: InteractionEvent) => void
+  /** Reports the final values after a drag, key press or action, then the event that ended it (`undefined` when a gesture ends on Native). */
+  onValueCommit?: (value: number[], event?: InteractionEvent) => void
   /** Lowest value; defaults to 0. */
   min?: number
   /** Highest value; defaults to 100. */

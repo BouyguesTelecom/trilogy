@@ -20,7 +20,7 @@ import { DropdownContext, useDropdownState } from "./dropdownContext"
  * @param children {ReactNode} Trigger and menu
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param scrollLock {boolean} Prevents page scrolling while open; defaults to true
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
@@ -57,7 +57,10 @@ export const Dropdown: ForwardRefExoticComponent<
     })
     const root = useRef<HTMLDivElement>(null)
     const classes = useHashClass(clsx("dropdown", className))
-    const handleClickOutside = useCallback(() => state.setOpen(false), [state])
+    const handleClickOutside = useCallback(
+      (event: PointerEvent) => state.setOpen(false, event),
+      [state]
+    )
 
     useScrollLock(state.open && scrollLock !== false)
     useClickOutside([root, state.menuRef], state.open, handleClickOutside)

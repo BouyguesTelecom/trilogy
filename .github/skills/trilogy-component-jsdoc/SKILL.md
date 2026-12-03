@@ -20,6 +20,7 @@ Apply this skill to every public component or subcomponent whose code is created
 6. Implementation prop destructuring must use the public parameter signature. Document props in JSDoc and in the component's own types file; do not add an inferred second `const { ... } = props` block after entering the component body.
 
 7. A prop that only has an effect on one platform (for example `className`, `href` or `name` on Web, or a Native-only prop) is documented in that platform's section, never in the shared section. Write the same description of what the prop actually does in both implementation files, under the same platform section; never write "ignored on <platform>". If a prop has no effect on any platform, say why. A prop shared by both platforms stays in the shared section, even when its behavior differs.
+8. Document every handler with its full signature, information first and event last: `@param onOpenChange {(open: boolean, event?: InteractionEvent) => void}`, and state in the description when `event` is `undefined` (timer, hardware back, controlled value). In the types file, write the same signature and a JSDoc that names the information and the event.
 
 - Destructure props directly in the public forwardRef/render parameter. Never introduce a separate `const { prop } = props` block merely to split prop extraction from the parameter. For opt-in booleans, do not synthesize a default such as `false` in the destructuring unless that default is a documented component behavior.
 

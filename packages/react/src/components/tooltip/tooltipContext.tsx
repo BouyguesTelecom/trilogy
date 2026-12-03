@@ -9,6 +9,7 @@ import {
   useState,
   type Context,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import { TooltipPlacement, type TooltipProps } from "./tooltip.types"
 
@@ -18,7 +19,7 @@ interface TooltipState {
   placement: NonNullable<TooltipProps["placement"]>
   delay: TooltipProps["delay"]
   setContentId: (id: string | undefined) => void
-  setOpen: (open: boolean) => void
+  setOpen: (open: boolean, event?: InteractionEvent) => void
 }
 
 export const TooltipContext: Context<TooltipState | null> =
@@ -38,9 +39,9 @@ export function useTooltipState({
   const contentId = customId ?? generatedId
   const visible = open ?? uncontrolled
   const setOpen = useCallback(
-    (next: boolean) => {
+    (next: boolean, event?: InteractionEvent) => {
       if (open === undefined) setUncontrolled(next)
-      if (next !== visible) onOpenChange?.(next)
+      if (next !== visible) onOpenChange?.(next, event)
     },
     [open, onOpenChange, visible]
   )

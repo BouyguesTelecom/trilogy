@@ -4,6 +4,7 @@ import {
   AccordionBody,
   AccordionHeader,
   AccordionItem,
+  InteractionEvent,
 } from "@trilogy-ds/react"
 
 import { Wrapper } from "../components/wrapper"
@@ -13,7 +14,11 @@ export default function AccordionScreen() {
     <>
       <Wrapper title="Accordion">
         <Accordion>
-          <AccordionItem>
+          <AccordionItem
+            onOpenChange={(open: boolean, event?: InteractionEvent) => {
+              console.log("Accordion open state changed:", open, event)
+            }}
+          >
             <AccordionHeader expandIcon={<IconChevronDown />}>
               Details
             </AccordionHeader>

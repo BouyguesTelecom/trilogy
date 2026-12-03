@@ -36,7 +36,10 @@ it("opens, selects an item and closes", async () => {
   ).toBe(true)
   await fireEvent.press(screen.getByRole("menuitem", { name: "Edit" }))
   expect(select).toHaveBeenCalledTimes(1)
-  expect(change.mock.calls).toEqual([[true], [false]])
+  expect(change.mock.calls).toEqual([
+    [true, expect.anything()],
+    [false, expect.anything()],
+  ])
   expect(screen.queryByText("Edit")).toBeNull()
 })
 
@@ -59,7 +62,7 @@ it("supports controlled visibility", async () => {
       .selected
   ).toBe(true)
   await fireEvent.press(screen.getByRole("menuitem", { name: "Open" }))
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, expect.anything())
   expect(screen.getByText("Open")).toBeTruthy()
 })
 
@@ -139,7 +142,7 @@ it("dismisses on outside touch while leaving background scrolling available", as
     },
   })
 
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, expect.anything())
   expect(screen.queryByText("Open")).toBeNull()
   expect(onScroll).toHaveBeenCalled()
 })
@@ -207,7 +210,7 @@ it("closes on hardware back and removes its listener", async () => {
     expect(handled).toBe(true)
     expect(screen.queryByText("Open")).toBeNull()
     expect(remove).toHaveBeenCalled()
-    expect(change).toHaveBeenCalledWith(false)
+    expect(change).toHaveBeenCalledWith(false, undefined)
   } finally {
     listener.mockRestore()
   }

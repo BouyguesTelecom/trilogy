@@ -83,8 +83,8 @@ it("moves with the increment and decrement actions and reports changes and commi
   await fireEvent(thumb(), "accessibilityAction", {
     nativeEvent: { actionName: "increment" },
   })
-  expect(change).toHaveBeenLastCalledWith([51])
-  expect(commit).toHaveBeenLastCalledWith([51])
+  expect(change).toHaveBeenLastCalledWith([51], expect.anything())
+  expect(commit).toHaveBeenLastCalledWith([51], expect.anything())
   await fireEvent(thumb(), "accessibilityAction", {
     nativeEvent: { actionName: "decrement" },
   })
@@ -109,12 +109,12 @@ it("drags the closest thumb and commits on release", async () => {
   )
   await layout()
   await grant(12 + 30)
-  expect(change).toHaveBeenLastCalledWith([30, 80])
+  expect(change).toHaveBeenLastCalledWith([30, 80], undefined)
   await move(12 + 95)
-  expect(change).toHaveBeenLastCalledWith([80, 80])
+  expect(change).toHaveBeenLastCalledWith([80, 80], undefined)
   expect(commit).not.toHaveBeenCalled()
   await release()
-  expect(commit).toHaveBeenCalledWith([80, 80])
+  expect(commit).toHaveBeenCalledWith([80, 80], undefined)
 })
 
 it("disables the pan gesture and exposes no actions when disabled", async () => {
@@ -140,7 +140,7 @@ it("stays on the controlled value until it changes", async () => {
   await fireEvent(thumb(), "accessibilityAction", {
     nativeEvent: { actionName: "increment" },
   })
-  expect(change).toHaveBeenCalledWith([31])
+  expect(change).toHaveBeenCalledWith([31], expect.anything())
   expect(thumb().props.accessibilityValue.now).toBe(30)
   await rerender(
     <Slider testId="slider" value={[31]} onValueChange={change} label="V" />

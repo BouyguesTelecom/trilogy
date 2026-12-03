@@ -16,7 +16,7 @@ import type { DropdownItemProps } from "./dropdownItem.types"
  * @param children {ReactNode} Item content
  * @param active {boolean} Current selection; defaults to false
  * @param disabled {boolean} Prevents selection; defaults to false
- * @param onSelect {Function} Selection callback
+ * @param onSelect {(event: ClickEvent) => void} Called with the event that selected the item
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties} Style override
@@ -57,14 +57,14 @@ export const DropdownItem: ForwardRefExoticComponent<
         data-testid={testId}
         className={classes}
         style={style as CSSProperties}
-        onClick={() => {
+        onClick={(event) => {
           if (!disabled) {
             const trigger = state.triggerRef.current
-            onSelect?.()
+            onSelect?.(event)
             const restoreFocus = state.menuRef.current?.contains(
               document.activeElement
             )
-            state.setOpen(false)
+            state.setOpen(false, event)
             if (restoreFocus && trigger?.isConnected) trigger.focus()
           }
         }}

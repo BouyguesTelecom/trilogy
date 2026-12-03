@@ -13,7 +13,10 @@ import {
 } from "react"
 import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useOverlayPortalRegistry } from "../overlayPortalProvider/overlayPortalProviderContext.native"
+import {
+  useOverlayPortalRegistry,
+  type OverlayOutsideTouch,
+} from "../overlayPortalProvider/overlayPortalProviderContext.native"
 import { useDropdownStyles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
@@ -27,7 +30,7 @@ import {
  * @param children {ReactNode} Trigger and menu
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param scrollLock {boolean} Locks background scrolling while open; defaults to false
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
@@ -115,10 +118,8 @@ export const Dropdown: ForwardRefExoticComponent<
       const handleOutsideTouch = ({
         pageX,
         pageY,
-      }: {
-        pageX: number
-        pageY: number
-      }) => {
+        event,
+      }: OverlayOutsideTouch) => {
         if (stateScrollLock) return
         const contains = (frame: DropdownNativeFrame | null) =>
           frame !== null &&
@@ -127,7 +128,7 @@ export const Dropdown: ForwardRefExoticComponent<
           pageY >= frame.y &&
           pageY <= frame.y + frame.height
         if (contains(triggerFrame) || contains(menuFrame)) return
-        setOpen(false)
+        setOpen(false, event)
       }
       return registerOutsideTouchHandler(handleOutsideTouch)
     }, [

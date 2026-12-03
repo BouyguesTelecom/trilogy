@@ -52,12 +52,12 @@ export const AccordionHeader: ForwardRefExoticComponent<
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault()
-            state.toggle()
+            state.toggle(event)
           }
         }}
         onClick={(event) => {
           event.preventDefault()
-          state.toggle()
+          state.toggle(event)
         }}
       >
         {children}

@@ -1,5 +1,7 @@
+import { useState } from "react"
 import {
   Button,
+  InteractionEvent,
   Popover,
   PopoverContent,
   PopoverTrigger,
@@ -10,6 +12,7 @@ import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 export default function PopoverScreen() {
+  const [status, setStatus] = useState("Nothing yet")
   return (
     <ScrollView>
       <Wrapper title="Popover">
@@ -42,6 +45,22 @@ export default function PopoverScreen() {
           </Popover>
         </Wrapper>
       ))}
+      <Wrapper title="Popover onOpenChange receives the event">
+        <Popover
+          onOpenChange={(open: boolean, event?: InteractionEvent) => {
+            console.log("Popover open change event:", event)
+            setStatus(
+              `open: ${open}, ${event ? "with event" : "without event"}`
+            )
+          }}
+        >
+          <PopoverTrigger>Open Popover</PopoverTrigger>
+          <PopoverContent>
+            <Text size="sm">Popover content</Text>
+          </PopoverContent>
+        </Popover>
+        <Text>{status}</Text>
+      </Wrapper>
     </ScrollView>
   )
 }

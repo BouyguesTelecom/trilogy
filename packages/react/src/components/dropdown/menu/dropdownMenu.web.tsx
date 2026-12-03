@@ -64,7 +64,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
           onKeyDown={(event) => {
             if (event.key === "Escape" || event.key === "Tab") {
               event.preventDefault()
-              state.setOpen(false)
+              state.setOpen(false, event)
               triggerRef.current?.focus()
               return
             }

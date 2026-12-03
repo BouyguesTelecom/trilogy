@@ -44,7 +44,7 @@ describe("AccordionItem native", () => {
     )
     const { rerender } = await render(tree(false))
     await fireEvent.press(screen.getByRole("button", { name: "Controlled" }))
-    expect(change).toHaveBeenCalledWith(true)
+    expect(change).toHaveBeenCalledWith(true, expect.anything())
     expect(
       screen.getByRole("button", { name: "Controlled", expanded: false })
     ).toBeTruthy()

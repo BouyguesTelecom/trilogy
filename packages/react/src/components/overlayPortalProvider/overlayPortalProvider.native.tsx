@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useRef, type PropsWithChildren } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { PortalProvider } from "@gorhom/portal"
 import {
   View,
@@ -47,7 +48,12 @@ export function OverlayPortalProvider({
   const handleTouchStartCapture = useCallback(
     (event: GestureResponderEvent) => {
       const { pageX, pageY } = event.nativeEvent
-      for (const handler of handlers.current) handler({ pageX, pageY })
+      const touch = {
+        pageX,
+        pageY,
+        event: event as unknown as InteractionEvent,
+      }
+      for (const handler of handlers.current) handler(touch)
     },
     []
   )

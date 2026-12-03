@@ -1,9 +1,17 @@
-import { Card, Fab } from "@trilogy-ds/react"
+import { useState } from "react"
+import {
+  Card,
+  ClickEvent,
+  Fab,
+  InteractionEvent,
+  Text,
+} from "@trilogy-ds/react"
 
 import { IconCamera, ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 export default function FabScreen() {
+  const [status, setStatus] = useState("Nothing yet")
   return (
     <ScrollView>
       <Wrapper title="Fab (long press on mobile)">
@@ -47,6 +55,22 @@ export default function FabScreen() {
         <Fab fixed icon={<IconCamera />} placement={{ bottom: 16, right: 16 }}>
           Bottom right
         </Fab>
+      </Wrapper>
+      <Wrapper title="Fab onClick and onExtendedChange receive the event">
+        <Fab
+          icon={<IconCamera />}
+          onClick={(event: ClickEvent) =>
+            setStatus(`clicked, ${event ? "with event" : "without event"}`)
+          }
+          onExtendedChange={(extended: boolean, event?: InteractionEvent) =>
+            setStatus(
+              `extended: ${extended}, ${event ? "with event" : "without event"}`
+            )
+          }
+        >
+          New conversation
+        </Fab>
+        <Text>{status}</Text>
       </Wrapper>
     </ScrollView>
   )

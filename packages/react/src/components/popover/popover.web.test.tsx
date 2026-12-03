@@ -28,7 +28,10 @@ describe("Popover web", () => {
     )
     fireEvent.click(trigger)
     expect(screen.queryByRole("dialog")).toBeNull()
-    expect(change.mock.calls).toEqual([[true], [false]])
+    expect(change.mock.calls).toEqual([
+      [true, expect.anything()],
+      [false, expect.anything()],
+    ])
   })
 
   it("calls onClick on every trigger activation, for text and element triggers", () => {
@@ -77,7 +80,7 @@ describe("Popover web", () => {
       </Popover>
     )
     fireEvent.click(screen.getByRole("button"))
-    expect(change).toHaveBeenCalledWith(true)
+    expect(change).toHaveBeenCalledWith(true, expect.anything())
     expect(screen.queryByRole("dialog")).toBeNull()
   })
 

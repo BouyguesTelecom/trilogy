@@ -13,7 +13,10 @@ import {
 } from "react"
 import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useOverlayPortalRegistry } from "../overlayPortalProvider/overlayPortalProviderContext.native"
+import {
+  useOverlayPortalRegistry,
+  type OverlayOutsideTouch,
+} from "../overlayPortalProvider/overlayPortalProviderContext.native"
 import { usePopoverStyles } from "./popover.styles.native"
 import type { PopoverProps } from "./popover.types"
 import { PopoverContext, usePopoverState } from "./popoverContext"
@@ -27,7 +30,7 @@ import {
  * @param children {ReactNode} Trigger and content
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param placement {PopoverPlacement} Forces the side of the trigger: `top`, `right`, `bottom` or `left`; automatic by default
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
@@ -105,10 +108,8 @@ export const Popover: ForwardRefExoticComponent<
       const handleOutsideTouch = ({
         pageX,
         pageY,
-      }: {
-        pageX: number
-        pageY: number
-      }) => {
+        event,
+      }: OverlayOutsideTouch) => {
         const contains = (frame: PopoverNativeFrame | null) =>
           frame !== null &&
           pageX >= frame.x &&
@@ -116,7 +117,7 @@ export const Popover: ForwardRefExoticComponent<
           pageY >= frame.y &&
           pageY <= frame.y + frame.height
         if (contains(triggerFrame) || contains(contentFrame)) return
-        setOpen(false)
+        setOpen(false, event)
       }
       return registerOutsideTouchHandler(handleOutsideTouch)
     }, [

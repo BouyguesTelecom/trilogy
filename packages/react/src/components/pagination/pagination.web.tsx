@@ -5,6 +5,7 @@ import {
   type ReactNode,
   type RefAttributes,
 } from "react"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass.web"
@@ -21,7 +22,7 @@ type PaginationControlProps = {
   link?: boolean
   href?: string
   label: string
-  onSelect: () => void
+  onSelect: (event: ClickEvent) => void
   children: ReactNode
 }
 
@@ -83,7 +84,7 @@ const PaginationControl = ({
  * @param pageCount {number} Total number of pages; nothing is rendered below 1
  * @param page {number} Controls the current page (1-based)
  * @param defaultPage {number} Initial page when uncontrolled; defaults to 1
- * @param onPageChange {(page: number) => void} Reports a requested page change
+ * @param onPageChange {(page: number, event: ClickEvent) => void} Reports a requested page change
  * @param showFirst {boolean} Keeps the first page visible; defaults to false
  * @param showLast {boolean} Keeps the last page visible; defaults to false
  * @param previousContent {ReactNode} Content of the previous control; defaults
@@ -165,7 +166,7 @@ export const Pagination: ForwardRefExoticComponent<
               link={Boolean(getHref)}
               href={isFirst ? undefined : hrefOf(state.page - 1)}
               label={previousLabel}
-              onSelect={() => state.select(state.page - 1)}
+              onSelect={(event) => state.select(state.page - 1, event)}
             >
               {previousContent ?? "<"}
             </PaginationControl>
@@ -178,7 +179,7 @@ export const Pagination: ForwardRefExoticComponent<
                   link={Boolean(getHref)}
                   href={hrefOf(entry)}
                   label={pageLabel(entry)}
-                  onSelect={() => state.select(entry)}
+                  onSelect={(event) => state.select(entry, event)}
                 >
                   {entry}
                 </PaginationControl>
@@ -198,7 +199,7 @@ export const Pagination: ForwardRefExoticComponent<
               link={Boolean(getHref)}
               href={isLast ? undefined : hrefOf(state.page + 1)}
               label={nextLabel}
-              onSelect={() => state.select(state.page + 1)}
+              onSelect={(event) => state.select(state.page + 1, event)}
             >
               {nextContent ?? ">"}
             </PaginationControl>

@@ -1,8 +1,11 @@
 import { createContext, useContext, type Context } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 export interface OverlayOutsideTouch {
   pageX: number
   pageY: number
+  /** The touch event that happened outside the overlay. */
+  event: InteractionEvent
 }
 
 export type OverlayOutsideTouchHandler = (touch: OverlayOutsideTouch) => void

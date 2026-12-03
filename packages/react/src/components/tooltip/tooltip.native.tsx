@@ -13,7 +13,10 @@ import {
 } from "react"
 import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useOverlayPortalRegistry } from "../overlayPortalProvider/overlayPortalProviderContext.native"
+import {
+  useOverlayPortalRegistry,
+  type OverlayOutsideTouch,
+} from "../overlayPortalProvider/overlayPortalProviderContext.native"
 import { useTooltipStyles } from "./tooltip.styles.native"
 import type { TooltipProps } from "./tooltip.types"
 import { TooltipContext, useTooltipState } from "./tooltipContext"
@@ -27,7 +30,7 @@ import {
  * @param children {ReactNode} Trigger and content
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean) => void} Visibility change request
+ * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param placement {TooltipPlacement} Side of the trigger: `top`, `right`, `bottom` or `left`; defaults to `bottom`
  * @param delay {number} Long-press duration in milliseconds that opens the content; defaults to 500
  * @param timeout {number} Milliseconds after which the open content closes by itself; stays open by default
@@ -108,10 +111,8 @@ export const Tooltip: ForwardRefExoticComponent<
       const handleOutsideTouch = ({
         pageX,
         pageY,
-      }: {
-        pageX: number
-        pageY: number
-      }) => {
+        event,
+      }: OverlayOutsideTouch) => {
         const contains = (frame: TooltipNativeFrame | null) =>
           frame !== null &&
           pageX >= frame.x &&
@@ -119,7 +120,7 @@ export const Tooltip: ForwardRefExoticComponent<
           pageY >= frame.y &&
           pageY <= frame.y + frame.height
         if (contains(triggerFrame) || contains(contentFrame)) return
-        setOpen(false)
+        setOpen(false, event)
       }
       return registerOutsideTouchHandler(handleOutsideTouch)
     }, [

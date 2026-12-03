@@ -55,15 +55,15 @@ describe("Pagination web", () => {
     const change = vi.fn()
     render(<Pagination pageCount={20} defaultPage={10} onPageChange={change} />)
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(change).toHaveBeenLastCalledWith(11)
+    expect(change).toHaveBeenLastCalledWith(11, expect.anything())
     expect(screen.getByRole("button", { name: "Page 11" })).toHaveAttribute(
       "aria-current",
       "page"
     )
     fireEvent.click(screen.getByRole("button", { name: "Page 10" }))
-    expect(change).toHaveBeenLastCalledWith(10)
+    expect(change).toHaveBeenLastCalledWith(10, expect.anything())
     fireEvent.click(screen.getByRole("button", { name: "Previous page" }))
-    expect(change).toHaveBeenLastCalledWith(9)
+    expect(change).toHaveBeenLastCalledWith(9, expect.anything())
     expect(change).toHaveBeenCalledTimes(3)
   })
 
@@ -80,7 +80,7 @@ describe("Pagination web", () => {
       <Pagination pageCount={20} page={5} onPageChange={change} />
     )
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
-    expect(change).toHaveBeenCalledWith(6)
+    expect(change).toHaveBeenCalledWith(6, expect.anything())
     expect(screen.getByRole("button", { name: "Page 5" })).toHaveAttribute(
       "aria-current",
       "page"
@@ -169,7 +169,7 @@ describe("Pagination web", () => {
       "/items?page=11"
     )
     fireEvent.click(screen.getByRole("link", { name: "Page 11" }))
-    expect(change).toHaveBeenCalledWith(11)
+    expect(change).toHaveBeenCalledWith(11, expect.anything())
   })
 
   it("renders disabled arrows as inert links in link mode", () => {
@@ -211,5 +211,15 @@ describe("Pagination web", () => {
       "pagination-arrow_test"
     )
     expect(screen.getByText("…")).toHaveClass("pagination-ellipsis_test")
+  })
+
+  it("reports the next page and the click event that requested it", () => {
+    const change = vi.fn()
+    render(<Pagination pageCount={20} onPageChange={change} />)
+    fireEvent.click(screen.getByRole("button", { name: /next/i }))
+    expect(change).toHaveBeenCalledWith(
+      2,
+      expect.objectContaining({ type: "click" })
+    )
   })
 })

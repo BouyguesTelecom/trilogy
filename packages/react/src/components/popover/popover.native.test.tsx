@@ -23,7 +23,10 @@ it("opens from a text trigger and toggles closed", async () => {
   expect(screen.getByRole("button", { expanded: true })).toBeTruthy()
   await fireEvent.press(screen.getByRole("button", { name: "Open Popover" }))
   expect(screen.queryByText("Details")).toBeNull()
-  expect(change.mock.calls).toEqual([[true], [false]])
+  expect(change.mock.calls).toEqual([
+    [true, expect.anything()],
+    [false, expect.anything()],
+  ])
 })
 
 it("clones an element trigger and keeps its own handler", async () => {
@@ -71,7 +74,7 @@ it("supports controlled visibility", async () => {
     </Popover>
   )
   await fireEvent.press(screen.getByRole("button", { name: "Open" }))
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, expect.anything())
   expect(screen.getByText("Details")).toBeTruthy()
 })
 
@@ -93,7 +96,7 @@ it("closes on Android back and unsubscribes when closed", async () => {
   await act(async () => {
     expect(handler()).toBe(true)
   })
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, undefined)
   expect(remove).toHaveBeenCalled()
   add.mockRestore()
 })

@@ -38,7 +38,7 @@ it("closes an open Popover on a touch outside its frames", async () => {
     </OverlayPortalProvider>
   )
   await touchOutside()
-  expect(change).toHaveBeenCalledWith(false)
+  expect(change).toHaveBeenCalledWith(false, expect.anything())
   expect(screen.queryByText("Details")).toBeNull()
 })
 
@@ -68,8 +68,8 @@ it("serves a Dropdown and a Popover from the same provider", async () => {
   expect(screen.getByText("Menu")).toBeTruthy()
   expect(screen.getByText("Details")).toBeTruthy()
   await touchOutside()
-  expect(dropdownChange).toHaveBeenCalledWith(false)
-  expect(popoverChange).toHaveBeenCalledWith(false)
+  expect(dropdownChange).toHaveBeenCalledWith(false, expect.anything())
+  expect(popoverChange).toHaveBeenCalledWith(false, expect.anything())
 })
 
 it("requires the provider to render a Popover or a Dropdown", async () => {

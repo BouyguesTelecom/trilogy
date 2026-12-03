@@ -10,6 +10,7 @@ import {
   type PointerEvent,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass.web"
@@ -30,8 +31,8 @@ const THUMB_SIZE_FALLBACK = 24
  * Slider selects a value, or a range with several thumbs, by dragging or with the keyboard.
  * @param value {number[]} Controls the thumb values, one item per thumb
  * @param defaultValue {number[]} Initial values when uncontrolled; defaults to `[min]`
- * @param onValueChange {(value: number[]) => void} Reports the values while a thumb moves
- * @param onValueCommit {(value: number[]) => void} Reports the final values after a drag or key press
+ * @param onValueChange {(value: number[], event?: InteractionEvent) => void} Reports the values while a thumb moves
+ * @param onValueCommit {(value: number[], event?: InteractionEvent) => void} Reports the final values after a drag or key press
  * @param min {number} Lowest value; defaults to 0
  * @param max {number} Highest value; defaults to 100
  * @param step {number} Increment between two values; defaults to 1
@@ -130,17 +131,17 @@ export const Slider: ForwardRefExoticComponent<
       dragging.current = index
       event.currentTarget.setPointerCapture?.(event.pointerId)
       thumbs.current[index]?.focus()
-      setThumb(index, target)
+      setThumb(index, target, event)
     }
     const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
       if (dragging.current === null) return
-      setThumb(dragging.current, getValueAt(event.clientX))
+      setThumb(dragging.current, getValueAt(event.clientX), event)
     }
     const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
       if (dragging.current === null) return
       dragging.current = null
       event.currentTarget.releasePointerCapture?.(event.pointerId)
-      commit()
+      commit(event)
     }
     const handleKeyDown = (
       event: KeyboardEvent<HTMLDivElement>,
@@ -155,8 +156,8 @@ export const Slider: ForwardRefExoticComponent<
       )
       if (target === null) return
       event.preventDefault()
-      setThumb(index, target)
-      commit()
+      setThumb(index, target, event)
+      commit(event)
     }
 
     const multiple = values.length > 1

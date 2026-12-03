@@ -61,12 +61,15 @@ export const Popover: ForwardRefExoticComponent<
     const root = useRef<HTMLDivElement | null>(null)
     const trigger = useRef<HTMLElement | null>(null)
     const classes = useHashClass(clsx("popover", className))
-    const handleClickOutside = useCallback(() => setOpen(false), [setOpen])
+    const handleClickOutside = useCallback(
+      (event: PointerEvent) => setOpen(false, event),
+      [setOpen]
+    )
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLDivElement>) => {
         if (event.key !== "Escape" || !isOpen) return
         event.preventDefault()
-        setOpen(false)
+        setOpen(false, event)
         trigger.current?.focus()
       },
       [isOpen, setOpen]

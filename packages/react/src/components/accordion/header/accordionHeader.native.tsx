@@ -1,16 +1,19 @@
 import {
   Children,
   forwardRef,
+  useCallback,
   useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
   Text,
   View,
+  type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
@@ -43,6 +46,12 @@ export const AccordionHeader: ForwardRefExoticComponent<
 >(({ children, expandIcon, id, testId, style, accessibilityLabel }, ref) => {
   const state = useAccordionItem()
   const styles = useAccordionHeaderStyles()
+  const { toggle } = state
+  const handlePress = useCallback(
+    (event: GestureResponderEvent) =>
+      toggle(event as unknown as InteractionEvent),
+    [toggle]
+  )
   const content = useMemo(
     () =>
       Children.map(children, (child) =>
@@ -70,7 +79,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
       accessibilityLabel={accessibilityLabel}
       accessibilityState={{ expanded: state.open, disabled: state.disabled }}
       disabled={state.disabled}
-      onPress={state.toggle}
+      onPress={handlePress}
       style={[styles.header.view, style as StyleProp<ViewStyle>]}
     >
       {content}

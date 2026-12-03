@@ -1,4 +1,5 @@
 import { createContext, useContext, useId, useState, type Context } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import type { AccordionItemProps } from "./item/accordionItem.types"
 
@@ -9,7 +10,7 @@ export interface AccordionItemState {
   bodyId: string
   defaultBodyId: string
   setBodyId: (id: string) => void
-  toggle: () => void
+  toggle: (event?: InteractionEvent) => void
 }
 
 export const AccordionItemContext: Context<AccordionItemState | null> =
@@ -32,11 +33,11 @@ export function useAccordionItemState({
     bodyId,
     defaultBodyId: `${id}-body`,
     setBodyId,
-    toggle: () => {
+    toggle: (event) => {
       if (disabled) return
       const next = !open
       if (controlledOpen === undefined) setOpen(next)
-      onOpenChange?.(next)
+      onOpenChange?.(next, event)
     },
   }
 }

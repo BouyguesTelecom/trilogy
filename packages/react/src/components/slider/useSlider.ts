@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import type { SliderProps } from "./slider.types"
 import { moveThumb, normalizeValues, type SliderScale } from "./sliderMath"
@@ -12,9 +13,9 @@ type UseSliderOptions = Pick<
 interface SliderState {
   values: number[]
   /** Moves a thumb to a value, reporting the change. */
-  setThumb: (index: number, next: number) => void
+  setThumb: (index: number, next: number, event?: InteractionEvent) => void
   /** Reports the final values. */
-  commit: () => void
+  commit: (event?: InteractionEvent) => void
 }
 
 /** Shared controlled/uncontrolled values of Web and Native sliders. */
@@ -44,17 +45,17 @@ export function useSlider({
   }, [values])
 
   const setThumb = useCallback(
-    (index: number, next: number) => {
+    (index: number, next: number, event?: InteractionEvent) => {
       const moved = moveThumb(latest.current, index, next, scale)
       if (moved === latest.current) return
       latest.current = moved
       if (!controlled) setInner(moved)
-      onValueChange?.(moved)
+      onValueChange?.(moved, event)
     },
     [controlled, onValueChange, scale]
   )
   const commit = useCallback(
-    () => onValueCommit?.(latest.current),
+    (event?: InteractionEvent) => onValueCommit?.(latest.current, event),
     [onValueCommit]
   )
   return { values, setThumb, commit }

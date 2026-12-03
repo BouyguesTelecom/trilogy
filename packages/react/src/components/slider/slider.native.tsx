@@ -8,6 +8,7 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
+import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Text,
   View,
@@ -165,8 +166,8 @@ function SliderThumb({
  * Slider selects a value, or a range with several thumbs, by dragging or with assistive actions.
  * @param value {number[]} Controls the thumb values, one item per thumb
  * @param defaultValue {number[]} Initial values when uncontrolled; defaults to `[min]`
- * @param onValueChange {(value: number[]) => void} Reports the values while a thumb moves
- * @param onValueCommit {(value: number[]) => void} Reports the final values after a drag or action
+ * @param onValueChange {(value: number[], event?: InteractionEvent) => void} Reports the values while a thumb moves
+ * @param onValueCommit {(value: number[], event?: InteractionEvent) => void} Reports the final values after a drag or action
  * @param min {number} Lowest value; defaults to 0
  * @param max {number} Highest value; defaults to 100
  * @param step {number} Increment between two values; defaults to 1
@@ -346,8 +347,9 @@ export const Slider: ForwardRefExoticComponent<
                       ? getKeyTarget(key, current, { lower, upper }, scale)
                       : null
                     if (target === null) return
-                    setThumb(index, target)
-                    commit()
+                    const source = event as unknown as InteractionEvent
+                    setThumb(index, target, source)
+                    commit(source)
                   }}
                 />
               )

@@ -66,19 +66,19 @@ Translate the accessible names with `label`, `previousLabel`, `nextLabel` and `p
 
 Up to 5 pages are all shown. Beyond, the first or last 4 pages are shown near the edges and the 3 pages around the current one elsewhere. The previous control is disabled on the first page and the next control on the last. Pass `page` and `onPageChange` to control the current page, for example to fetch data. The current page is exposed with `aria-current="page"` on Web and as selected on Native.
 
-| Prop                                 | Type                       | Default         | Support      | Description                                                  |
-| ------------------------------------ | -------------------------- | --------------- | ------------ | ------------------------------------------------------------ |
-| `pageCount`                          | `number`                   | —               | Web · Mobile | Total number of pages; nothing is rendered below 1.          |
-| `page`                               | `number`                   | —               | Web · Mobile | Controlled current page (1-based).                           |
-| `defaultPage`                        | `number`                   | `1`             | Web · Mobile | Initial page when uncontrolled.                              |
-| `onPageChange`                       | `(page: number) => void`   | —               | Web · Mobile | Reports a requested page change.                             |
-| `showFirst`                          | `boolean`                  | `false`         | Web · Mobile | Keeps the first page visible.                                |
-| `showLast`                           | `boolean`                  | `false`         | Web · Mobile | Keeps the last page visible.                                 |
-| `previousContent`                    | `ReactNode`                | `<`             | Web · Mobile | Content of the previous control.                             |
-| `nextContent`                        | `ReactNode`                | `>`             | Web · Mobile | Content of the next control.                                 |
-| `getHref`                            | `(page: number) => string` | —               | Web          | Renders links instead of buttons.                            |
-| `label`                              | `string`                   | `Pagination`    | Web · Mobile | Accessible name of the navigation.                           |
-| `previousLabel`                      | `string`                   | `Previous page` | Web · Mobile | Accessible name of the previous control.                     |
-| `nextLabel`                          | `string`                   | `Next page`     | Web · Mobile | Accessible name of the next control.                         |
-| `pageLabel`                          | `(page: number) => string` | `Page <number>` | Web · Mobile | Accessible name of a page.                                   |
-| `id`, `testId`, `className`, `style` | `CommonProps`              | —               | Web · Mobile | Identifiers and style overrides; `className` applies on Web. |
+| Prop                                 | Type                                        | Default         | Support      | Description                                                                        |
+| ------------------------------------ | ------------------------------------------- | --------------- | ------------ | ---------------------------------------------------------------------------------- |
+| `pageCount`                          | `number`                                    | —               | Web · Mobile | Total number of pages; nothing is rendered below 1.                                |
+| `page`                               | `number`                                    | —               | Web · Mobile | Controlled current page (1-based).                                                 |
+| `defaultPage`                        | `number`                                    | `1`             | Web · Mobile | Initial page when uncontrolled.                                                    |
+| `onPageChange`                       | `(page: number, event: ClickEvent) => void` | —               | Web · Mobile | Reports a requested page change with the next page, then the click or press event. |
+| `showFirst`                          | `boolean`                                   | `false`         | Web · Mobile | Keeps the first page visible.                                                      |
+| `showLast`                           | `boolean`                                   | `false`         | Web · Mobile | Keeps the last page visible.                                                       |
+| `previousContent`                    | `ReactNode`                                 | `<`             | Web · Mobile | Content of the previous control.                                                   |
+| `nextContent`                        | `ReactNode`                                 | `>`             | Web · Mobile | Content of the next control.                                                       |
+| `getHref`                            | `(page: number) => string`                  | —               | Web          | Renders links instead of buttons.                                                  |
+| `label`                              | `string`                                    | `Pagination`    | Web · Mobile | Accessible name of the navigation.                                                 |
+| `previousLabel`                      | `string`                                    | `Previous page` | Web · Mobile | Accessible name of the previous control.                                           |
+| `nextLabel`                          | `string`                                    | `Next page`     | Web · Mobile | Accessible name of the next control.                                               |
+| `pageLabel`                          | `(page: number) => string`                  | `Page <number>` | Web · Mobile | Accessible name of a page.                                                         |
+| `id`, `testId`, `className`, `style` | `CommonProps`                               | —               | Web · Mobile | Identifiers and style overrides; `className` applies on Web.                       |

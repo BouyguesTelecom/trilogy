@@ -85,7 +85,6 @@ export const Button: ForwardRefExoticComponent<
           return
         }
         onClick?.(event)
-        event.stopPropagation()
       },
       [disabled, onClick]
     )

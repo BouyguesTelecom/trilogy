@@ -20,6 +20,8 @@ afterEach(() => {
   jest.useRealTimers()
 })
 
+const pressEvent = { nativeEvent: {}, stopPropagation: jest.fn() }
+
 describe("Fab native", () => {
   it("renders an accessible button named by its label and calls onClick", async () => {
     const onClick = jest.fn()
@@ -74,11 +76,11 @@ describe("Fab native", () => {
     expect(onExtendedChange).not.toHaveBeenCalled()
     expect(onClick).toHaveBeenCalledTimes(1)
     await user.longPress(fab, { duration: 800 })
-    expect(onExtendedChange).toHaveBeenLastCalledWith(true)
+    expect(onExtendedChange).toHaveBeenLastCalledWith(true, expect.anything())
     expect(onClick).toHaveBeenCalledTimes(1)
     await fireEvent.press(fab)
     expect(onClick).toHaveBeenCalledTimes(2)
-    expect(onExtendedChange).toHaveBeenLastCalledWith(false)
+    expect(onExtendedChange).toHaveBeenLastCalledWith(false, expect.anything())
   })
 
   it("uses a 500 ms long press by default and ignores it when disabled", async () => {
@@ -100,11 +102,14 @@ describe("Fab native", () => {
         Label
       </Fab>
     )
-    await fireEvent(screen.getByTestId("fab"), "longPress")
+    await fireEvent(screen.getByTestId("fab"), "longPress", pressEvent)
     await act(async () => {
       jest.advanceTimersByTime(2000)
     })
-    expect(onExtendedChange.mock.calls).toEqual([[true], [false]])
+    expect(onExtendedChange.mock.calls).toEqual([
+      [true, pressEvent],
+      [false, undefined],
+    ])
     await unmount()
     expect(jest.getTimerCount()).toBe(0)
   })
@@ -116,15 +121,18 @@ describe("Fab native", () => {
         Label
       </Fab>
     )
-    await fireEvent(screen.getByTestId("fab"), "longPress")
-    expect(onExtendedChange).toHaveBeenCalledWith(true)
+    await fireEvent(screen.getByTestId("fab"), "longPress", pressEvent)
+    expect(onExtendedChange).toHaveBeenCalledWith(true, pressEvent)
     await rerender(
       <Fab extended onExtendedChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )
-    await fireEvent.press(screen.getByTestId("fab"))
-    expect(onExtendedChange).toHaveBeenLastCalledWith(false)
+    await fireEvent.press(screen.getByTestId("fab"), pressEvent)
+    expect(onExtendedChange).toHaveBeenLastCalledWith(
+      false,
+      expect.objectContaining({ stopPropagation: expect.any(Function) })
+    )
   })
 
   it("is 56 by 56 collapsed and follows the theme", async () => {
