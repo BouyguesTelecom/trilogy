@@ -1,0 +1,280 @@
+@use "sass:map";
+
+$price-colors: (
+  primary,
+  secondary,
+  information,
+  accent,
+  success,
+  warning,
+  error,
+  brand,
+  inverse
+);
+
+// Font tokens per size: the number, the suffix (cents, period, mention), the
+// old amount, the suffix of the old amount and the label.
+$price-sizes: (
+  base: (
+    amount: base,
+    suffix: xs,
+    old: xs,
+    old-suffix: xs,
+    label: sm,
+  ),
+  md: (
+    amount: md,
+    suffix: xs,
+    old: sm,
+    old-suffix: xs,
+    label: sm,
+  ),
+  lg: (
+    amount: lg,
+    suffix: sm,
+    old: base,
+    old-suffix: xs,
+    label: sm,
+  ),
+  xl: (
+    amount: xl,
+    suffix: sm,
+    old: base,
+    old-suffix: xs,
+    label: sm,
+  ),
+  xxl: (
+    amount: xxl,
+    suffix: base,
+    old: md,
+    old-suffix: xs,
+    label: base,
+  ),
+  xxxl: (
+    amount: xxxl,
+    suffix: md,
+    old: xl,
+    old-suffix: sm,
+    label: md,
+  ),
+  xxxxl: (
+    amount: xxxxl,
+    suffix: lg,
+    old: xxl,
+    old-suffix: base,
+    label: lg,
+  ),
+);
+
+@mixin price-font($token, $number: false) {
+  font-size: var(--font-size-#{$token});
+
+  @if $number and ($token == xxxl or $token == xxxxl) {
+    font-family: var(--font-family-secondary);
+  } @else {
+    font-family: var(--font-family-primary);
+  }
+}
+
+.price {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xxs);
+  color: var(--color-primary);
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+}
+
+// Visually hidden, kept for assistive technologies.
+.price-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.price-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-xxs);
+}
+
+.price-label {
+  color: var(--color-secondary);
+}
+
+.price-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+}
+
+.price-old,
+.price-current {
+  display: flex;
+  align-items: stretch;
+  gap: var(--spacing-xxs);
+}
+
+// The amount sits at the bottom, level with the period.
+.price-amount {
+  align-self: flex-end;
+}
+
+.price-old {
+  position: relative;
+  color: var(--color-secondary);
+  text-decoration: none;
+
+  // Diagonal line from the bottom-left to the top-right corner.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to top right,
+      transparent calc(50% - var(--border-width-sm) / 2),
+      currentcolor calc(50% - var(--border-width-sm) / 2),
+      currentcolor calc(50% + var(--border-width-sm) / 2),
+      transparent calc(50% + var(--border-width-sm) / 2)
+    );
+  }
+}
+
+.price-amount,
+.price-cents,
+.price-mention {
+  font-weight: var(--font-weight-bold);
+}
+
+.price-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.price-top {
+  display: flex;
+  gap: var(--spacing-xxs);
+}
+
+.price-period {
+  font-weight: var(--font-weight-regular);
+}
+
+.price--inline {
+  .price-row,
+  .price-old,
+  .price-current {
+    align-items: baseline;
+  }
+
+  .price-amount {
+    align-self: auto;
+  }
+
+  .price-side {
+    flex-direction: row;
+    align-items: baseline;
+  }
+
+  // The cents, the period then the mention share one line.
+  .price-top {
+    display: contents;
+  }
+
+  .price-period {
+    order: 1;
+  }
+
+  .price-mention {
+    order: 2;
+  }
+}
+
+@each $color in $price-colors {
+  .price--color-#{$color} {
+    color: var(--color-#{$color});
+  }
+}
+
+.price--color-inverse {
+  .price-label,
+  .price-old {
+    color: var(--color-inverse);
+  }
+}
+
+@each $size, $tokens in $price-sizes {
+  $amount: map.get($tokens, amount);
+  $suffix: map.get($tokens, suffix);
+  $old: map.get($tokens, old);
+  $old-suffix: map.get($tokens, old-suffix);
+
+  .price--size-#{$size} {
+    .price-label {
+      @include price-font(map.get($tokens, label));
+    }
+
+    .price-current {
+      .price-amount {
+        @include price-font($amount, true);
+      }
+
+      .price-cents,
+      .price-mention {
+        @include price-font($suffix, true);
+      }
+
+      .price-period {
+        @include price-font($suffix);
+      }
+    }
+
+    .price-old {
+      .price-amount {
+        @include price-font($old, true);
+      }
+
+      .price-cents {
+        @include price-font($old-suffix, true);
+      }
+
+      .price-period {
+        @include price-font($old-suffix);
+      }
+    }
+
+    // Inline keeps the whole price at the size of its number.
+    &.price--inline {
+      .price-current {
+        .price-cents,
+        .price-mention {
+          @include price-font($amount, true);
+        }
+
+        .price-period {
+          @include price-font($amount);
+        }
+      }
+
+      .price-old {
+        .price-cents {
+          @include price-font($old, true);
+        }
+
+        .price-period {
+          @include price-font($old);
+        }
+      }
+    }
+  }
+}

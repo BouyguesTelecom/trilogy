@@ -14,4 +14,5 @@ export const SCREEN_ROUTES = [
   "slider",
   "fab",
   "link",
+  "price",
 ] as const
