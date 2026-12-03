@@ -1,0 +1,70 @@
+$progress-circle-colors: (
+  primary,
+  secondary,
+  information,
+  accent,
+  success,
+  warning,
+  error,
+  brand,
+  inverse
+);
+
+.progress-circle {
+  --progress-circle-value-size: var(--font-size-lg);
+  --progress-circle-label-size: var(--font-size-sm);
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-regular);
+}
+.progress-circle--size-small {
+  --progress-circle-value-size: var(--font-size-base);
+  --progress-circle-label-size: var(--font-size-xs);
+}
+.progress-circle--size-large {
+  --progress-circle-value-size: var(--font-size-xxl);
+  --progress-circle-label-size: var(--font-size-base);
+}
+
+.progress-circle-ring {
+  display: block;
+}
+
+.progress-circle-track,
+.progress-circle-item {
+  fill: none;
+}
+.progress-circle-track {
+  stroke: var(--border-primary);
+}
+
+@each $color in $progress-circle-colors {
+  .progress-circle-item--color-#{$color} {
+    stroke: var(--color-#{$color});
+  }
+}
+
+.progress-circle-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.progress-circle-value {
+  font-size: var(--progress-circle-value-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+}
+
+.progress-circle-label {
+  font-size: var(--progress-circle-label-size);
+  line-height: 1.2;
+}
