@@ -17,4 +17,5 @@ export const SCREEN_ROUTES = [
   "price",
   "progress-bar",
   "progress-circle",
+  "segmented-control",
 ] as const

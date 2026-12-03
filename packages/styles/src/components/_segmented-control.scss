@@ -1,0 +1,88 @@
+.segmented-control {
+  --segmented-control-padding: var(--spacing-xxs);
+  --segmented-control-gap: var(--spacing-xxs);
+  --segmented-control-duration: 250ms;
+  position: relative;
+  box-sizing: border-box;
+  display: inline-grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--segmented-control-gap);
+  padding: var(--segmented-control-padding);
+  border: var(--border-width-sm) solid var(--border-primary);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+}
+
+.segmented-control-indicator {
+  position: absolute;
+  top: var(--segmented-control-padding);
+  bottom: var(--segmented-control-padding);
+  left: var(--segmented-control-padding);
+  width: calc(
+    (
+        100% - 2 * var(--segmented-control-padding) -
+          (var(--segmented-control-count) - 1) * var(--segmented-control-gap)
+      ) /
+      var(--segmented-control-count)
+  );
+  border-radius: var(--radius-sm);
+  background: var(--background-secondary);
+  transform: translateX(
+    calc(var(--segmented-control-index) * (100% + var(--segmented-control-gap)))
+  );
+  transition: transform var(--segmented-control-duration)
+    cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.segmented-control-item {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--segmented-control-duration) ease,
+    background-color 150ms ease;
+}
+.segmented-control-item:hover:not(:disabled, [aria-checked="true"]) {
+  background: var(--background-background);
+}
+.segmented-control-item[aria-checked="true"] {
+  color: var(--color-inverse);
+}
+.segmented-control-item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.segmented-control-item:disabled {
+  cursor: not-allowed;
+}
+.segmented-control-item:disabled:not([aria-checked="true"]) {
+  background: var(--background-primary-hover);
+  color: var(--color-disabled);
+}
+.segmented-control-indicator[data-disabled] {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmented-control-indicator,
+  .segmented-control-item {
+    transition: none;
+  }
+}
