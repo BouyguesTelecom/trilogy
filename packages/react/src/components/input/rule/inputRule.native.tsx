@@ -1,0 +1,117 @@
+import {
+  forwardRef,
+  useContext,
+  useMemo,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+
+import {
+  InputRulesContext,
+  InputRulesEndContext,
+} from "../rules/inputRulesContext"
+import { useInputRuleStyles } from "./inputRule.styles.native"
+import type { InputRuleProps } from "./inputRule.types"
+import { resolveInputRuleIcon } from "./inputRuleIcon"
+
+export type InputRuleNativeRef = ComponentRef<typeof View>
+type Props = PropsWithChildren<InputRuleProps>
+
+/**
+ * InputRule is one requirement of an input, with its state: a check mark when satisfied, a cross otherwise. The state is also exposed as the accessibility value.
+ * @param children {ReactNode} Text of the requirement
+ * @param valid {boolean} Whether the requirement is satisfied; defaults to `false`
+ * @param validLabel {string} Text announced when satisfied; defaults to `Met`
+ * @param invalidLabel {string} Text announced when not satisfied; defaults to `Not met`
+ * @param validIcon {ReactNode} Icon when satisfied; defaults to the `validIcon` of the surrounding `InputRules`, then a check mark. Give text as a `Text`
+ * @param invalidIcon {ReactNode} Icon when not satisfied; defaults to the `invalidIcon` of the surrounding `InputRules`, then a cross. Give text as a `Text`
+ * @param accessibilityLabel {string} Accessible name of the rule, replacing its text
+ * @param id {string} Element identifier
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * None.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const InputRule: ForwardRefExoticComponent<
+  Props & RefAttributes<InputRuleNativeRef>
+> = forwardRef<InputRuleNativeRef, Props>(
+  (
+    {
+      children,
+      valid,
+      validLabel = "Met",
+      invalidLabel = "Not met",
+      validIcon,
+      invalidIcon,
+      accessibilityLabel,
+      id,
+      testId,
+      style,
+    },
+    ref
+  ) => {
+    const styles = useInputRuleStyles()
+    const icons = useContext(InputRulesContext)
+    const atEnd = useContext(InputRulesEndContext)
+    const custom = valid
+      ? resolveInputRuleIcon(validIcon, icons?.validIcon)
+      : resolveInputRuleIcon(invalidIcon, icons?.invalidIcon)
+    const rootStyle = useMemo(
+      () => [
+        styles.root.view,
+        atEnd && styles.root.end,
+        style as StyleProp<ViewStyle>,
+      ],
+      [styles, atEnd, style]
+    )
+    const textStyle = useMemo(
+      () => [styles.text.view, atEnd && styles.text.end],
+      [styles, atEnd]
+    )
+    const iconStyle = useMemo(
+      () => [styles.icon.view, valid ? styles.icon.valid : styles.icon.invalid],
+      [styles, valid]
+    )
+    const accessibilityValue = useMemo(
+      () => ({ text: valid ? validLabel : invalidLabel }),
+      [valid, validLabel, invalidLabel]
+    )
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        role="listitem"
+        accessible
+        accessibilityLabel={accessibilityLabel}
+        accessibilityValue={accessibilityValue}
+        style={rootStyle}
+      >
+        {custom !== undefined ? (
+          <View
+            testID="input-rule-icon"
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            {custom}
+          </View>
+        ) : (
+          <Text
+            style={iconStyle}
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+          >
+            {valid ? "✓" : "✕"}
+          </Text>
+        )}
+        <Text style={textStyle}>{children}</Text>
+      </View>
+    )
+  }
+)
+InputRule.displayName = "InputRule"

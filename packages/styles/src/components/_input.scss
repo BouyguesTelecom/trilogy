@@ -1,0 +1,136 @@
+.input,
+.input-group {
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--border-width-sm) solid var(--border-main-hover);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+}
+
+.input {
+  min-height: var(--size-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+.input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.input:focus-visible,
+.input-group:focus-within {
+  outline: var(--border-width-md) solid var(--border-main-hover);
+  outline-offset: 0;
+}
+
+.input[data-status="success"],
+.input-group:has(.input[data-status="success"]) {
+  border-color: var(--border-success);
+}
+
+.input[data-status="warning"],
+.input-group:has(.input[data-status="warning"]) {
+  border-color: var(--border-warning);
+}
+
+.input[data-status="error"],
+.input-group:has(.input[data-status="error"]) {
+  border-color: var(--border-error);
+}
+
+.input:disabled,
+.input-group:has(.input:disabled) {
+  border-color: var(--border-disabled);
+  color: var(--color-disabled);
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+}
+
+.input.input--grouped {
+  flex: 1 1 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.input-group-add-on {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: var(--spacing-xs);
+}
+
+.input-container,
+.input-security {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-container {
+  gap: var(--spacing-xxs);
+}
+
+.input-security {
+  box-sizing: border-box;
+  width: 100%;
+  gap: var(--spacing-xs);
+}
+
+.input-rules {
+  display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-xxs) var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+}
+
+.input-rule {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-xs);
+}
+
+.input-rule-text {
+  min-width: 0;
+}
+
+// The second column ends at the end of the list: its icon sits after the text, at the end, so the icons line up.
+.input-rule:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.input-rule:nth-child(even) .input-rule-text {
+  text-align: end;
+}
+
+.input-rule-icon {
+  flex: none;
+  color: var(--color-secondary);
+}
+
+.input-rule--valid .input-rule-icon {
+  color: var(--color-success);
+}
+
+// Visually hidden text that tells the state to assistive technologies.
+.input-rule-state {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

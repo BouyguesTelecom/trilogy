@@ -23,5 +23,6 @@ export const SCREEN_ROUTES = [
   "stepper",
   "switch",
   "field",
+  "input",
   "timeline",
 ] as const
