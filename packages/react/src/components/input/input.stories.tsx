@@ -48,6 +48,46 @@ export const Controlled: { render: () => React.JSX.Element } = {
 export const Error: { render: () => React.JSX.Element } = {
   render: () => <Input accessibilityLabel="Name" status="error" />,
 }
+export const Required: { render: () => React.JSX.Element } = {
+  render: () => <Input label="Email" type="email" required />,
+}
+export const Formatting: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Input
+      label="Phone"
+      type="tel"
+      defaultValue="0612345678"
+      formatPattern={(text) =>
+        text
+          .replace(/\D/g, "")
+          .replace(/(.{2})/g, "$1 ")
+          .trim()
+      }
+    />
+  ),
+}
+export const Submit: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Input
+      label="Search"
+      type="search"
+      enterKeyHint="search"
+      autoCapitalize="none"
+      onSubmit={(value) => window.alert(value)}
+    />
+  ),
+}
+export const Types: { render: () => React.JSX.Element } = {
+  render: () => (
+    <div style={{ display: "grid", gap: 16 }}>
+      <Input label="Phone" type="tel" />
+      <Input label="Website" type="url" />
+      <Input label="Age" type="number" min={18} max={99} />
+      <Input label="Date" type="date" />
+      <Input label="Date and time" type="datetime-local" />
+    </div>
+  ),
+}
 const RequirementsExample = () => {
   const [password, setPassword] = useState("")
   const rules = [

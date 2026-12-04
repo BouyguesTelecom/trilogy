@@ -3,7 +3,8 @@ import type { TextStyle, ViewStyle } from "react-native"
 import { makeStyle } from "@/hooks/useMakeStyle.native"
 
 type Styles = {
-  container: { view: ViewStyle }
+  container: { view: ViewStyle; grouped: ViewStyle }
+  required: { text: TextStyle }
   input: Record<
     | "base"
     | "grouped"
@@ -19,7 +20,9 @@ type Styles = {
 export const useInputStyles: () => Styles = makeStyle((theme) => ({
   container: {
     view: { alignSelf: "stretch", gap: theme.spacings.spacingXxs },
+    grouped: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   },
+  required: { text: { color: theme.colors.colorAccent } },
   input: {
     base: {
       flexGrow: 1,
@@ -41,8 +44,10 @@ export const useInputStyles: () => Styles = makeStyle((theme) => ({
       backgroundColor: theme.colors.backgroundTransparent,
     },
     focused: {
-      borderColor: theme.colors.borderMainHover,
-      borderWidth: theme.borderWidths.borderWidthMd,
+      outlineWidth: theme.borderWidths.borderWidthMd,
+      outlineColor: theme.colors.borderMainHover,
+      outlineStyle: "solid",
+      outlineOffset: 0,
     },
     disabled: {
       color: theme.colors.colorDisabled,

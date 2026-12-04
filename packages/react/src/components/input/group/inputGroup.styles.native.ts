@@ -19,8 +19,10 @@ export const useInputGroupStyles: () => Styles = makeStyle((theme) => ({
       backgroundColor: theme.colors.backgroundPrimary,
     },
     focused: {
-      borderWidth: theme.borderWidths.borderWidthMd,
-      borderColor: theme.colors.borderMainHover,
+      outlineWidth: theme.borderWidths.borderWidthMd,
+      outlineColor: theme.colors.borderMainHover,
+      outlineStyle: "solid",
+      outlineOffset: 0,
     },
     disabled: { borderColor: theme.colors.borderDisabled },
     success: { borderColor: theme.colors.borderSuccess },

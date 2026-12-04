@@ -1,5 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native"
 
+import { theme } from "../../constants/theme"
 import { Input } from "./input.native"
 
 describe("Input native", () => {
@@ -19,6 +20,21 @@ describe("Input native", () => {
     expect(input.props.secureTextEntry).toBe(true)
     expect(input.props.accessibilityState.disabled).toBe(true)
     expect(input.props.editable).toBe(false)
+  })
+  it("shows the focus with an outline, so the border and the size do not change", async () => {
+    await render(<Input accessibilityLabel="Name" testId="input" />)
+    const flat = () =>
+      Object.assign(
+        {},
+        ...[screen.getByTestId("input").props.style].flat(Infinity)
+      )
+    const before = flat()
+    expect(before.outlineWidth).toBeUndefined()
+    await fireEvent(screen.getByTestId("input"), "focus", { nativeEvent: {} })
+    const after = flat()
+    expect(after.outlineWidth).toBe(theme.borderWidths.borderWidthMd)
+    expect(after.borderWidth).toBe(before.borderWidth)
+    expect(after.minHeight).toBe(before.minHeight)
   })
   it("forwards the original change event with the next value", async () => {
     const onValueChange = jest.fn()

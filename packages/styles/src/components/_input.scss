@@ -66,14 +66,18 @@
   padding-inline: var(--spacing-xs);
 }
 
-.input-container,
 .input-security {
   display: flex;
   flex-direction: column;
 }
 
-.input-container {
-  gap: var(--spacing-xxs);
+// Puts the label above the input without a wrapper element.
+.input-label {
+  display: inline-block;
+}
+
+.input-required {
+  color: var(--color-accent);
 }
 
 .input-security {

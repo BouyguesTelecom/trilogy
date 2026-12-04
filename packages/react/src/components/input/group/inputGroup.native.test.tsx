@@ -16,7 +16,8 @@ describe("InputGroup native", () => {
     })
     await fireEvent(screen.getByTestId("input"), "focus", { nativeEvent: {} })
     expect(screen.getByTestId("group")).toHaveStyle({
-      borderWidth: theme.borderWidths.borderWidthMd,
+      outlineWidth: theme.borderWidths.borderWidthMd,
+      borderWidth: theme.borderWidths.borderWidthSm,
     })
     await result.rerender(
       <InputGroup testId="group">

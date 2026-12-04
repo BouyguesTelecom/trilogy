@@ -17,10 +17,17 @@ import { Text } from "react-native"
 import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
+const formatPhone = (text: string): string =>
+  text
+    .replace(/\D/g, "")
+    .replace(/(.{2})/g, "$1 ")
+    .trim()
+
 export default function InputScreen() {
   const [password, setPassword] = useState("")
   const [passwordVisible, setPasswordVisible] = useState(false)
   const [lastEvent, setLastEvent] = useState("Aucun événement")
+  const [submitted, setSubmitted] = useState("—")
   const rules = [
     { label: "Huit caractères minimum", valid: password.length >= 8 },
     { label: "Un chiffre minimum", valid: /[0-9]/.test(password) },
@@ -48,6 +55,34 @@ export default function InputScreen() {
           onMouseLeave={() => setLastEvent("mouseLeave")}
         />
         <Text>{lastEvent}</Text>
+      </Wrapper>
+      <Wrapper title="Champ obligatoire">
+        <Input label="E-mail" type="email" required />
+      </Wrapper>
+      <Wrapper title="Formatage">
+        <Input
+          label="Téléphone"
+          type="tel"
+          defaultValue="0612345678"
+          formatPattern={formatPhone}
+        />
+      </Wrapper>
+      <Wrapper title="Validation au clavier">
+        <Input
+          label="Recherche"
+          type="search"
+          enterKeyHint="search"
+          autoCapitalize="none"
+          onSubmit={(value: string) => setSubmitted(value)}
+        />
+        <Text>{`Validé : ${submitted}`}</Text>
+      </Wrapper>
+      <Wrapper title="Types">
+        <Input label="Téléphone" type="tel" />
+        <Input label="Site web" type="url" />
+        <Input label="Âge" type="number" min={18} max={99} />
+        <Input label="Date" type="date" />
+        <Input label="Date et heure" type="datetime-local" />
       </Wrapper>
       <Wrapper title="Dans un champ">
         <Field>

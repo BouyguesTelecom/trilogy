@@ -9,6 +9,27 @@ export enum InputType {
   password = "password",
   search = "search",
   number = "number",
+  tel = "tel",
+  url = "url",
+  date = "date",
+  datetimeLocal = "datetime-local",
+}
+
+export enum InputAutoCapitalize {
+  none = "none",
+  sentences = "sentences",
+  words = "words",
+  characters = "characters",
+}
+
+export enum InputEnterKeyHint {
+  enter = "enter",
+  done = "done",
+  go = "go",
+  next = "next",
+  previous = "previous",
+  search = "search",
+  send = "send",
 }
 
 export enum InputStatus {
@@ -26,7 +47,7 @@ export interface InputProps
   extends InputUiProps, AccessibilityProps, CommonProps {
   /** Visible label, a `Label` linked to the input that names it. Optional: without it, name the input with `accessibilityLabel` or a `FieldLabel`. Rendered above the input, outside an `InputGroup`. */
   label?: ReactNode
-  /** Input purpose. Values: `text`, `email`, `password`, `search`, `number`. Default: `text`. */
+  /** Input purpose. Values: `text`, `email`, `password`, `search`, `number`, `tel`, `url`, `date`, `datetime-local`. Default: `text`. On Native, `email`, `number`, `tel` and `url` pick the matching keyboard, `password` hides the text, and `date` and `datetime-local` are plain text fields. */
   type?: InputType | `${InputType}`
   /** Current value for controlled input. */
   value?: string
@@ -40,7 +61,7 @@ export interface InputProps
   disabled?: boolean
   /** Prevents editing while preserving the field value. */
   readOnly?: boolean
-  /** Marks the value as required. */
+  /** Marks the value as required. With a `label`, a ` *` in the accent color follows the label, hidden from assistive technologies. */
   required?: boolean
   /** Maximum number of characters. */
   maxLength?: number
@@ -52,6 +73,20 @@ export interface InputProps
   accessibilityHint?: string
   /** Autofill hint, such as `email`, `username`, or `new-password`. */
   autoComplete?: string
+  /** Capitalizes the typed text automatically. Values: `none`, `sentences`, `words`, `characters`. Default: `none` for `email` and `password`, the platform default otherwise. */
+  autoCapitalize?: InputAutoCapitalize | `${InputAutoCapitalize}`
+  /** Label of the action key of the keyboard. Values: `enter`, `done`, `go`, `next`, `previous`, `search`, `send`. */
+  enterKeyHint?: InputEnterKeyHint | `${InputEnterKeyHint}`
+  /** Focuses the input when it is first shown. Use it sparingly: it moves the focus without a user action. */
+  autoFocus?: boolean
+  /** Lowest value of a `number` or `date` input. Web only; ignored on Native. */
+  min?: number | string
+  /** Highest value of a `number` or `date` input. Web only; ignored on Native. */
+  max?: number | string
+  /** Formats the text on every change, for example a phone number or a card number. It also formats `value` and `defaultValue` when they are shown, and `onValueChange` receives the formatted text. On Web the caret keeps the number of letters and digits before it; on Native it goes to the end when the text changes. Memoize it to keep the input stable. */
+  formatPattern?: (value: string) => string
+  /** Called with the text and the original event when the user submits: the Enter key on Web, the action key of the keyboard on Native. */
+  onSubmit?: (value: string, event: InteractionEvent) => void
   /** Called with the original focus event. */
   onFocus?: (event: InteractionEvent) => void
   /** Called with the original blur event. */

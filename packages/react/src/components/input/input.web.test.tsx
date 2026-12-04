@@ -86,7 +86,7 @@ describe("Input web", () => {
       expect(label.tagName).toBe("LABEL")
       expect(label).toHaveAttribute("for", "email")
       expect(input).toHaveAttribute("id", "email")
-      expect(input.parentElement).toHaveClass("input-container")
+      expect(label).toHaveClass("input-label")
       expect(input.previousElementSibling).toBe(label)
     })
     it("generates an id and gives one per input", () => {
@@ -105,11 +105,9 @@ describe("Input web", () => {
       await userEvent.setup().click(screen.getByText("Email"))
       expect(screen.getByRole("textbox")).toHaveFocus()
     })
-    it("renders the input alone without a label", () => {
+    it("renders the input without a label", () => {
       render(<Input accessibilityLabel="Name" testId="input" />)
-      expect(screen.getByTestId("input").parentElement).not.toHaveClass(
-        "input-container"
-      )
+      expect(screen.getByTestId("input").previousElementSibling).toBeNull()
     })
   })
   describe("events", () => {
