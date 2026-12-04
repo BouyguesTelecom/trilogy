@@ -1,0 +1,99 @@
+import {
+  forwardRef,
+  useEffect,
+  useMemo,
+  type ComponentRef,
+  type ForwardRefExoticComponent,
+  type PropsWithChildren,
+  type RefAttributes,
+} from "react"
+import { View, type StyleProp, type ViewStyle } from "react-native"
+import Animated, {
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated"
+
+import { useStepper, useStepPosition } from "../stepperContext"
+import { useStepStyles } from "./step.styles.native"
+import type { StepProps, StepStatus } from "./step.types"
+
+export type StepNativeRef = ComponentRef<typeof View>
+type Props = PropsWithChildren<StepProps>
+
+const FILL_DURATION = 400
+
+/**
+ * Step is one bar of a stepper. It fills with dark blue when it is the active step or comes before it, or with the color of its `status`. Its children are shown by `Steps` above the bars while it is the active step, as the label of the step.
+ * @param children {ReactNode} Label of the step, shown above the bars while this step is the active one; a text is styled as the label
+ * @param status {StepStatus | `${StepStatus}`} Colors the step with a status color; unset by default
+ * @param accessibilityLabel {string} Accessible name of the step; defaults to the `stepLabel` of the stepper
+ * @param id {string} Element identifier
+ * @param testId {string} Test identifier
+ * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * None.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * None.
+ */
+export const Step: ForwardRefExoticComponent<
+  Props & RefAttributes<StepNativeRef>
+> = forwardRef<StepNativeRef, Props>(
+  ({ status, accessibilityLabel, id, testId, style }, ref) => {
+    const { value, count, stepLabel } = useStepper()
+    const position = useStepPosition()
+    const styles = useStepStyles()
+    const reducedMotion = useReducedMotion()
+    const reached = position <= value
+    const filled = reached || !!status
+
+    // Only the active step starts empty and fills, also when it is mounted; the steps before it are already full.
+    const progress = useSharedValue(
+      filled && (reducedMotion || position !== value) ? 1 : 0
+    )
+    useEffect(() => {
+      const target = filled ? 1 : 0
+      // Only filling is animated: a bar that is no longer reached empties at once.
+      progress.set(
+        reducedMotion || target === 0
+          ? target
+          : withTiming(target, { duration: FILL_DURATION })
+      )
+    }, [filled, progress, reducedMotion])
+    const fillAnimated = useAnimatedStyle(() => ({
+      width: `${progress.get() * 100}%`,
+    }))
+
+    const stepStyle = useMemo(
+      () => [styles.step.view, style as StyleProp<ViewStyle>],
+      [styles, style]
+    )
+    const fillStyle = useMemo(
+      () => [
+        styles.step.fill,
+        styles.fillColor[(status as StepStatus | undefined) ?? "reached"],
+        fillAnimated,
+      ],
+      [styles, status, fillAnimated]
+    ) as StyleProp<ViewStyle>
+
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        role="listitem"
+        accessible
+        accessibilityLabel={
+          accessibilityLabel ?? stepLabel(position, count, status)
+        }
+        accessibilityState={{ selected: position === value }}
+        style={stepStyle}
+      >
+        <Animated.View testID="step-fill" style={fillStyle} />
+      </View>
+    )
+  }
+)
+Step.displayName = "Step"

@@ -1,0 +1,93 @@
+// A Step is one bar; its children are shown by Steps, above the bars.
+.stepper {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  width: 100%;
+  font-family: var(--font-family-primary);
+}
+
+.stepper-label {
+  color: var(--color-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.steps-label {
+  color: var(--color-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.steps-list {
+  display: flex;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+$step-statuses: (information, warning, success, error);
+
+.step {
+  --step-fill: var(--background-secondary);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--border-width-lg);
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--border-primary);
+}
+// The bar fills from its start when the step is reached, and empties at once when it is not.
+.step::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--step-fill);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.step:dir(rtl)::after {
+  transform-origin: right;
+}
+.step--reached::after {
+  transform: scaleX(1);
+  transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+// A status wins over the position of the step.
+@each $status in $step-statuses {
+  .step--status-#{$status} {
+    --step-fill: var(--background-#{$status});
+  }
+  .step--status-#{$status}::after {
+    transform: scaleX(1);
+    transition: transform 400ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+// Only the active step is animated, also when it is mounted, where a transition does not run.
+.step[aria-current="step"]::after {
+  animation: step-fill 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes step-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step::after {
+    transition: none;
+    animation: none;
+  }
+}

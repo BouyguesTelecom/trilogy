@@ -19,4 +19,5 @@ export const SCREEN_ROUTES = [
   "progress-circle",
   "segmented-control",
   "tabs",
+  "stepper",
 ] as const
