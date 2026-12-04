@@ -1,6 +1,7 @@
 import {
   Children,
   forwardRef,
+  useMemo,
   type CSSProperties,
   type ForwardRefExoticComponent,
   type MouseEvent,
@@ -56,6 +57,23 @@ export const Tab: ForwardRefExoticComponent<Props & RefAttributes<TabRef>> =
       const labelClass = useHashClass("tab-label")
       const labelTextClass = useHashClass("tab-label-text")
       const labelSizerClass = useHashClass("tab-label-sizer")
+      // Texts become the label, with a bold invisible copy that keeps the width of the tab when it is selected.
+      const content = useMemo(
+        () =>
+          Children.map(children, (child) =>
+            typeof child === "string" || typeof child === "number" ? (
+              <span className={labelClass}>
+                <span className={labelTextClass}>{child}</span>
+                <span className={labelSizerClass} aria-hidden="true">
+                  {child}
+                </span>
+              </span>
+            ) : (
+              child
+            )
+          ),
+        [children, labelClass, labelTextClass, labelSizerClass]
+      )
 
       return (
         <button
@@ -77,18 +95,7 @@ export const Tab: ForwardRefExoticComponent<Props & RefAttributes<TabRef>> =
             tabs.select(tabValue, event)
           }
         >
-          {Children.map(children, (child) =>
-            typeof child === "string" || typeof child === "number" ? (
-              <span className={labelClass}>
-                <span className={labelTextClass}>{child}</span>
-                <span className={labelSizerClass} aria-hidden="true">
-                  {child}
-                </span>
-              </span>
-            ) : (
-              child
-            )
-          )}
+          {content}
         </button>
       )
     }

@@ -61,6 +61,14 @@ export const Dropdown: ForwardRefExoticComponent<
       (event: PointerEvent) => state.setOpen(false, event),
       [state]
     )
+    const setRoot = useCallback(
+      (node: HTMLDivElement | null) => {
+        root.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
 
     useScrollLock(state.open && scrollLock !== false)
     useClickOutside([root, state.menuRef], state.open, handleClickOutside)
@@ -68,11 +76,7 @@ export const Dropdown: ForwardRefExoticComponent<
     return (
       <DropdownContext.Provider value={state}>
         <div
-          ref={(node) => {
-            root.current = node
-            if (typeof ref === "function") ref(node)
-            else if (ref) ref.current = node
-          }}
+          ref={setRoot}
           id={id}
           data-testid={testId}
           className={classes}

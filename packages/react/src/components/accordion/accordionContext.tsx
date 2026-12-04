@@ -1,4 +1,12 @@
-import { createContext, useContext, useId, useState, type Context } from "react"
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useId,
+  useMemo,
+  useState,
+  type Context,
+} from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
 import type { AccordionItemProps } from "./item/accordionItem.types"
@@ -26,20 +34,27 @@ export function useAccordionItemState({
   const id = useId()
   const [bodyId, setBodyId] = useState(`${id}-body`)
   const open = controlledOpen ?? uncontrolledOpen
-  return {
-    open,
-    disabled,
-    headerId: `${id}-header`,
-    bodyId,
-    defaultBodyId: `${id}-body`,
-    setBodyId,
-    toggle: (event) => {
+  const toggle = useCallback(
+    (event?: InteractionEvent) => {
       if (disabled) return
       const next = !open
       if (controlledOpen === undefined) setOpen(next)
       onOpenChange?.(next, event)
     },
-  }
+    [disabled, open, controlledOpen, onOpenChange]
+  )
+  return useMemo(
+    () => ({
+      open,
+      disabled,
+      headerId: `${id}-header`,
+      bodyId,
+      defaultBodyId: `${id}-body`,
+      setBodyId,
+      toggle,
+    }),
+    [open, disabled, id, bodyId, toggle]
+  )
 }
 
 export function useAccordionItem(): AccordionItemState {

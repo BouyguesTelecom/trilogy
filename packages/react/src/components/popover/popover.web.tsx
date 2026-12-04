@@ -74,6 +74,14 @@ export const Popover: ForwardRefExoticComponent<
       },
       [isOpen, setOpen]
     )
+    const setRoot = useCallback(
+      (node: HTMLDivElement | null) => {
+        root.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) ref.current = node
+      },
+      [ref]
+    )
 
     useClickOutside([root, state.contentRef], isOpen, handleClickOutside)
 
@@ -81,11 +89,7 @@ export const Popover: ForwardRefExoticComponent<
       <PopoverContext.Provider value={state}>
         <PopoverAnchorContext.Provider value={trigger}>
           <div
-            ref={(node) => {
-              root.current = node
-              if (typeof ref === "function") ref(node)
-              else if (ref) ref.current = node
-            }}
+            ref={setRoot}
             id={id}
             data-testid={testId}
             className={classes}

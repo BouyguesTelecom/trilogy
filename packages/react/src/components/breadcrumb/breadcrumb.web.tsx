@@ -1,6 +1,7 @@
 import {
   Children,
   forwardRef,
+  useMemo,
   type CSSProperties,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -31,7 +32,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
     const classes = useHashClass(clsx("breadcrumb", className))
     const listClass = useHashClass("breadcrumb-list")
     const separatorClass = useHashClass("breadcrumb-separator")
-    const items = Children.toArray(children)
+    const items = useMemo(() => Children.toArray(children), [children])
     return (
       <nav
         ref={ref}

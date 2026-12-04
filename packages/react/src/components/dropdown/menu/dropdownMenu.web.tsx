@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useCallback,
   useEffect,
   useRef,
   type CSSProperties,
@@ -45,16 +46,20 @@ export const DropdownMenu: ForwardRefExoticComponent<
           ?.querySelector<HTMLButtonElement>('[role="menuitem"]:not(:disabled)')
           ?.focus()
     }, [open])
+    const setNode = useCallback(
+      (el: HTMLDivElement | null) => {
+        node.current = el
+        menuRef.current = el
+        if (typeof ref === "function") ref(el)
+        else if (ref) ref.current = el
+      },
+      [menuRef, ref]
+    )
     if (!state.open) return null
     return (
       <OverlayPortal anchor={triggerRef}>
         <div
-          ref={(el) => {
-            node.current = el
-            menuRef.current = el
-            if (typeof ref === "function") ref(el)
-            else if (ref) ref.current = el
-          }}
+          ref={setNode}
           id={id ?? state.menuId}
           data-testid={testId}
           className={classes}
