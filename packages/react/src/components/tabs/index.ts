@@ -1,0 +1,6 @@
+export { Tabs } from "./tabs"
+export * from "./tabs.types"
+export * from "./list"
+export * from "./tab"
+export * from "./panels"
+export * from "./panel"

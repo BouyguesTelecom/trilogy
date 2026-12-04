@@ -1,0 +1,172 @@
+$tab-list-colors: (
+  primary,
+  secondary,
+  information,
+  accent,
+  success,
+  warning,
+  error,
+  brand,
+  inverse
+);
+
+.tabs {
+  display: block;
+  box-sizing: border-box;
+}
+
+.tab-list {
+  --tab-color: var(--color-primary);
+  --tab-line: var(--border-primary);
+  --tab-duration: 250ms;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  color: var(--tab-color);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+}
+@each $color in $tab-list-colors {
+  .tab-list--color-#{$color} {
+    --tab-color: var(--color-#{$color});
+  }
+}
+.tab-list--color-inverse {
+  --tab-line: var(--border-inverse);
+}
+
+// The tabs are cut at the edge of the viewport, before the arrows.
+.tab-list-viewport {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.tab-list-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-list-tabs {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  min-width: 100%;
+}
+// Auto margins place the tabs without making the first ones unreachable when they overflow.
+.tab-list--align-center .tab:first-child,
+.tab-list--align-end .tab:first-child {
+  margin-inline-start: auto;
+}
+.tab-list--align-center .tab:last-child {
+  margin-inline-end: auto;
+}
+
+.tab-list-arrow {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 var(--spacing-xs);
+  border: 0;
+  background: transparent;
+  color: var(--tab-color);
+  cursor: pointer;
+  transition: opacity var(--tab-duration) ease;
+}
+.tab-list-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.tab {
+  position: relative;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  // The content sits at the bottom, so a badge only adds height above its own tab.
+  justify-content: flex-end;
+  gap: var(--spacing-xs);
+  margin: 0;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 0;
+  background: transparent;
+  box-shadow: inset 0 calc(-1 * var(--border-width-sm)) 0 var(--tab-line);
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tab-list--full-width .tab {
+  flex-grow: 1;
+}
+// The underline grows from the middle of the tab, in the color of the tab when it is selected.
+.tab::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--border-width-md);
+  background: var(--tab-line);
+  transform: scaleX(0);
+  transition:
+    transform var(--tab-duration) cubic-bezier(0.4, 0, 0.2, 1),
+    background-color var(--tab-duration) ease;
+}
+.tab:hover:not(:disabled)::after {
+  transform: scaleX(1);
+}
+.tab[aria-selected="true"]::after {
+  background: var(--tab-color);
+  transform: scaleX(1);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--tab-color);
+  outline-offset: -2px;
+}
+.tab:disabled {
+  box-shadow: inset 0 calc(-1 * var(--border-width-sm)) 0 var(--border-disabled);
+  color: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+// The bold copy keeps the width of the tab when it is selected, so the neighbors do not move.
+.tab-label {
+  display: grid;
+  justify-items: center;
+}
+.tab-label-text,
+.tab-label-sizer {
+  grid-area: 1 / 1;
+}
+.tab-label-sizer {
+  font-weight: var(--font-weight-bold);
+  visibility: hidden;
+}
+.tab[aria-selected="true"] .tab-label-text {
+  font-weight: var(--font-weight-bold);
+}
+
+.tab-panel:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab::after,
+  .tab-list-arrow,
+  .tab-list-viewport {
+    transition: none;
+    scroll-behavior: auto;
+  }
+}

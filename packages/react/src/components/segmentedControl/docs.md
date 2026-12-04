@@ -21,20 +21,6 @@ Place one `SegmentedControlItem` per option directly inside the control. `defaul
 </SegmentedControl>
 ```
 
-### Controlled
-
-Pass `value` to drive the selection from your state; update it in `onValueChange`.
-
-```tsx
-const [view, setView] = useState("week")
-
-<SegmentedControl accessibilityLabel="View" value={view} onValueChange={setView}>
-  <SegmentedControlItem value="day">Day</SegmentedControlItem>
-  <SegmentedControlItem value="week">Week</SegmentedControlItem>
-  <SegmentedControlItem value="month">Month</SegmentedControlItem>
-</SegmentedControl>
-```
-
 ### Disabled
 
 `disabled` on the control turns every item off. Put it on a `SegmentedControlItem` to turn only that option off.
@@ -57,4 +43,4 @@ const [view, setView] = useState("week")
 
 ## API Reference
 
-The marker slides to the selected item and the text color follows, over 250ms; with reduced motion enabled the change is instant. On Web the items share the width equally and the control can be driven with the arrow keys, `Home` and `End`; on Native the control takes the full width. `onValueChange` is not called for the item that is already selected.
+Pass `value` and `onValueChange` instead of `defaultValue` to drive the selection from your own state. The marker slides to the selected item and the text color follows, over 250ms; with reduced motion enabled the change is instant. On Web the items share the width equally and the control can be driven with the arrow keys, `Home` and `End`; on Native the control takes the full width. `onValueChange` is not called for the item that is already selected.

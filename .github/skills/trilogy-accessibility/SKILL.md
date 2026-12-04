@@ -17,10 +17,46 @@ Base every decision on these references. When unsure, open the source and cite t
 - **React Native accessibility API**: <https://reactnative.dev/docs/accessibility> (`accessible`, `accessibilityRole`/`role`, `accessibilityLabel`, `accessibilityState`, `accessibilityValue`, `accessibilityActions`, live regions, hiding, testing).
 - **Apple Human Interface Guidelines, Accessibility**: <https://developer.apple.com/design/human-interface-guidelines/accessibility> (44x44 pt controls, Dynamic Type, contrast, Reduce Motion, alternatives to gestures).
 - **Android accessibility principles**: <https://developer.android.com/guide/topics/ui/accessibility/principles> (labels, custom actions, grouping, decorative elements, cues other than color).
+- **Base UI** (`@base-ui/react`, an accessibility-first headless Web library): reference implementation for the components it also provides, see Base UI reference below.
+
+## Base UI reference
+
+When the component being created or modified has a Base UI equivalent (table below), **read its Base UI page before deciding on semantics** and compare it with the Trilogy component. Pages are available as Markdown at `https://base-ui.com/react/components/<name>.md` (index: <https://base-ui.com/llms.txt>; general guidance: <https://base-ui.com/react/overview/accessibility.md>). Fetch the page; do not rely on memory of it.
+
+From the Base UI page, compare and report:
+
+- **Anatomy and parts**: which parts it has (trigger, panel, indicator, label, ...) and the roles, `aria-*` attributes and `data-*` states each part renders.
+- **Keyboard interaction and focus management**: keys handled, roving focus versus `aria-activedescendant`, focus in and return, Escape, looping, how disabled items are treated (focusable or not).
+- **Naming and labelling**: how the accessible name and description are provided (label parts, `aria-label`, `aria-labelledby`, `aria-describedby`), including the documented accessibility notes of the page.
+- **Controlled and uncontrolled behavior** that affects accessibility (open, value, disabled, read-only).
+
+Rules for using it:
+
+- Base UI is a **reference, not a dependency**: never import `@base-ui/react` and never copy its code. Reimplement the behavior in the Trilogy component with the existing architecture, props and naming.
+- It is **Web only**. For Native, apply the same intent through the React Native mapping below; there is no Base UI equivalent.
+- **WCAG and the APG prevail.** When Base UI and the APG differ, follow the APG, and cite the difference in the report. When Base UI does something better than the Trilogy component (a missing role, state, key, or focus rule), align the Trilogy component, unless it would remove or rename an existing public prop (then ask).
+- Do not copy Base UI's visual design or its styling API (`render`, `data-*` styling hooks); Trilogy styles come from the Figma variables.
+- If the component has no Base UI equivalent, say so in the report and rely on the APG pattern. Base UI documentation links in the report name the page consulted.
+
+| Trilogy component                       | Base UI page                                                                                                                                                                                                             |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accordion                               | `accordion`                                                                                                                                                                                                              |
+| Button                                  | `button`                                                                                                                                                                                                                 |
+| Dropdown (menu)                         | `menu` (and `context-menu` for pointer-opened menus)                                                                                                                                                                     |
+| Popover                                 | `popover`                                                                                                                                                                                                                |
+| Tooltip                                 | `tooltip` (and `preview-card` for link previews)                                                                                                                                                                         |
+| Slider                                  | `slider`                                                                                                                                                                                                                 |
+| ProgressBar, ProgressCircle             | `progress` (and `meter` for a value that is not a task)                                                                                                                                                                  |
+| SegmentedControl                        | `radio-group` (exclusive options), `toggle-group`                                                                                                                                                                        |
+| Tabs, TabList, Tab, TabPanels, TabPanel | `tabs`                                                                                                                                                                                                                   |
+| Title, Text, separators                 | `separator` for separators                                                                                                                                                                                               |
+| Future form controls and containers     | `input`, `field`, `fieldset`, `checkbox`, `radio-group`, `switch`, `select`, `combobox`, `number-field`, `tabs`, `dialog`, `alert-dialog`, `toast`, `toolbar`, `navigation-menu`, `avatar`, `collapsible`, `scroll-area` |
+
+The list evolves: check the index <https://base-ui.com/llms.txt> for any component not listed here before concluding that Base UI has no equivalent. Pagination, Breadcrumb, Alert, Badge, Sticker, Card, Countdown, Fab, Link and Price have none, at the time of writing.
 
 ## Workflow
 
-1. **Classify the component.** Find its closest APG pattern (see the table below) or native HTML element. Reuse the pattern's roles, states, properties and keyboard interaction instead of inventing them.
+1. **Classify the component.** Find its closest APG pattern (see the table below) or native HTML element, and check whether Base UI has an equivalent (see Base UI reference) and read it. Reuse the pattern's roles, states, properties and keyboard interaction instead of inventing them.
 2. **Choose semantics.** Prefer the native element (`button`, `a`, `nav`, `ul`, `label`, `input`) over ARIA on a `div`. Add ARIA only where HTML has no equivalent. Never put a role on an element that does not support it.
 3. **Give every interactive element an accessible name** (rules below) and expose every state and value that can change (`aria-expanded`, `aria-current`, `aria-disabled`, `aria-valuenow`, ...).
 4. **Make it operable from the keyboard** (Web) and with assistive actions (Native).
@@ -84,21 +120,22 @@ When applying the visual requirements in React to Figma:
 
 ## Trilogy component to pattern
 
-| Component      | Pattern or element                 | Minimum to verify                                                                                         |
-| -------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Button         | `button`                           | name, `disabled`/`aria-disabled`, `aria-busy` when loading, visible focus                                 |
-| Accordion      | Accordion                          | header is a button in a heading, `aria-expanded`, `aria-controls`, Enter/Space                            |
-| Alert          | Alert                              | `role="alert"` (urgent) or `status`, same on Web and Native, not color-only                               |
-| Breadcrumb     | Breadcrumb                         | `nav` with name, list, `aria-current="page"`, hidden separators                                           |
-| Dropdown       | Menu Button                        | `aria-haspopup`, `aria-expanded`, `aria-controls`, arrows/Home/End, Escape, Tab, focus return             |
-| Popover        | Disclosure or non-modal Dialog     | name, focus in and back, Escape, no trap                                                                  |
-| Tooltip        | Tooltip                            | `role="tooltip"`, `aria-describedby`, shown on focus, Escape, hoverable; Native alternative to long press |
-| Pagination     | `nav` with links or buttons        | named `nav`, `aria-current="page"`, names of prev/next/page, disabled state                               |
-| Slider         | Slider / Slider (Multi-Thumb)      | `role="slider"` per thumb, name, `aria-valuemin/max/now/text`, arrows/Page/Home/End, adjustable on Native |
-| Countdown      | Timer                              | `role="timer"` with a name, no per-second announcement                                                    |
-| Card           | `article` or interactive container | one interactive target, name, no nested interactive elements                                              |
-| Badge, Sticker | static text                        | meaning not only in color, readable contrast                                                              |
-| Title, Text    | heading, paragraph                 | real heading level, no skipped levels, language                                                           |
+| Component      | Pattern or element                 | Minimum to verify                                                                                                                                                                             |
+| -------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button         | `button`                           | name, `disabled`/`aria-disabled`, `aria-busy` when loading, visible focus                                                                                                                     |
+| Accordion      | Accordion                          | header is a button in a heading, `aria-expanded`, `aria-controls`, Enter/Space                                                                                                                |
+| Alert          | Alert                              | `role="alert"` (urgent) or `status`, same on Web and Native, not color-only                                                                                                                   |
+| Breadcrumb     | Breadcrumb                         | `nav` with name, list, `aria-current="page"`, hidden separators                                                                                                                               |
+| Dropdown       | Menu Button                        | `aria-haspopup`, `aria-expanded`, `aria-controls`, arrows/Home/End, Escape, Tab, focus return                                                                                                 |
+| Popover        | Disclosure or non-modal Dialog     | name, focus in and back, Escape, no trap                                                                                                                                                      |
+| Tooltip        | Tooltip                            | `role="tooltip"`, `aria-describedby`, shown on focus, Escape, hoverable; Native alternative to long press                                                                                     |
+| Pagination     | `nav` with links or buttons        | named `nav`, `aria-current="page"`, names of prev/next/page, disabled state                                                                                                                   |
+| Slider         | Slider / Slider (Multi-Thumb)      | `role="slider"` per thumb, name, `aria-valuemin/max/now/text`, arrows/Page/Home/End, adjustable on Native                                                                                     |
+| Countdown      | Timer                              | `role="timer"` with a name, no per-second announcement                                                                                                                                        |
+| Tabs           | Tabs (manual activation)           | `tablist` named, `tab` with `aria-selected`/`aria-controls`, `tabpanel` with `aria-labelledby`, roving tabindex, arrows/Home/End move focus, Enter/Space select; scroll arrows hidden from AT |
+| Card           | `article` or interactive container | one interactive target, name, no nested interactive elements                                                                                                                                  |
+| Badge, Sticker | static text                        | meaning not only in color, readable contrast                                                                                                                                                  |
+| Title, Text    | heading, paragraph                 | real heading level, no skipped levels, language                                                                                                                                               |
 
 ## Verification
 
@@ -106,7 +143,7 @@ When applying the visual requirements in React to Figma:
 2. **Static checks:** keep ESLint accessibility rules green; when the team approves adding a dependency, add an automated axe check (for example `vitest-axe`) to the Web tests.
 3. **Manual checks**, listed in the report when not performed: keyboard-only walkthrough, a screen reader on each platform (VoiceOver needs a device or Xcode Accessibility Inspector, TalkBack needs an emulator with Google Play), 200% text size, Reduce Motion, high contrast and dark mode, and a contrast measurement of every token pair.
 4. **Docs:** the component's `docs.md` API Reference states its role, keyboard interaction, accessible-name props and Native behavior, in one short paragraph. The Explorer example (`apps/cross-app`) includes an accessible naming example.
-5. **Report** in the user's language: what was changed, the success criteria or pattern each change satisfies, the tests added, and the remaining manual checks or known gaps. Do not hide a gap: list it.
+5. **Report** in the user's language: what was changed, the success criteria or pattern each change satisfies, the Base UI page consulted (or that none exists) and any difference from it, the tests added, and the remaining manual checks or known gaps. Do not hide a gap: list it.
 
 ## Do not
 
