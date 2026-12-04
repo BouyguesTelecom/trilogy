@@ -19,6 +19,11 @@
   white-space: nowrap;
   vertical-align: middle;
 }
+button.badge {
+  border: 0;
+  padding-block: 0;
+  cursor: pointer;
+}
 /* Fixed sizes: a single character or an icon gives a circle, longer content a pill. */
 .badge--default {
   height: var(--spacing-lg);
@@ -37,32 +42,32 @@
   height: 1em;
 }
 
-.badge-anchor {
+.badge-container {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   width: fit-content;
 }
 /* The badge center sits a quarter of its own size inside the corner of the anchored element. */
-.badge-anchor > .badge {
+.badge-container > .badge {
   position: absolute;
 }
-.badge-anchor--top-left > .badge {
+.badge-container--top-left > .badge {
   top: 0;
   left: 0;
   transform: translate(-25%, -25%);
 }
-.badge-anchor--top-right > .badge {
+.badge-container--top-right > .badge {
   top: 0;
   right: 0;
   transform: translate(25%, -25%);
 }
-.badge-anchor--bottom-left > .badge {
+.badge-container--bottom-left > .badge {
   bottom: 0;
   left: 0;
   transform: translate(-25%, 25%);
 }
-.badge-anchor--bottom-right > .badge {
+.badge-container--bottom-right > .badge {
   right: 0;
   bottom: 0;
   transform: translate(25%, 25%);

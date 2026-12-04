@@ -1,5 +1,2 @@
 export { Alert } from "./alert"
 export * from "./alert.types"
-export * from "./title"
-export * from "./description"
-export * from "./content"

@@ -19,6 +19,8 @@ import type { BreadcrumbItemProps } from "./breadcrumbItem.types"
  * @param active {boolean} Marks the current page; defaults to false
  * @param href {string} Link destination
  * @param routerLink {ElementType} Router link component receiving `to`
+ * @param onClick {(event: ClickEvent) => void} Called with the original activation event; preventDefault cancels link navigation
+ * @param accessibilityLabel {string} Accessible item name, especially for icon-only controls
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -36,6 +38,8 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
       active = false,
       href,
       routerLink,
+      onClick,
+      accessibilityLabel,
       id,
       testId,
       className,
@@ -46,7 +50,11 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
     const classes = useHashClass(
       clsx("breadcrumb-item", active && "breadcrumb-item--active", className)
     )
-    const Component: ElementType = href ? (routerLink ?? "a") : "span"
+    const Component: ElementType = href
+      ? (routerLink ?? "a")
+      : onClick
+        ? "button"
+        : "span"
     return (
       <Component
         ref={ref as Ref<any>}
@@ -55,6 +63,9 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
         className={classes}
         style={style as CSSProperties}
         aria-current={active ? "page" : undefined}
+        aria-label={accessibilityLabel}
+        type={Component === "button" ? "button" : undefined}
+        onClick={onClick}
         href={Component === "a" ? href : undefined}
         to={href && routerLink ? href : undefined}
       >

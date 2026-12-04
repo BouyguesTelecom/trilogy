@@ -38,13 +38,13 @@ describe("AccordionItem native", () => {
   it("notifies controlled changes without opening until updated", async () => {
     const change = jest.fn()
     const tree = (open: boolean) => (
-      <AccordionItem open={open} onOpenChange={change}>
+      <AccordionItem open={open} onClick={change}>
         <AccordionHeader>Controlled</AccordionHeader>
       </AccordionItem>
     )
     const { rerender } = await render(tree(false))
     await fireEvent.press(screen.getByRole("button", { name: "Controlled" }))
-    expect(change).toHaveBeenCalledWith(true, expect.anything())
+    expect(change).toHaveBeenCalledWith(expect.anything())
     expect(
       screen.getByRole("button", { name: "Controlled", expanded: false })
     ).toBeTruthy()
@@ -77,11 +77,39 @@ describe("AccordionItem native", () => {
     ).toBeTruthy()
   })
 
+  it("passes the original press event and uses the latest callback", async () => {
+    const first = jest.fn()
+    const second = jest.fn()
+    const event = { nativeEvent: { pageX: 12, pageY: 24 } }
+    const { rerender } = await render(
+      <AccordionItem onClick={first}>
+        <AccordionHeader>Toggle</AccordionHeader>
+      </AccordionItem>
+    )
+    await fireEvent.press(screen.getByRole("button", { name: "Toggle" }), event)
+    expect(first).toHaveBeenCalledWith(
+      expect.objectContaining({
+        nativeEvent: expect.objectContaining(event.nativeEvent),
+      })
+    )
+    await rerender(
+      <AccordionItem onClick={second}>
+        <AccordionHeader>Toggle</AccordionHeader>
+      </AccordionItem>
+    )
+    await fireEvent.press(screen.getByRole("button", { name: "Toggle" }), event)
+    expect(second).toHaveBeenCalledWith(
+      expect.objectContaining({
+        nativeEvent: expect.objectContaining(event.nativeEvent),
+      })
+    )
+  })
+
   it("preserves controlled and disabled behavior with dark theme styles", async () => {
     const change = jest.fn()
     await render(
       <TrilogyContextProvider mode="dark">
-        <AccordionItem open disabled onOpenChange={change} testId="item">
+        <AccordionItem open disabled onClick={change} testId="item">
           <AccordionHeader>Disabled</AccordionHeader>
           <AccordionBody>Body</AccordionBody>
         </AccordionItem>

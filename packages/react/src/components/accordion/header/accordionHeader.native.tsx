@@ -8,7 +8,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Pressable,
   Text,
@@ -48,8 +48,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
   const styles = useAccordionHeaderStyles()
   const { toggle } = state
   const handlePress = useCallback(
-    (event: GestureResponderEvent) =>
-      toggle(event as unknown as InteractionEvent),
+    (event: GestureResponderEvent) => toggle(event as unknown as ClickEvent),
     [toggle]
   )
   const content = useMemo(

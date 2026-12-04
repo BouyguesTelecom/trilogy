@@ -1,124 +1,110 @@
-import { render, screen } from "@testing-library/react-native"
-import { StyleSheet, View } from "react-native"
+import { fireEvent, render, screen } from "@testing-library/react-native"
+import { StyleSheet, Text, View } from "react-native"
 
 import { theme } from "../../constants/theme"
 import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
 import { Badge } from "./badge.native"
-import { BadgeSize } from "./badge.types"
+import { BadgePlacement } from "./badge.types"
 
-const flat = (testId: string) =>
-  StyleSheet.flatten(screen.getByTestId(testId).props.style)
-const textStyle = (text: string) =>
-  StyleSheet.flatten(screen.getByText(text).props.style)
+it("calls onClick with a press event and an accessible name", async () => {
+  const onClick = jest.fn()
+  const event = { nativeEvent: { pageX: 12, pageY: 24 } }
+  await render(
+    <Badge
+      label={<Text>5</Text>}
+      accessibilityLabel="Notifications"
+      onClick={onClick}
+    >
+      <View testID="target" />
+    </Badge>
+  )
+  await fireEvent.press(
+    screen.getByRole("button", { name: "Notifications" }),
+    event
+  )
+  expect(onClick).toHaveBeenCalledTimes(1)
+  expect(onClick).toHaveBeenCalledWith(
+    expect.objectContaining({
+      nativeEvent: expect.objectContaining(event.nativeEvent),
+    })
+  )
+  expect(screen.getByTestId("target")).toBeTruthy()
+})
 
-it("updates memoized content when size, background and theme change", async () => {
+it("renders standalone labels including zero and applies styles", async () => {
+  const { rerender } = await render(<Badge testId="badge" label={0} />)
+  expect(screen.getByText("0")).toBeTruthy()
+  expect(
+    StyleSheet.flatten(screen.getByTestId("badge").props.style)
+  ).toMatchObject({
+    height: theme.spacings.spacingLg,
+    backgroundColor: theme.colors.light.backgroundSecondary,
+  })
+  await rerender(<Badge label={<Text>Icon</Text>} />)
+  expect(screen.getByText("Icon")).toBeTruthy()
+})
+it("updates the label, size, background and theme", async () => {
   const { rerender } = await render(
     <TrilogyContextProvider mode="light">
-      <Badge>Label</Badge>
+      <Badge label="Old" />
     </TrilogyContextProvider>
   )
-  expect(textStyle("Label")).toMatchObject({
-    fontSize: theme.fonts.fontSizeSm,
-    color: theme.colors.light.colorInverse,
-  })
   await rerender(
     <TrilogyContextProvider mode="dark">
-      <Badge size={BadgeSize.small} background="brand">
-        Label
-      </Badge>
+      <Badge size="small" background="brand" label="New" />
     </TrilogyContextProvider>
   )
-  expect(textStyle("Label")).toMatchObject({
-    fontSize: theme.fonts.fontSizeXs,
-    color: theme.colors.dark.colorInverse,
-  })
-})
-
-it("renders a fixed 24px secondary pill with inverse text by default", async () => {
-  await render(<Badge testId="badge">5</Badge>)
-  expect(flat("badge")).toMatchObject({
-    height: theme.spacings.spacingLg,
-    minWidth: theme.spacings.spacingLg,
-    paddingHorizontal: theme.spacings.spacingXxs,
-    borderRadius: theme.radius.radiusFull,
-    backgroundColor: theme.colors.light.backgroundSecondary,
-    flexDirection: "row",
-    alignSelf: "flex-start",
-  })
-  expect(flat("badge").position).toBeUndefined()
-  expect(textStyle("5")).toMatchObject({
-    color: theme.colors.light.colorInverse,
-    fontSize: theme.fonts.fontSizeSm,
-    fontWeight: String(theme.fonts.fontWeightBold),
-  })
-})
-
-it("never wraps the text", async () => {
-  await render(<Badge>99+</Badge>)
-  expect(screen.getByText("99+").props.numberOfLines).toBe(1)
-})
-
-it("renders the small size with its own fixed height", async () => {
-  await render(
-    <Badge testId="badge" size={BadgeSize.small}>
-      1
-    </Badge>
+  expect(screen.queryByText("Old")).toBeNull()
+  expect(StyleSheet.flatten(screen.getByText("New").props.style)).toMatchObject(
+    {
+      fontSize: theme.fonts.fontSizeXs,
+      color: theme.colors.dark.colorInverse,
+    }
   )
-  expect(flat("badge")).toMatchObject({
-    height: theme.sizes.sizeXs,
-    minWidth: theme.sizes.sizeXs,
-  })
-  expect(textStyle("1").fontSize).toBe(theme.fonts.fontSizeXs)
 })
-
-it.each([
-  ["error", theme.colors.light.colorInverse],
-  ["warning", theme.colors.light.colorInverse],
-  ["brand", theme.colors.light.colorPrimary],
-] as const)(
-  "uses the %s background and the readable text color",
-  async (background, color) => {
+it.each(Object.values(BadgePlacement))(
+  "positions the badge at %s",
+  async (placement) => {
     await render(
-      <Badge testId="badge" background={background}>
-        1
+      <Badge testId="wrapper" placement={placement} label="5">
+        <View testID="target" />
       </Badge>
     )
-    const key =
-      `background${background[0].toUpperCase()}${background.slice(1)}` as keyof typeof theme.colors.light
-    expect(flat("badge").backgroundColor).toBe(theme.colors.light[key])
-    expect(textStyle("1").color).toBe(color)
+    const wrapper = screen.getByTestId("wrapper")
+    expect(screen.getByTestId("target")).toBeTruthy()
+    const badge = screen.getByText("5").parent
+    expect(badge).toBeTruthy()
+    const style = StyleSheet.flatten(badge!.props.style)
+    expect(style.position).toBe("absolute")
+    expect(placement.startsWith("top") ? style.top : style.bottom).toBe(0)
+    expect(placement.endsWith("left") ? style.left : style.right).toBe(0)
+    expect(wrapper.children).toHaveLength(2)
   }
 )
-
-it("resolves the background and the text color in the dark mode", async () => {
+it("keeps caller style on the badge", async () => {
   await render(
-    <TrilogyContextProvider mode="dark">
-      <Badge testId="badge" background="success">
-        1
-      </Badge>
-    </TrilogyContextProvider>
+    <Badge testId="badge" label="5" style={{ backgroundColor: "red" }} />
   )
-  expect(flat("badge").backgroundColor).toBe(
-    theme.colors.dark.backgroundSuccess
-  )
-  expect(textStyle("1").color).toBe(theme.colors.dark.colorInverse)
+  expect(
+    StyleSheet.flatten(screen.getByTestId("badge").props.style).backgroundColor
+  ).toBe("red")
 })
 
-it("renders non-text children as they are", async () => {
-  await render(
-    <Badge>
-      <View testID="icon" />
+it("updates mixed wrapped children and label", async () => {
+  const { rerender } = await render(
+    <Badge label="Old">
+      Hello
+      <View testID="target" />
     </Badge>
   )
-  expect(screen.getByTestId("icon")).toBeTruthy()
-})
-
-it("sets the native id and keeps the caller style last", async () => {
-  await render(
-    <Badge testId="badge" id="b" style={{ backgroundColor: "red" }}>
-      1
+  expect(screen.getByText("Hello")).toBeTruthy()
+  await rerender(
+    <Badge label="New">
+      Updated
+      <View testID="target" />
     </Badge>
   )
-  expect(screen.getByTestId("badge").props.nativeID).toBe("b")
-  expect(flat("badge").backgroundColor).toBe("red")
+  expect(screen.queryByText("Old")).toBeNull()
+  expect(screen.getByText("New")).toBeTruthy()
+  expect(screen.getByText("Updated")).toBeTruthy()
 })

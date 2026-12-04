@@ -4,88 +4,123 @@ import { describe, expect, it } from "vitest"
 
 import { AlertMarkup, AlertStatus } from "./alert.types"
 import { Alert } from "./alert.web"
-import { AlertContent } from "./content/alertContent.web"
-import { AlertDescription } from "./description/alertDescription.web"
-import { AlertTitle } from "./title/alertTitle.web"
 
 describe("Alert web", () => {
   it.each(Object.values(AlertStatus))("applies status %s", (status) => {
-    render(
-      <Alert status={status} testId="alert">
-        Message
-      </Alert>
-    )
+    render(<Alert status={status} testId="alert" description="Message" />)
     expect(screen.getByTestId("alert")).toHaveClass("alert", `alert--${status}`)
   })
 
   it("accepts enum values as JSX string literals", () => {
     render(
-      <Alert status="success" markup="h2" testId="literal-alert">
-        Message
-      </Alert>
+      <Alert
+        status="success"
+        markupTitle="h2"
+        title="Message"
+        testId="literal-alert"
+      />
     )
     expect(screen.getByTestId("literal-alert")).toHaveClass("alert--success")
-    expect(screen.getByTestId("literal-alert").tagName).toBe("H2")
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Message"
+    )
   })
 
   it("composes content and preserves id, class and ref", () => {
     const ref = createRef<HTMLElement>()
     render(
-      <Alert testId="alert" id="alert-id" className="extra" ref={ref}>
-        <AlertContent>
-          <AlertTitle>Titre</AlertTitle>
-          <AlertDescription>Description</AlertDescription>
-        </AlertContent>
-      </Alert>
+      <Alert
+        testId="alert"
+        id="alert-id"
+        className="extra"
+        ref={ref}
+        title="Titre"
+        description="Description"
+        icon={<span aria-hidden="true">!</span>}
+      />
     )
     const alert = screen.getByTestId("alert")
     expect(alert).toHaveAttribute("id", "alert-id")
     expect(alert).toHaveClass("alert", "extra")
     expect(alert).not.toHaveClass("alert--information")
-    expect(alert).toHaveTextContent("TitreDescription")
+    expect(alert).toHaveTextContent("!TitreDescription")
+    expect(screen.getByText("Titre")).toHaveClass("title", "title--size-base")
+    expect(screen.getByText("Description")).toHaveClass("text", "text--size-sm")
+    expect(screen.getByText("Titre").parentElement).toHaveClass("alert-content")
     expect(ref.current).toBe(alert)
   })
 
-  it("handles valid and invalid markup", () => {
-    const { rerender } = render(
-      <Alert markup={AlertMarkup.h2} testId="alert">
-        Message
-      </Alert>
+  it("preserves custom React content", () => {
+    render(
+      <Alert
+        markupTitle="h2"
+        markupDescription="h4"
+        title={<h3>Custom</h3>}
+        description={<div>Detail</div>}
+      />
     )
-    expect(screen.getByTestId("alert").tagName).toBe("H2")
-    rerender(
-      <Alert markup={"invalid" as AlertMarkup} testId="alert">
-        Message
-      </Alert>
+    expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(
+      "Custom"
     )
-    expect(screen.getByTestId("alert").tagName).toBe("DIV")
+    expect(screen.getByText("Detail").tagName).toBe("DIV")
   })
 
-  it("exposes the alert role, except on a heading which keeps its role", () => {
-    const { rerender } = render(<Alert testId="alert">Message</Alert>)
-    expect(screen.getByRole("alert")).toBe(screen.getByTestId("alert"))
-    rerender(
-      <Alert markup="p" testId="alert">
-        Message
-      </Alert>
+  it.each(Object.values(AlertMarkup))(
+    "renders %s for title and description",
+    (markup) => {
+      render(
+        <Alert
+          title="Titre"
+          description="Description"
+          markupTitle={markup}
+          markupDescription={markup}
+        />
+      )
+      expect(screen.getByText("Titre").tagName).toBe(markup.toUpperCase())
+      expect(screen.getByText("Description").tagName).toBe(markup.toUpperCase())
+      expect(screen.getByRole("alert").tagName).toBe("DIV")
+    }
+  )
+
+  it("defaults and falls back to paragraphs independently", () => {
+    const { rerender } = render(
+      <Alert title="Titre" description="Description" />
     )
-    expect(screen.getByRole("alert")).toBe(screen.getByTestId("alert"))
+    expect(screen.getByText("Titre").tagName).toBe("P")
+    expect(screen.getByText("Description").tagName).toBe("P")
     rerender(
-      <Alert markup="h2" testId="alert">
-        Message
-      </Alert>
+      <Alert
+        title="Titre"
+        description="Description"
+        markupTitle={"invalid" as AlertMarkup}
+        markupDescription={AlertMarkup.h3}
+      />
     )
-    expect(screen.queryByRole("alert")).toBeNull()
-    expect(screen.getByRole("heading", { level: 2 })).toBe(
-      screen.getByTestId("alert")
+    expect(screen.getByText("Titre").tagName).toBe("P")
+    expect(screen.getByText("Description").tagName).toBe("H3")
+    rerender(
+      <Alert
+        title="Titre"
+        description="Description"
+        markupTitle="h2"
+        markupDescription={"invalid" as AlertMarkup}
+      />
+    )
+    expect(screen.getByText("Titre").tagName).toBe("H2")
+    expect(screen.getByText("Description").tagName).toBe("P")
+  })
+
+  it("exposes an alert role while preserving child headings", () => {
+    render(<Alert testId="alert" title="Message" markupTitle="h2" />)
+    expect(screen.getByRole("alert")).toBe(screen.getByTestId("alert"))
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Message"
     )
   })
 
   it("forwards a custom inline style", () => {
     render(
-      <Alert testId="alert" style={{ color: "red" }}>
-        Message
-      </Alert>
+      <Alert testId="alert" style={{ color: "red" }} description="Message" />
     )
     expect(screen.getByTestId("alert")).toHaveStyle({
       color: "rgb(255, 0, 0)",

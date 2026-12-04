@@ -30,3 +30,9 @@
 .breadcrumb-item--active {
   text-decoration: none;
 }
+button.breadcrumb-item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}

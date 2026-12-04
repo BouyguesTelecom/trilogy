@@ -4,21 +4,21 @@ import {
   AccordionBody,
   AccordionHeader,
   AccordionItem,
-  InteractionEvent,
+  ClickEvent,
 } from "@trilogy-ds/react"
 
 import { Wrapper } from "../components/wrapper"
+
+const handleClick = (event: ClickEvent) => {
+  console.log("Accordion clicked:", event)
+}
 
 export default function AccordionScreen() {
   return (
     <>
       <Wrapper title="Accordion">
         <Accordion>
-          <AccordionItem
-            onOpenChange={(open: boolean, event?: InteractionEvent) => {
-              console.log("Accordion open state changed:", open, event)
-            }}
-          >
+          <AccordionItem onClick={handleClick}>
             <AccordionHeader expandIcon={<IconChevronDown />}>
               Details
             </AccordionHeader>

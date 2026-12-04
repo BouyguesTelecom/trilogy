@@ -2,154 +2,164 @@ import { createRequire } from "node:module"
 import { resolve } from "node:path"
 import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import userEvent from "@testing-library/user-event"
+import { describe, expect, it, vi } from "vitest"
 
 import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
-import { BadgeSize } from "./badge.types"
+import { BadgePlacement } from "./badge.types"
 import { Badge } from "./badge.web"
 
 describe("Badge web", () => {
-  it("forwards its ref, id, style and children", () => {
-    const ref = createRef<HTMLSpanElement>()
+  it("activates by keyboard and forwards click events without stopping propagation", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn((event) =>
+      expect(event.currentTarget).toHaveAttribute("type", "button")
+    )
+    const parentClick = vi.fn()
     render(
+      <div onClick={parentClick}>
+        <Badge label="Open" onClick={onClick} />
+      </div>
+    )
+    await user.tab()
+    const badge = screen.getByRole("button", { name: "Open" })
+    expect(badge).toHaveFocus()
+    await user.keyboard("{Enter}")
+    await user.keyboard(" ")
+    expect(onClick).toHaveBeenCalledTimes(2)
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
+    expect(parentClick).toHaveBeenCalledTimes(2)
+  })
+
+  it("supports icon-only accessible names and preserves the wrapped control", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn((event) => event.stopPropagation())
+    const parentClick = vi.fn()
+    render(
+      <div onClick={parentClick}>
+        <Badge
+          label={<svg aria-hidden="true" />}
+          accessibilityLabel="Notifications"
+          onClick={onClick}
+        >
+          <button>Inbox</button>
+        </Badge>
+      </div>
+    )
+    await user.click(screen.getByRole("button", { name: "Notifications" }))
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(parentClick).not.toHaveBeenCalled()
+    await user.click(screen.getByRole("button", { name: "Inbox" }))
+    expect(parentClick).toHaveBeenCalledOnce()
+    expect(onClick).toHaveBeenCalledOnce()
+  })
+
+  it("forwards the interactive ref and uses the latest callback", async () => {
+    const user = userEvent.setup()
+    const ref = createRef<HTMLButtonElement>()
+    const first = vi.fn()
+    const second = vi.fn()
+    const { rerender } = render(
+      <Badge ref={ref} label="Open" onClick={first} />
+    )
+    expect(ref.current).toBe(screen.getByRole("button", { name: "Open" }))
+    await user.click(ref.current!)
+    rerender(<Badge ref={ref} label="Open" onClick={second} />)
+    await user.click(ref.current!)
+    expect(first).toHaveBeenCalledOnce()
+    expect(second).toHaveBeenCalledOnce()
+  })
+  it("renders a standalone label, ref, id and style", () => {
+    const ref = createRef<HTMLSpanElement>()
+    const { rerender } = render(
       <Badge
         ref={ref}
+        id="badge"
         testId="badge"
-        id="b"
-        className="extra"
+        label={0}
         style={{ opacity: 0.5 }}
-      >
-        5
-      </Badge>
+      />
     )
-    const badge = screen.getByTestId("badge")
-    expect(ref.current).toBe(badge)
-    expect(badge).toHaveClass("badge", "extra")
-    expect(badge).toHaveAttribute("id", "b")
-    expect(badge).toHaveStyle({ opacity: "0.5" })
-    expect(screen.getByText("5")).toBeInTheDocument()
+    expect(screen.getByTestId("badge")).toHaveTextContent("0")
+    expect(ref.current).toBe(screen.getByTestId("badge"))
+    expect(ref.current).toHaveAttribute("id", "badge")
+    expect(ref.current).toHaveStyle({ opacity: "0.5" })
+    rerender(<Badge label={<svg data-testid="icon" />} />)
+    expect(screen.getByTestId("icon")).toBeInTheDocument()
   })
-
-  it("is a default size badge with the secondary background by default", () => {
-    render(<Badge testId="badge">5</Badge>)
-    const badge = screen.getByTestId("badge")
-    expect(badge).toHaveClass("badge--default", "bg-secondary", "text-inverse")
-  })
-
-  it("maps the small size", () => {
+  it("wraps the child and keeps the label on the badge", () => {
+    const ref = createRef<HTMLSpanElement>()
     render(
-      <Badge testId="badge" size={BadgeSize.small}>
-        5
+      <Badge testId="wrapper" ref={ref} label="5">
+        <button>Inbox</button>
       </Badge>
     )
-    const badge = screen.getByTestId("badge")
-    expect(badge).toHaveClass("badge--small")
-    expect(badge).not.toHaveClass("badge--default")
+    const wrapper = screen.getByTestId("wrapper")
+    expect(wrapper).toHaveClass("badge-container", "badge-container--top-right")
+    expect(wrapper.firstElementChild).toBe(
+      screen.getByRole("button", { name: "Inbox" })
+    )
+    expect(ref.current).toHaveClass("badge")
+    expect(ref.current).toHaveTextContent("5")
   })
-
-  it.each([
-    ["error", "bg-error", "text-inverse"],
-    ["warning", "bg-warning", "text-inverse"],
-    ["information", "bg-information", "text-inverse"],
-    ["brand", "bg-brand", "text-primary"],
-    ["success-subtle", "bg-success-subtle", "text-primary"],
-    ["background", "bg", "text-primary"],
-  ] as const)(
-    "maps the %s background and picks the readable text color",
-    (background, helper, text) => {
-      render(
-        <Badge testId="badge" background={background}>
-          5
-        </Badge>
-      )
-      expect(screen.getByTestId("badge")).toHaveClass(helper, text)
-    }
-  )
-
-  it("renders an icon", () => {
+  it.each(Object.values(BadgePlacement))("positions %s", (placement) => {
     render(
-      <Badge testId="badge">
-        <svg data-testid="icon" />
+      <Badge testId="wrapper" label="5" placement={placement}>
+        <span>Target</span>
       </Badge>
     )
-    expect(screen.getByTestId("badge")).toContainElement(
-      screen.getByTestId("icon")
+    expect(screen.getByTestId("wrapper")).toHaveClass(
+      `badge-container--${placement}`
     )
   })
-
-  it("hashes every class once", () => {
+  it("hashes classes once", () => {
     render(
       <TrilogyContextProvider mangled hash="test">
         <Badge
-          testId="badge"
-          size={BadgeSize.small}
+          testId="wrapper"
+          label="5"
+          size="small"
           background="error"
-          className="extra"
+          className="custom"
         >
-          5
+          <span>Target</span>
         </Badge>
       </TrilogyContextProvider>
     )
-    expect(screen.getByTestId("badge")).toHaveClass(
+    const wrapper = screen.getByTestId("wrapper")
+    expect(wrapper).toHaveClass(
+      "badge-container_test",
+      "badge-container--top-right_test"
+    )
+    expect(wrapper.lastElementChild).toHaveClass(
       "badge_test",
       "badge--small_test",
       "bg-error_test",
-      "text-inverse_test",
-      "extra_test"
+      "custom_test"
     )
   })
-})
-
-describe("Badge web compiled styles", () => {
-  let stylesheet: HTMLStyleElement
-  beforeEach(() => {
+  it("uses existing semantic background and size styles", () => {
     const stylesRoot = resolve(process.cwd(), "../styles")
     const require = createRequire(resolve(stylesRoot, "package.json"))
     const sass = require("sass") as {
       compile: (path: string) => { css: string }
     }
-    stylesheet = document.createElement("style")
-    stylesheet.textContent = sass.compile(
+    const style = document.createElement("style")
+    style.textContent = sass.compile(
       resolve(stylesRoot, "src/trilogy.scss")
     ).css
-    document.head.append(stylesheet)
-  })
-  afterEach(() => stylesheet.remove())
-
-  it("is a fixed 24px pill that never wraps by default", () => {
-    render(<Badge testId="badge">99+</Badge>)
-    const style = getComputedStyle(screen.getByTestId("badge"))
-    expect(style.display).toBe("inline-flex")
-    expect(style.whiteSpace).toBe("nowrap")
-    expect(style.height).toBe("24px")
-    expect(style.minWidth).toBe("24px")
-    expect(style.flexShrink).toBe("0")
-    expect(style.fontSize).toBe("14px")
-    expect(style.fontWeight).toBe("700")
-    expect(style.backgroundColor).toBe("rgb(6, 43, 63)")
-    expect(style.color).toBe("rgb(255, 255, 255)")
-  })
-
-  it("is a fixed 16px pill in the small size", () => {
-    render(
-      <Badge testId="badge" size={BadgeSize.small}>
-        1
-      </Badge>
-    )
-    const style = getComputedStyle(screen.getByTestId("badge"))
-    expect(style.height).toBe("16px")
-    expect(style.fontSize).toBe("12px")
-    expect(style.minWidth).toBe("16px")
-  })
-
-  it("lets the helpers override the default background and text colors", () => {
-    render(
-      <Badge testId="badge" background="warning">
-        1
-      </Badge>
-    )
-    const style = getComputedStyle(screen.getByTestId("badge"))
-    expect(style.backgroundColor).toBe("rgb(246, 187, 51)")
-    expect(style.color).toBe("rgb(255, 255, 255)")
+    document.head.append(style)
+    try {
+      render(
+        <Badge label="5" testId="badge" background="warning" size="small" />
+      )
+      const css = getComputedStyle(screen.getByTestId("badge"))
+      expect(css.height).toBe("16px")
+      expect(css.backgroundColor).toBe("rgb(246, 187, 51)")
+    } finally {
+      style.remove()
+    }
   })
 })

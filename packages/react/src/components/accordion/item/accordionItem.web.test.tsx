@@ -3,7 +3,7 @@
 import { createRequire } from "node:module"
 import { resolve } from "node:path"
 import { createRef } from "react"
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
@@ -68,7 +68,7 @@ describe("AccordionItem web", () => {
     )
     await user.tab()
     await user.keyboard("{Enter}")
-    const input = screen.getByRole("textbox", { name: "Saved value" })
+    const input = await screen.findByRole("textbox", { name: "Saved value" })
     await user.type(input, "persisted")
     await user.click(screen.getByRole("button", { name: "Details" }))
     await user.click(screen.getByRole("button", { name: "Details" }))
@@ -77,9 +77,11 @@ describe("AccordionItem web", () => {
     )
     screen.getByRole("button", { name: "Details" }).focus()
     await user.keyboard(" ")
-    expect(screen.getByRole("button", { name: "Details" })).toHaveAttribute(
-      "aria-expanded",
-      "false"
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Details" })).toHaveAttribute(
+        "aria-expanded",
+        "false"
+      )
     )
   })
 
@@ -112,7 +114,7 @@ describe("AccordionItem web", () => {
     expect(header.tagName).toBe("SUMMARY")
   })
 
-  it("opens items independently and associates header and body", () => {
+  it("opens items independently and associates header and body", async () => {
     render(
       <>
         <AccordionItem>
@@ -135,25 +137,34 @@ describe("AccordionItem web", () => {
     expect(screen.getByTestId("first")).not.toBeVisible()
     fireEvent.click(first)
     fireEvent.click(second)
-    expect(first).toHaveAttribute("aria-expanded", "true")
-    expect(second).toHaveAttribute("aria-expanded", "true")
+    await waitFor(() => {
+      expect(first).toHaveAttribute("aria-expanded", "true")
+      expect(second).toHaveAttribute("aria-expanded", "true")
+    })
     expect(screen.getByTestId("first")).toBeVisible()
     expect(screen.getByTestId("second")).toBeVisible()
   })
 
-  it("supports controlled state and disabled items", () => {
-    const onOpenChange = vi.fn()
+  it("supports controlled state and disabled items", async () => {
+    const onClick = vi.fn()
     const { rerender } = render(
-      <AccordionItem open={false} onOpenChange={onOpenChange}>
+      <AccordionItem open={false} onClick={onClick}>
         <AccordionHeader>Toggle</AccordionHeader>
         <AccordionBody>Body</AccordionBody>
       </AccordionItem>
     )
     fireEvent.click(screen.getByRole("button"))
-    expect(onOpenChange).toHaveBeenCalledWith(true, expect.anything())
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
     expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "false")
+    await waitFor(() =>
+      expect(screen.getByRole("button").closest("details")).not.toHaveAttribute(
+        "open"
+      )
+    )
     rerender(
-      <AccordionItem open disabled onOpenChange={onOpenChange}>
+      <AccordionItem open disabled onClick={onClick}>
         <AccordionHeader>Toggle</AccordionHeader>
         <AccordionBody>Body</AccordionBody>
       </AccordionItem>
@@ -162,9 +173,69 @@ describe("AccordionItem web", () => {
     expect(screen.getByRole("button")).toHaveAttribute("tabindex", "-1")
     expect(screen.getByRole("button")).toHaveAttribute("aria-expanded", "true")
     fireEvent.click(screen.getByRole("button"))
-    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onClick).toHaveBeenCalledTimes(1)
     fireEvent.keyDown(screen.getByRole("button"), { key: "Enter" })
     fireEvent.keyDown(screen.getByRole("button"), { key: " " })
-    expect(onOpenChange).toHaveBeenCalledTimes(1)
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+
+  it("forwards the original click before the default action and allows stopping propagation", () => {
+    const parentClick = vi.fn()
+    const onClick = vi.fn((event) => {
+      expect(event.defaultPrevented).toBe(false)
+      event.stopPropagation()
+    })
+    render(
+      <div onClick={parentClick}>
+        <AccordionItem onClick={onClick}>
+          <AccordionHeader>Toggle</AccordionHeader>
+        </AccordionItem>
+      </div>
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Toggle" }))
+    expect(onClick).toHaveBeenCalledOnce()
+    expect(parentClick).not.toHaveBeenCalled()
+  })
+
+  it("respects a cancelled click and updates the callback after rerender", async () => {
+    const first = vi.fn((event) => event.preventDefault())
+    const second = vi.fn()
+    const { rerender } = render(
+      <AccordionItem onClick={first}>
+        <AccordionHeader>Toggle</AccordionHeader>
+      </AccordionItem>
+    )
+    const button = screen.getByRole("button", { name: "Toggle" })
+    fireEvent.click(button)
+    expect(first).toHaveBeenCalledTimes(1)
+    expect(button.closest("details")).not.toHaveAttribute("open")
+    rerender(
+      <AccordionItem onClick={second}>
+        <AccordionHeader>Toggle</AccordionHeader>
+      </AccordionItem>
+    )
+    fireEvent.click(button)
+    expect(second).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(button).toHaveAttribute("aria-expanded", "true"))
+  })
+
+  it("forwards clicks from the body without toggling the item", () => {
+    const onClick = vi.fn()
+    render(
+      <AccordionItem defaultOpen onClick={onClick}>
+        <AccordionHeader>Toggle</AccordionHeader>
+        <AccordionBody>
+          <button>Action</button>
+        </AccordionBody>
+      </AccordionItem>
+    )
+    fireEvent.click(screen.getByRole("button", { name: "Action" }))
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
+    expect(screen.getByRole("button", { name: "Toggle" })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    )
   })
 })

@@ -7,7 +7,7 @@ import {
   useState,
   type Context,
 } from "react"
-import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 
 import type { AccordionItemProps } from "./item/accordionItem.types"
 
@@ -18,7 +18,8 @@ export interface AccordionItemState {
   bodyId: string
   defaultBodyId: string
   setBodyId: (id: string) => void
-  toggle: (event?: InteractionEvent) => void
+  toggle: (event: ClickEvent) => void
+  syncOpen: (open: boolean) => void
 }
 
 export const AccordionItemContext: Context<AccordionItemState | null> =
@@ -27,7 +28,7 @@ export const AccordionItemContext: Context<AccordionItemState | null> =
 export function useAccordionItemState({
   open: controlledOpen,
   defaultOpen = false,
-  onOpenChange,
+  onClick,
   disabled = false,
 }: AccordionItemProps): AccordionItemState {
   const [uncontrolledOpen, setOpen] = useState(defaultOpen)
@@ -35,13 +36,18 @@ export function useAccordionItemState({
   const [bodyId, setBodyId] = useState(`${id}-body`)
   const open = controlledOpen ?? uncontrolledOpen
   const toggle = useCallback(
-    (event?: InteractionEvent) => {
+    (event: ClickEvent) => {
       if (disabled) return
-      const next = !open
-      if (controlledOpen === undefined) setOpen(next)
-      onOpenChange?.(next, event)
+      if (controlledOpen === undefined) setOpen((previous) => !previous)
+      onClick?.(event)
     },
-    [disabled, open, controlledOpen, onOpenChange]
+    [disabled, controlledOpen, onClick]
+  )
+  const syncOpen = useCallback(
+    (next: boolean) => {
+      if (controlledOpen === undefined) setOpen(next)
+    },
+    [controlledOpen]
   )
   return useMemo(
     () => ({
@@ -52,8 +58,9 @@ export function useAccordionItemState({
       defaultBodyId: `${id}-body`,
       setBodyId,
       toggle,
+      syncOpen,
     }),
-    [open, disabled, id, bodyId, toggle]
+    [open, disabled, id, bodyId, toggle, syncOpen]
   )
 }
 

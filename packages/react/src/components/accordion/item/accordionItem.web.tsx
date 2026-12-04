@@ -1,9 +1,12 @@
 import {
   forwardRef,
+  useCallback,
   type CSSProperties,
   type ForwardRefExoticComponent,
+  type MouseEvent,
   type PropsWithChildren,
   type RefAttributes,
+  type SyntheticEvent,
 } from "react"
 import { clsx } from "@/utils/clsx"
 
@@ -20,7 +23,7 @@ import type { AccordionItemProps } from "./accordionItem.types"
  * @param children {ReactNode} Header and expandable body
  * @param open {boolean} Controlled open state
  * @param defaultOpen {boolean} Initial uncontrolled open state; defaults to false
- * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Called when the user requests a state change; the event is `undefined` when a timer, hardware back or a controlled value causes the change
+ * @param onClick {(event: ClickEvent) => void} Called with the original click event when the enabled item is clicked
  * @param disabled {boolean} Prevents activation; defaults to false
  * @param testId {string} Test identifier
  * @param id {string} Element identifier on Web
@@ -43,7 +46,7 @@ export const AccordionItem: ForwardRefExoticComponent<
       style,
       open,
       defaultOpen,
-      onOpenChange,
+      onClick,
       disabled,
     },
     ref
@@ -51,10 +54,29 @@ export const AccordionItem: ForwardRefExoticComponent<
     const state = useAccordionItemState({
       open,
       defaultOpen,
-      onOpenChange,
+      onClick,
       disabled,
     })
     const classes = useHashClass(clsx("accordion-item", className))
+    const { syncOpen } = state
+    const handleClick = useCallback(
+      (event: MouseEvent<HTMLDetailsElement>) => {
+        if (!disabled) onClick?.(event)
+      },
+      [disabled, onClick]
+    )
+    const handleToggle = useCallback(
+      (event: SyntheticEvent<HTMLDetailsElement>) => {
+        if (event.target !== event.currentTarget) return
+        const element = event.currentTarget
+        if (open !== undefined) {
+          if (element.open !== open) element.open = open
+        } else {
+          syncOpen(element.open)
+        }
+      },
+      [open, syncOpen]
+    )
     return (
       <AccordionItemContext.Provider value={state}>
         <details
@@ -63,6 +85,8 @@ export const AccordionItem: ForwardRefExoticComponent<
           data-testid={testId}
           data-disabled={state.disabled || undefined}
           open={state.open}
+          onClick={handleClick}
+          onToggle={handleToggle}
           className={classes}
           style={style as CSSProperties}
         >

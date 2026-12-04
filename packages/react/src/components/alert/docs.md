@@ -14,81 +14,74 @@ description: Communicates contextual information, success, warnings, or errors.
 Show a concise success message in context.
 
 ```tsx
-<Alert status="success">Your changes were saved.</Alert>
+<Alert status="success" title="Saved" description="Your changes were saved." />
 ```
 
 ### Status variants
 
-Use the status that best communicates the message’s meaning.
+Choose the status that best communicates the message.
 
 ```tsx
 <div className="preview-stack">
-  <Alert status="information">
-    <AlertContent>
-      <AlertTitle>Information</AlertTitle>
-      <AlertDescription>A new version is available.</AlertDescription>
-    </AlertContent>
-  </Alert>
-  <Alert status="success">
-    <AlertContent>
-      <AlertTitle>success</AlertTitle>
-      <AlertDescription>Your changes were saved.</AlertDescription>
-    </AlertContent>
-  </Alert>
-  <Alert status="warning">
-    <AlertContent>
-      <AlertTitle>Warning</AlertTitle>
-      <AlertDescription>Review this information.</AlertDescription>
-    </AlertContent>
-  </Alert>
-  <Alert status="error">
-    <AlertContent>
-      <AlertTitle>Information</AlertTitle>
-      <AlertDescription>Something went wrong.</AlertDescription>
-    </AlertContent>
-  </Alert>
+  <Alert
+    status="information"
+    title="Information"
+    description="A new version is available."
+  />
+  <Alert
+    status="success"
+    title="Success"
+    description="Your changes were saved."
+  />
+  <Alert
+    status="warning"
+    title="Warning"
+    description="Review this information."
+  />
+  <Alert status="error" title="Error" description="Something went wrong." />
 </div>
 ```
 
-### Composed message
+### Icon
 
-Add a title and description when the message needs a clear content hierarchy.
+Provide a decorative icon alongside the message.
 
 ```tsx
-<Alert status="information">
-  <AlertContent>
-    <AlertTitle>Scheduled maintenance</AlertTitle>
-    <AlertDescription>
-      Service may be unavailable from 02:00 to 03:00.
-    </AlertDescription>
-  </AlertContent>
-</Alert>
+<Alert
+  status="success"
+  icon={<CheckCircle2 aria-hidden="true" />}
+  title="Profile updated"
+  description="Your changes are saved."
+/>
 ```
 
-### Icon above content
+### HTML semantics
 
-Place a decorative Lucide success icon above the grouped title and description.
+Choose the HTML tags of text content on Web; Native keeps its existing text elements.
 
 ```tsx
-<Alert status="success">
-  <CheckCircle2 aria-hidden="true" size={20} />
-  <AlertContent>
-    <AlertTitle>Profile updated</AlertTitle>
-    <AlertDescription>Your changes are now saved.</AlertDescription>
-  </AlertContent>
-</Alert>
+<Alert
+  status="information"
+  title="Maintenance"
+  description="Service resumes shortly."
+  markupTitle="h2"
+  markupDescription="p"
+/>
 ```
 
 ## API Reference
 
-The alert is announced by screen readers (`role="alert"` on Web, `accessibilityRole="alert"` on Mobile) when it is added to the page. On Web, selecting a heading `markup` keeps the heading role instead. Decorative icons must be hidden from assistive technologies with `aria-hidden="true"`.
+Alerts use `role="alert"` on Web and `accessibilityRole="alert"` on Native. Heading tags retain their semantics inside the alert; Native text titles use the header role. Hide decorative icons from assistive technologies.
 
-| Prop        | Type                                                  | Default                               | Support      | Description                                                                   |
-| ----------- | ----------------------------------------------------- | ------------------------------------- | ------------ | ----------------------------------------------------------------------------- |
-| `status`    | `AlertStatus`                                         | unset on Web; `information` on Mobile | Web · Mobile | Visual status: `information`, `warning`, `success`, or `error`.               |
-| `children`  | `ReactNode`                                           | —                                     | Web · Mobile | Arbitrary alert content. Plain text on Native receives the status text style. |
-| `id`        | `string`                                              | —                                     | Web · Mobile | Element identifier.                                                           |
-| `testId`    | `string`                                              | —                                     | Web · Mobile | Testing identifier.                                                           |
-| `style`     | `CSSProperties` / `StyleProp<ViewStyle \| TextStyle>` | —                                     | Web · Mobile | Inline style override, applied after built-in styles.                         |
-| `markup`    | `AlertMarkup`                                         | `div`                                 | Web          | Selects `p`, `h2`, `h3`, `h4`, `h5`, or `h6`.                                 |
-| `className` | `string`                                              | —                                     | Web          | Additional CSS classes, hashed according to the Trilogy context.              |
+| Prop                    | Type          | Default                               | Support      | Description                                 |
+| ----------------------- | ------------- | ------------------------------------- | ------------ | ------------------------------------------- |
+| `title`                 | `ReactNode`   | —                                     | Web · Native | Optional title before the description.      |
+| `description`           | `ReactNode`   | —                                     | Web · Native | Optional supporting message.                |
+| `icon`                  | `ReactNode`   | —                                     | Web · Native | Optional icon before the message.           |
+| `status`                | `AlertStatus` | unset on Web; `information` on Native | Web · Native | Visual status.                              |
+| `id`, `testId`, `style` | `CommonProps` | —                                     | Web · Native | Identifiers and style override.             |
+| `className`             | `string`      | —                                     | Web          | Additional CSS classes.                     |
+| `markupTitle`           | `AlertMarkup` | `p`                                   | Web          | Title text element: `p` or `h2`–`h6`.       |
+| `markupDescription`     | `AlertMarkup` | `p`                                   | Web          | Description text element: `p` or `h2`–`h6`. |
+
+The markup props apply to string and numeric content. Custom React nodes are rendered unchanged.

@@ -1,6 +1,6 @@
 import { createRequire } from "node:module"
 import { resolve } from "node:path"
-import { fireEvent, render, screen } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
 import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
@@ -23,7 +23,7 @@ describe("AccordionHeader web", () => {
     )
   })
 
-  it("renders a decorative icon and rotates it on open and close", () => {
+  it("renders a decorative icon and rotates it on open and close", async () => {
     render(
       <AccordionItem>
         <AccordionHeader expandIcon={<svg data-testid="icon" />}>
@@ -37,9 +37,9 @@ describe("AccordionHeader web", () => {
     expect(icon).toHaveClass("accordion-header-icon")
     expect(icon).not.toHaveAttribute("data-open")
     fireEvent.click(button)
-    expect(icon).toHaveAttribute("data-open", "true")
+    await waitFor(() => expect(icon).toHaveAttribute("data-open", "true"))
     fireEvent.click(button)
-    expect(icon).not.toHaveAttribute("data-open")
+    await waitFor(() => expect(icon).not.toHaveAttribute("data-open"))
   })
 
   it("omits the icon wrapper when no icon is provided", () => {
@@ -71,7 +71,7 @@ describe("AccordionHeader web", () => {
     expect(icon).not.toHaveAttribute("data-open")
   })
 
-  it("supports keyboard activation and accessible naming", () => {
+  it("supports keyboard activation and accessible naming", async () => {
     render(
       <AccordionItem>
         <AccordionHeader accessibilityLabel="Details">Label</AccordionHeader>
@@ -79,7 +79,7 @@ describe("AccordionHeader web", () => {
     )
     const button = screen.getByRole("button", { name: "Details" })
     expect(button.tagName).toBe("SUMMARY")
-    fireEvent.click(button)
-    expect(button).toHaveAttribute("aria-expanded", "true")
+    fireEvent.keyDown(button, { key: "Enter" })
+    await waitFor(() => expect(button).toHaveAttribute("aria-expanded", "true"))
   })
 })

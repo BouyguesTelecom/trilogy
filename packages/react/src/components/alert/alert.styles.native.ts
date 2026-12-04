@@ -12,6 +12,9 @@ type AlertVariantStyles = {
 type AlertStyles = {
   base: {
     container: ViewStyle
+    content: ViewStyle
+    title: TextStyle
+    description: TextStyle
   }
   information: AlertVariantStyles
   success: AlertVariantStyles
@@ -29,6 +32,27 @@ export const useAlertStyles: () => AlertStyles = makeStyle((theme) => ({
       justifyContent: "flex-start",
       alignItems: "flex-start",
       gap: theme.spacings.spacingSm,
+    },
+    content: {
+      gap: theme.spacings.spacingXs,
+      flexShrink: 1,
+      flexDirection: "column",
+      justifyContent: "flex-start",
+      alignItems: "flex-start",
+    },
+    title: {
+      fontFamily: theme.fonts.fontFamilySecondary,
+      fontSize: theme.fonts.fontSizeBase,
+      fontWeight: String(theme.fonts.fontWeightBold) as TextStyle["fontWeight"],
+      color: theme.colors.colorPrimary,
+    },
+    description: {
+      fontFamily: theme.fonts.fontFamilyPrimary,
+      fontSize: theme.fonts.fontSizeSm,
+      fontWeight: String(
+        theme.fonts.fontWeightRegular
+      ) as TextStyle["fontWeight"],
+      color: theme.colors.colorPrimary,
     },
   },
   [AlertStatus.information]: {

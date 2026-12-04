@@ -31,3 +31,13 @@ export const CustomSeparator: { render: () => React.JSX.Element } = {
     </Breadcrumb>
   ),
 }
+
+const handleClick = (event: unknown) => console.log(event)
+export const Action: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Breadcrumb accessibilityLabel="Category navigation">
+      <BreadcrumbItem onClick={handleClick}>Categories</BreadcrumbItem>
+      <BreadcrumbItem active>Current page</BreadcrumbItem>
+    </Breadcrumb>
+  ),
+}

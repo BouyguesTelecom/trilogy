@@ -1,7 +1,10 @@
 import {
   forwardRef,
+  useCallback,
   type CSSProperties,
   type ForwardRefExoticComponent,
+  type KeyboardEvent,
+  type MouseEvent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
@@ -36,6 +39,21 @@ export const AccordionHeader: ForwardRefExoticComponent<
     const state = useAccordionItem()
     const classes = useHashClass(clsx("accordion-header", className))
     const iconClasses = useHashClass("accordion-header-icon")
+    const handleClick = useCallback(
+      (event: MouseEvent<HTMLElement>) => {
+        if (state.disabled) event.preventDefault()
+      },
+      [state.disabled]
+    )
+    const handleKeyDown = useCallback(
+      (event: KeyboardEvent<HTMLElement>) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault()
+          if (!state.disabled) event.currentTarget.click()
+        }
+      },
+      [state.disabled]
+    )
     return (
       <summary
         ref={ref}
@@ -49,16 +67,8 @@ export const AccordionHeader: ForwardRefExoticComponent<
         aria-controls={state.bodyId}
         aria-disabled={state.disabled || undefined}
         tabIndex={state.disabled ? -1 : 0}
-        onKeyDown={(event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault()
-            state.toggle(event)
-          }
-        }}
-        onClick={(event) => {
-          event.preventDefault()
-          state.toggle(event)
-        }}
+        onKeyDown={handleKeyDown}
+        onClick={handleClick}
       >
         {children}
         {expandIcon != null && (

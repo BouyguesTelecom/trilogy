@@ -13,16 +13,4 @@ Feedback components keep people informed about the result or state of an operati
 
 ### Alert
 
-A status container with information, success, warning, and error variants. It accepts arbitrary children; title and description are optional composition helpers.
-
-### AlertContent
-
-A vertical container for composed alert message content.
-
-### AlertTitle
-
-An optional heading for a composed alert message.
-
-### AlertDescription
-
-Optional supporting text for an alert message.
+A status container with information, success, warning, and error variants. It accepts an optional title, description, and icon.

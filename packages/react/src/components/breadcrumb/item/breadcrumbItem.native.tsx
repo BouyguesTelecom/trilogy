@@ -1,11 +1,20 @@
 import {
   forwardRef,
+  useCallback,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Linking, Text, type StyleProp, type TextStyle } from "react-native"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
+import {
+  Linking,
+  Text,
+  type GestureResponderEvent,
+  type StyleProp,
+  type TextStyle,
+} from "react-native"
 
 import { useBreadcrumbItemStyles } from "./breadcrumbItem.styles.native"
 import type { BreadcrumbItemProps } from "./breadcrumbItem.types"
@@ -15,8 +24,10 @@ export type BreadcrumbItemNativeRef = ComponentRef<typeof Text>
  * BreadcrumbItem navigation link or current page.
  * @param children {ReactNode} Item label
  * @param active {boolean} Marks the current page; defaults to false
- * @param href {string} Link destination opened by Linking when no router is provided
- * @param routerLink {ElementType} Router link component receiving `href`
+ * @param href {string} Link destination
+ * @param routerLink {ElementType} Router link component receiving `to` on Web and `href` on Native
+ * @param onClick {(event: ClickEvent) => void} Called with the original activation event; preventDefault cancels link navigation
+ * @param accessibilityLabel {string} Accessible item name, especially for icon-only controls
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -35,6 +46,8 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
       active = false,
       href,
       routerLink: RouterLink,
+      onClick,
+      accessibilityLabel,
       id,
       testId,
       style,
@@ -42,11 +55,26 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
     ref
   ) => {
     const styles = useBreadcrumbItemStyles()
-    const textStyle = [
-      styles.base.text,
-      active && styles.state.active,
-      style as StyleProp<TextStyle>,
-    ]
+    const textStyle = useMemo(
+      () => [
+        styles.base.text,
+        active && styles.state.active,
+        style as StyleProp<TextStyle>,
+      ],
+      [styles, active, style]
+    )
+    const accessibilityState = useMemo(
+      () => (active ? { selected: true } : undefined),
+      [active]
+    )
+    const handlePress = useCallback(
+      (event: GestureResponderEvent) => {
+        onClick?.(event as unknown as ClickEvent)
+        if (!RouterLink && href && !event.isDefaultPrevented?.())
+          void Linking.openURL(href)
+      },
+      [onClick, RouterLink, href]
+    )
     if (href && RouterLink) {
       return (
         <RouterLink
@@ -55,7 +83,9 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
           nativeID={id}
           testID={testId}
           accessibilityRole="link"
-          accessibilityState={{ selected: active }}
+          accessibilityLabel={accessibilityLabel}
+          accessibilityState={accessibilityState}
+          onPress={onClick ? handlePress : undefined}
           style={textStyle}
         >
           {children}
@@ -67,15 +97,10 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
         ref={ref}
         nativeID={id}
         testID={testId}
-        accessibilityRole={href ? "link" : "text"}
-        accessibilityState={active ? { selected: true } : undefined}
-        onPress={
-          href
-            ? () => {
-                void Linking.openURL(href)
-              }
-            : undefined
-        }
+        accessibilityRole={href ? "link" : onClick ? "button" : "text"}
+        accessibilityLabel={accessibilityLabel}
+        accessibilityState={accessibilityState}
+        onPress={href || onClick ? handlePress : undefined}
         style={textStyle}
       >
         {children}

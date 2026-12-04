@@ -9,19 +9,29 @@ import {
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  Pressable,
+  Text,
+  View,
+  type GestureResponderEvent,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useBadgeAnchorPlacement } from "./anchor/badgeAnchorPlacement.native"
 import { useBadgeStyles } from "./badge.styles.native"
-import { BadgeSize, type BadgeProps } from "./badge.types"
+import { BadgePlacement, BadgeSize, type BadgeProps } from "./badge.types"
 
 export type BadgeNativeRef = ComponentRef<typeof View>
 /** Badge Component.
- * @param children {ReactNode} Short content: a count, a word or an icon; never wraps
+ * @param children {ReactNode} Optional element to wrap and decorate with the badge
+ * @param label {ReactNode} Content displayed inside the badge
+ * @param placement {BadgePlacement | `${BadgePlacement}`} Corner when wrapping content; defaults to `top-right`
  * @param size {BadgeSize} Fixed size: `default` (24px high) or `small` (16px high); defaults to `default`
  * @param background {BackgroundColors} Semantic background color; defaults to `secondary`; the text is the default color on a light background, white otherwise
+ * @param onClick {(event: ClickEvent) => void} Called with the original press event when the badge is activated
+ * @param accessibilityLabel {string} Accessible name, especially for icon-only interactive badges
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -36,8 +46,12 @@ export const Badge: ForwardRefExoticComponent<
   (
     {
       children,
+      label,
+      placement = BadgePlacement.topRight,
       size = BadgeSize.default,
       background = "secondary",
+      onClick,
+      accessibilityLabel,
       id,
       testId,
       style,
@@ -45,7 +59,6 @@ export const Badge: ForwardRefExoticComponent<
     ref
   ) => {
     const styles = useBadgeStyles()
-    const position = useBadgeAnchorPlacement()
     const { colors, mode } = useTrilogyContext()
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)
@@ -55,7 +68,7 @@ export const Badge: ForwardRefExoticComponent<
     )
     const content = useMemo(
       () =>
-        Children.map(children, (child) =>
+        Children.map(label, (child) =>
           typeof child === "string" || typeof child === "number" ? (
             <Text
               numberOfLines={1}
@@ -72,7 +85,7 @@ export const Badge: ForwardRefExoticComponent<
           )
         ),
       [
-        children,
+        label,
         styles.base.text,
         styles.sizeText,
         styles.textColor,
@@ -80,20 +93,58 @@ export const Badge: ForwardRefExoticComponent<
         textColor,
       ]
     )
-    return (
-      <View
+    const wrappedContent = useMemo(
+      () =>
+        Children.map(children, (child) =>
+          typeof child === "string" || typeof child === "number" ? (
+            <Text>{child}</Text>
+          ) : (
+            child
+          )
+        ),
+      [children]
+    )
+    const badge = onClick ? (
+      <Pressable
         ref={ref}
         nativeID={id}
-        testID={testId}
+        testID={children == null ? testId : undefined}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        onPress={onClick as unknown as (event: GestureResponderEvent) => void}
         style={[
           styles.base.view,
           styles.sizeView[size],
           backgroundStyle,
-          position && styles.anchored[position],
+          children != null && styles.anchored[placement],
           style as StyleProp<ViewStyle>,
         ]}
       >
         {content}
+      </Pressable>
+    ) : (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={children == null ? testId : undefined}
+        accessibilityLabel={accessibilityLabel}
+        style={[
+          styles.base.view,
+          styles.sizeView[size],
+          backgroundStyle,
+          children != null && styles.anchored[placement],
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
+        {content}
+      </View>
+    )
+    return children == null ? (
+      badge
+    ) : (
+      <View testID={testId} style={styles.base.container}>
+        {wrappedContent}
+        {badge}
       </View>
     )
   }

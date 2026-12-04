@@ -21,7 +21,7 @@ export type AccordionItemNativeRef = ComponentRef<typeof View>
  * @param children {ReactNode} Header and expandable body
  * @param open {boolean} Controlled open state
  * @param defaultOpen {boolean} Initial uncontrolled open state; defaults to false
- * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Called when the user requests a state change; the event is `undefined` when a timer, hardware back or a controlled value causes the change
+ * @param onClick {(event: ClickEvent) => void} Called with the original press event when the enabled header is pressed
  * @param disabled {boolean} Prevents activation; defaults to false
  * @param testId {string} Test identifier
  * @param id {string} Element identifier
@@ -35,13 +35,13 @@ export const AccordionItem: ForwardRefExoticComponent<
   PropsWithChildren<AccordionItemProps> & RefAttributes<AccordionItemNativeRef>
 > = forwardRef<AccordionItemNativeRef, PropsWithChildren<AccordionItemProps>>(
   (
-    { children, id, testId, style, open, defaultOpen, onOpenChange, disabled },
+    { children, id, testId, style, open, defaultOpen, onClick, disabled },
     ref
   ) => {
     const state = useAccordionItemState({
       open,
       defaultOpen,
-      onOpenChange,
+      onClick,
       disabled,
     })
     const styles = useAccordionItemStyles()

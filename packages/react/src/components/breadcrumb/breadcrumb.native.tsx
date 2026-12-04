@@ -18,6 +18,7 @@ export type BreadcrumbNativeRef = ComponentRef<typeof View>
  * Breadcrumb navigation.
  * @param children {ReactNode} Ordered breadcrumb items
  * @param separator {ReactNode} Decorative separator between items; defaults to `›`, or null to hide it
+ * @param accessibilityLabel {string} Navigation landmark name; defaults to `Breadcrumb`
  * @param id {string} Navigation identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -29,7 +30,17 @@ export type BreadcrumbNativeRef = ComponentRef<typeof View>
 export const Breadcrumb: ForwardRefExoticComponent<
   PropsWithChildren<BreadcrumbProps> & RefAttributes<BreadcrumbNativeRef>
 > = forwardRef<BreadcrumbNativeRef, PropsWithChildren<BreadcrumbProps>>(
-  ({ children, separator = "›", id, testId, style }, ref) => {
+  (
+    {
+      children,
+      separator = "›",
+      accessibilityLabel = "Breadcrumb",
+      id,
+      testId,
+      style,
+    },
+    ref
+  ) => {
     const styles = useBreadcrumbStyles()
     const content = useMemo(
       () =>
@@ -65,7 +76,8 @@ export const Breadcrumb: ForwardRefExoticComponent<
         ref={ref}
         nativeID={id}
         testID={testId}
-        accessibilityRole="none"
+        role="navigation"
+        accessibilityLabel={accessibilityLabel}
         style={[styles.root.view, style as StyleProp<ViewStyle>]}
       >
         {content}

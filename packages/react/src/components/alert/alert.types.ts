@@ -1,3 +1,4 @@
+import type { ReactNode } from "react"
 import { CommonProps } from "@/interfaces/commonProps"
 
 export enum AlertStatus {
@@ -22,6 +23,14 @@ export enum AlertMarkup {
 }
 
 export interface AlertProps extends AlertUiProps, CommonProps {
-  /** Selects the HTML element on Web. Values: `p`, `h2`–`h6`. Default: `div`. The alert exposes `role="alert"` unless a heading element is selected, which keeps its heading role. Not applied on Native. */
-  markup?: AlertMarkup | `${AlertMarkup}`
+  /** Optional title above the description. */
+  title?: ReactNode
+  /** Optional supporting message. */
+  description?: ReactNode
+  /** Optional icon before the message. */
+  icon?: ReactNode
+  /** HTML element for a text or numeric title on Web: `p` or `h2`–`h6`. Default: `p`. */
+  markupTitle?: AlertMarkup | `${AlertMarkup}`
+  /** HTML element for a text or numeric description on Web: `p` or `h2`–`h6`. Default: `p`. */
+  markupDescription?: AlertMarkup | `${AlertMarkup}`
 }

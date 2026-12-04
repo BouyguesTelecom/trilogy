@@ -15,7 +15,7 @@ const meta: {
   title: "Components/Alert",
   component: Alert,
   args: {
-    children: "This is an alert message.",
+    description: "This is an alert message.",
   },
   argTypes: {
     status: {
@@ -32,13 +32,30 @@ export const Information: AlertStory = {
 }
 
 export const Success: AlertStory = {
-  args: { status: AlertStatus.success, children: "Your changes were saved." },
+  args: {
+    status: AlertStatus.success,
+    title: "Saved",
+    description: "Your changes were saved.",
+    icon: <span aria-hidden="true">✓</span>,
+  },
 }
 
 export const Warning: AlertStory = {
-  args: { status: AlertStatus.warning, children: "Review this information." },
+  args: {
+    status: AlertStatus.warning,
+    description: "Review this information.",
+  },
+}
+
+export const SemanticMarkup: AlertStory = {
+  args: {
+    title: "Maintenance",
+    description: "Service resumes shortly.",
+    markupTitle: "h2",
+    markupDescription: "p",
+  },
 }
 
 export const Error: AlertStory = {
-  args: { status: AlertStatus.error, children: "Something went wrong." },
+  args: { status: AlertStatus.error, description: "Something went wrong." },
 }

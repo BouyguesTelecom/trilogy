@@ -34,10 +34,11 @@ Replace the default separator with text or an icon, or pass `null` to hide it.
 
 ## API Reference
 
-Separators are added automatically between children and hidden from assistive technologies.
+On Web, the navigation landmark is named by `accessibilityLabel`; the default is `Breadcrumb`. On Native, the navigation container receives the same name without grouping its interactive children. Separators are hidden from assistive technologies.
 
-| Prop                                 | Type          | Default | Support      | Description                                                  |
-| ------------------------------------ | ------------- | ------- | ------------ | ------------------------------------------------------------ |
-| `children`                           | `ReactNode`   | —       | Web · Mobile | Ordered breadcrumb items.                                    |
-| `separator`                          | `ReactNode`   | `›`     | Web · Mobile | Decorative separator; pass `null` to hide it.                |
-| `id`, `testId`, `className`, `style` | `CommonProps` | —       | Web · Mobile | Identifiers and style overrides; `className` applies on Web. |
+| Prop                                 | Type          | Default      | Support      | Description                                                  |
+| ------------------------------------ | ------------- | ------------ | ------------ | ------------------------------------------------------------ |
+| `children`                           | `ReactNode`   | —            | Web · Mobile | Ordered breadcrumb items.                                    |
+| `separator`                          | `ReactNode`   | `›`          | Web · Mobile | Decorative separator; pass `null` to hide it.                |
+| `accessibilityLabel`                 | `string`      | `Breadcrumb` | Web · Mobile | Localizable name of the navigation container.                |
+| `id`, `testId`, `className`, `style` | `CommonProps` | —            | Web · Mobile | Identifiers and style overrides; `className` applies on Web. |

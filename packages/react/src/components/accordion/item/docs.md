@@ -41,11 +41,13 @@ Disabled items do not change state when activated.
 
 ## API Reference
 
-| Prop                                 | Type                                                | Default | Support      | Description                                                                                                                                  |
-| ------------------------------------ | --------------------------------------------------- | ------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `open`                               | `boolean`                                           | —       | Web · Mobile | Controlled open state.                                                                                                                       |
-| `defaultOpen`                        | `boolean`                                           | `false` | Web · Mobile | Initial uncontrolled state.                                                                                                                  |
-| `onOpenChange`                       | `(open: boolean, event?: InteractionEvent) => void` | —       | Web · Mobile | Reports a requested state change with the next value, then the causing event (`undefined` for a timer, hardware back or a controlled value). |
-| `disabled`                           | `boolean`                                           | `false` | Web · Mobile | Prevents activation.                                                                                                                         |
-| `children`                           | `ReactNode`                                         | —       | Web · Mobile | Header and body.                                                                                                                             |
-| `id`, `testId`, `className`, `style` | `CommonProps`                                       | —       | Web · Mobile | Identifiers and style overrides; `className` applies on Web.                                                                                 |
+| Prop                                 | Type                          | Default | Support      | Description                                                                                           |
+| ------------------------------------ | ----------------------------- | ------- | ------------ | ----------------------------------------------------------------------------------------------------- |
+| `open`                               | `boolean`                     | —       | Web · Mobile | Controlled open state.                                                                                |
+| `defaultOpen`                        | `boolean`                     | `false` | Web · Mobile | Initial uncontrolled state.                                                                           |
+| `onClick`                            | `(event: ClickEvent) => void` | —       | Web · Mobile | Receives the original event for clicks on the enabled item on Web or presses on its header on Native. |
+| `disabled`                           | `boolean`                     | `false` | Web · Mobile | Prevents activation.                                                                                  |
+| `children`                           | `ReactNode`                   | —       | Web · Mobile | Header and body.                                                                                      |
+| `id`, `testId`, `className`, `style` | `CommonProps`                 | —       | Web · Mobile | Identifiers and style overrides; `className` applies on Web.                                          |
+
+For controlled items, update `open` in response to header activation; `onClick` does not report the next state. On Web, clicks inside the item also reach `onClick` unless their propagation is stopped.

@@ -24,6 +24,20 @@ it("renders items in order with a decorative separator and forwards common props
   expect(screen.getByText("›", { includeHiddenElements: true })).toBeTruthy()
 })
 
+it("keeps items accessible with a named navigation container", async () => {
+  await render(
+    <Breadcrumb testId="path" accessibilityLabel="Fil d’Ariane">
+      <BreadcrumbItem href="https://example.com">Accueil</BreadcrumbItem>
+      <BreadcrumbItem active>Page</BreadcrumbItem>
+    </Breadcrumb>
+  )
+  expect(screen.getByTestId("path").props.accessibilityLabel).toBe(
+    "Fil d’Ariane"
+  )
+  expect(screen.getByRole("link", { name: "Accueil" })).toBeTruthy()
+  expect(screen.getByText("Page").props.accessibilityState.selected).toBe(true)
+})
+
 it("does not render a separator for a single item", async () => {
   await render(
     <Breadcrumb testId="path">

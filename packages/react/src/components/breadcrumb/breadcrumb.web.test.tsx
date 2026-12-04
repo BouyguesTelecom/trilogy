@@ -7,6 +7,16 @@ import { Breadcrumb } from "./breadcrumb.web"
 import { BreadcrumbItem } from "./item/breadcrumbItem.web"
 
 describe("Breadcrumb web", () => {
+  it("uses the provided navigation label", () => {
+    render(
+      <Breadcrumb accessibilityLabel="Fil d’Ariane">
+        <BreadcrumbItem active>Accueil</BreadcrumbItem>
+      </Breadcrumb>
+    )
+    expect(
+      screen.getByRole("navigation", { name: "Fil d’Ariane" })
+    ).toBeTruthy()
+  })
   it("renders an ordered navigation, separators and forwarded props", () => {
     const ref = createRef<HTMLElement>()
     const { container } = render(
