@@ -5,7 +5,7 @@ import type { FabProps } from "./fab.types"
 
 type UseFabOptions = Pick<
   FabProps,
-  "extended" | "defaultExtended" | "onExtendedChange" | "delay" | "timeout"
+  "extended" | "defaultExtended" | "onChange" | "delay" | "timeout"
 >
 
 interface FabState {
@@ -22,7 +22,7 @@ interface FabState {
 export function useFab({
   extended,
   defaultExtended = false,
-  onExtendedChange,
+  onChange,
   delay,
   timeout,
 }: UseFabOptions): FabState {
@@ -31,9 +31,9 @@ export function useFab({
   const setExtended = useCallback(
     (next: boolean, event?: InteractionEvent) => {
       if (extended === undefined) setUncontrolled(next)
-      if (next !== visible) onExtendedChange?.(next, event)
+      if (next !== visible) onChange?.(next, event)
     },
-    [extended, onExtendedChange, visible]
+    [extended, onChange, visible]
   )
   const pending = useRef<ReturnType<typeof setTimeout> | null>(null)
   const cancel = useCallback(() => {
@@ -67,7 +67,7 @@ export function useFab({
   )
   useEffect(() => cancel, [cancel])
 
-  // The ref keeps the timer stable when onExtendedChange changes on every render.
+  // The ref keeps the timer stable when onChange changes on every render.
   const latestSetExtended = useRef(setExtended)
   useEffect(() => {
     latestSetExtended.current = setExtended

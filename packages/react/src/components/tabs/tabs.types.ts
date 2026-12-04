@@ -9,6 +9,6 @@ export interface TabsProps extends CommonProps {
   value?: TabValue
   /** Initially selected tab when uncontrolled. Default: `0`, the first tab. */
   defaultValue?: TabValue
-  /** Reports the `value` of the tab that was chosen, then the click, press or key press that chose it. Not called for the tab that is already selected. */
-  onValueChange?: (value: TabValue, event: InteractionEvent) => void
+  /** Reports the selected tab's value, then the click, press or key event that chose it. Not called for the already selected tab. */
+  onChange?: (value: TabValue, event: InteractionEvent) => void
 }

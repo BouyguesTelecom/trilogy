@@ -47,7 +47,7 @@ describe("SegmentedControl web", () => {
 
     it("reports the value then the event", () => {
       const onValueChange = vi.fn()
-      renderControl({ defaultValue: "day", onValueChange })
+      renderControl({ defaultValue: "day", onChange: onValueChange })
       fireEvent.click(radio("Month"))
       expect(onValueChange).toHaveBeenCalledTimes(1)
       expect(onValueChange.mock.calls[0][0]).toBe("month")
@@ -56,14 +56,17 @@ describe("SegmentedControl web", () => {
 
     it("does not report the item that is already selected", () => {
       const onValueChange = vi.fn()
-      renderControl({ defaultValue: "day", onValueChange })
+      renderControl({ defaultValue: "day", onChange: onValueChange })
       fireEvent.click(radio("Day"))
       expect(onValueChange).not.toHaveBeenCalled()
     })
 
     it("follows value and does not move by itself when controlled", () => {
       const onValueChange = vi.fn()
-      const { rerender } = renderControl({ value: "day", onValueChange })
+      const { rerender } = renderControl({
+        value: "day",
+        onChange: onValueChange,
+      })
       fireEvent.click(radio("Week"))
       expect(onValueChange).toHaveBeenCalledWith("week", expect.anything())
       expect(radio("Day")).toHaveAttribute("aria-checked", "true")
@@ -71,7 +74,7 @@ describe("SegmentedControl web", () => {
         <SegmentedControl
           accessibilityLabel="View"
           value="week"
-          onValueChange={onValueChange}
+          onChange={onValueChange}
         >
           <SegmentedControlItem value="day">Day</SegmentedControlItem>
           <SegmentedControlItem value="week">Week</SegmentedControlItem>
@@ -132,7 +135,11 @@ describe("SegmentedControl web", () => {
 
     it("turns every item off", () => {
       const onValueChange = vi.fn()
-      renderControl({ defaultValue: "day", disabled: true, onValueChange })
+      renderControl({
+        defaultValue: "day",
+        disabled: true,
+        onChange: onValueChange,
+      })
       expect(group()).toHaveAttribute("aria-disabled", "true")
       screen
         .getAllByRole("radio")
@@ -147,7 +154,7 @@ describe("SegmentedControl web", () => {
         <SegmentedControl
           accessibilityLabel="View"
           defaultValue="day"
-          onValueChange={onValueChange}
+          onChange={onValueChange}
         >
           <SegmentedControlItem value="day">Day</SegmentedControlItem>
           <SegmentedControlItem value="week" disabled>
@@ -220,7 +227,7 @@ describe("SegmentedControl web", () => {
 
     it("ignores other keys", () => {
       const onValueChange = vi.fn()
-      renderControl({ defaultValue: "day", onValueChange })
+      renderControl({ defaultValue: "day", onChange: onValueChange })
       fireEvent.keyDown(radio("Day"), { key: "a" })
       expect(onValueChange).not.toHaveBeenCalled()
     })

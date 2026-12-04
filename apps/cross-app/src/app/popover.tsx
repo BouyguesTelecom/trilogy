@@ -45,9 +45,9 @@ export default function PopoverScreen() {
           </Popover>
         </Wrapper>
       ))}
-      <Wrapper title="Popover onOpenChange receives the event">
+      <Wrapper title="Popover onChange receives the event">
         <Popover
-          onOpenChange={(open: boolean, event?: InteractionEvent) => {
+          onChange={(open: boolean, event?: InteractionEvent) => {
             console.log("Popover open change event:", event)
             setStatus(
               `open: ${open}, ${event ? "with event" : "without event"}`

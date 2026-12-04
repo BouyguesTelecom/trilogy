@@ -1,8 +1,9 @@
 import {
   forwardRef,
   useCallback,
-  useContext,
   useId,
+  useMemo,
+  useState,
   type ChangeEvent,
   type CSSProperties,
   type ForwardRefExoticComponent,
@@ -14,20 +15,30 @@ import { clsx } from "@/utils/clsx"
 import { useHashClass } from "@/hooks/useHashClass.web"
 
 import { Label } from "../label/label.web"
+import { Text } from "../text/text.web"
 import { InputStatus, InputType, type InputProps } from "./input.types"
 import { getFormattedCaret } from "./inputFormat"
-import { InputGroupContext } from "./inputGroupContext"
+import { InputProgressBar } from "./progressBar/inputProgressBar.web"
+import { InputRule } from "./rule/inputRule.web"
+import { InputRules } from "./rules/inputRules.web"
+import { InputSecurity } from "./security/inputSecurity.web"
 
 export type InputRef = HTMLInputElement
 
 /**
- * Input is a single-line text control; compose it with Field and InputGroup.
+ * Input is a single-line text control with optional leading or trailing content.
+ * @param addOnStart {ReactNode} Content placed before the input; interactive content needs its own accessible name
+ * @param addOnEnd {ReactNode} Content placed after the input; interactive content needs its own accessible name
+ * @param securityGauge {boolean} Shows the password-strength gauge when `type` is `password`
+ * @param securityRules {InputSecurityRule[]} Requirements evaluated against the current value when `securityGauge` is enabled
  * @param label {ReactNode} Visible label linked to the input; optional
+ * @param sample {string} Example or supplementary text below the label
+ * @param help {string | ReactNode} Help below the input; string content follows the input status color
  * @param type {InputType | `${InputType}`} Input purpose: `text`, `email`, `password`, `search`, `number`, `tel`, `url`, `date` or `datetime-local`; defaults to `text`
  * @param status {InputStatus | `${InputStatus}`} Validation status; unset by default
  * @param value {string} Controlled value
  * @param defaultValue {string} Initial uncontrolled value
- * @param onValueChange {(value: string, event: InteractionEvent) => void} Reports the value and original event
+ * @param onChange {(value: string, event: InteractionEvent) => void} Reports the new value and original change event; use this name with form libraries
  * @param placeholder {string} Empty-field hint
  * @param disabled {boolean} Prevents interaction
  * @param readOnly {boolean} Prevents editing
@@ -53,6 +64,7 @@ export type InputRef = HTMLInputElement
  * @param name {string} Form field name
  * @param min {number | string} Lowest value of a `number` or `date` input
  * @param max {number | string} Highest value of a `number` or `date` input
+ * @param step {number | string} Increment for a `number` input
  * @param describedBy {string} IDs of descriptions and errors
  * @param className {string} Additional CSS classes
  * - ------------------------- NATIVE PROPERTIES -----------------------------
@@ -64,11 +76,17 @@ export const Input: ForwardRefExoticComponent<
   (
     {
       label,
+      addOnStart,
+      addOnEnd,
+      securityGauge,
+      securityRules,
+      sample,
+      help,
       type = InputType.text,
       status,
       value,
       defaultValue,
-      onValueChange,
+      onChange,
       placeholder,
       disabled,
       readOnly,
@@ -82,6 +100,7 @@ export const Input: ForwardRefExoticComponent<
       autoFocus,
       min,
       max,
+      step,
       formatPattern,
       onSubmit,
       onFocus,
@@ -100,17 +119,23 @@ export const Input: ForwardRefExoticComponent<
   ) => {
     const generatedId = useId()
     const inputId = id ?? generatedId
-    const group = useContext(InputGroupContext)
-    const classes = useHashClass(
-      clsx("input", group && "input--grouped", className)
+    const sampleId = useId()
+    const helpId = useId()
+    const [internalValue, setInternalValue] = useState(
+      formatPattern ? formatPattern(defaultValue ?? "") : (defaultValue ?? "")
     )
+    const classes = useHashClass(clsx("input", className))
+    const controlClasses = useHashClass("input-control")
+    const addOnClasses = useHashClass("input-addon")
     const labelClasses = useHashClass("input-label")
     const requiredClass = useHashClass("input-required")
+    const handleValueChange = onChange
     const handleChange = useCallback(
       (event: ChangeEvent<HTMLInputElement>) => {
         const element = event.currentTarget
         const typed = element.value
         const next = formatPattern ? formatPattern(typed) : typed
+        setInternalValue(next)
         if (next !== typed) {
           const caret = element.selectionStart
           element.value = next
@@ -122,9 +147,9 @@ export const Input: ForwardRefExoticComponent<
             element.setSelectionRange(position, position)
           }
         }
-        onValueChange?.(next, event)
+        handleValueChange?.(next, event)
       },
-      [formatPattern, onValueChange]
+      [formatPattern, handleValueChange]
     )
     const handleKeyDown = useCallback(
       (event: KeyboardEvent<HTMLInputElement>) => {
@@ -153,6 +178,40 @@ export const Input: ForwardRefExoticComponent<
       (type === InputType.email || type === InputType.password
         ? "none"
         : undefined)
+    const securityValue = formattedValue ?? internalValue
+    const securityLabel =
+      accessibilityLabel ?? (typeof label === "string" ? label : undefined)
+    const descriptionIds = [
+      describedBy,
+      sample ? sampleId : undefined,
+      typeof help === "string" && help ? helpId : undefined,
+    ]
+      .filter(Boolean)
+      .join(" ")
+    const helpClassName = clsx(
+      "input-help",
+      status && `input-help--${status}`,
+      disabled && "input-help--disabled"
+    )
+    const securityRuleItems = useMemo(
+      () =>
+        securityRules?.map((rule, index) => {
+          const pattern = rule.patternValidator
+          const safePattern = pattern
+            ? new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, ""))
+            : undefined
+          return (
+            <InputRule
+              key={`${index}-${rule.label ?? "rule"}`}
+              valid={safePattern?.test(securityValue) ?? false}
+              dataAttribute={rule.dataAttribute}
+            >
+              {rule.label}
+            </InputRule>
+          )
+        }),
+      [securityRules, securityValue]
+    )
     return (
       <>
         {label && (
@@ -165,40 +224,79 @@ export const Input: ForwardRefExoticComponent<
             )}
           </Label>
         )}
-        <input
-          ref={ref}
-          id={label ? inputId : id}
-          data-testid={testId}
-          className={classes}
-          style={style as CSSProperties}
-          type={type}
-          value={formattedValue}
-          defaultValue={formattedDefaultValue}
-          placeholder={placeholder}
-          disabled={disabled}
-          readOnly={readOnly}
-          required={required}
-          maxLength={maxLength}
-          min={min}
-          max={max}
-          name={name}
-          autoComplete={autoComplete}
-          autoCapitalize={capitalize}
-          enterKeyHint={enterKeyHint}
-          autoFocus={autoFocus}
-          aria-label={accessibilityLabel}
-          aria-describedby={describedBy}
-          aria-invalid={status === InputStatus.error || undefined}
+        {sample && (
+          <Text
+            id={sampleId}
+            className="input-sample"
+            size="sm"
+            color="primary"
+          >
+            {sample}
+          </Text>
+        )}
+        <div
+          className={controlClasses}
           data-status={status}
-          onChange={handleChange}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          onKeyDown={onSubmit && handleKeyDown}
-          onKeyUp={onKeyUp && handleKeyUp}
-          onKeyPress={onKeyPress && handleKeyPress}
-          onMouseEnter={onMouseEnter}
-          onMouseLeave={onMouseLeave}
-        />
+          data-disabled={disabled || undefined}
+        >
+          {addOnStart !== undefined && (
+            <span className={addOnClasses}>{addOnStart}</span>
+          )}
+          <input
+            ref={ref}
+            id={label ? inputId : id}
+            data-testid={testId}
+            className={classes}
+            style={style as CSSProperties}
+            type={type}
+            value={formattedValue}
+            defaultValue={formattedDefaultValue}
+            placeholder={placeholder}
+            disabled={disabled}
+            readOnly={readOnly}
+            required={required}
+            maxLength={maxLength}
+            min={min}
+            max={max}
+            step={step}
+            name={name}
+            autoComplete={autoComplete}
+            autoCapitalize={capitalize}
+            enterKeyHint={enterKeyHint}
+            autoFocus={autoFocus}
+            aria-label={accessibilityLabel}
+            aria-describedby={descriptionIds || undefined}
+            aria-invalid={status === InputStatus.error || undefined}
+            onChange={handleChange}
+            onFocus={onFocus}
+            onBlur={onBlur}
+            onKeyDown={onSubmit && handleKeyDown}
+            onKeyUp={onKeyUp && handleKeyUp}
+            onKeyPress={onKeyPress && handleKeyPress}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+          />
+          {addOnEnd !== undefined && (
+            <span className={addOnClasses}>{addOnEnd}</span>
+          )}
+        </div>
+        {typeof help === "string" && help ? (
+          <Text id={helpId} className={helpClassName}>
+            {help}
+          </Text>
+        ) : (
+          help
+        )}
+        {securityGauge && type === InputType.password && (
+          <InputSecurity>
+            <InputProgressBar accessibilityLabel={securityLabel} />
+            {securityRules && (
+              <InputRules accessibilityLabel={securityLabel}>
+                {securityRuleItems}
+              </InputRules>
+            )}
+          </InputSecurity>
+        )}
       </>
     )
   }

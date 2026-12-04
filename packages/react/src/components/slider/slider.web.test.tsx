@@ -112,7 +112,7 @@ describe("Slider web", () => {
       <Slider
         defaultValue={[50]}
         label="Volume"
-        onValueChange={change}
+        onChange={change}
         onValueCommit={commit}
       />
     )
@@ -165,7 +165,7 @@ describe("Slider web", () => {
       <Slider
         defaultValue={[20, 80]}
         label="Range"
-        onValueChange={change}
+        onChange={change}
         onValueCommit={commit}
       />
     )
@@ -201,12 +201,7 @@ describe("Slider web", () => {
   it("ignores pointer and keyboard when disabled", () => {
     const change = vi.fn()
     const { container } = render(
-      <Slider
-        defaultValue={[50]}
-        label="Budget"
-        disabled
-        onValueChange={change}
-      />
+      <Slider defaultValue={[50]} label="Budget" disabled onChange={change} />
     )
     const control = getControl(container)
     mockLayout(control)
@@ -222,13 +217,13 @@ describe("Slider web", () => {
   it("stays on the controlled value until it changes", () => {
     const change = vi.fn()
     const { rerender } = render(
-      <Slider value={[30]} label="Volume" onValueChange={change} />
+      <Slider value={[30]} label="Volume" onChange={change} />
     )
     const thumb = screen.getByRole("slider")
     fireEvent.keyDown(thumb, { key: "ArrowRight" })
     expect(change).toHaveBeenCalledWith([31], expect.anything())
     expect(thumb).toHaveAttribute("aria-valuenow", "30")
-    rerender(<Slider value={[31]} label="Volume" onValueChange={change} />)
+    rerender(<Slider value={[31]} label="Volume" onChange={change} />)
     expect(thumb).toHaveAttribute("aria-valuenow", "31")
   })
 

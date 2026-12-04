@@ -10,7 +10,7 @@ import { PopoverTrigger } from "./trigger/popoverTrigger.native"
 it("opens from a text trigger and toggles closed", async () => {
   const change = jest.fn()
   await render(
-    <Popover onOpenChange={change}>
+    <Popover onChange={change}>
       <PopoverTrigger>Open Popover</PopoverTrigger>
       <PopoverContent>
         <Text>Details</Text>
@@ -66,7 +66,7 @@ it("opens when the trigger child is a Trilogy Button", async () => {
 it("supports controlled visibility", async () => {
   const change = jest.fn()
   await render(
-    <Popover open onOpenChange={change}>
+    <Popover open onChange={change}>
       <PopoverTrigger>Open</PopoverTrigger>
       <PopoverContent>
         <Text>Details</Text>
@@ -85,7 +85,7 @@ it("closes on Android back and unsubscribes when closed", async () => {
     .mockReturnValue({ remove })
   const change = jest.fn()
   await render(
-    <Popover defaultOpen onOpenChange={change}>
+    <Popover defaultOpen onChange={change}>
       <PopoverTrigger>Open</PopoverTrigger>
       <PopoverContent>
         <Text>Details</Text>

@@ -68,7 +68,7 @@ describe("Tabs native", () => {
 
     it("reports the value then the event", async () => {
       const onValueChange = jest.fn()
-      await renderTabs({ onValueChange })
+      await renderTabs({ onChange: onValueChange })
       await fireEvent.press(tab("Three"))
       expect(onValueChange).toHaveBeenCalledTimes(1)
       expect(onValueChange.mock.calls[0][0]).toBe(2)
@@ -77,14 +77,17 @@ describe("Tabs native", () => {
 
     it("does not report the tab that is already selected", async () => {
       const onValueChange = jest.fn()
-      await renderTabs({ onValueChange })
+      await renderTabs({ onChange: onValueChange })
       await fireEvent.press(tab("One"))
       expect(onValueChange).not.toHaveBeenCalled()
     })
 
     it("follows value when controlled", async () => {
       const onValueChange = jest.fn()
-      const { rerender } = await renderTabs({ value: 0, onValueChange })
+      const { rerender } = await renderTabs({
+        value: 0,
+        onChange: onValueChange,
+      })
       await fireEvent.press(tab("Two"))
       expect(onValueChange).toHaveBeenCalledWith(1, expect.anything())
       expect(state("One")).toMatchObject({ selected: true })
@@ -134,7 +137,7 @@ describe("Tabs native", () => {
     it("cannot be selected", async () => {
       const onValueChange = jest.fn()
       await render(
-        <Tabs onValueChange={onValueChange}>
+        <Tabs onChange={onValueChange}>
           <TabList>
             <Tab>One</Tab>
             <Tab disabled>Two</Tab>

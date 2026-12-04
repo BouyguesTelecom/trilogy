@@ -53,7 +53,7 @@ export default function SwitchScreen() {
       <Wrapper title="Switch controlled">
         <Switch
           checked={checked}
-          onCheckedChange={setChecked}
+          onChange={setChecked}
           label={checked ? "Activé" : "Désactivé"}
         />
       </Wrapper>

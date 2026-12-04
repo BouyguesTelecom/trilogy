@@ -7,8 +7,8 @@ import type { TabsProps, TabValue } from "./tabs.types"
 export function useTabsValue({
   value,
   defaultValue = 0,
-  onValueChange,
-}: Pick<TabsProps, "value" | "defaultValue" | "onValueChange">): {
+  onChange,
+}: Pick<TabsProps, "value" | "defaultValue" | "onChange">): {
   value: TabValue
   select: (next: TabValue, event: InteractionEvent) => void
 } {
@@ -18,9 +18,9 @@ export function useTabsValue({
     (next: TabValue, event: InteractionEvent) => {
       if (next === current) return
       if (value === undefined) setInner(next)
-      onValueChange?.(next, event)
+      onChange?.(next, event)
     },
-    [current, value, onValueChange]
+    [current, value, onChange]
   )
   return { value: current, select }
 }

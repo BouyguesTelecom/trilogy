@@ -30,7 +30,7 @@ import {
  * @param children {ReactNode} Trigger and content
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
+ * @param onChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param placement {PopoverPlacement} Forces the side of the trigger: `top`, `right`, `bottom` or `left`; automatic by default
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
@@ -52,7 +52,7 @@ export const Popover: ForwardRefExoticComponent<
       style,
       open,
       defaultOpen,
-      onOpenChange,
+      onChange,
       placement,
       onClick,
     },
@@ -61,7 +61,7 @@ export const Popover: ForwardRefExoticComponent<
     const state = usePopoverState({
       open,
       defaultOpen,
-      onOpenChange,
+      onChange,
       placement,
       onClick,
     })

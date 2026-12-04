@@ -130,15 +130,11 @@ describe("Switch native", () => {
     })
   })
 
-  describe("onCheckedChange", () => {
+  describe("onChange", () => {
     it("reports the next value, then the event", async () => {
       const onCheckedChange = jest.fn()
       await render(
-        <Switch
-          testId="switch"
-          label="Label"
-          onCheckedChange={onCheckedChange}
-        />
+        <Switch testId="switch" label="Label" onChange={onCheckedChange} />
       )
       await fireEvent.press(screen.getByTestId("switch"))
       expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything())
@@ -153,7 +149,7 @@ describe("Switch native", () => {
           testId="switch"
           label="Label"
           checked={value}
-          onCheckedChange={onCheckedChange}
+          onChange={onCheckedChange}
         />
       )
       const { rerender } = await render(tree(false))
@@ -173,7 +169,7 @@ describe("Switch native", () => {
           testId="switch"
           label="Enable notifications"
           disabled
-          onCheckedChange={onCheckedChange}
+          onChange={onCheckedChange}
         />
       )
       await fireEvent.press(screen.getByTestId("switch"))

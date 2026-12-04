@@ -7,8 +7,8 @@ import type { SegmentedControlProps } from "./segmentedControl.types"
 export function useSegmentedControlValue({
   value,
   defaultValue,
-  onValueChange,
-}: Pick<SegmentedControlProps, "value" | "defaultValue" | "onValueChange">): {
+  onChange,
+}: Pick<SegmentedControlProps, "value" | "defaultValue" | "onChange">): {
   value: string | undefined
   select: (next: string, event: InteractionEvent) => void
 } {
@@ -18,9 +18,9 @@ export function useSegmentedControlValue({
     (next: string, event: InteractionEvent) => {
       if (next === current) return
       if (value === undefined) setInner(next)
-      onValueChange?.(next, event)
+      onChange?.(next, event)
     },
-    [current, value, onValueChange]
+    [current, value, onChange]
   )
   return { value: current, select }
 }

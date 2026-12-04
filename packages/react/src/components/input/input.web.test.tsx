@@ -28,7 +28,7 @@ describe("Input web", () => {
         <Input
           accessibilityLabel="Name"
           value={value}
-          onValueChange={(next, event) => {
+          onChange={(next, event) => {
             callback(next, event)
             setValue(next)
           }}
@@ -87,7 +87,9 @@ describe("Input web", () => {
       expect(label).toHaveAttribute("for", "email")
       expect(input).toHaveAttribute("id", "email")
       expect(label).toHaveClass("input-label")
-      expect(input.previousElementSibling).toBe(label)
+      expect(input.closest(".input-control")?.previousElementSibling).toBe(
+        label
+      )
     })
     it("generates an id and gives one per input", () => {
       render(
@@ -107,7 +109,102 @@ describe("Input web", () => {
     })
     it("renders the input without a label", () => {
       render(<Input accessibilityLabel="Name" testId="input" />)
-      expect(screen.getByTestId("input").previousElementSibling).toBeNull()
+      expect(screen.getByTestId("input").closest(".input-control")).toBeTruthy()
+    })
+  })
+  describe("sample and help", () => {
+    it("shows both texts and associates them with the input", () => {
+      render(
+        <Input
+          label="Email"
+          sample="name@example.com"
+          help="Use your work address."
+          status="error"
+          testId="email"
+        />
+      )
+      const input = screen.getByRole("textbox", { name: "Email" })
+      const sample = screen.getByText("name@example.com")
+      const help = screen.getByText("Use your work address.")
+      expect(sample).toHaveClass("input-sample")
+      expect(help).toHaveClass("input-help", "input-help--error")
+      expect(input).toHaveAccessibleDescription(
+        "name@example.com Use your work address."
+      )
+    })
+
+    it("renders custom help nodes as supplied", () => {
+      render(
+        <Input
+          accessibilityLabel="Email"
+          help={<strong data-testid="custom-help">Custom help</strong>}
+        />
+      )
+      expect(screen.getByTestId("custom-help").tagName).toBe("STRONG")
+    })
+
+    it("shows sample without requiring a label on Web", () => {
+      render(
+        <Input
+          accessibilityLabel="Email"
+          sample="name@example.com"
+          testId="email"
+        />
+      )
+      expect(screen.getByText("name@example.com")).toHaveClass("input-sample")
+      expect(screen.getByTestId("email")).toHaveAccessibleDescription(
+        "name@example.com"
+      )
+    })
+  })
+  describe("add-ons and numeric step", () => {
+    it("places add-ons around the input without changing its accessible name", () => {
+      render(
+        <Input
+          accessibilityLabel="Amount"
+          addOnStart="€"
+          addOnEnd="EUR"
+          testId="amount"
+        />
+      )
+      const input = screen.getByRole("textbox", { name: "Amount" })
+      const control = input.closest(".input-control")!
+      expect(
+        Array.from(control.children).map((child) => child.textContent)
+      ).toEqual(["€", "", "EUR"])
+      expect(input).toHaveAttribute("data-testid", "amount")
+    })
+
+    it("forwards step to the native number input", () => {
+      render(<Input accessibilityLabel="Amount" type="number" step={0.5} />)
+      expect(screen.getByRole("spinbutton")).toHaveAttribute("step", "0.5")
+    })
+  })
+  describe("security gauge", () => {
+    it("evaluates securityRules against the current uncontrolled value", async () => {
+      render(
+        <Input
+          accessibilityLabel="Password"
+          type="password"
+          testId="password"
+          securityGauge
+          securityRules={[
+            { label: "At least 4 characters", patternValidator: /^.{4,}$/ },
+            { label: "A number", patternValidator: /\d/ },
+          ]}
+        />
+      )
+      await userEvent.setup().type(screen.getByTestId("password"), "Abcd1")
+      expect(
+        screen.getByText("At least 4 characters").closest(".input-rule")
+      ).toHaveClass("input-rule--valid")
+      expect(screen.getByText("A number").closest(".input-rule")).toHaveClass(
+        "input-rule--valid"
+      )
+      expect(screen.getByRole("progressbar")).toHaveAttribute(
+        "aria-valuenow",
+        "2"
+      )
     })
   })
   describe("events", () => {

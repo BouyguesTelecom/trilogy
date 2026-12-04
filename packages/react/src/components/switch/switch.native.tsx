@@ -40,7 +40,7 @@ const SLIDE_DURATION = 150
  * @param checked {boolean} Whether the switch is on, for a controlled switch
  * @param defaultChecked {boolean} Whether the switch is initially on, for an uncontrolled switch; defaults to `false`
  * @param disabled {boolean} Prevents the user from turning the switch on or off; defaults to `false`
- * @param onCheckedChange {(checked: boolean, event: InteractionEvent) => void} Called with the next value and the causing event when the user turns the switch on or off
+ * @param onChange {(checked: boolean, event: InteractionEvent) => void} Called with the next value and the causing event when the user turns the switch on or off
  * @param accessibilityLabel {string} Accessible name of the switch, replacing the one from its label
  * @param id {string} Native identifier of the switch
  * @param testId {string} Test identifier
@@ -61,7 +61,7 @@ export const Switch: ForwardRefExoticComponent<
       checked,
       defaultChecked,
       disabled = false,
-      onCheckedChange,
+      onChange,
       accessibilityLabel,
       id,
       testId,
@@ -73,7 +73,7 @@ export const Switch: ForwardRefExoticComponent<
       checked,
       defaultChecked,
       disabled,
-      onCheckedChange,
+      onChange,
     })
     const { setChecked } = state
     const styles = useSwitchStyles()

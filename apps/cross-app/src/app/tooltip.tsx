@@ -63,9 +63,9 @@ export default function TooltipScreen() {
           </Wrapper>
         )
       )}
-      <Wrapper title="Tooltip onOpenChange (no event on a timer or long press)">
+      <Wrapper title="Tooltip onChange (no event on a timer or long press)">
         <Tooltip
-          onOpenChange={(open: boolean, event?: InteractionEvent) => {
+          onChange={(open: boolean, event?: InteractionEvent) => {
             console.log("Tooltip open change event:", event)
             setStatus(
               `open: ${open}, ${event ? "with event" : "without event"}`

@@ -63,7 +63,7 @@ describe("Fab native", () => {
       <Fab
         icon={<Fake />}
         delay={800}
-        onExtendedChange={onExtendedChange}
+        onChange={onExtendedChange}
         onClick={onClick}
         testId="fab"
       >
@@ -86,7 +86,7 @@ describe("Fab native", () => {
   it("uses a 500 ms long press by default and ignores it when disabled", async () => {
     const onExtendedChange = jest.fn()
     await render(
-      <Fab disabled onExtendedChange={onExtendedChange} testId="fab">
+      <Fab disabled onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )
@@ -98,7 +98,7 @@ describe("Fab native", () => {
   it("collapses by itself after the timeout and cleans up its timer", async () => {
     const onExtendedChange = jest.fn()
     const { unmount } = await render(
-      <Fab timeout={2000} onExtendedChange={onExtendedChange} testId="fab">
+      <Fab timeout={2000} onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )
@@ -117,14 +117,14 @@ describe("Fab native", () => {
   it("supports a controlled extended value", async () => {
     const onExtendedChange = jest.fn()
     const { rerender } = await render(
-      <Fab extended={false} onExtendedChange={onExtendedChange} testId="fab">
+      <Fab extended={false} onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )
     await fireEvent(screen.getByTestId("fab"), "longPress", pressEvent)
     expect(onExtendedChange).toHaveBeenCalledWith(true, pressEvent)
     await rerender(
-      <Fab extended onExtendedChange={onExtendedChange} testId="fab">
+      <Fab extended onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )

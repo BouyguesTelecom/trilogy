@@ -166,7 +166,7 @@ function SliderThumb({
  * Slider selects a value, or a range with several thumbs, by dragging or with assistive actions.
  * @param value {number[]} Controls the thumb values, one item per thumb
  * @param defaultValue {number[]} Initial values when uncontrolled; defaults to `[min]`
- * @param onValueChange {(value: number[], event?: InteractionEvent) => void} Reports the values while a thumb moves
+ * @param onChange {(value: number[], event?: InteractionEvent) => void} Reports the values while a thumb moves
  * @param onValueCommit {(value: number[], event?: InteractionEvent) => void} Reports the final values after a drag or action
  * @param min {number} Lowest value; defaults to 0
  * @param max {number} Highest value; defaults to 100
@@ -195,7 +195,7 @@ export const Slider: ForwardRefExoticComponent<
     {
       value,
       defaultValue,
-      onValueChange,
+      onChange,
       onValueCommit,
       min = 0,
       max = 100,
@@ -224,7 +224,7 @@ export const Slider: ForwardRefExoticComponent<
     const { values, setThumb, commit } = useSlider({
       value,
       defaultValue,
-      onValueChange,
+      onChange,
       onValueCommit,
       ...scale,
     })

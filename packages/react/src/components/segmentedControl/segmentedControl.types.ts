@@ -13,6 +13,6 @@ export interface SegmentedControlProps
   value?: string
   /** Initially selected item when uncontrolled. Nothing is selected without it. */
   defaultValue?: string
-  /** Reports the `value` of the item that was chosen, then the click, press or key press that chose it. Not called for the item that is already selected. */
-  onValueChange?: (value: string, event: InteractionEvent) => void
+  /** Reports the selected item's value, then the click, press or key event that chose it. Not called for the already selected item. */
+  onChange?: (value: string, event: InteractionEvent) => void
 }

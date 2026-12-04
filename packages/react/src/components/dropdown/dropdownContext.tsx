@@ -32,7 +32,7 @@ export const DropdownContext: Context<DropdownState | null> =
 export function useDropdownState({
   open,
   defaultOpen = false,
-  onOpenChange,
+  onChange,
   onClick,
   scrollLock,
 }: DropdownProps): DropdownState {
@@ -46,9 +46,9 @@ export function useDropdownState({
   const setOpen = useCallback(
     (next: boolean, event?: InteractionEvent) => {
       if (open === undefined) setUncontrolled(next)
-      if (next !== visible) onOpenChange?.(next, event)
+      if (next !== visible) onChange?.(next, event)
     },
-    [open, onOpenChange, visible]
+    [open, onChange, visible]
   )
   return useMemo(
     () => ({

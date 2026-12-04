@@ -15,7 +15,7 @@ describe("Dropdown web", () => {
       click = vi.fn(),
       change = vi.fn()
     render(
-      <Dropdown onClick={click} onOpenChange={change}>
+      <Dropdown onClick={click} onChange={change}>
         <DropdownTrigger>
           <button type="button">Actions</button>
         </DropdownTrigger>
@@ -53,7 +53,7 @@ describe("Dropdown web", () => {
   it("preserves controlled visibility and reports requests", () => {
     const change = vi.fn()
     const { rerender } = render(
-      <Dropdown open={false} onOpenChange={change}>
+      <Dropdown open={false} onChange={change}>
         <DropdownTrigger>
           <button type="button">Actions</button>
         </DropdownTrigger>
@@ -66,7 +66,7 @@ describe("Dropdown web", () => {
     expect(change).toHaveBeenCalledWith(true, expect.anything())
     expect(screen.queryByRole("menu")).toBeNull()
     rerender(
-      <Dropdown open onOpenChange={change}>
+      <Dropdown open onChange={change}>
         <DropdownTrigger>
           <button type="button">Actions</button>
         </DropdownTrigger>

@@ -143,19 +143,19 @@ describe("Input native, formatPattern", () => {
   })
 
   it("formats while typing and reports the formatted text with the event", async () => {
-    const onValueChange = jest.fn()
+    const onChange = jest.fn()
     await render(
       <Input
         accessibilityLabel="Phone"
         formatPattern={phone}
-        onValueChange={onValueChange}
+        onChange={onChange}
         testId="input"
       />
     )
     const event = { nativeEvent: { text: "06123", eventCount: 1, target: 1 } }
     await fireEvent(field(), "change", event)
     expect(field().props.value).toBe("06 12 3")
-    expect(onValueChange).toHaveBeenCalledWith("06 12 3", event)
+    expect(onChange).toHaveBeenCalledWith("06 12 3", event)
   })
 
   it("leaves a controlled value to its owner", async () => {

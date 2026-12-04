@@ -77,7 +77,7 @@ Les exports principaux `Breadcrumb` et `BreadcrumbItem` restent disponibles.
 ## ButtonList
 
 | Élément                | Avant                                                                       | Maintenant                                                                                |
-| ---------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ---------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Direction              | `direction="row"` ou `"column"` sur Web.                                    | `orientation="horizontal"` ou `"vertical"` sur Web et Native.                             |
 | Alignement             | Prop Web `align`.                                                           | Utiliser `alignItems` et/ou `justifyContent` selon l’axe concerné.                        |
 | Disposition par défaut | Colonne sur mobile, ligne sur tablette et au-delà sur Web.                  | Colonne par défaut sur Web et Native ; définir `orientation` explicitement si nécessaire. |
@@ -114,7 +114,7 @@ Les exports `Card`, `CardContent` et `CardImage` restent disponibles ; `CardHead
 
 | Élément         | Avant                                                                                                     | Maintenant                                                                                                                             |
 | --------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Ouverture       | `isActive`, `defaultOpen`, `onToggle(open)`.                                                              | `open`, `defaultOpen`, `onOpenChange(open, event?)`.                                                                                   |
+| Ouverture       | `isActive`, `defaultOpen`, `onToggle(open)`.                                                              | `open`, `defaultOpen`, `onChange(open, event?)`.                                                                                        |
 | Composition     | `DropdownTrigger`, `DropdownGroup`, `DropdownItem` ; contenu et menu gérés par le parent.                 | Composer `DropdownTrigger`, `DropdownMenu`, `DropdownItem` et éventuellement `DropdownSeparator` ; `DropdownGroup` n’est plus exporté. |
 | Items           | `iconName` et `onSelect()` sans argument.                                                                 | Icône à composer dans `children` ; `onSelect(event)` reçoit l’événement.                                                               |
 | HTML et classes | Conteneurs `.dropdown-menu`, `.dropdown-content`, `.dropdown-manual` créés par l’ancienne implémentation. | La structure dépend des sous-composants ; vérifier les sélecteurs et le rendu du menu en portail.                                      |
@@ -141,7 +141,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 | Élément                | Avant                                                                            | Maintenant                                                                                             |
 | ---------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Nombre et destinations | `length`, `href(page)`.                                                          | `pageCount`, `getHref(page)`.                                                                          |
-| Événement              | `onClick` avec les informations de pagination.                                   | `onPageChange(page, event)`.                                                                           |
+| Événement              | `onClick` avec les informations de pagination.                                   | `onChange(page, event)`.                                                                               |
 | HTML et classes        | Liens et classes `.pagination-link`, `.pagination-previous`, `.pagination-next`. | Liens ou boutons selon la configuration ; classes notamment `.pagination-item` et `.pagination-arrow`. |
 
 ## Price
@@ -172,7 +172,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 
 | Élément              | Avant                                                                            | Maintenant                                                                                                              |
 | -------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Exports et sélection | `SegmentControl`, `SegmentControlItem`, `activeIndex` et `active` sur les items. | `SegmentedControl`, `SegmentedControlItem` ; utiliser `value`, `defaultValue`, `onValueChange` et une `value` par item. |
+| Exports et sélection | `SegmentControl`, `SegmentControlItem`, `activeIndex` et `active` sur les items. | `SegmentedControl`, `SegmentedControlItem` ; utiliser `value`, `defaultValue`, `onChange` et une `value` par item. |
 | Alignement           | `align` sur le parent.                                                           | Plus déclaré sur `SegmentedControl`.                                                                                    |
 | HTML et classes      | `.segmented-control` et `.segmented-control-item`.                               | Classes principales conservées, mais composition et indicateur `.segmented-control-indicator` ont changé.               |
 
@@ -181,7 +181,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 | Élément              | Avant                                                                | Maintenant                                                                                                                          |
 | -------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | Export et valeur     | `Range`, avec notamment `value`, `valueMin`, `valueMax` et `simple`. | `Slider` ; `value` et `defaultValue` sont des tableaux, avec un curseur par valeur.                                                 |
-| Événements et bornes | `onChange`, `onChangeMin`, `onChangeMax`, `gap`, `unit`.             | `onValueChange(values, event?)`, `onValueCommit(values, event?)`, `minStepsBetweenThumbs` et `getValueText` ; migration nécessaire. |
+| Événements et bornes | `onChange`, `onChangeMin`, `onChangeMax`, `gap`, `unit`.             | `onChange(values, event?)`, `onValueCommit(values, event?)`, `minStepsBetweenThumbs` et `getValueText` ; migration nécessaire. |
 | HTML et classes      | Éléments et classes `.range-*`.                                      | Éléments et classes `.slider-*`, avec une structure de piste et de curseurs différente.                                             |
 
 ## Stepper
@@ -203,7 +203,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 
 | Élément         | Avant                                          | Maintenant                                                                                                             |
 | --------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Événements      | `onChange`, `onClick`.                         | `onCheckedChange(checked, event)`.                                                                                     |
+| Événements      | `onChange`, `onClick`.                         | `onChange(checked, event)`.                                                                                           |
 | Props           | `reversed`, `readonly`, `value`, `name`.       | `labelPlacement` choisit le côté du label ; les autres props citées ne sont plus déclarées.                            |
 | HTML et classes | `.switch` et structure historique du contrôle. | `.switch` reste, mais les descendants utilisent notamment `.switch-control`, `.switch-label` et `.switch--full-width`. |
 
@@ -211,7 +211,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 
 | Élément                       | Avant                                                                                                                               | Maintenant                                                                                                      |
 | ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| Sélection                     | `activeIndex` sur `Tabs`, `active` sur `Tab`.                                                                                       | `value`, `defaultValue`, `onValueChange` et une `value` sur chaque `Tab` / `TabPanel`.                          |
+| Sélection                     | `activeIndex` sur `Tabs`, `active` sur `Tab`.                                                                                       | `value`, `defaultValue`, `onChange` et une `value` sur chaque `Tab` / `TabPanel`.                               |
 | Props visuelles et navigation | `fullwidth`, `inverted`, `small` sur `Tabs` ; `to`, `href`, `routerLink`, `iconName`, `label`, `sticker`, `ariaControls` sur `Tab`. | Ces props ne sont plus déclarées aux mêmes endroits ; la composition utilise notamment `children` et `TabList`. |
 | HTML et classes               | `Tab` rendait notamment des liens ; `.tab-icon`, `.tab-sticker`.                                                                    | `Tab` rend un bouton avec `.tab-label` ; la structure du `TabList` et les sélecteurs descendants changent.      |
 
@@ -225,9 +225,9 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 ## Tooltip — comparaison avec l’ancien Popover
 
 | Élément         | Avant                                                                       | Maintenant                                                                                                                                                                |
-| --------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Export          | `Popover`.                                                                  | `Tooltip` avec `TooltipTrigger` et `TooltipContent` ; ce n’est pas un remplacement automatique. Un nouveau `Popover` distinct existe aussi pour les contenus interactifs. |
-| Props           | `trigger`, `active`, `direction`, `arrowPosition`, contenu dans `children`. | Composition trigger / contenu ; `open`, `defaultOpen`, `onOpenChange`, `placement`, `delay` et `timeout`.                                                                 |
+| Props           | `trigger`, `active`, `direction`, `arrowPosition`, contenu dans `children`. | Composition trigger / contenu ; `open`, `defaultOpen`, `onChange`, `placement`, `delay` et `timeout`.                                                                     |
 | Interactions    | Ancien conteneur piloté notamment par `active`.                             | Tooltip survol / focus sur Web, appui long sur Native ; le contenu est rendu dans un portail.                                                                             |
 | HTML et classes | `span.popover` et `.popover-content`.                                       | `.tooltip`, `.tooltip-trigger`, `.tooltip-content` ; structure et position du contenu changent.                                                                           |
 
@@ -248,13 +248,14 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 
 ## Input
 
-| Élément               | Avant                                                                                                                                             | Maintenant                                                                                                                               |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Changements de valeur | `onChange` recevait un objet d’informations historique.                                                                                           | `onValueChange(value, event)` ; les signatures de `onKeyUp`, `onKeyPress` et `onSubmit` changent aussi.                                  |
-| Icônes et contenu     | `iconNameLeft`, `iconNameRight`, `onIconClick`, `sample`, `help`, `loading`.                                                                      | Plus déclarés sur `Input` ; composer les éléments nécessaires avec la famille `InputGroup` et `Field`.                                   |
-| Validation            | `onStatusChange`, `customValidator`, `patternValidator`, `securityGauge`, `validationRules`, `securityRules`.                                     | Validation à gérer dans l’application ; composants `InputSecurity`, `InputProgressBar`, `InputRules` et `InputRule` pour la composition. |
-| Saisie et plateforme  | `minLength`, `step`, `autoCorrect`, `autoCompleteType`, `textContentType`, `keyboardType`, `keyboardStyle`, `forceControl`, `focused`, `keyType`. | Plus déclarés sous ces noms ; vérifier `autoComplete`, `autoCapitalize`, `enterKeyHint`, `min` et `max` selon la plateforme.             |
-| Types et statuts      | `type` acceptait aussi les types HTML arbitraires ; statuts `default` et `danger`.                                                                | `InputType` est limité aux valeurs déclarées ; `default` et `danger` ne sont plus des statuts déclarés.                                  |
-| HTML et classes       | Conteneurs, icônes et aides intégrés autour de l’input.                                                                                           | Label et input rendus directement, avec composition séparée ; les descendants et classes historiques changent.                           |
+| Sujet     | Avant                               | Maintenant                        |
+| --------- | ----------------------------------- | --------------------------------- |
+| Valeur    | `onChange` avec objet               | `onChange(value,event)`           |
+| Add-ons   | `InputGroup` / `InputGroupAddOn`    | `addOnStart` / `addOnEnd`         |
+| Aide      | `sample` / `help` retirés           | `sample` / `help` rétablis        |
+| Sécurité  | Jauge et règles applicatives        | `securityGauge` / `securityRules` |
+| Saisie    | `step`, `minLength`, clavier        | `step` Web restauré               |
+| Types     | HTML libres, statuts default/danger | `InputType` et statuts limités    |
+| Structure | Icônes et aide intégrées            | Add-ons comme props               |
 
-Les props `label`, `required`, `min`, `max` et `formatPattern` sont toujours disponibles ; `min` et `max` ne sont appliqués que sur Web.
+Les props `label`, `required`, `min`, `max` et `formatPattern` sont toujours disponibles ; `min`, `max` et `step` ne sont appliqués que sur Web.

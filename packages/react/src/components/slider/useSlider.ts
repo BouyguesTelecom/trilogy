@@ -6,7 +6,7 @@ import { moveThumb, normalizeValues, type SliderScale } from "./sliderMath"
 
 type UseSliderOptions = Pick<
   SliderProps,
-  "value" | "defaultValue" | "onValueChange" | "onValueCommit"
+  "value" | "defaultValue" | "onChange" | "onValueCommit"
 > &
   SliderScale
 
@@ -22,7 +22,7 @@ interface SliderState {
 export function useSlider({
   value,
   defaultValue,
-  onValueChange,
+  onChange,
   onValueCommit,
   min,
   max,
@@ -50,9 +50,9 @@ export function useSlider({
       if (moved === latest.current) return
       latest.current = moved
       if (!controlled) setInner(moved)
-      onValueChange?.(moved, event)
+      onChange?.(moved, event)
     },
-    [controlled, onValueChange, scale]
+    [controlled, onChange, scale]
   )
   const commit = useCallback(
     (event?: InteractionEvent) => onValueCommit?.(latest.current, event),

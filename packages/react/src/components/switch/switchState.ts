@@ -7,7 +7,7 @@ import type { SwitchProps } from "./switch.types"
 export function useSwitchState({
   checked: controlledChecked,
   defaultChecked = false,
-  onCheckedChange,
+  onChange,
   disabled = false,
 }: SwitchProps): {
   checked: boolean
@@ -19,9 +19,9 @@ export function useSwitchState({
     (next: boolean, event: InteractionEvent) => {
       if (disabled) return
       if (controlledChecked === undefined) setUncontrolledChecked(next)
-      onCheckedChange?.(next, event)
+      onChange?.(next, event)
     },
-    [disabled, controlledChecked, onCheckedChange]
+    [disabled, controlledChecked, onChange]
   )
   return { checked, setChecked }
 }

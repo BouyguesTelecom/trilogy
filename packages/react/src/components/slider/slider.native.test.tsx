@@ -76,7 +76,7 @@ it("moves with the increment and decrement actions and reports changes and commi
       testId="slider"
       defaultValue={[50]}
       label="Volume"
-      onValueChange={change}
+      onChange={change}
       onValueCommit={commit}
     />
   )
@@ -103,7 +103,7 @@ it("drags the closest thumb and commits on release", async () => {
       testId="slider"
       defaultValue={[20, 80]}
       label="Range"
-      onValueChange={change}
+      onChange={change}
       onValueCommit={commit}
     />
   )
@@ -135,7 +135,7 @@ it("claims the drag from the first touch so a parent swipe cannot take it", asyn
 it("stays on the controlled value until it changes", async () => {
   const change = jest.fn()
   const { rerender } = await render(
-    <Slider testId="slider" value={[30]} onValueChange={change} label="V" />
+    <Slider testId="slider" value={[30]} onChange={change} label="V" />
   )
   await fireEvent(thumb(), "accessibilityAction", {
     nativeEvent: { actionName: "increment" },
@@ -143,7 +143,7 @@ it("stays on the controlled value until it changes", async () => {
   expect(change).toHaveBeenCalledWith([31], expect.anything())
   expect(thumb().props.accessibilityValue.now).toBe(30)
   await rerender(
-    <Slider testId="slider" value={[31]} onValueChange={change} label="V" />
+    <Slider testId="slider" value={[31]} onChange={change} label="V" />
   )
   expect(thumb().props.accessibilityValue.now).toBe(31)
 })

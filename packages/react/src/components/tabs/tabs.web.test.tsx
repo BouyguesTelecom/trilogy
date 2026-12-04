@@ -76,7 +76,7 @@ describe("Tabs web", () => {
 
     it("reports the value then the event", () => {
       const onValueChange = vi.fn()
-      renderTabs({ onValueChange })
+      renderTabs({ onChange: onValueChange })
       fireEvent.click(tab("Three"))
       expect(onValueChange).toHaveBeenCalledTimes(1)
       expect(onValueChange.mock.calls[0][0]).toBe(2)
@@ -85,14 +85,14 @@ describe("Tabs web", () => {
 
     it("does not report the tab that is already selected", () => {
       const onValueChange = vi.fn()
-      renderTabs({ onValueChange })
+      renderTabs({ onChange: onValueChange })
       fireEvent.click(tab("One"))
       expect(onValueChange).not.toHaveBeenCalled()
     })
 
     it("follows value and does not move by itself when controlled", () => {
       const onValueChange = vi.fn()
-      const { rerender } = renderTabs({ value: 0, onValueChange })
+      const { rerender } = renderTabs({ value: 0, onChange: onValueChange })
       fireEvent.click(tab("Two"))
       expect(onValueChange).toHaveBeenCalledWith(1, expect.anything())
       expect(selected()).toEqual([tab("One")])
@@ -147,7 +147,7 @@ describe("Tabs web", () => {
 
     it("moves the focus with the arrows without selecting, looping", () => {
       const onValueChange = vi.fn()
-      renderTabs({ defaultValue: 2, onValueChange })
+      renderTabs({ defaultValue: 2, onChange: onValueChange })
       fireEvent.keyDown(tab("Three"), { key: "ArrowRight" })
       expect(tab("One")).toHaveFocus()
       fireEvent.keyDown(tab("One"), { key: "ArrowLeft" })
@@ -198,7 +198,7 @@ describe("Tabs web", () => {
 
     it("cannot be selected", () => {
       const onValueChange = vi.fn()
-      renderDisabled({ onValueChange })
+      renderDisabled({ onChange: onValueChange })
       expect(tab("Two")).toBeDisabled()
       fireEvent.click(tab("Two"))
       expect(onValueChange).not.toHaveBeenCalled()

@@ -1,69 +1,67 @@
-.input,
-.input-group {
+.input-control {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
   min-width: 0;
+  min-height: var(--size-md);
   border: var(--border-width-sm) solid var(--border-main-hover);
   border-radius: var(--radius-sm);
   background: var(--background-primary);
-  color: var(--color-primary);
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-base);
 }
 
 .input {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 1 1 0;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
   min-height: var(--size-md);
   padding: var(--spacing-xs) var(--spacing-sm);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .input::placeholder {
   color: var(--color-placeholder);
 }
 
-.input:focus-visible,
-.input-group:focus-within {
+.input-control:focus-within {
   outline: var(--border-width-md) solid var(--border-main-hover);
   outline-offset: 0;
 }
 
-.input[data-status="success"],
-.input-group:has(.input[data-status="success"]) {
+.input-control[data-status="success"] {
   border-color: var(--border-success);
 }
 
-.input[data-status="warning"],
-.input-group:has(.input[data-status="warning"]) {
+.input-control[data-status="warning"] {
   border-color: var(--border-warning);
 }
 
-.input[data-status="error"],
-.input-group:has(.input[data-status="error"]) {
+.input-control[data-status="error"] {
   border-color: var(--border-error);
 }
 
-.input:disabled,
-.input-group:has(.input:disabled) {
+.input-control:has(.input:disabled),
+.input-control[data-disabled="true"] {
   border-color: var(--border-disabled);
+}
+
+.input:disabled {
   color: var(--color-disabled);
 }
 
-.input-group {
-  display: flex;
-  align-items: center;
-}
-
-.input.input--grouped {
-  flex: 1 1 0;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  outline: none;
-}
-
-.input-group-add-on {
+.input-addon {
   display: flex;
   align-items: center;
   justify-content: center;
   padding-inline: var(--spacing-xs);
+}
+
+.input-control .input:focus-visible {
+  outline: none;
 }
 
 .input-security {
@@ -74,6 +72,27 @@
 // Puts the label above the input without a wrapper element.
 .input-label {
   display: inline-block;
+}
+
+.input-sample,
+.input-help {
+  display: block;
+}
+
+.input-help--success {
+  color: var(--color-success);
+}
+
+.input-help--warning {
+  color: var(--color-warning);
+}
+
+.input-help--error {
+  color: var(--color-error);
+}
+
+.text.input-help--disabled {
+  color: var(--color-disabled);
 }
 
 .input-required {

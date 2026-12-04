@@ -66,7 +66,7 @@ export const Controlled: { render: () => React.JSX.Element } = {
       const [value, setValue] = useState([25, 75])
       return (
         <div style={{ display: "grid", gap: 16 }}>
-          <Slider value={value} onValueChange={setValue} label="Range" />
+          <Slider value={value} onChange={setValue} label="Range" />
           <span>{value.join(" - ")}</span>
         </div>
       )

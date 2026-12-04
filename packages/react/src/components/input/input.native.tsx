@@ -1,8 +1,7 @@
 import {
   forwardRef,
   useCallback,
-  useContext,
-  useEffect,
+  useId,
   useMemo,
   useState,
   type ComponentRef,
@@ -30,7 +29,10 @@ import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 import { Label } from "../label/label.native"
 import { useInputStyles } from "./input.styles.native"
 import { InputStatus, InputType, type InputProps } from "./input.types"
-import { InputGroupContext } from "./inputGroupContext"
+import { InputProgressBar } from "./progressBar/inputProgressBar.native"
+import { InputRule } from "./rule/inputRule.native"
+import { InputRules } from "./rules/inputRules.native"
+import { InputSecurity } from "./security/inputSecurity.native"
 
 export type InputNativeRef = ComponentRef<typeof TextInput>
 
@@ -42,13 +44,19 @@ const KEYBOARDS: Partial<Record<InputType, KeyboardTypeOptions>> = {
 }
 
 /**
- * Input is a single-line text control; compose it with Field and InputGroup.
+ * Input is a single-line text control with optional leading or trailing content.
+ * @param addOnStart {ReactNode} Content placed before the input; interactive content needs its own accessible name
+ * @param addOnEnd {ReactNode} Content placed after the input; interactive content needs its own accessible name
+ * @param securityGauge {boolean} Shows the password-strength gauge when `type` is `password`
+ * @param securityRules {InputSecurityRule[]} Requirements evaluated against the current value when `securityGauge` is enabled
  * @param label {ReactNode} Visible label above the input; optional. Names the input when it is text and there is no `accessibilityLabel`
+ * @param sample {string} Example or supplementary text below the label; shown when a label is present
+ * @param help {string | ReactNode} Help below the input; string content is used as the accessibility hint when none is provided
  * @param type {InputType | `${InputType}`} Input purpose: `text`, `email`, `password`, `search`, `number`, `tel`, `url`, `date` or `datetime-local`; defaults to `text`. `email`, `number`, `tel` and `url` pick the keyboard; `date` and `datetime-local` are plain text fields
  * @param status {InputStatus | `${InputStatus}`} Validation status; unset by default
  * @param value {string} Controlled value
  * @param defaultValue {string} Initial uncontrolled value
- * @param onValueChange {(value: string, event: InteractionEvent) => void} Reports the value and original event
+ * @param onChange {(value: string, event: InteractionEvent) => void} Reports the new value and original change event; use this name with form libraries
  * @param placeholder {string} Empty-field hint
  * @param disabled {boolean} Prevents interaction
  * @param readOnly {boolean} Prevents editing
@@ -83,11 +91,17 @@ export const Input: ForwardRefExoticComponent<
   (
     {
       label,
+      addOnStart,
+      addOnEnd,
+      securityGauge,
+      securityRules,
+      sample,
+      help,
       type = InputType.text,
       status,
       value,
       defaultValue,
-      onValueChange,
+      onChange: onChangeCallback,
       placeholder,
       disabled,
       readOnly,
@@ -115,27 +129,23 @@ export const Input: ForwardRefExoticComponent<
   ) => {
     const styles = useInputStyles()
     const { colors, mode } = useTrilogyContext()
-    const group = useContext(InputGroupContext)
+    const sampleId = useId()
+    const helpId = useId()
+    const hasAddOn = addOnStart !== undefined || addOnEnd !== undefined
     const [focused, setFocused] = useState(false)
     const [formatted, setFormatted] = useState(
-      formatPattern ? formatPattern(defaultValue ?? "") : ""
+      formatPattern ? formatPattern(defaultValue ?? "") : (defaultValue ?? "")
     )
-    const setGroupState = group?.setState
-    useEffect(() => {
-      setGroupState?.({ focused, disabled: !!disabled, status })
-    }, [setGroupState, focused, disabled, status])
-    useEffect(
-      () => () => setGroupState?.({ focused: false, disabled: false }),
-      [setGroupState]
-    )
-    const onChange = useCallback(
+    const handleValueChange = onChangeCallback
+    const handleChange = useCallback(
       (event: TextInputChangeEvent) => {
         const typed = event.nativeEvent.text
         const next = formatPattern ? formatPattern(typed) : typed
-        if (formatPattern && value === undefined) setFormatted(next)
-        onValueChange?.(next, event as unknown as InteractionEvent)
+        if ((formatPattern || securityGauge) && value === undefined)
+          setFormatted(next)
+        handleValueChange?.(next, event as unknown as InteractionEvent)
       },
-      [onValueChange, formatPattern, value]
+      [handleValueChange, formatPattern, value, securityGauge]
     )
     const handleSubmit = useCallback(
       (event: TextInputSubmitEditingEvent) =>
@@ -185,21 +195,27 @@ export const Input: ForwardRefExoticComponent<
     const inputStyle = useMemo(
       () => [
         styles.input.base,
-        group && styles.input.grouped,
-        !group && focused && styles.input.focused,
-        !group && status && styles.input[status],
+        hasAddOn && styles.input.addOn,
+        !hasAddOn && focused && styles.input.focused,
+        !hasAddOn && status && styles.input[status],
         disabled && styles.input.disabled,
         style as StyleProp<TextStyle>,
       ],
-      [styles, group, focused, status, disabled, style]
+      [styles, hasAddOn, focused, status, disabled, style]
     )
     const accessibilityState = useMemo(
       () => ({ disabled: !!disabled }),
       [disabled]
     )
-    const containerStyle = useMemo(
-      () => [styles.container.view, group && styles.container.grouped],
-      [styles, group]
+    const containerStyle = styles.container.view
+    const controlStyle = useMemo(
+      () => [
+        styles.control.base,
+        focused && styles.control.focused,
+        status && styles.control[status],
+        disabled && styles.control.disabled,
+      ],
+      [styles, focused, status, disabled]
     )
     const capitalize =
       autoCapitalize ??
@@ -208,6 +224,74 @@ export const Input: ForwardRefExoticComponent<
         : undefined)
     const accessibleName =
       accessibilityLabel ?? (typeof label === "string" ? label : undefined)
+    const effectiveAccessibilityHint =
+      accessibilityHint ??
+      ([label ? sample : undefined, typeof help === "string" ? help : undefined]
+        .filter(Boolean)
+        .join(" ") ||
+        undefined)
+    const helpStyleKey = disabled ? "disabled" : (status ?? "default")
+    const securityValue =
+      value !== undefined
+        ? formatPattern
+          ? formatPattern(value)
+          : value
+        : formatted
+    const securityRuleItems = useMemo(
+      () =>
+        securityRules?.map((rule, index) => {
+          const pattern = rule.patternValidator
+          const safePattern = pattern
+            ? new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, ""))
+            : undefined
+          return (
+            <InputRule
+              key={`${index}-${rule.label ?? "rule"}`}
+              valid={safePattern?.test(securityValue) ?? false}
+              dataAttribute={rule.dataAttribute}
+            >
+              {rule.label}
+            </InputRule>
+          )
+        }),
+      [securityRules, securityValue]
+    )
+    const inputField = (
+      <TextInput
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        value={formatPattern ? formatPattern(value ?? formatted) : value}
+        defaultValue={formatPattern ? undefined : defaultValue}
+        onChange={handleChange}
+        onSubmitEditing={onSubmit && handleSubmit}
+        enterKeyHint={enterKeyHint}
+        autoFocus={autoFocus}
+        autoCapitalize={capitalize}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        onKeyPress={onKeyPress && handleKeyPress}
+        onKeyUp={onKeyUp && handleKeyUp}
+        onPointerEnter={onMouseEnter && handlePointerEnter}
+        onPointerLeave={onMouseLeave && handlePointerLeave}
+        placeholder={placeholder}
+        placeholderTextColor={colors[mode].colorPlaceholder}
+        editable={!disabled && !readOnly}
+        readOnly={disabled || readOnly}
+        maxLength={maxLength}
+        secureTextEntry={type === InputType.password}
+        keyboardType={KEYBOARDS[type as InputType] ?? "default"}
+        autoComplete={
+          autoComplete as React.ComponentProps<typeof TextInput>["autoComplete"]
+        }
+        accessibilityLabel={accessibleName}
+        accessibilityHint={effectiveAccessibilityHint}
+        accessibilityState={accessibilityState}
+        aria-invalid={status === InputStatus.error || undefined}
+        aria-required={required}
+        style={inputStyle}
+      />
+    )
     return (
       <View style={containerStyle}>
         {label ? (
@@ -216,42 +300,59 @@ export const Input: ForwardRefExoticComponent<
             {required ? <Text style={styles.required.text}>{" *"}</Text> : null}
           </Label>
         ) : null}
-        <TextInput
-          ref={ref}
-          nativeID={id}
-          testID={testId}
-          value={formatPattern ? formatPattern(value ?? formatted) : value}
-          defaultValue={formatPattern ? undefined : defaultValue}
-          onChange={onChange}
-          onSubmitEditing={onSubmit && handleSubmit}
-          enterKeyHint={enterKeyHint}
-          autoFocus={autoFocus}
-          autoCapitalize={capitalize}
-          onFocus={handleFocus}
-          onBlur={handleBlur}
-          onKeyPress={onKeyPress && handleKeyPress}
-          onKeyUp={onKeyUp && handleKeyUp}
-          onPointerEnter={onMouseEnter && handlePointerEnter}
-          onPointerLeave={onMouseLeave && handlePointerLeave}
-          placeholder={placeholder}
-          placeholderTextColor={colors[mode].colorPlaceholder}
-          editable={!disabled && !readOnly}
-          readOnly={disabled || readOnly}
-          maxLength={maxLength}
-          secureTextEntry={type === InputType.password}
-          keyboardType={KEYBOARDS[type as InputType] ?? "default"}
-          autoComplete={
-            autoComplete as React.ComponentProps<
-              typeof TextInput
-            >["autoComplete"]
-          }
-          accessibilityLabel={accessibleName}
-          accessibilityHint={accessibilityHint}
-          accessibilityState={accessibilityState}
-          aria-invalid={status === InputStatus.error || undefined}
-          aria-required={required}
-          style={inputStyle}
-        />
+        {label && sample ? (
+          <Text nativeID={sampleId} style={styles.sample.text}>
+            {sample}
+          </Text>
+        ) : null}
+        {hasAddOn ? (
+          <View style={controlStyle}>
+            {addOnStart !== undefined && (
+              <View style={styles.addOn.view}>
+                {typeof addOnStart === "string" ||
+                typeof addOnStart === "number" ? (
+                  <Text style={styles.addOn.text}>{addOnStart}</Text>
+                ) : (
+                  addOnStart
+                )}
+              </View>
+            )}
+            {inputField}
+            {addOnEnd !== undefined && (
+              <View style={styles.addOn.view}>
+                {typeof addOnEnd === "string" ||
+                typeof addOnEnd === "number" ? (
+                  <Text style={styles.addOn.text}>{addOnEnd}</Text>
+                ) : (
+                  addOnEnd
+                )}
+              </View>
+            )}
+          </View>
+        ) : (
+          inputField
+        )}
+        {typeof help === "string" && help ? (
+          <Text
+            nativeID={helpId}
+            testID="input-help"
+            style={styles.help[helpStyleKey]}
+          >
+            {help}
+          </Text>
+        ) : (
+          help
+        )}
+        {securityGauge && type === InputType.password && (
+          <InputSecurity>
+            <InputProgressBar accessibilityLabel={accessibleName} />
+            {securityRules && (
+              <InputRules accessibilityLabel={accessibleName}>
+                {securityRuleItems}
+              </InputRules>
+            )}
+          </InputSecurity>
+        )}
       </View>
     )
   }

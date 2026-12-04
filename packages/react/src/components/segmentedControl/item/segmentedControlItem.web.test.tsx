@@ -25,7 +25,7 @@ describe("SegmentedControlItem web", () => {
   it("selects its own value on click", () => {
     const onValueChange = vi.fn()
     render(
-      <SegmentedControl defaultValue="a" onValueChange={onValueChange}>
+      <SegmentedControl defaultValue="a" onChange={onValueChange}>
         <SegmentedControlItem value="a">A</SegmentedControlItem>
         <SegmentedControlItem value="b">B</SegmentedControlItem>
       </SegmentedControl>

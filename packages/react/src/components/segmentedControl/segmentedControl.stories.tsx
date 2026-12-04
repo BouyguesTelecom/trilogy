@@ -22,11 +22,7 @@ export const Basic: { render: () => React.JSX.Element } = {
 const ControlledExample = () => {
   const [view, setView] = useState("week")
   return (
-    <SegmentedControl
-      accessibilityLabel="View"
-      value={view}
-      onValueChange={setView}
-    >
+    <SegmentedControl accessibilityLabel="View" value={view} onChange={setView}>
       <SegmentedControlItem value="day">Day</SegmentedControlItem>
       <SegmentedControlItem value="week">Week</SegmentedControlItem>
       <SegmentedControlItem value="month">Month</SegmentedControlItem>

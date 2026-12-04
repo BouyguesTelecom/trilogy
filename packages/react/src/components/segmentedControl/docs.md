@@ -11,7 +11,7 @@ description: Groups exclusive options; a marker slides to the selected one.
 
 ### Basic
 
-Place one `SegmentedControlItem` per option directly inside the control. `defaultValue` selects the item that starts selected, and `onValueChange` reports the chosen `value`.
+Place one `SegmentedControlItem` per option directly inside the control. `defaultValue` selects the item that starts selected, and `onChange` reports the chosen `value`.
 
 ```tsx
 <SegmentedControl accessibilityLabel="View" defaultValue="day">
@@ -43,4 +43,4 @@ Place one `SegmentedControlItem` per option directly inside the control. `defaul
 
 ## API Reference
 
-Pass `value` and `onValueChange` instead of `defaultValue` to drive the selection from your own state. The marker slides to the selected item and the text color follows, over 250ms; with reduced motion enabled the change is instant. On Web the items share the width equally and the control can be driven with the arrow keys, `Home` and `End`; on Native the control takes the full width. `onValueChange` is not called for the item that is already selected.
+Pass `value` and `onChange` instead of `defaultValue` to drive the selection from your own state. The marker slides to the selected item and the text color follows, over 250ms; with reduced motion enabled the change is instant. On Web the items share the width equally and the control can be driven with the arrow keys, `Home` and `End`; on Native the control takes the full width. `onChange` is not called for the item that is already selected.

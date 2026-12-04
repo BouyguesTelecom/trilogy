@@ -25,6 +25,6 @@ export interface SwitchProps
   defaultChecked?: boolean
   /** Prevents the user from turning the switch on or off and applies disabled styling. Default: `false`. */
   disabled?: boolean
-  /** Reports a requested change with the next value, then the causing event. */
-  onCheckedChange?: (checked: boolean, event: InteractionEvent) => void
+  /** Reports a requested checked-state change with the next value, then the causing event. */
+  onChange?: (checked: boolean, event: InteractionEvent) => void
 }

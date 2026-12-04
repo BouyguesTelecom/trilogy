@@ -14,7 +14,7 @@ it("opens, selects an item and closes", async () => {
     change = jest.fn(),
     click = jest.fn()
   await render(
-    <Dropdown onClick={click} onOpenChange={change}>
+    <Dropdown onClick={click} onChange={change}>
       <DropdownTrigger>
         <Pressable>
           <Text>Actions</Text>
@@ -46,7 +46,7 @@ it("opens, selects an item and closes", async () => {
 it("supports controlled visibility", async () => {
   const change = jest.fn()
   await render(
-    <Dropdown open onOpenChange={change}>
+    <Dropdown open onChange={change}>
       <DropdownTrigger>
         <Pressable>
           <Text>Actions</Text>
@@ -114,7 +114,7 @@ it("dismisses on outside touch while leaving background scrolling available", as
       <ScrollView testID="background" onScroll={onScroll}>
         <Text>Page content</Text>
       </ScrollView>
-      <Dropdown defaultOpen onOpenChange={change}>
+      <Dropdown defaultOpen onChange={change}>
         <DropdownTrigger>
           <Pressable>
             <Text>Actions</Text>
@@ -154,7 +154,7 @@ it("keeps the menu open on outside touch when scrollLock is enabled", async () =
       <Pressable testID="background">
         <Text>Page content</Text>
       </Pressable>
-      <Dropdown defaultOpen scrollLock onOpenChange={change}>
+      <Dropdown defaultOpen scrollLock onChange={change}>
         <DropdownTrigger>
           <Pressable>
             <Text>Actions</Text>
@@ -191,7 +191,7 @@ it("closes on hardware back and removes its listener", async () => {
   try {
     const change = jest.fn()
     await render(
-      <Dropdown defaultOpen onOpenChange={change}>
+      <Dropdown defaultOpen onChange={change}>
         <DropdownTrigger>
           <Pressable>
             <Text>Actions</Text>

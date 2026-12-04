@@ -28,7 +28,7 @@ export const TooltipContext: Context<TooltipState | null> =
 export function useTooltipState({
   open,
   defaultOpen = false,
-  onOpenChange,
+  onChange,
   placement = TooltipPlacement.bottom,
   delay,
   timeout,
@@ -41,11 +41,11 @@ export function useTooltipState({
   const setOpen = useCallback(
     (next: boolean, event?: InteractionEvent) => {
       if (open === undefined) setUncontrolled(next)
-      if (next !== visible) onOpenChange?.(next, event)
+      if (next !== visible) onChange?.(next, event)
     },
-    [open, onOpenChange, visible]
+    [open, onChange, visible]
   )
-  // La ref garde le minuteur stable quand onOpenChange change à chaque rendu.
+  // The ref keeps the timer stable when onChange changes on every render.
   const latestSetOpen = useRef(setOpen)
   useEffect(() => {
     latestSetOpen.current = setOpen

@@ -53,7 +53,7 @@ describe("Pagination web", () => {
 
   it("moves in uncontrolled mode and reports changes", () => {
     const change = vi.fn()
-    render(<Pagination pageCount={20} defaultPage={10} onPageChange={change} />)
+    render(<Pagination pageCount={20} defaultPage={10} onChange={change} />)
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(change).toHaveBeenLastCalledWith(11, expect.anything())
     expect(screen.getByRole("button", { name: "Page 11" })).toHaveAttribute(
@@ -69,7 +69,7 @@ describe("Pagination web", () => {
 
   it("does not report a click on the current page", () => {
     const change = vi.fn()
-    render(<Pagination pageCount={5} defaultPage={2} onPageChange={change} />)
+    render(<Pagination pageCount={5} defaultPage={2} onChange={change} />)
     fireEvent.click(screen.getByRole("button", { name: "Page 2" }))
     expect(change).not.toHaveBeenCalled()
   })
@@ -77,7 +77,7 @@ describe("Pagination web", () => {
   it("stays on the controlled page until it changes", () => {
     const change = vi.fn()
     const { rerender } = render(
-      <Pagination pageCount={20} page={5} onPageChange={change} />
+      <Pagination pageCount={20} page={5} onChange={change} />
     )
     fireEvent.click(screen.getByRole("button", { name: "Next page" }))
     expect(change).toHaveBeenCalledWith(6, expect.anything())
@@ -85,7 +85,7 @@ describe("Pagination web", () => {
       "aria-current",
       "page"
     )
-    rerender(<Pagination pageCount={20} page={6} onPageChange={change} />)
+    rerender(<Pagination pageCount={20} page={6} onChange={change} />)
     expect(screen.getByRole("button", { name: "Page 6" })).toHaveAttribute(
       "aria-current",
       "page"
@@ -152,7 +152,7 @@ describe("Pagination web", () => {
         pageCount={20}
         defaultPage={10}
         getHref={(value) => `/items?page=${value}`}
-        onPageChange={change}
+        onChange={change}
       />
     )
     expect(screen.queryByRole("button")).toBeNull()
@@ -215,7 +215,7 @@ describe("Pagination web", () => {
 
   it("reports the next page and the click event that requested it", () => {
     const change = vi.fn()
-    render(<Pagination pageCount={20} onPageChange={change} />)
+    render(<Pagination pageCount={20} onChange={change} />)
     fireEvent.click(screen.getByRole("button", { name: /next/i }))
     expect(change).toHaveBeenCalledWith(
       2,

@@ -37,7 +37,7 @@ export const Controlled: { render: () => React.JSX.Element } = {
       const [page, setPage] = useState(10)
       return (
         <div style={{ display: "grid", gap: 16 }}>
-          <Pagination pageCount={20} page={page} onPageChange={setPage} />
+          <Pagination pageCount={20} page={page} onChange={setPage} />
           <span>Page {page}</span>
         </div>
       )

@@ -25,6 +25,7 @@ type Props = PropsWithChildren<InputRuleProps>
  * @param invalidLabel {string} Text announced when not satisfied; defaults to `Not met`
  * @param validIcon {ReactNode} Icon when satisfied; defaults to the `validIcon` of the surrounding `InputRules`, then a check mark
  * @param invalidIcon {ReactNode} Icon when not satisfied; defaults to the `invalidIcon` of the surrounding `InputRules`, then a cross
+ * @param dataAttribute {Record<string, string | boolean | number>} Additional data attributes on the rendered requirement
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -44,6 +45,7 @@ export const InputRule: ForwardRefExoticComponent<
       invalidLabel = "Not met",
       validIcon,
       invalidIcon,
+      dataAttribute,
       id,
       testId,
       className,
@@ -64,6 +66,7 @@ export const InputRule: ForwardRefExoticComponent<
     const stateClass = useHashClass("input-rule-state")
     return (
       <li
+        {...dataAttribute}
         ref={ref}
         id={id}
         data-testid={testId}

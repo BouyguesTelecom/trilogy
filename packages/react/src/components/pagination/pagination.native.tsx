@@ -70,7 +70,7 @@ const PaginationControl = ({
  * @param pageCount {number} Total number of pages; nothing is rendered below 1
  * @param page {number} Controls the current page (1-based)
  * @param defaultPage {number} Initial page when uncontrolled; defaults to 1
- * @param onPageChange {(page: number, event: ClickEvent) => void} Reports a requested page change
+ * @param onChange {(page: number, event: ClickEvent) => void} Reports a requested page change
  * @param showFirst {boolean} Keeps the first page visible; defaults to false
  * @param showLast {boolean} Keeps the last page visible; defaults to false
  * @param previousContent {ReactNode} Content of the previous control; defaults
@@ -103,7 +103,7 @@ export const Pagination: ForwardRefExoticComponent<
       pageCount,
       page,
       defaultPage,
-      onPageChange,
+      onChange,
       showFirst,
       showLast,
       previousContent,
@@ -128,7 +128,7 @@ export const Pagination: ForwardRefExoticComponent<
       pageCount,
       page,
       defaultPage,
-      onPageChange,
+      onChange,
       showFirst,
       showLast,
     })

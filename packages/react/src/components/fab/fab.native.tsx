@@ -48,7 +48,7 @@ const EXPAND_DURATION = 200
  * @param icon {ReactNode} Always visible content, usually an icon
  * @param extended {boolean} Controls the expansion; defaults to uncontrolled
  * @param defaultExtended {boolean} Initial uncontrolled expansion; defaults to false
- * @param onExtendedChange {(extended: boolean, event?: InteractionEvent) => void} Expansion change request with the next value, then the causing event; `event` is `undefined` when the timeout causes it
+ * @param onChange {(extended: boolean, event?: InteractionEvent) => void} Reports an expansion change; `event` is `undefined` when the timeout causes it
  * @param disabled {boolean} Prevents activation; defaults to false
  * @param placement {FabPlacement} Edge offsets (`top`, `right`, `bottom`, `left`) that position the Fab inside the closest positioned parent, or in the screen with `fixed`; the Fab stays in the normal flow by default
  * @param fixed {boolean} Pins the Fab to the screen so it stays in place while the content scrolls; renders it in the overlay portal, so it requires `OverlayPortalProvider` at the application root; applies with `placement`; defaults to false
@@ -73,7 +73,7 @@ export const Fab: ForwardRefExoticComponent<
       icon,
       extended,
       defaultExtended,
-      onExtendedChange,
+      onChange,
       disabled = false,
       placement,
       fixed,
@@ -94,7 +94,7 @@ export const Fab: ForwardRefExoticComponent<
     } = useFab({
       extended,
       defaultExtended,
-      onExtendedChange,
+      onChange,
       timeout,
     })
     const styles = useFabStyles()

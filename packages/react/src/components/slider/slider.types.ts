@@ -27,8 +27,8 @@ export interface SliderProps
   value?: number[]
   /** Initial thumb values when uncontrolled; defaults to `[min]`. Add items to get a range or more thumbs. */
   defaultValue?: number[]
-  /** Reports the values while a thumb moves, then the event that moved it (`undefined` while a gesture drags a thumb on Native). */
-  onValueChange?: (value: number[], event?: InteractionEvent) => void
+  /** Reports the values while a thumb moves, then the causing event (`undefined` while a gesture drags a thumb on Native). */
+  onChange?: (value: number[], event?: InteractionEvent) => void
   /** Reports the final values after a drag, key press or action, then the event that ended it (`undefined` when a gesture ends on Native). */
   onValueCommit?: (value: number[], event?: InteractionEvent) => void
   /** Lowest value; defaults to 0. */

@@ -22,7 +22,7 @@ import { useFab } from "./useFab"
  * @param icon {ReactNode} Always visible content, usually an icon
  * @param extended {boolean} Controls the expansion; defaults to uncontrolled
  * @param defaultExtended {boolean} Initial uncontrolled expansion; defaults to false
- * @param onExtendedChange {(extended: boolean, event?: InteractionEvent) => void} Expansion change request with the next value, then the causing event; `event` is `undefined` when a timer causes it
+ * @param onChange {(extended: boolean, event?: InteractionEvent) => void} Reports an expansion change; `event` is `undefined` when a timer causes it
  * @param disabled {boolean} Prevents activation; defaults to false
  * @param placement {FabPlacement} Edge offsets in pixels (`top`, `right`, `bottom`, `left`) that position the Fab inside the closest positioned parent, or in the viewport with `fixed`; the Fab stays in the normal flow by default
  * @param fixed {boolean} Pins the Fab to the viewport with `position: fixed` so it stays in place while the page scrolls; applies with `placement`; defaults to false
@@ -47,7 +47,7 @@ export const Fab: ForwardRefExoticComponent<
       icon,
       extended,
       defaultExtended,
-      onExtendedChange,
+      onChange,
       disabled = false,
       placement,
       fixed,
@@ -69,7 +69,7 @@ export const Fab: ForwardRefExoticComponent<
     } = useFab({
       extended,
       defaultExtended,
-      onExtendedChange,
+      onChange,
       delay,
       timeout,
     })

@@ -32,9 +32,9 @@ export default function DropdownScreen() {
           </DropdownMenu>
         </Dropdown>
       </Wrapper>
-      <Wrapper title="Dropdown onOpenChange and onSelect receive the event">
+      <Wrapper title="Dropdown onChange and onSelect receive the event">
         <Dropdown
-          onOpenChange={(open: boolean, event?: InteractionEvent) => {
+          onChange={(open: boolean, event?: InteractionEvent) => {
             console.log("Dropdown open change event:", event)
             setStatus(
               `open: ${open}, ${event ? "with event" : "without event"}`

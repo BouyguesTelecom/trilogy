@@ -9,6 +9,8 @@ export interface InputRuleUiProps {
 
 export interface InputRuleProps
   extends InputRuleUiProps, AccessibilityProps, CommonProps {
+  /** Additional data attributes on the rendered requirement. */
+  dataAttribute?: Record<string, string | boolean | number>
   /** Text announced after the rule when it is satisfied, so the state is not conveyed by the icon and color alone. Default: `Met`. */
   validLabel?: string
   /** Text announced after the rule when it is not satisfied. Default: `Not met`. */

@@ -51,9 +51,7 @@ it("disables next on the last page", async () => {
 
 it("moves in uncontrolled mode and reports changes", async () => {
   const change = jest.fn()
-  await render(
-    <Pagination pageCount={20} defaultPage={10} onPageChange={change} />
-  )
+  await render(<Pagination pageCount={20} defaultPage={10} onChange={change} />)
   await fireEvent.press(screen.getByLabelText("Next page"))
   expect(change).toHaveBeenLastCalledWith(11, expect.anything())
   expect(screen.getByLabelText("Page 11").props.accessibilityState).toEqual(
@@ -67,9 +65,7 @@ it("moves in uncontrolled mode and reports changes", async () => {
 
 it("does not report a press on the current page", async () => {
   const change = jest.fn()
-  await render(
-    <Pagination pageCount={5} defaultPage={2} onPageChange={change} />
-  )
+  await render(<Pagination pageCount={5} defaultPage={2} onChange={change} />)
   await fireEvent.press(screen.getByLabelText("Page 2"))
   expect(change).not.toHaveBeenCalled()
 })
@@ -77,14 +73,14 @@ it("does not report a press on the current page", async () => {
 it("stays on the controlled page until it changes", async () => {
   const change = jest.fn()
   const { rerender } = await render(
-    <Pagination pageCount={20} page={5} onPageChange={change} />
+    <Pagination pageCount={20} page={5} onChange={change} />
   )
   await fireEvent.press(screen.getByLabelText("Next page"))
   expect(change).toHaveBeenCalledWith(6, expect.anything())
   expect(screen.getByLabelText("Page 5").props.accessibilityState).toEqual(
     expect.objectContaining({ selected: true })
   )
-  await rerender(<Pagination pageCount={20} page={6} onPageChange={change} />)
+  await rerender(<Pagination pageCount={20} page={6} onChange={change} />)
   expect(screen.getByLabelText("Page 6").props.accessibilityState).toEqual(
     expect.objectContaining({ selected: true })
   )
@@ -132,7 +128,7 @@ it("replaces the default content, wrapping text", async () => {
 it("works with a parent state", async () => {
   const Parent = () => {
     const [page, setPage] = useState(1)
-    return <Pagination pageCount={20} page={page} onPageChange={setPage} />
+    return <Pagination pageCount={20} page={page} onChange={setPage} />
   }
   await render(<Parent />)
   await fireEvent.press(screen.getByLabelText("Page 3"))

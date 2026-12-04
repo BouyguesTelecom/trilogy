@@ -78,7 +78,7 @@ describe("SegmentedControl native", () => {
 
     it("reports the value then the event", async () => {
       const onValueChange = jest.fn()
-      await renderControl({ defaultValue: "day", onValueChange })
+      await renderControl({ defaultValue: "day", onChange: onValueChange })
       await fireEvent.press(radio("Month"))
       expect(onValueChange).toHaveBeenCalledTimes(1)
       expect(onValueChange.mock.calls[0][0]).toBe("month")
@@ -87,14 +87,17 @@ describe("SegmentedControl native", () => {
 
     it("does not report the item that is already selected", async () => {
       const onValueChange = jest.fn()
-      await renderControl({ defaultValue: "day", onValueChange })
+      await renderControl({ defaultValue: "day", onChange: onValueChange })
       await fireEvent.press(radio("Day"))
       expect(onValueChange).not.toHaveBeenCalled()
     })
 
     it("follows value when controlled", async () => {
       const onValueChange = jest.fn()
-      const { rerender } = await renderControl({ value: "day", onValueChange })
+      const { rerender } = await renderControl({
+        value: "day",
+        onChange: onValueChange,
+      })
       await fireEvent.press(radio("Week"))
       expect(onValueChange).toHaveBeenCalledWith("week", expect.anything())
       expect(radio("Day").props.accessibilityState).toMatchObject({
@@ -154,7 +157,7 @@ describe("SegmentedControl native", () => {
       await renderControl({
         defaultValue: "day",
         disabled: true,
-        onValueChange,
+        onChange: onValueChange,
       })
       expect(screen.getByTestId("control").props.accessibilityState).toEqual({
         disabled: true,
@@ -174,7 +177,7 @@ describe("SegmentedControl native", () => {
         <SegmentedControl
           accessibilityLabel="View"
           defaultValue="day"
-          onValueChange={onValueChange}
+          onChange={onValueChange}
         >
           <SegmentedControlItem value="day" accessibilityLabel="Day">
             Day

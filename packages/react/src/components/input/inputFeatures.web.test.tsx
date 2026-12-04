@@ -192,7 +192,7 @@ describe("Input web, formatPattern", () => {
       <Input
         accessibilityLabel="Phone"
         value="0612"
-        onValueChange={() => {}}
+        onChange={() => {}}
         formatPattern={phone}
       />
     )
@@ -200,17 +200,17 @@ describe("Input web, formatPattern", () => {
   })
 
   it("formats while typing and reports the formatted text with the event", async () => {
-    const onValueChange = vi.fn()
+    const onChange = vi.fn()
     render(
       <Input
         accessibilityLabel="Phone"
         formatPattern={phone}
-        onValueChange={onValueChange}
+        onChange={onChange}
       />
     )
     await userEvent.setup().type(screen.getByRole("textbox"), "06123")
     expect(screen.getByRole("textbox")).toHaveValue("06 12 3")
-    expect(onValueChange).toHaveBeenLastCalledWith(
+    expect(onChange).toHaveBeenLastCalledWith(
       "06 12 3",
       expect.objectContaining({ type: "change" })
     )
@@ -223,7 +223,7 @@ describe("Input web, formatPattern", () => {
         <Input
           accessibilityLabel="Phone"
           value={value}
-          onValueChange={setValue}
+          onChange={setValue}
           formatPattern={phone}
         />
       )

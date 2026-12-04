@@ -29,7 +29,7 @@ it("closes an open Popover on a touch outside its frames", async () => {
   const change = jest.fn()
   await render(
     <OverlayPortalProvider testId="root">
-      <Popover defaultOpen onOpenChange={change}>
+      <Popover defaultOpen onChange={change}>
         <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent>
           <Text>Details</Text>
@@ -47,7 +47,7 @@ it("serves a Dropdown and a Popover from the same provider", async () => {
   const dropdownChange = jest.fn()
   await render(
     <OverlayPortalProvider testId="root">
-      <Dropdown defaultOpen onOpenChange={dropdownChange}>
+      <Dropdown defaultOpen onChange={dropdownChange}>
         <DropdownTrigger>
           <Pressable>
             <Text>Actions</Text>
@@ -57,7 +57,7 @@ it("serves a Dropdown and a Popover from the same provider", async () => {
           <Text>Menu</Text>
         </DropdownMenu>
       </Dropdown>
-      <Popover defaultOpen onOpenChange={popoverChange}>
+      <Popover defaultOpen onChange={popoverChange}>
         <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent>
           <Text>Details</Text>

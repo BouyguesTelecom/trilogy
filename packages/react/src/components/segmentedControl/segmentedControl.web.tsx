@@ -33,7 +33,7 @@ const KEY_STEPS: Record<string, number> = {
  * @param children {ReactNode} `SegmentedControlItem` children
  * @param value {string} Controls the selected item, by its value
  * @param defaultValue {string} Initially selected item when uncontrolled
- * @param onValueChange {(value: string, event: InteractionEvent) => void} Reports the chosen item and the event that chose it
+ * @param onChange {(value: string, event: InteractionEvent) => void} Reports the chosen item and the event that chose it
  * @param disabled {boolean} Turns every item off; defaults to false
  * @param accessibilityLabel {string} Accessible name of the group
  * @param id {string} Element identifier
@@ -51,7 +51,7 @@ export const SegmentedControl: ForwardRefExoticComponent<
     {
       value,
       defaultValue,
-      onValueChange,
+      onChange,
       disabled = false,
       accessibilityLabel,
       id,
@@ -65,7 +65,7 @@ export const SegmentedControl: ForwardRefExoticComponent<
     const { value: current, select } = useSegmentedControlValue({
       value,
       defaultValue,
-      onValueChange,
+      onChange,
     })
     const entries = useMemo(
       () => getSegmentedControlEntries(children, disabled),

@@ -23,8 +23,8 @@ export interface FabProps
   extends FabUiProps, AccessibilityProps, CommonProps, OnClickProps {
   /** Initial expansion when uncontrolled. Default: `false`. */
   defaultExtended?: boolean
-  /** Reports a requested expansion change with the next value, then the event that caused it. The event is `undefined` when a `delay` or `timeout` timer causes the change. */
-  onExtendedChange?: (extended: boolean, event?: InteractionEvent) => void
+  /** Reports a requested expansion change with the next value, then the causing event; undefined when a timer causes the change. */
+  onChange?: (extended: boolean, event?: InteractionEvent) => void
   /** Always visible content, usually an icon. */
   icon?: ReactNode
   /** Edge offsets that position the Fab absolutely inside its closest positioned parent, or in the screen with `fixed`, for example `{ bottom: 16, right: 16 }`. Default: not positioned, the Fab stays in the normal flow. */

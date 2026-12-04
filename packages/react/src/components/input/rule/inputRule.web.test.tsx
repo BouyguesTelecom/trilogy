@@ -36,6 +36,21 @@ describe("InputRule web", () => {
     expect(screen.getByTestId("rule")).toHaveTextContent("✓")
   })
 
+  it("forwards custom data attributes", () => {
+    render(
+      <InputRule
+        testId="rule"
+        dataAttribute={{ "data-security-rule": "length" }}
+      >
+        Length
+      </InputRule>
+    )
+    expect(screen.getByTestId("rule")).toHaveAttribute(
+      "data-security-rule",
+      "length"
+    )
+  })
+
   it("lets the state texts be translated", () => {
     render(
       <>

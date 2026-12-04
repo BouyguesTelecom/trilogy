@@ -10,7 +10,7 @@ describe("Popover web", () => {
   it("opens from a text trigger and toggles closed", () => {
     const change = vi.fn()
     render(
-      <Popover onOpenChange={change}>
+      <Popover onChange={change}>
         <PopoverTrigger>Open Popover</PopoverTrigger>
         <PopoverContent>Details</PopoverContent>
       </Popover>
@@ -74,7 +74,7 @@ describe("Popover web", () => {
   it("preserves controlled visibility and reports requests", () => {
     const change = vi.fn()
     render(
-      <Popover open={false} onOpenChange={change}>
+      <Popover open={false} onChange={change}>
         <PopoverTrigger>Open</PopoverTrigger>
         <PopoverContent>Details</PopoverContent>
       </Popover>

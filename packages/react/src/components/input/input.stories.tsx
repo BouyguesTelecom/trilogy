@@ -2,8 +2,6 @@ import { useState } from "react"
 
 import { Field } from "../field/field.web"
 import { FieldLabel } from "../field/label/fieldLabel.web"
-import { InputGroupAddOn } from "./addon/inputGroupAddOn.web"
-import { InputGroup } from "./group/inputGroup.web"
 import { Input } from "./input.web"
 import { InputProgressBar } from "./progressBar/inputProgressBar.web"
 import { InputRule } from "./rule/inputRule.web"
@@ -19,6 +17,15 @@ export default meta
 export const Basic: { render: () => React.JSX.Element } = {
   render: () => <Input label="Email" type="email" />,
 }
+export const SampleAndHelp: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Input
+      label="Email"
+      sample="name@example.com"
+      help="Use your work address."
+    />
+  ),
+}
 export const InAField: { render: () => React.JSX.Element } = {
   render: () => (
     <Field>
@@ -29,18 +36,18 @@ export const InAField: { render: () => React.JSX.Element } = {
 }
 export const AddOns: { render: () => React.JSX.Element } = {
   render: () => (
-    <InputGroup>
-      <InputGroupAddOn>€</InputGroupAddOn>
-      <Input accessibilityLabel="Amount" type="number" />
-      <InputGroupAddOn>EUR</InputGroupAddOn>
-    </InputGroup>
+    <Input
+      accessibilityLabel="Amount"
+      type="number"
+      addOnStart="€"
+      addOnEnd="EUR"
+      step={0.5}
+    />
   ),
 }
 const ControlledExample = () => {
   const [value, setValue] = useState("")
-  return (
-    <Input accessibilityLabel="Name" value={value} onValueChange={setValue} />
-  )
+  return <Input accessibilityLabel="Name" value={value} onChange={setValue} />
 }
 export const Controlled: { render: () => React.JSX.Element } = {
   render: () => <ControlledExample />,
@@ -82,10 +89,24 @@ export const Types: { render: () => React.JSX.Element } = {
     <div style={{ display: "grid", gap: 16 }}>
       <Input label="Phone" type="tel" />
       <Input label="Website" type="url" />
-      <Input label="Age" type="number" min={18} max={99} />
+      <Input label="Age" type="number" min={18} max={99} step={1} />
       <Input label="Date" type="date" />
       <Input label="Date and time" type="datetime-local" />
     </div>
+  ),
+}
+export const SecurityGauge: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Input
+      label="Password"
+      type="password"
+      securityGauge
+      securityRules={[
+        { label: "At least 8 characters", patternValidator: /^.{8,}$/ },
+        { label: "One number", patternValidator: /\d/ },
+        { label: "One uppercase letter", patternValidator: /[A-Z]/ },
+      ]}
+    />
   ),
 }
 const RequirementsExample = () => {
@@ -101,7 +122,7 @@ const RequirementsExample = () => {
         label="Password"
         type="password"
         value={password}
-        onValueChange={setPassword}
+        onChange={setPassword}
       />
       <InputSecurity>
         <InputProgressBar accessibilityLabel="Password requirements met" />

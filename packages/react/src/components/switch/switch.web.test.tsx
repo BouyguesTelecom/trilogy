@@ -128,7 +128,7 @@ describe("Switch web", () => {
     it("turns on and off when the label is clicked, once", async () => {
       const user = userEvent.setup()
       const onCheckedChange = vi.fn()
-      render(<Switch label="Label" onCheckedChange={onCheckedChange} />)
+      render(<Switch label="Label" onChange={onCheckedChange} />)
       await user.click(screen.getByText("Label"))
       expect(onCheckedChange).toHaveBeenCalledTimes(1)
       expect(screen.getByRole("switch")).toBeChecked()
@@ -144,11 +144,11 @@ describe("Switch web", () => {
     })
   })
 
-  describe("onCheckedChange", () => {
+  describe("onChange", () => {
     it("reports the next value, then the event", async () => {
       const user = userEvent.setup()
       const onCheckedChange = vi.fn()
-      render(<Switch label="Label" onCheckedChange={onCheckedChange} />)
+      render(<Switch label="Label" onChange={onCheckedChange} />)
       await user.click(screen.getByRole("switch"))
       expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything())
       await user.click(screen.getByRole("switch"))
@@ -162,7 +162,7 @@ describe("Switch web", () => {
         <div onChange={parent}>
           <Switch
             label="Label"
-            onCheckedChange={(_, event) => event.stopPropagation?.()}
+            onChange={(_, event) => event.stopPropagation?.()}
           />
         </div>
       )
@@ -177,7 +177,7 @@ describe("Switch web", () => {
         <Switch
           label="Controlled"
           checked={checked}
-          onCheckedChange={onCheckedChange}
+          onChange={onCheckedChange}
         />
       )
       const { rerender } = render(tree(false))
@@ -193,9 +193,7 @@ describe("Switch web", () => {
     it("disables the control and ignores clicks on the label", async () => {
       const user = userEvent.setup()
       const onCheckedChange = vi.fn()
-      render(
-        <Switch label="Label" disabled onCheckedChange={onCheckedChange} />
-      )
+      render(<Switch label="Label" disabled onChange={onCheckedChange} />)
       expect(screen.getByRole("switch")).toBeDisabled()
       await user.click(screen.getByText("Label"))
       expect(onCheckedChange).not.toHaveBeenCalled()

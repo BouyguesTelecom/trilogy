@@ -70,13 +70,12 @@ By default the content opens immediately and stays open until dismissed. Use `de
 
 On Web, the content opens on hover or focus of the tooltip area, closes on leave, blur or Escape, and is rendered in a portal on `document.body`, anchored to the trigger so it follows it on scroll. On Native there is no hover: a long press on the trigger opens the content, and tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
 
-| Prop                                 | Type                                                | Default  | Support      | Description                                                                                                                                      |
-| ------------------------------------ | --------------------------------------------------- | -------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `open`                               | `boolean`                                           | —        | Web · Mobile | Controlled visibility.                                                                                                                           |
-| `defaultOpen`                        | `boolean`                                           | `false`  | Web · Mobile | Initial uncontrolled visibility.                                                                                                                 |
-| `onOpenChange`                       | `(open: boolean, event?: InteractionEvent) => void` | —        | Web · Mobile | Reports requested visibility changes with the next value, then the causing event (`undefined` for a timer, hardware back or a controlled value). |
-| `placement`                          | `TooltipPlacement`                                  | `bottom` | Web · Mobile | Side of the trigger: `top`, `right`, `bottom`, `left`.                                                                                           |
-| `delay`                              | `number` (ms)                                       | —        | Web · Mobile | Delay before opening; on Mobile, the long-press duration (500 by default).                                                                       |
-| `timeout`                            | `number` (ms)                                       | —        | Web · Mobile | Closes the open content after this time; stays open by default.                                                                                  |
-| `children`                           | `ReactNode`                                         | —        | Web · Mobile | Trigger and content.                                                                                                                             |
-| `id`, `testId`, `className`, `style` | `CommonProps`                                       | —        | Web · Mobile | Identifiers and style overrides.                                                                                                                 |
+| Prop                | Type                     | Default      | Support         | Description                                      |
+| ------------------- | ------------------------ | ------------ | ---------------- | ------------------------------------------------ |
+| `open`              | `boolean`                | —            | Web · Mobile     | Controlled visibility.                          |
+| `defaultOpen`       | `boolean`                | `false`     | Web · Mobile     | Initial uncontrolled visibility.                |
+| `onChange`          | `(open: boolean, event?: InteractionEvent) => void` | —            | Web · Mobile     | Reports the next visibility and causing event. |
+| `placement`         | `TooltipPlacement`       | `bottom`    | Web · Mobile     | Side of the trigger.                           |
+| `delay`, `timeout` | `number` (ms)           | —            | Web · Mobile     | Opening delay and automatic dismissal time.    |
+| `children`          | `ReactNode`              | —            | Web · Mobile     | Trigger and content.                           |
+| `id`, `testId`, `className`, `style` | `CommonProps`         | —            | Web · Mobile     | Identifiers and style overrides.               |

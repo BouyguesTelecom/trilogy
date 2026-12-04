@@ -9,8 +9,8 @@ export interface PaginationProps extends CommonProps {
   page?: number
   /** Initial page when uncontrolled; defaults to 1. */
   defaultPage?: number
-  /** Reports a requested page change with the next page, then the click or press event that caused it. */
-  onPageChange?: (page: number, event: ClickEvent) => void
+  /** Reports a requested page change with the next page, then the click or press event. */
+  onChange?: (page: number, event: ClickEvent) => void
   /** Keeps the first page visible when the window moves away from it. Default: `false`. */
   showFirst?: boolean
   /** Keeps the last page visible when the window is away from it. Default: `false`. */

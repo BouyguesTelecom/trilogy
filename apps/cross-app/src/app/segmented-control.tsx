@@ -21,7 +21,7 @@ export default function SegmentedControlScreen() {
         <SegmentedControl
           accessibilityLabel="View"
           value={view}
-          onValueChange={setView}
+          onChange={setView}
         >
           <SegmentedControlItem value="day">Day</SegmentedControlItem>
           <SegmentedControlItem value="week">Week</SegmentedControlItem>

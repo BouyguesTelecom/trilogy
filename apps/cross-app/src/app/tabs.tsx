@@ -41,7 +41,7 @@ export default function TabsScreen() {
       </Wrapper>
 
       <Wrapper title="Tabs controlled, with values">
-        <Tabs value={value} onValueChange={setValue}>
+        <Tabs value={value} onChange={setValue}>
           <TabList accessibilityLabel="Account sections">
             <Tab value="profile">Profile</Tab>
             <Tab value="billing">Billing</Tab>
@@ -133,9 +133,9 @@ export default function TabsScreen() {
         </Tabs>
       </Wrapper>
 
-      <Wrapper title="Tabs onValueChange receives the event">
+      <Wrapper title="Tabs onChange receives the event">
         <Tabs
-          onValueChange={(next: string | number, event: InteractionEvent) =>
+          onChange={(next: string | number, event: InteractionEvent) =>
             setStatus(
               `value: ${next}, ${event ? "with event" : "without event"}`
             )

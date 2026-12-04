@@ -45,8 +45,20 @@ export interface InputUiProps {
 
 export interface InputProps
   extends InputUiProps, AccessibilityProps, CommonProps {
-  /** Visible label, a `Label` linked to the input that names it. Optional: without it, name the input with `accessibilityLabel` or a `FieldLabel`. Rendered above the input, outside an `InputGroup`. */
+  /** Content placed before the input inside its control. Interactive content needs its own accessible name. */
+  addOnStart?: ReactNode
+  /** Content placed after the input inside its control. Interactive content needs its own accessible name. */
+  addOnEnd?: ReactNode
+  /** Shows the password-strength gauge when the input type is `password`. */
+  securityGauge?: boolean
+  /** Requirements evaluated against the current input value when `securityGauge` is enabled. */
+  securityRules?: InputSecurityRule[]
+  /** Visible label, a `Label` linked to the input that names it. Optional: without it, name the input with `accessibilityLabel` or a `FieldLabel`. */
   label?: ReactNode
+  /** Example or supplementary text shown below the label. Web shows it even without a label; Native shows it when a label is present. */
+  sample?: string
+  /** Help content shown below the input. String content gets the input status color; custom nodes are rendered as supplied. */
+  help?: string | ReactNode
   /** Input purpose. Values: `text`, `email`, `password`, `search`, `number`, `tel`, `url`, `date`, `datetime-local`. Default: `text`. On Native, `email`, `number`, `tel` and `url` pick the matching keyboard, `password` hides the text, and `date` and `datetime-local` are plain text fields. */
   type?: InputType | `${InputType}`
   /** Current value for controlled input. */
@@ -54,7 +66,7 @@ export interface InputProps
   /** Initial value for uncontrolled input. */
   defaultValue?: string
   /** Called synchronously with the new text and the original change event. */
-  onValueChange?: (value: string, event: InteractionEvent) => void
+  onChange?: (value: string, event: InteractionEvent) => void
   /** Hint displayed while the input is empty, not an accessible name. */
   placeholder?: string
   /** Prevents editing and exposes the disabled state. */
@@ -83,7 +95,9 @@ export interface InputProps
   min?: number | string
   /** Highest value of a `number` or `date` input. Web only; ignored on Native. */
   max?: number | string
-  /** Formats the text on every change, for example a phone number or a card number. It also formats `value` and `defaultValue` when they are shown, and `onValueChange` receives the formatted text. On Web the caret keeps the number of letters and digits before it; on Native it goes to the end when the text changes. Memoize it to keep the input stable. */
+  /** Increment for a `number` input. Web only; Native text inputs do not enforce numeric increments. */
+  step?: number | string
+  /** Formats the text on every change, for example a phone number or a card number. It also formats `value` and `defaultValue` when they are shown, and `onChange` receives the formatted text. On Web the caret keeps the number of letters and digits before it; on Native it goes to the end when the text changes. Memoize it to keep the input stable. */
   formatPattern?: (value: string) => string
   /** Called with the text and the original event when the user submits: the Enter key on Web, the action key of the keyboard on Native. */
   onSubmit?: (value: string, event: InteractionEvent) => void
@@ -99,4 +113,14 @@ export interface InputProps
   onMouseEnter?: (event: InteractionEvent) => void
   /** Called with the original event when the pointer leaves the input. On Native, it is the pointer leave event. */
   onMouseLeave?: (event: InteractionEvent) => void
+}
+
+/** A password requirement evaluated by `patternValidator`. */
+export interface InputSecurityRule {
+  /** Visible requirement text. */
+  label?: string
+  /** Pattern tested against the current input value. */
+  patternValidator?: RegExp
+  /** Additional data attributes on the rendered requirement. Web only. */
+  dataAttribute?: Record<string, string | boolean | number>
 }

@@ -7,7 +7,7 @@ type UsePaginationOptions = {
   pageCount: number
   page?: number
   defaultPage?: number
-  onPageChange?: (page: number, event: ClickEvent) => void
+  onChange?: (page: number, event: ClickEvent) => void
   showFirst?: boolean
   showLast?: boolean
 }
@@ -27,7 +27,7 @@ export const usePagination = ({
   pageCount,
   page,
   defaultPage = 1,
-  onPageChange,
+  onChange,
   showFirst,
   showLast,
 }: UsePaginationOptions): UsePaginationResult => {
@@ -44,9 +44,9 @@ export const usePagination = ({
       const target = clamp(next, 1, Math.max(count, 1))
       if (target === current) return
       if (!controlled) setInnerPage(target)
-      onPageChange?.(target, event)
+      onChange?.(target, event)
     },
-    [controlled, count, current, onPageChange]
+    [controlled, count, current, onChange]
   )
   return { count, page: current, entries, select }
 }

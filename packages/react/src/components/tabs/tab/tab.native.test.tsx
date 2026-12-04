@@ -58,7 +58,7 @@ describe("Tab native", () => {
   it("selects its own value on press", async () => {
     const onValueChange = jest.fn()
     await render(
-      <Tabs onValueChange={onValueChange}>
+      <Tabs onChange={onValueChange}>
         <TabList>
           <Tab value="a">A</Tab>
           <Tab value="b">B</Tab>

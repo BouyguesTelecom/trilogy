@@ -30,7 +30,7 @@ export const PopoverContext: Context<PopoverState | null> =
 export function usePopoverState({
   open,
   defaultOpen = false,
-  onOpenChange,
+  onChange,
   placement,
   onClick,
 }: PopoverProps): PopoverState {
@@ -43,9 +43,9 @@ export function usePopoverState({
   const setOpen = useCallback(
     (next: boolean, event?: InteractionEvent) => {
       if (open === undefined) setUncontrolled(next)
-      if (next !== visible) onOpenChange?.(next, event)
+      if (next !== visible) onChange?.(next, event)
     },
-    [open, onOpenChange, visible]
+    [open, onChange, visible]
   )
   return useMemo(
     () => ({

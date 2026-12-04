@@ -68,7 +68,7 @@ const ControlledExample = () => {
   return (
     <Switch
       checked={checked}
-      onCheckedChange={setChecked}
+      onChange={setChecked}
       label={checked ? "On" : "Off"}
     />
   )

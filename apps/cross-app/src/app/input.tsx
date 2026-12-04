@@ -1,12 +1,10 @@
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import {
   Button,
   Field,
   FieldError,
   FieldLabel,
   Input,
-  InputGroup,
-  InputGroupAddOn,
   InputProgressBar,
   InputRule,
   InputRules,
@@ -35,6 +33,9 @@ export default function InputScreen() {
     { label: "Une minuscule minimum", valid: /[a-z]/.test(password) },
     { label: "Un caractère spécial", valid: /[^\w]/.test(password) },
   ]
+  const togglePasswordVisible = useCallback(() => {
+    setPasswordVisible((visible) => !visible)
+  }, [])
   return (
     <ScrollView>
       <Wrapper title="Label">
@@ -44,6 +45,15 @@ export default function InputScreen() {
           autoComplete="email"
           placeholder="nom@exemple.fr"
         />
+      </Wrapper>
+      <Wrapper title="Exemple et aide">
+        <Field>
+          <Input
+            label="E-mail"
+            sample="nom@exemple.fr"
+            help="Utilisez votre adresse professionnelle."
+          />
+        </Field>
       </Wrapper>
       <Wrapper title="Événements clavier et survol">
         <Input
@@ -97,15 +107,13 @@ export default function InputScreen() {
         </Field>
       </Wrapper>
       <Wrapper title="Préfixe et suffixe">
-        <InputGroup>
-          <InputGroupAddOn>
-            <Text>€</Text>
-          </InputGroupAddOn>
-          <Input accessibilityLabel="Montant" type="number" />
-          <InputGroupAddOn>
-            <Text>EUR</Text>
-          </InputGroupAddOn>
-        </InputGroup>
+        <Input
+          accessibilityLabel="Montant"
+          type="number"
+          addOnStart={<Text>€</Text>}
+          addOnEnd={<Text>EUR</Text>}
+          step={0.5}
+        />
       </Wrapper>
       <Wrapper title="Erreur">
         <Field>
@@ -124,24 +132,19 @@ export default function InputScreen() {
       <Wrapper title="Critères du mot de passe">
         <Field>
           <FieldLabel htmlFor="input-password">Mot de passe</FieldLabel>
-          <InputGroup>
-            <Input
-              id="input-password"
-              accessibilityLabel="Mot de passe"
-              type={passwordVisible ? "text" : "password"}
-              value={password}
-              onValueChange={setPassword}
-              autoComplete="new-password"
-            />
-            <InputGroupAddOn>
-              <Button
-                variant="ghost"
-                onClick={() => setPasswordVisible((visible) => !visible)}
-              >
+          <Input
+            id="input-password"
+            accessibilityLabel="Mot de passe"
+            type={passwordVisible ? "text" : "password"}
+            value={password}
+            onChange={setPassword}
+            autoComplete="new-password"
+            addOnEnd={
+              <Button variant="ghost" onClick={togglePasswordVisible}>
                 {passwordVisible ? "Masquer" : "Afficher"}
               </Button>
-            </InputGroupAddOn>
-          </InputGroup>
+            }
+          />
           <InputSecurity>
             <InputProgressBar accessibilityLabel="Critères remplis" />
             <InputRules accessibilityLabel="Critères du mot de passe">
@@ -158,6 +161,18 @@ export default function InputScreen() {
             </InputRules>
           </InputSecurity>
         </Field>
+      </Wrapper>
+      <Wrapper title="Jauge de sécurité intégrée">
+        <Input
+          label="Mot de passe"
+          type="password"
+          securityGauge
+          securityRules={[
+            { label: "Huit caractères minimum", patternValidator: /^.{8,}$/ },
+            { label: "Un chiffre minimum", patternValidator: /\d/ },
+            { label: "Une majuscule minimum", patternValidator: /[A-Z]/ },
+          ]}
+        />
       </Wrapper>
       <Wrapper title="Icônes des critères">
         <InputRules

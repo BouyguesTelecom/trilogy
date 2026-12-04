@@ -20,7 +20,7 @@ import { DropdownContext, useDropdownState } from "./dropdownContext"
  * @param children {ReactNode} Trigger and menu
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
+ * @param onChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param scrollLock {boolean} Prevents page scrolling while open; defaults to true
  * @param onClick {Function} Trigger activation callback
  * @param id {string} Element identifier
@@ -44,7 +44,7 @@ export const Dropdown: ForwardRefExoticComponent<
       scrollLock,
       open,
       defaultOpen,
-      onOpenChange,
+      onChange,
       onClick,
     },
     ref
@@ -52,7 +52,7 @@ export const Dropdown: ForwardRefExoticComponent<
     const state = useDropdownState({
       open,
       defaultOpen,
-      onOpenChange,
+      onChange,
       onClick,
     })
     const root = useRef<HTMLDivElement>(null)

@@ -51,14 +51,15 @@ Set `validIcon` or `invalidIcon` on a rule to replace its icon. It takes precede
 
 The icon is hidden from assistive technologies and the state is announced as text after the rule on Web, and as the accessibility value of the list item on Native. The default check mark uses the success color and the cross the secondary color, never the only cue. A custom icon is decorative and keeps its own colors; on Native, give text as a `Text`. The icon of a rule is its own prop, else the one of its `InputRules`, else the default.
 
-| Prop                    | Type          | Default   | Support      | Description                         |
-| ----------------------- | ------------- | --------- | ------------ | ----------------------------------- |
-| `valid`                 | `boolean`     | `false`   | Web · Mobile | Whether the requirement is met.     |
-| `validLabel`            | `string`      | `Met`     | Web · Mobile | Text announced when met.            |
-| `invalidLabel`          | `string`      | `Not met` | Web · Mobile | Text announced when not met.        |
-| `validIcon`             | `ReactNode`   | ✓         | Web · Mobile | Icon when met.                      |
-| `invalidIcon`           | `ReactNode`   | ✕         | Web · Mobile | Icon when not met.                  |
-| `children`              | `ReactNode`   | —         | Web · Mobile | Text of the requirement.            |
-| `accessibilityLabel`    | `string`      | —         | Native       | Accessible name replacing the text. |
-| `id`, `testId`, `style` | `CommonProps` | —         | Web · Mobile | Identifiers and style override.     |
-| `className`             | `string`      | —         | Web          | Additional CSS classes.             |
+| Prop                    | Type                                          | Default   | Support      | Description                             |
+| ----------------------- | --------------------------------------------- | --------- | ------------ | --------------------------------------- |
+| `valid`                 | `boolean`                                     | `false`   | Web · Mobile | Whether the requirement is met.         |
+| `validLabel`            | `string`                                      | `Met`     | Web · Mobile | Text announced when met.                |
+| `invalidLabel`          | `string`                                      | `Not met` | Web · Mobile | Text announced when not met.            |
+| `validIcon`             | `ReactNode`                                   | ✓         | Web · Mobile | Icon when met.                          |
+| `invalidIcon`           | `ReactNode`                                   | ✕         | Web · Mobile | Icon when not met.                      |
+| `dataAttribute`         | `Record<string, string \| boolean \| number>` | —         | Web · Mobile | Additional data attributes on the rule. |
+| `children`              | `ReactNode`                                   | —         | Web · Mobile | Text of the requirement.                |
+| `accessibilityLabel`    | `string`                                      | —         | Native       | Accessible name replacing the text.     |
+| `id`, `testId`, `style` | `CommonProps`                                 | —         | Web · Mobile | Identifiers and style override.         |
+| `className`             | `string`                                      | —         | Web          | Additional CSS classes.                 |

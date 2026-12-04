@@ -54,14 +54,14 @@ export default function SliderScreen() {
       </Wrapper>
 
       <Wrapper title="Slider (controlled)">
-        <Slider value={range} onValueChange={setRange} label="Range" />
+        <Slider value={range} onChange={setRange} label="Range" />
         <Text>{range.join(" - ")}</Text>
       </Wrapper>
-      <Wrapper title="Slider onValueChange and onValueCommit receive the event">
+      <Wrapper title="Slider onChange and onValueCommit receive the event">
         <Slider
           defaultValue={[40]}
           label="Volume"
-          onValueChange={(value: number[], event?: InteractionEvent) => {
+          onChange={(value: number[], event?: InteractionEvent) => {
             console.log("Slider value change event:", event)
             setLast(
               `change: ${value.join(" - ")}, ${event ? "with event" : "without event"}`

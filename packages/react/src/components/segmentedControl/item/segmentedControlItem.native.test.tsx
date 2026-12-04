@@ -26,7 +26,7 @@ describe("SegmentedControlItem native", () => {
   it("selects its own value on press", async () => {
     const onValueChange = jest.fn()
     await render(
-      <SegmentedControl defaultValue="a" onValueChange={onValueChange}>
+      <SegmentedControl defaultValue="a" onChange={onValueChange}>
         <SegmentedControlItem value="a" accessibilityLabel="A">
           A
         </SegmentedControlItem>

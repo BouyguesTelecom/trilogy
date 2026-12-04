@@ -56,7 +56,7 @@ export const Basic: { render: () => React.JSX.Element } = {
 const ControlledExample = () => {
   const [value, setValue] = useState<string | number>("billing")
   return (
-    <Tabs value={value} onValueChange={setValue}>
+    <Tabs value={value} onChange={setValue}>
       <TabList accessibilityLabel="Account sections">
         <Tab value="profile">Profile</Tab>
         <Tab value="billing">Billing</Tab>

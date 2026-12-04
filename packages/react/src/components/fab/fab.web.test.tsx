@@ -33,7 +33,7 @@ describe("Fab web", () => {
   it("expands on hover and collapses on leave", () => {
     const onExtendedChange = vi.fn()
     render(
-      <Fab onExtendedChange={onExtendedChange} testId="fab">
+      <Fab onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )
@@ -103,7 +103,7 @@ describe("Fab web", () => {
     )
     expect(screen.getByTestId("fab")).toHaveClass("fab--extended")
     rerender(
-      <Fab extended={false} onExtendedChange={onExtendedChange} testId="fab">
+      <Fab extended={false} onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )
@@ -196,7 +196,7 @@ describe("Fab web", () => {
   it("reports no event when the timeout collapses it", () => {
     const onExtendedChange = vi.fn()
     render(
-      <Fab timeout={1000} onExtendedChange={onExtendedChange} testId="fab">
+      <Fab timeout={1000} onChange={onExtendedChange} testId="fab">
         Label
       </Fab>
     )

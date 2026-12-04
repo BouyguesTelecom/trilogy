@@ -67,7 +67,7 @@ describe("Tab web", () => {
   it("selects its own value on click", () => {
     const onValueChange = vi.fn()
     render(
-      <Tabs onValueChange={onValueChange}>
+      <Tabs onChange={onValueChange}>
         <TabList>
           <Tab value="a">A</Tab>
           <Tab value="b">B</Tab>

@@ -56,13 +56,13 @@ export default function FabScreen() {
           Bottom right
         </Fab>
       </Wrapper>
-      <Wrapper title="Fab onClick and onExtendedChange receive the event">
+      <Wrapper title="Fab onClick and onChange receive the event">
         <Fab
           icon={<IconCamera />}
           onClick={(event: ClickEvent) =>
             setStatus(`clicked, ${event ? "with event" : "without event"}`)
           }
-          onExtendedChange={(extended: boolean, event?: InteractionEvent) =>
+          onChange={(extended: boolean, event?: InteractionEvent) =>
             setStatus(
               `extended: ${extended}, ${event ? "with event" : "without event"}`
             )

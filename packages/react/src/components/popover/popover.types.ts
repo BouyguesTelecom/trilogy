@@ -15,8 +15,8 @@ export interface PopoverProps extends CommonProps, OnClickProps {
   open?: boolean
   /** Initial visibility when uncontrolled; defaults to false. */
   defaultOpen?: boolean
-  /** Reports a requested visibility change with the next value, then the event that caused it (`undefined` for a timer, hardware back or a controlled value). */
-  onOpenChange?: (open: boolean, event?: InteractionEvent) => void
+  /** Reports a requested visibility change with the next value, then the causing event. The event is undefined for a timer, hardware back or controlled value. */
+  onChange?: (open: boolean, event?: InteractionEvent) => void
   /** Forces the side of the trigger where the content opens. Values: `top`, `right`, `bottom`, `left`. Default: automatic, below the trigger and flipped above when there is no room. */
   placement?: PopoverPlacement | `${PopoverPlacement}`
 }

@@ -21,7 +21,7 @@ type Props = PropsWithChildren<TabsProps>
  * @param children {ReactNode} A `TabList` and `TabPanels`
  * @param value {string | number} Controls the selected tab, by its value
  * @param defaultValue {string | number} Initially selected tab when uncontrolled; defaults to 0, the first tab
- * @param onValueChange {(value: string | number, event: InteractionEvent) => void} Reports the chosen tab and the event that chose it
+ * @param onChange {(value: string | number, event: InteractionEvent) => void} Reports the chosen tab and the event that chose it
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -33,15 +33,12 @@ type Props = PropsWithChildren<TabsProps>
 export const Tabs: ForwardRefExoticComponent<
   Props & RefAttributes<TabsNativeRef>
 > = forwardRef<TabsNativeRef, Props>(
-  (
-    { value, defaultValue, onValueChange, id, testId, style, children },
-    ref
-  ) => {
+  ({ value, defaultValue, onChange, id, testId, style, children }, ref) => {
     const baseId = useId()
     const { value: current, select } = useTabsValue({
       value,
       defaultValue,
-      onValueChange,
+      onChange,
     })
     const state = useMemo<TabsState>(
       () => ({ value: current, baseId, select }),

@@ -30,7 +30,7 @@ import {
  * @param children {ReactNode} Trigger and content
  * @param open {boolean} Controlled visibility
  * @param defaultOpen {boolean} Initial uncontrolled visibility; defaults to false
- * @param onOpenChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
+ * @param onChange {(open: boolean, event?: InteractionEvent) => void} Visibility change request; the event is `undefined` when a timer, hardware back or a controlled value causes the change
  * @param placement {TooltipPlacement} Side of the trigger: `top`, `right`, `bottom` or `left`; defaults to `bottom`
  * @param delay {number} Long-press duration in milliseconds that opens the content; defaults to 500
  * @param timeout {number} Milliseconds after which the open content closes by itself; stays open by default
@@ -53,7 +53,7 @@ export const Tooltip: ForwardRefExoticComponent<
       style,
       open,
       defaultOpen,
-      onOpenChange,
+      onChange,
       placement,
       delay,
       timeout,
@@ -63,7 +63,7 @@ export const Tooltip: ForwardRefExoticComponent<
     const state = useTooltipState({
       open,
       defaultOpen,
-      onOpenChange,
+      onChange,
       placement,
       delay,
       timeout,

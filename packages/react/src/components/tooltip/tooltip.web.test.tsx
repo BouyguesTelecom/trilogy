@@ -18,7 +18,7 @@ const renderTooltip = (props: Parameters<typeof Tooltip>[0] = {}) =>
 describe("Tooltip web", () => {
   it("is closed by default and opens on hover, closes on leave", () => {
     const change = vi.fn()
-    renderTooltip({ onOpenChange: change })
+    renderTooltip({ onChange: change })
     expect(screen.queryByRole("tooltip")).toBeNull()
     fireEvent.mouseEnter(screen.getByTestId("tooltip"))
     expect(screen.getByRole("tooltip")).toHaveTextContent("Lorem ipsum")
@@ -78,7 +78,7 @@ describe("Tooltip web", () => {
 
   it("keeps controlled visibility and reports requests", () => {
     const change = vi.fn()
-    renderTooltip({ open: false, onOpenChange: change })
+    renderTooltip({ open: false, onChange: change })
     fireEvent.mouseEnter(screen.getByTestId("tooltip"))
     expect(change).toHaveBeenCalledWith(true, expect.anything())
     expect(screen.queryByRole("tooltip")).toBeNull()
@@ -220,7 +220,7 @@ describe("Tooltip web delay and timeout", () => {
 
   it("closes by itself after the timeout and reports it", () => {
     const change = vi.fn()
-    renderTooltip({ timeout: 2000, onOpenChange: change })
+    renderTooltip({ timeout: 2000, onChange: change })
     fireEvent.mouseEnter(screen.getByTestId("tooltip"))
     expect(screen.getByRole("tooltip")).toBeInTheDocument()
     act(() => {

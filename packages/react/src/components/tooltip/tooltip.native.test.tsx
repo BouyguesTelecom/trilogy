@@ -20,7 +20,7 @@ afterEach(() => jest.useRealTimers())
 it("opens on a long press of a text trigger", async () => {
   const change = jest.fn()
   await render(
-    <Tooltip onOpenChange={change}>
+    <Tooltip onChange={change}>
       <TooltipTrigger>Hover me</TooltipTrigger>
       <TooltipContent>Lorem ipsum</TooltipContent>
     </Tooltip>
@@ -65,7 +65,7 @@ it("opens from an element trigger such as a Trilogy Button", async () => {
 it("supports controlled visibility and defaultOpen", async () => {
   const change = jest.fn()
   await render(
-    <Tooltip open={false} onOpenChange={change}>
+    <Tooltip open={false} onChange={change}>
       <TooltipTrigger>Hover me</TooltipTrigger>
       <TooltipContent>Lorem ipsum</TooltipContent>
     </Tooltip>
@@ -78,7 +78,7 @@ it("supports controlled visibility and defaultOpen", async () => {
 it("shows defaultOpen content and closes on a touch outside", async () => {
   const change = jest.fn()
   await render(
-    <Tooltip defaultOpen onOpenChange={change}>
+    <Tooltip defaultOpen onChange={change}>
       <TooltipTrigger>Hover me</TooltipTrigger>
       <TooltipContent>Lorem ipsum</TooltipContent>
     </Tooltip>
@@ -100,7 +100,7 @@ it("closes on Android back", async () => {
     .mockReturnValue({ remove })
   const change = jest.fn()
   await render(
-    <Tooltip defaultOpen onOpenChange={change}>
+    <Tooltip defaultOpen onChange={change}>
       <TooltipTrigger>Hover me</TooltipTrigger>
       <TooltipContent>Lorem ipsum</TooltipContent>
     </Tooltip>
@@ -212,7 +212,7 @@ it("uses delay as the long-press duration", async () => {
 it("closes by itself after the timeout and reports it", async () => {
   const change = jest.fn()
   await render(
-    <Tooltip timeout={2000} onOpenChange={change}>
+    <Tooltip timeout={2000} onChange={change}>
       <TooltipTrigger>Hover me</TooltipTrigger>
       <TooltipContent>Lorem ipsum</TooltipContent>
     </Tooltip>

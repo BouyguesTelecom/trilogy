@@ -37,17 +37,13 @@ describe("Input native", () => {
     expect(after.minHeight).toBe(before.minHeight)
   })
   it("forwards the original change event with the next value", async () => {
-    const onValueChange = jest.fn()
+    const onChange = jest.fn()
     await render(
-      <Input
-        accessibilityLabel="Name"
-        onValueChange={onValueChange}
-        testId="input"
-      />
+      <Input accessibilityLabel="Name" onChange={onChange} testId="input" />
     )
     const event = { nativeEvent: { text: "Ada", eventCount: 1, target: 1 } }
     await fireEvent(screen.getByTestId("input"), "change", event)
-    expect(onValueChange).toHaveBeenCalledWith("Ada", event)
+    expect(onChange).toHaveBeenCalledWith("Ada", event)
   })
   it("preserves controlled values and read-only state", async () => {
     await render(
@@ -93,6 +89,100 @@ describe("Input native", () => {
       expect(screen.getByTestId("input").props.accessibilityLabel).toBe(
         "Work email"
       )
+    })
+  })
+  describe("sample and help", () => {
+    it("shows sample and help and uses them as the default accessibility hint", async () => {
+      await render(
+        <Input
+          label="Email"
+          sample="name@example.com"
+          help="Use your work address."
+          status="error"
+          testId="email"
+        />
+      )
+      expect(screen.getByText("name@example.com")).toBeTruthy()
+      expect(screen.getByText("Use your work address.")).toHaveStyle({
+        color: theme.colors.light.colorError,
+      })
+      expect(screen.getByTestId("email").props.accessibilityHint).toBe(
+        "name@example.com Use your work address."
+      )
+    })
+
+    it("prefers an explicit accessibility hint", async () => {
+      await render(
+        <Input
+          accessibilityLabel="Email"
+          accessibilityHint="Enter a valid address."
+          help="Example: name@example.com"
+          testId="email"
+        />
+      )
+      expect(screen.getByTestId("email").props.accessibilityHint).toBe(
+        "Enter a valid address."
+      )
+    })
+
+    it("shows sample only with a label, matching the previous Native behavior", async () => {
+      await render(
+        <>
+          <Input label="Email" sample="name@example.com" testId="with-label" />
+          <Input
+            accessibilityLabel="Other email"
+            sample="Hidden sample"
+            testId="without-label"
+          />
+        </>
+      )
+      expect(screen.getByText("name@example.com")).toBeTruthy()
+      expect(screen.queryByText("Hidden sample")).toBeNull()
+      expect(
+        screen.getByTestId("without-label").props.accessibilityHint
+      ).toBeUndefined()
+    })
+  })
+  describe("add-ons and security gauge", () => {
+    it("renders textual add-ons around the input", async () => {
+      await render(
+        <Input
+          accessibilityLabel="Amount"
+          addOnStart="€"
+          addOnEnd="EUR"
+          testId="amount"
+        />
+      )
+      expect(screen.getByText("€")).toBeTruthy()
+      expect(screen.getByText("EUR")).toBeTruthy()
+      expect(screen.getByTestId("amount").props.accessibilityLabel).toBe(
+        "Amount"
+      )
+    })
+
+    it("updates security rules from the input value", async () => {
+      await render(
+        <Input
+          accessibilityLabel="Password"
+          type="password"
+          securityGauge
+          securityRules={[
+            { label: "At least 4 characters", patternValidator: /^.{4,}$/ },
+            { label: "A number", patternValidator: /\d/ },
+          ]}
+          testId="password"
+        />
+      )
+      const input = screen.getByTestId("password")
+      const event = {
+        nativeEvent: { text: "Abcd1", eventCount: 1, target: 1 },
+      }
+      await fireEvent(input, "change", event)
+      expect(
+        screen
+          .getAllByRole("listitem")
+          .map((rule) => rule.props.accessibilityValue)
+      ).toEqual([{ text: "Met" }, { text: "Met" }])
     })
   })
   describe("events", () => {

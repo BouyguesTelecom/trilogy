@@ -14,7 +14,7 @@ export default function PaginationScreen() {
       </Wrapper>
 
       <Wrapper title="Pagination (controlled)">
-        <Pagination pageCount={20} page={page} onPageChange={setPage} />
+        <Pagination pageCount={20} page={page} onChange={setPage} />
         <Text>Page {page}</Text>
       </Wrapper>
 
@@ -40,10 +40,10 @@ export default function PaginationScreen() {
       <Wrapper title="Pagination (few pages)">
         <Pagination pageCount={4} defaultPage={2} />
       </Wrapper>
-      <Wrapper title="Pagination onPageChange receives the event">
+      <Wrapper title="Pagination onChange receives the event">
         <Pagination
           pageCount={20}
-          onPageChange={(page: number, event: ClickEvent) => {
+          onChange={(page: number, event: ClickEvent) => {
             console.log(page, event)
             setLast(`page: ${page}, ${event ? "with event" : "without event"}`)
           }}
