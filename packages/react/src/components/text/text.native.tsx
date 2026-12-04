@@ -28,6 +28,7 @@ export type TextNativeRef = ComponentRef<typeof NativeText>
  * @param color {TextColor | `${TextColor}`} Text color; defaults to `primary`
  * @param fontWeight {TextFontWeight | `${TextFontWeight}`} Font weight: `regular`, `medium`, `semibold`, or `bold`; defaults to `regular`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
+ * @param role {TextRole | `${TextRole}`} Announces the text when it appears: `alert` (urgent) or `status` (polite); unset by default
  * @param id {string} Custom native text identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -50,6 +51,7 @@ export const Text: ForwardRefExoticComponent<
       id,
       testId,
       style,
+      role,
     },
     ref
   ) => {
@@ -62,7 +64,8 @@ export const Text: ForwardRefExoticComponent<
         id={id}
         testID={testId}
         nativeID={testId}
-        accessibilityRole="text"
+        role={role}
+        accessibilityRole={role ? undefined : "text"}
         accessibilityLabel={accessibilityLabel}
         style={[
           styles.sizes[safeSize],

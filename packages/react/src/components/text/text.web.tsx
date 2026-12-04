@@ -23,6 +23,7 @@ type Props = PropsWithChildren<TextProps>
  * @param color {TextColor | `${TextColor}`} Text color; defaults to `primary`
  * @param fontWeight {TextFontWeight | `${TextFontWeight}`} Font weight: `regular`, `medium`, `semibold`, or `bold`; defaults to `regular`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
+ * @param role {TextRole | `${TextRole}`} Announces the text when it appears: `alert` (urgent) or `status` (polite); unset by default
  * @param id {string} Custom element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -46,6 +47,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
         id,
         testId,
         markup = TextMarkup.p,
+        role,
       },
       ref
     ) => {
@@ -75,6 +77,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
           className={classes}
           style={style as CSSProperties}
           aria-label={accessibilityLabel}
+          role={role}
         >
           {children}
         </Component>

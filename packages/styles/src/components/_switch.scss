@@ -1,0 +1,88 @@
+$switch-travel: calc(
+  var(--size-md) - var(--icon-size-sm) - var(--border-width-md) * 2
+);
+
+// The control is a single checkbox drawn as a track, with its thumb as a pseudo-element.
+.switch {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  cursor: pointer;
+  font-family: var(--font-family-primary);
+}
+.switch--full-width {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.switch:has(.switch-control:disabled) {
+  cursor: not-allowed;
+}
+
+.switch-control {
+  appearance: none;
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: var(--size-md);
+  height: var(--spacing-lg);
+  margin: 0;
+  border-radius: var(--radius-full);
+  background: var(--border-primary);
+  cursor: inherit;
+  transition: background-color 150ms ease;
+}
+
+.switch-control::before {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--border-width-md);
+  inset-inline-start: var(--border-width-md);
+  box-sizing: border-box;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  border: var(--border-width-sm) solid var(--border-primary);
+  border-radius: var(--radius-full);
+  background: var(--background-primary);
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease;
+}
+
+.switch-control:checked {
+  background: var(--background-secondary);
+}
+.switch-control:checked::before {
+  border-color: var(--border-main);
+  transform: translateX($switch-travel);
+}
+.switch-control:checked:dir(rtl)::before {
+  transform: translateX(calc(#{$switch-travel} * -1));
+}
+
+.switch-control:disabled {
+  background: var(--background-field-disabled);
+}
+.switch-control:disabled::before {
+  border-color: var(--border-disabled);
+}
+
+.switch-control:focus-visible {
+  outline: var(--border-width-md) solid var(--border-main);
+  outline-offset: var(--border-width-md);
+}
+
+.switch-label {
+  cursor: inherit;
+}
+.switch:has(.switch-control:disabled) .switch-label {
+  color: var(--color-disabled);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switch-control,
+  .switch-control::before {
+    transition: none;
+  }
+}

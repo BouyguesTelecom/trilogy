@@ -87,6 +87,25 @@ describe("Text native", () => {
     })
   })
 
+  it("keeps the text role by default and drops it when a role is given", async () => {
+    await render(<Text testId="text">Texte</Text>)
+    expect(screen.getByTestId("text").props.accessibilityRole).toBe("text")
+    expect(screen.getByTestId("text").props.role).toBeUndefined()
+  })
+
+  it.each(["alert", "status"] as const)(
+    "announces itself with the %s role",
+    async (role) => {
+      await render(
+        <Text testId="text" role={role}>
+          Texte
+        </Text>
+      )
+      expect(screen.getByTestId("text").props.role).toBe(role)
+      expect(screen.getByTestId("text").props.accessibilityRole).toBeUndefined()
+    }
+  )
+
   it("applies a caller-provided native style after typography styles", async () => {
     await render(
       <Text testId="text" style={{ opacity: 0.5 }}>

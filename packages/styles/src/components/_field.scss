@@ -1,0 +1,78 @@
+// A Field is a control with its label, description and error.
+.field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+  font-family: var(--font-family-primary);
+}
+.field--horizontal {
+  flex-direction: row;
+  gap: var(--spacing-md);
+}
+
+// Nothing is aligned or distributed by default; the consumer chooses.
+$field-align-items: (center, flex-start, flex-end, stretch);
+$field-justify-content: (
+  center,
+  flex-start,
+  flex-end,
+  space-between,
+  space-around
+);
+@each $value in $field-align-items {
+  .field--align-items-#{$value} {
+    align-items: $value;
+  }
+}
+@each $value in $field-justify-content {
+  .field--justify-content-#{$value} {
+    justify-content: $value;
+  }
+}
+
+.field-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xxs);
+  min-width: 0;
+}
+
+.field-label {
+  cursor: pointer;
+}
+
+// Their text styles come from Text; only the browser margin of the paragraph is reset.
+.field-description,
+.field-error {
+  margin: 0;
+}
+
+// A fieldset is reset, and gaps its fields; a legend is not a flex item, so it keeps its own space.
+.field-set {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field-legend {
+  margin-block-end: var(--spacing-md);
+  padding: 0;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.field-group {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  width: 100%;
+}

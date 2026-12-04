@@ -18,3 +18,7 @@ A heading component with a size scale, semantic color options, and optional weig
 ### Text
 
 A body-text component with configurable size, semantic color, and font weight.
+
+### Label
+
+A bold label that names a form control, with a size as the only option.

@@ -53,6 +53,7 @@ Apply a one-off layout adjustment when the surrounding composition needs it.
 | `color`              | `TextColor`                                           | `primary` | Web · Mobile | Semantic text color.                                                              |
 | `fontWeight`         | `TextFontWeight`                                      | `regular` | Web · Mobile | Font weight: `regular`, `medium`, `semibold`, or `bold`.                          |
 | `children`           | `ReactNode`                                           | —         | Web · Mobile | Text content.                                                                     |
+| `role`               | `TextRole`                                            | —         | Web · Mobile | Announces the text when it appears: `alert` (urgent) or `status` (polite).        |
 | `accessibilityLabel` | `string`                                              | —         | Web · Mobile | Accessible label announced by assistive technology.                               |
 | `id`                 | `string`                                              | —         | Web · Mobile | Element identifier.                                                               |
 | `testId`             | `string`                                              | —         | Web · Mobile | Testing identifier.                                                               |

@@ -3,7 +3,13 @@ import { TrilogyContextProvider } from "@/contexts/trilogyContext.web"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { TextColor, TextFontWeight, TextMarkup, TextSize } from "./text.types"
+import {
+  TextColor,
+  TextFontWeight,
+  TextMarkup,
+  TextRole,
+  TextSize,
+} from "./text.types"
 import { Text } from "./text.web"
 
 describe("Text web", () => {
@@ -118,6 +124,24 @@ describe("Text web", () => {
       "font-weight-bold_test",
       "extra_test"
     )
+  })
+
+  it("has no role by default", () => {
+    render(<Text>Texte</Text>)
+    expect(screen.getByText("Texte")).not.toHaveAttribute("role")
+  })
+
+  it.each(Object.values(TextRole))(
+    "announces itself with the %s role",
+    (role) => {
+      render(<Text role={role}>Texte</Text>)
+      expect(screen.getByRole(role)).toHaveTextContent("Texte")
+    }
+  )
+
+  it("accepts a role as a JSX string literal", () => {
+    render(<Text role="alert">Texte</Text>)
+    expect(screen.getByRole("alert")).toBeInTheDocument()
   })
 
   it("forwards a custom inline style", () => {

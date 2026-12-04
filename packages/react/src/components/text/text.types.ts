@@ -44,6 +44,11 @@ export enum TextMarkup {
   div = "div",
 }
 
+export enum TextRole {
+  alert = "alert",
+  status = "status",
+}
+
 export interface TextUiProps {
   /** Selects the typography size. Values: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`. Default: `base`. */
   size?: TextSize | `${TextSize}`
@@ -57,4 +62,6 @@ export interface TextProps
   extends TextUiProps, AccessibilityProps, CommonProps {
   /** Selects the HTML element on Web. Values: `h1`–`h6`, `p`, `span`, `div`. Default: `p`; ignored on Native. */
   markup?: TextMarkup | `${TextMarkup}`
+  /** Announces the text to assistive technologies when it appears, without moving focus: `alert` for an urgent message, `status` for a polite one. Values: `alert`, `status`. Default: unset. */
+  role?: TextRole | `${TextRole}`
 }

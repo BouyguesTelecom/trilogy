@@ -17,7 +17,7 @@ export type TitleNativeRef = ComponentRef<typeof Text>
  * @param children {ReactNode} Heading content
  * @param size {TitleSize | `${TitleSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `base`
  * @param color {TitleColor | `${TitleColor}`} Text color; defaults to `primary`
- * @param fontWeight {TitleFontWeight} Font weight; defaults to `medium` for `xxxl`/`xxxxl`, otherwise `semibold`
+ * @param fontWeight {TitleFontWeight | `${TitleFontWeight}`} Font weight; defaults to `medium` for `xxxl`/`xxxxl`, otherwise `semibold`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
  * @param id {string} Custom native text identifier
  * @param testId {string} Test identifier

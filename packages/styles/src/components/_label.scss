@@ -1,0 +1,17 @@
+$label-sizes: (xs, sm, base, md, lg, xl, xxl, xxxl, xxxxl);
+
+.label {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+@each $size in $label-sizes {
+  .label--size-#{$size} {
+    font-size: var(--font-size-#{$size});
+    @if $size == xxxl or $size == xxxxl {
+      font-family: var(--font-family-secondary);
+    } @else {
+      font-family: var(--font-family-primary);
+    }
+  }
+}
