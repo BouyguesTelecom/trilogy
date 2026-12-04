@@ -39,7 +39,7 @@ Use an explicit weight when a compact heading needs stronger emphasis.
 
 | Prop                 | Type                                                  | Default        | Support      | Description                                                                       |
 | -------------------- | ----------------------------------------------------- | -------------- | ------------ | --------------------------------------------------------------------------------- |
-| `size`               | `TitleSize`                                           | `xxxxl`        | Web · Mobile | Typography size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`. |
+| `size`               | `TitleSize`                                           | `base`         | Web · Mobile | Typography size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`. |
 | `color`              | `TitleColor`                                          | `primary`      | Web · Mobile | Semantic text color.                                                              |
 | `fontWeight`         | `TitleFontWeight`                                     | Size-dependent | Web · Mobile | Overrides the size default: `medium` for `xxxl`/`xxxxl`, otherwise `semibold`.    |
 | `children`           | `ReactNode`                                           | —              | Web · Mobile | Heading content.                                                                  |

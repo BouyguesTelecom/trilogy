@@ -24,7 +24,7 @@ export type TextNativeRef = ComponentRef<typeof NativeText>
 /**
  * Text Component
  * @param children {ReactNode} Text content
- * @param size {TextSize | `${TextSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `xxxxl`
+ * @param size {TextSize | `${TextSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `base`
  * @param color {TextColor | `${TextColor}`} Text color; defaults to `primary`
  * @param fontWeight {TextFontWeight | `${TextFontWeight}`} Font weight: `regular`, `medium`, `semibold`, or `bold`; defaults to `regular`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
@@ -43,7 +43,7 @@ export const Text: ForwardRefExoticComponent<
   (
     {
       children,
-      size = TextSize.xxxxl,
+      size = TextSize.base,
       color,
       fontWeight,
       accessibilityLabel,
@@ -54,7 +54,7 @@ export const Text: ForwardRefExoticComponent<
     ref
   ) => {
     const styles = useTextStyles()
-    const safeSize = styles.sizes[size] ? size : TextSize.xxxxl
+    const safeSize = styles.sizes[size] ? size : TextSize.base
 
     return (
       <NativeText

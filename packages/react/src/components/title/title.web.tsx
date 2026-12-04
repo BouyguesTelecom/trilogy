@@ -19,7 +19,7 @@ type Props = PropsWithChildren<TitleProps>
 /**
  * Title Component
  * @param children {ReactNode} Heading content
- * @param size {TitleSize | `${TitleSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `xxxxl`
+ * @param size {TitleSize | `${TitleSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `base`
  * @param color {TitleColor | `${TitleColor}`} Text color; defaults to `primary`
  * @param fontWeight {TitleFontWeight | `${TitleFontWeight}`} Font weight; defaults to `medium` for `xxxl`/`xxxxl`, otherwise `semibold`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
@@ -37,7 +37,7 @@ export const Title: ForwardRefExoticComponent<Props & RefAttributes<TitleRef>> =
     (
       {
         children,
-        size = TitleSize.xxxxl,
+        size = TitleSize.base,
         color,
         fontWeight,
         accessibilityLabel,
@@ -51,7 +51,7 @@ export const Title: ForwardRefExoticComponent<Props & RefAttributes<TitleRef>> =
     ) => {
       const safeSize = Object.values(TitleSize).includes(size as TitleSize)
         ? size
-        : TitleSize.xxxxl
+        : TitleSize.base
       const Component: ElementType = markup ?? "h1"
       const classes = useHashClass(
         clsx(

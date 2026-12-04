@@ -1,0 +1,132 @@
+// A TimelineItem is a marker and a connector on a rail, next to its content.
+
+.timeline {
+  box-sizing: border-box;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-family-primary);
+}
+.timeline--vertical {
+  flex-direction: column;
+}
+.timeline--horizontal {
+  flex-direction: row;
+}
+
+.timeline-item {
+  --timeline-item-marker: var(--background-secondary);
+  --timeline-item-connector: var(--border-main);
+  display: flex;
+}
+.timeline-item--upcoming {
+  --timeline-item-marker: var(--background-pressed);
+  --timeline-item-connector: var(--border-primary);
+}
+
+$timeline-statuses: (information, warning, success, error);
+
+// A status wins over the state for the color of the marker.
+@each $status in $timeline-statuses {
+  .timeline-item--status-#{$status} {
+    --timeline-item-marker: var(--background-#{$status});
+  }
+}
+
+.timeline--vertical .timeline-item {
+  flex-direction: row;
+  gap: var(--spacing-sm);
+}
+.timeline--horizontal .timeline-item {
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.timeline-item-rail {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xxs);
+}
+.timeline--vertical .timeline-item-rail {
+  flex-direction: column;
+  min-width: var(--spacing-xl);
+  padding-bottom: var(--spacing-xxs);
+}
+.timeline--horizontal .timeline-item-rail {
+  flex-direction: row;
+  min-height: var(--spacing-xl);
+  padding-right: var(--spacing-xxs);
+}
+.timeline--horizontal .timeline-item-rail:dir(rtl) {
+  padding-right: 0;
+  padding-left: var(--spacing-xxs);
+}
+
+.timeline-item-marker {
+  box-sizing: border-box;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--spacing-xl);
+  height: var(--spacing-xl);
+  border-radius: var(--radius-full);
+  background: var(--timeline-item-marker);
+  color: var(--color-inverse);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+// The default marker without number is a white dot in the circle; upcoming, it is only a small grey circle.
+.timeline-item-marker--dot::before {
+  content: "";
+  width: var(--spacing-sm);
+  height: var(--spacing-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-inverse);
+}
+.timeline-item--upcoming .timeline-item-marker--dot {
+  width: var(--spacing-md);
+  height: var(--spacing-md);
+}
+.timeline-item--upcoming .timeline-item-marker--dot::before {
+  content: none;
+}
+
+.timeline-item-connector {
+  flex: 1 1 auto;
+  border-radius: var(--radius-full);
+  background: var(--timeline-item-connector);
+}
+.timeline--vertical .timeline-item-connector {
+  width: var(--border-width-md);
+}
+.timeline--horizontal .timeline-item-connector {
+  height: var(--border-width-md);
+}
+
+.timeline-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+.timeline--vertical .timeline-item-body {
+  flex: 1;
+  padding-bottom: var(--spacing-md);
+}
+
+.timeline-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  min-width: 0;
+}
+
+.timeline-item-caption {
+  color: var(--color-secondary);
+  font-size: var(--font-size-xs);
+}

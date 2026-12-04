@@ -58,14 +58,14 @@ describe("Title native", () => {
     })
   })
 
-  it("uses size xxxxl for an invalid value", async () => {
+  it("uses size base for an invalid value", async () => {
     await render(
       <Title size={99 as unknown as TitleSize} testId="title">
         Titre
       </Title>
     )
     expect(screen.getByTestId("title")).toHaveStyle({
-      fontSize: theme.fonts.fontSizeXxxxl,
+      fontSize: theme.fonts.fontSizeBase,
     })
   })
 

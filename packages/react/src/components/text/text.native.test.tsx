@@ -15,7 +15,7 @@ describe("Text native", () => {
     )
     expect(screen.getByLabelText("Accessible")).toHaveTextContent("Bonjour")
     expect(screen.getByTestId("text")).toHaveStyle({
-      fontSize: theme.fonts.fontSizeXxxxl,
+      fontSize: theme.fonts.fontSizeBase,
       color: theme.colors.light.colorPrimary,
     })
   })
@@ -59,14 +59,14 @@ describe("Text native", () => {
     })
   })
 
-  it("falls back to size xxxxl for invalid input", async () => {
+  it("falls back to size base for invalid input", async () => {
     await render(
       <Text testId="text" size={99 as unknown as TextSize}>
         Texte
       </Text>
     )
     expect(screen.getByTestId("text")).toHaveStyle({
-      fontSize: theme.fonts.fontSizeXxxxl,
+      fontSize: theme.fonts.fontSizeBase,
     })
   })
 

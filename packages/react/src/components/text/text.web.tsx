@@ -19,7 +19,7 @@ type Props = PropsWithChildren<TextProps>
 /**
  * Text Component
  * @param children {ReactNode} Text content
- * @param size {TextSize | `${TextSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `xxxxl`
+ * @param size {TextSize | `${TextSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `base`
  * @param color {TextColor | `${TextColor}`} Text color; defaults to `primary`
  * @param fontWeight {TextFontWeight | `${TextFontWeight}`} Font weight: `regular`, `medium`, `semibold`, or `bold`; defaults to `regular`
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
@@ -37,7 +37,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
     (
       {
         children,
-        size = TextSize.xxxxl,
+        size = TextSize.base,
         color,
         fontWeight,
         accessibilityLabel,
@@ -51,7 +51,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
     ) => {
       const safeSize = Object.values(TextSize).includes(size as TextSize)
         ? size
-        : TextSize.xxxxl
+        : TextSize.base
       const Component: ElementType = Object.values(TextMarkup).includes(
         markup as TextMarkup
       )

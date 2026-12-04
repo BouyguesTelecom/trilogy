@@ -20,4 +20,5 @@ export const SCREEN_ROUTES = [
   "segmented-control",
   "tabs",
   "stepper",
+  "timeline",
 ] as const

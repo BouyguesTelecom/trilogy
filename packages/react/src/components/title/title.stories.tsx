@@ -16,7 +16,7 @@ const meta: {
   component: Title,
   args: {
     children: "Titre Trilogy",
-    size: TitleSize.xxxxl,
+    size: TitleSize.base,
   },
   argTypes: {
     size: { control: "select", options: Object.values(TitleSize) },
@@ -27,7 +27,9 @@ const meta: {
 
 export default meta
 
-export const SizeXXXXL: TitleStory = {}
+export const SizeXXXXL: TitleStory = {
+  args: { size: TitleSize.xxxxl },
+}
 
 export const SizeXXLAccent: TitleStory = {
   args: {

@@ -49,7 +49,7 @@ Apply a one-off layout adjustment when the surrounding composition needs it.
 
 | Prop                 | Type                                                  | Default   | Support      | Description                                                                       |
 | -------------------- | ----------------------------------------------------- | --------- | ------------ | --------------------------------------------------------------------------------- |
-| `size`               | `TextSize`                                            | `xxxxl`   | Web · Mobile | Typography size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`. |
+| `size`               | `TextSize`                                            | `base`    | Web · Mobile | Typography size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`. |
 | `color`              | `TextColor`                                           | `primary` | Web · Mobile | Semantic text color.                                                              |
 | `fontWeight`         | `TextFontWeight`                                      | `regular` | Web · Mobile | Font weight: `regular`, `medium`, `semibold`, or `bold`.                          |
 | `children`           | `ReactNode`                                           | —         | Web · Mobile | Text content.                                                                     |

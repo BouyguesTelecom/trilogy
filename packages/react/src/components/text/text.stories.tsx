@@ -16,7 +16,7 @@ const meta: {
   component: Text,
   args: {
     children: "Texte Trilogy",
-    size: TextSize.xxxxl,
+    size: TextSize.base,
   },
   argTypes: {
     size: { control: "select", options: Object.values(TextSize) },

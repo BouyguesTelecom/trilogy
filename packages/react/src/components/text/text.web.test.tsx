@@ -11,9 +11,9 @@ describe("Text web", () => {
     render(<Text>Bonjour</Text>)
     const text = screen.getByText("Bonjour")
     expect(text.tagName).toBe("P")
-    expect(text).toHaveClass("text", "text--size-xxxxl")
+    expect(text).toHaveClass("text", "text--size-base")
     expect(text).not.toHaveClass(
-      "font-size-xxxxl",
+      "font-size-base",
       "text-primary",
       "font-weight-regular"
     )
@@ -94,7 +94,7 @@ describe("Text web", () => {
         Texte
       </Text>
     )
-    expect(screen.getByText("Texte")).toHaveClass("text--size-xxxxl")
+    expect(screen.getByText("Texte")).toHaveClass("text--size-base")
     expect(screen.getByText("Texte").tagName).toBe("P")
   })
 

@@ -45,7 +45,7 @@ export enum TitleMarkup {
 }
 
 export interface TitleUiProps {
-  /** Selects the typography size. Values: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`. Default: `xxxxl`. */
+  /** Selects the typography size. Values: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`. Default: `base`. */
   size?: TitleSize | `${TitleSize}`
   /** Selects the text color. Values: `primary`, `secondary`, `information`, `accent`, `success`, `warning`, `error`, `brand`, `inverse`. Default: `primary`. */
   color?: TitleColor | `${TitleColor}`

@@ -81,10 +81,10 @@ describe("Title web", () => {
     expect(ref.current).toBe(title)
   })
 
-  it("falls back to size xxxxl", () => {
+  it("falls back to size base", () => {
     render(<Title size={99 as unknown as TitleSize}>Titre</Title>)
     expect(screen.getByRole("heading", { level: 1 })).toHaveClass(
-      "title--size-xxxxl"
+      "title--size-base"
     )
   })
 
