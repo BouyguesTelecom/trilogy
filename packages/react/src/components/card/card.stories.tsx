@@ -12,6 +12,21 @@ const meta: { title: string; component: typeof Card } = {
 }
 export default meta
 
+const handleClick = (event: unknown) => console.log(event)
+export const Interactive: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Card onClick={handleClick} accessibilityLabel="View details">
+      <CardContent>View details</CardContent>
+    </Card>
+  ),
+}
+export const Link: { render: () => React.JSX.Element } = {
+  render: () => (
+    <Card href="https://example.com">
+      <CardContent>Open website</CardContent>
+    </Card>
+  ),
+}
 export const Composition: { render: () => React.JSX.Element } = {
   render: () => (
     <CardGroup>

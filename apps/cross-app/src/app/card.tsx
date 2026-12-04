@@ -15,10 +15,25 @@ import { ScrollView } from "@/components/scrollView/scrollView"
 
 import { Wrapper } from "../components/wrapper"
 
+const handleCardClick = (event: unknown) => console.log("Card:", event)
+
 export default function CardScreen() {
   return (
     <ScrollView>
       <Wrapper title="Card">
+        <Card
+          onClick={handleCardClick}
+          accessibilityLabel="Afficher les détails"
+        >
+          <CardContent>
+            <Text>Afficher les détails</Text>
+          </CardContent>
+        </Card>
+        <Card href="https://example.com" accessibilityLabel="Ouvrir le site">
+          <CardContent>
+            <Text>Ouvrir le site</Text>
+          </CardContent>
+        </Card>
         <Card borderRadius="sm" variant="shadow">
           <CardContent padding="md">
             <Text size="sm">borderRadius sm + padding md</Text>

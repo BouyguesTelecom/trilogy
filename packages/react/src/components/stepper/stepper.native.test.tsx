@@ -6,8 +6,6 @@ import { theme } from "../../constants/theme"
 import { Step } from "./step/step.native"
 import { StepStatus } from "./step/step.types"
 import { Stepper } from "./stepper.native"
-import { StepperLabel } from "./stepperLabel/stepperLabel.native"
-import { Steps } from "./steps/steps.native"
 
 const flatten = (node: {
   props: { style?: unknown }
@@ -29,14 +27,11 @@ const renderSettled = async (tree: () => ReactElement) => {
 
 const renderStepper = (props: Partial<ComponentProps<typeof Stepper>> = {}) =>
   renderSettled(() => (
-    <Stepper testId="stepper" {...props}>
-      <StepperLabel testId="label" />
-      <Steps accessibilityLabel="Checkout">
-        <Step>Cart</Step>
-        <Step>Delivery</Step>
-        <Step>Payment</Step>
-        <Step>Confirmation</Step>
-      </Steps>
+    <Stepper testId="stepper" {...props} accessibilityLabel="Checkout">
+      <Step>Cart</Step>
+      <Step>Delivery</Step>
+      <Step>Payment</Step>
+      <Step>Confirmation</Step>
     </Stepper>
   ))
 
@@ -59,52 +54,21 @@ describe("Stepper native", () => {
     })
   })
 
-  describe("StepperLabel", () => {
-    it("writes the active step and the number of steps", async () => {
-      await renderStepper({ value: 3 })
-      expect(screen.getByText("Step 3 of 4")).toBeTruthy()
+  describe("counter", () => {
+    it("shows and translates the active position", async () => {
+      await renderStepper({
+        value: 3,
+        getLabelText: (step, count) => `Étape ${step} sur ${count}`,
+      })
+      expect(screen.getByText("Étape 3 sur 4")).toBeTruthy()
     })
 
-    it("keeps the step between the first and the last one", async () => {
-      await renderStepper({ value: 9 })
+    it("clamps the counter and hides it without steps", async () => {
+      const { unmount } = await renderStepper({ value: 9 })
       expect(screen.getByText("Step 4 of 4")).toBeTruthy()
-    })
-
-    it("builds the text with getLabelText", async () => {
-      await render(
-        <Stepper value={2}>
-          <StepperLabel
-            getLabelText={(step, count) => `Étape ${step} sur ${count}`}
-          />
-          <Steps>
-            <Step />
-            <Step />
-          </Steps>
-        </Stepper>
-      )
-      expect(screen.getByText("Étape 2 sur 2")).toBeTruthy()
-    })
-
-    it("renders nothing when there are no steps", async () => {
-      await render(
-        <Stepper>
-          <StepperLabel testId="label" />
-        </Stepper>
-      )
-      expect(screen.queryByTestId("label")).toBeNull()
-    })
-
-    it("forwards id, testId and style", async () => {
-      await render(
-        <Stepper>
-          <StepperLabel id="label-id" testId="label" style={{ width: 90 }} />
-          <Steps>
-            <Step />
-          </Steps>
-        </Stepper>
-      )
-      expect(screen.getByTestId("label").props.nativeID).toBe("label-id")
-      expect(flatten(screen.getByTestId("label"))).toMatchObject({ width: 90 })
+      await unmount()
+      await render(<Stepper />)
+      expect(screen.queryByText(/Step \d+ of/)).toBeNull()
     })
   })
 
@@ -128,11 +92,9 @@ describe("Stepper native", () => {
     it("empties the steps that are no longer reached", async () => {
       const tree = (value: number) => (
         <Stepper value={value}>
-          <Steps>
-            <Step />
-            <Step />
-            <Step />
-          </Steps>
+          <Step />
+          <Step />
+          <Step />
         </Stepper>
       )
       const { rerender } = await render(tree(3))
@@ -146,11 +108,9 @@ describe("Stepper native", () => {
     it("animates only the active step when it is mounted", async () => {
       const tree = () => (
         <Stepper value={2}>
-          <Steps>
-            <Step />
-            <Step />
-            <Step />
-          </Steps>
+          <Step />
+          <Step />
+          <Step />
         </Stepper>
       )
       const { rerender } = await render(tree())
@@ -169,9 +129,7 @@ describe("Stepper native", () => {
     ])("colors a step with the %s status", async (status, expected) => {
       await renderSettled(() => (
         <Stepper value={1}>
-          <Steps>
-            <Step status={status} testId="step" />
-          </Steps>
+          <Step status={status} testId="step" />
         </Stepper>
       ))
       const fill = screen.getByTestId("step-fill")
@@ -182,10 +140,8 @@ describe("Stepper native", () => {
     it("wins over the position of the step", async () => {
       await renderSettled(() => (
         <Stepper value={1}>
-          <Steps>
-            <Step />
-            <Step status="error" testId="step" />
-          </Steps>
+          <Step />
+          <Step status="error" testId="step" />
         </Stepper>
       ))
       const fill = screen.getAllByTestId("step-fill")[1]
@@ -207,10 +163,8 @@ describe("Stepper native", () => {
     it("shows nothing when the active step has no children", async () => {
       await render(
         <Stepper>
-          <Steps>
-            <Step />
-            <Step>Next</Step>
-          </Steps>
+          <Step />
+          <Step>Next</Step>
         </Stepper>
       )
       expect(screen.queryByText("Next")).toBeNull()
@@ -221,10 +175,8 @@ describe("Stepper native", () => {
     it("names each step by its position and status", async () => {
       await render(
         <Stepper>
-          <Steps>
-            <Step />
-            <Step status="error" />
-          </Steps>
+          <Step />
+          <Step status="error" />
         </Stepper>
       )
       expect(items().map((s) => s.props.accessibilityLabel)).toEqual([
@@ -236,10 +188,8 @@ describe("Stepper native", () => {
     it("builds the names with stepLabel and lets a step set its own", async () => {
       await render(
         <Stepper stepLabel={(step, count) => `Étape ${step} sur ${count}`}>
-          <Steps>
-            <Step />
-            <Step accessibilityLabel="Done" />
-          </Steps>
+          <Step />
+          <Step accessibilityLabel="Done" />
         </Stepper>
       )
       expect(items().map((s) => s.props.accessibilityLabel)).toEqual([
@@ -252,26 +202,18 @@ describe("Stepper native", () => {
   it("forwards id, testId and style", async () => {
     await render(
       <Stepper id="stepper-id" testId="stepper" style={{ width: 240 }}>
-        <Steps id="steps-id" testId="steps" style={{ width: 200 }}>
-          <Step id="step-id" testId="step" style={{ width: 60 }} />
-        </Steps>
+        <Step id="step-id" testId="step" style={{ width: 60 }} />
       </Stepper>
     )
     expect(screen.getByTestId("stepper").props.nativeID).toBe("stepper-id")
     expect(flatten(screen.getByTestId("stepper"))).toMatchObject({ width: 240 })
-    expect(screen.getByTestId("steps").props.nativeID).toBe("steps-id")
-    expect(flatten(screen.getByTestId("steps"))).toMatchObject({ width: 200 })
     expect(screen.getByTestId("step").props.nativeID).toBe("step-id")
     expect(flatten(screen.getByTestId("step"))).toMatchObject({ width: 60 })
   })
 
-  it.each([
-    ["a step", () => <Step />],
-    ["the steps", () => <Steps />],
-    ["the label", () => <StepperLabel />],
-  ])("throws when %s is outside a stepper", async (_, element) => {
+  it("throws when a step is outside a stepper", async () => {
     const error = jest.spyOn(console, "error").mockImplementation(() => {})
-    await expect(render(element())).rejects.toThrow(
+    await expect(render(<Step />)).rejects.toThrow(
       "Step must be inside a Stepper"
     )
     error.mockRestore()

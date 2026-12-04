@@ -1,11 +1,60 @@
-import { render, screen } from "@testing-library/react-native"
-import { Image, StyleSheet, Text } from "react-native"
+import { fireEvent, render, screen } from "@testing-library/react-native"
+import { Image, Linking, StyleSheet, Text } from "react-native"
 
 import { theme } from "../../constants/theme"
 import { Card } from "./card.native"
 import { CardOrientation, CardVariant } from "./card.types"
 import { CardContent } from "./content/cardContent.native"
 import { CardImage } from "./image/cardImage.native"
+
+it("exposes an accessible action and forwards the press event", async () => {
+  const onClick = jest.fn()
+  await render(
+    <Card onClick={onClick} accessibilityLabel="Open details">
+      <CardContent>Details</CardContent>
+    </Card>
+  )
+  await fireEvent.press(screen.getByRole("button", { name: "Open details" }))
+  expect(onClick).toHaveBeenCalledWith(expect.anything())
+})
+
+it("opens links unless the consumer cancels the event", async () => {
+  const openURL = jest.spyOn(Linking, "openURL").mockResolvedValue(undefined)
+  const onClick = jest.fn()
+  const { rerender } = await render(
+    <Card
+      href="https://example.com"
+      onClick={onClick}
+      accessibilityLabel="Details"
+    >
+      <Text>Details</Text>
+    </Card>
+  )
+  await fireEvent.press(screen.getByRole("link", { name: "Details" }))
+  expect(onClick).toHaveBeenCalledWith(expect.anything())
+  expect(openURL).toHaveBeenCalledWith("https://example.com")
+  openURL.mockClear()
+  let prevented = false
+  const event = {
+    nativeEvent: {},
+    preventDefault: () => {
+      prevented = true
+    },
+    isDefaultPrevented: () => prevented,
+  }
+  await rerender(
+    <Card
+      href="https://example.com"
+      onClick={(e) => e.preventDefault()}
+      accessibilityLabel="Details"
+    >
+      <Text>Details</Text>
+    </Card>
+  )
+  await fireEvent(screen.getByRole("link", { name: "Details" }), "press", event)
+  expect(openURL).not.toHaveBeenCalled()
+  openURL.mockRestore()
+})
 
 it("keeps the default radius and adds no padding without helpers", async () => {
   await render(

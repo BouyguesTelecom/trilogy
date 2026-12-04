@@ -13,6 +13,14 @@
 .card--horizontal {
   flex-direction: row;
 }
+.card-action {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
 .card--horizontal > .card-content,
 .card--horizontal > .card-image {
   flex: 1 1 0;

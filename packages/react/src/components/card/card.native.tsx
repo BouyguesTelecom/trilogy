@@ -1,11 +1,21 @@
 import {
   forwardRef,
+  useCallback,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
+import {
+  Linking,
+  Pressable,
+  View,
+  type GestureResponderEvent,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import { useCardStyles } from "./card.styles.native"
 import { CardOrientation, type CardProps } from "./card.types"
@@ -18,6 +28,9 @@ export type CardNativeRef = ComponentRef<typeof View>
  * @param orientation {CardOrientation} Layout direction: `vertical` or `horizontal`; defaults to vertical
  * @param borderRadius {CardBorderRadius} Corner radius token (`full`, `lg`, `md`, `sm`, `xs`, `none`); omitted keeps `lg`
  * @param padding {CardPadding} Padding spacing token (`xxxl` to `none`); omitted adds none
+ * @param href {string} Link destination
+ * @param onClick {(event: ClickEvent) => void} Called with the original activation event
+ * @param accessibilityLabel {string} Accessible name for the interactive card
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -39,24 +52,51 @@ export const Card: ForwardRefExoticComponent<
       id,
       testId,
       style,
+      href,
+      onClick,
+      accessibilityLabel,
     },
     ref
   ) => {
     const styles = useCardStyles()
+    const cardStyle = useMemo(
+      () => [
+        styles.base.view,
+        styles.orientation[orientation],
+        variant && styles.variant[variant],
+        borderRadius && styles.borderRadius[borderRadius],
+        padding && styles.padding[padding],
+        style as StyleProp<ViewStyle>,
+      ],
+      [styles, orientation, variant, borderRadius, padding, style]
+    )
+    const handlePress = useCallback(
+      (event: GestureResponderEvent) => {
+        onClick?.(event as unknown as ClickEvent)
+        if (href !== undefined && !event.isDefaultPrevented?.())
+          void Linking.openURL(href)
+      },
+      [onClick, href]
+    )
+    if (href !== undefined || onClick) {
+      return (
+        <Pressable
+          ref={ref}
+          nativeID={id}
+          testID={testId}
+          accessibilityRole={href !== undefined ? "link" : "button"}
+          accessibilityLabel={accessibilityLabel}
+          onPress={handlePress}
+          style={cardStyle}
+        >
+          <CardOrientationProvider value={orientation}>
+            {children}
+          </CardOrientationProvider>
+        </Pressable>
+      )
+    }
     return (
-      <View
-        ref={ref}
-        nativeID={id}
-        testID={testId}
-        style={[
-          styles.base.view,
-          styles.orientation[orientation],
-          variant && styles.variant[variant],
-          borderRadius && styles.borderRadius[borderRadius],
-          padding && styles.padding[padding],
-          style as StyleProp<ViewStyle>,
-        ]}
-      >
+      <View ref={ref} nativeID={id} testID={testId} style={cardStyle}>
         <CardOrientationProvider value={orientation}>
           {children}
         </CardOrientationProvider>

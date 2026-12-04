@@ -13,6 +13,6 @@ export interface StepUiProps {
   status?: StepStatus | `${StepStatus}`
 }
 
-/** Props for one step of a stepper. Its children are not rendered in the step: `Steps` shows them above the bars while this step is the active one, as the label of the step. */
+/** Props for one step of a stepper. Its children are shown above the bars by `Stepper` while this step is active. */
 export interface StepProps
   extends StepUiProps, AccessibilityProps, CommonProps {}

@@ -2,7 +2,8 @@ import { createRequire } from "node:module"
 import { resolve } from "node:path"
 import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import userEvent from "@testing-library/user-event"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
 import { CardOrientation, CardVariant } from "./card.types"
@@ -10,6 +11,50 @@ import { Card } from "./card.web"
 import { CardContent } from "./content/cardContent.web"
 
 describe("Card web", () => {
+  it("activates actions by keyboard and allows the consumer to stop propagation", async () => {
+    const user = userEvent.setup()
+    const parentClick = vi.fn()
+    const onClick = vi.fn((event) => event.stopPropagation())
+    render(
+      <div onClick={parentClick}>
+        <Card onClick={onClick}>
+          <CardContent>Open details</CardContent>
+        </Card>
+      </div>
+    )
+    const button = screen.getByRole("button", { name: "Open details" })
+    await user.tab()
+    expect(button).toHaveFocus()
+    await user.keyboard("{Enter} ")
+    expect(onClick).toHaveBeenCalledTimes(2)
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
+    expect(parentClick).not.toHaveBeenCalled()
+  })
+
+  it("renders a link and forwards the event without cancelling navigation", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn((event) => event.preventDefault())
+    const ref = createRef<HTMLAnchorElement>()
+    render(
+      <Card
+        href="/details"
+        onClick={onClick}
+        ref={ref}
+        accessibilityLabel="Details"
+      >
+        <CardContent>Content</CardContent>
+      </Card>
+    )
+    const link = screen.getByRole("link", { name: "Details" })
+    expect(link).toHaveAttribute("href", "/details")
+    expect(ref.current).toBe(link)
+    await user.click(link)
+    expect(onClick).toHaveBeenCalledWith(
+      expect.objectContaining({ type: "click" })
+    )
+  })
   it("forwards its ref and style and keeps children in order", () => {
     const ref = createRef<HTMLDivElement>()
     render(

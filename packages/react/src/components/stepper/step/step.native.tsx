@@ -25,7 +25,7 @@ type Props = PropsWithChildren<StepProps>
 const FILL_DURATION = 400
 
 /**
- * Step is one bar of a stepper. It fills with dark blue when it is the active step or comes before it, or with the color of its `status`. Its children are shown by `Steps` above the bars while it is the active step, as the label of the step.
+ * Step is one bar of a stepper. It fills with dark blue when it is the active step or comes before it, or with the color of its `status`. Its children are shown by `Stepper` above the bars while it is the active step, as the label of the step.
  * @param children {ReactNode} Label of the step, shown above the bars while this step is the active one; a text is styled as the label
  * @param status {StepStatus | `${StepStatus}`} Colors the step with a status color; unset by default
  * @param accessibilityLabel {string} Accessible name of the step; defaults to the `stepLabel` of the stepper

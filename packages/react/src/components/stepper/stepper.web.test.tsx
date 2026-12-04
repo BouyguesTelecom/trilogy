@@ -5,21 +5,16 @@ import { describe, expect, it, vi } from "vitest"
 import { StepStatus } from "./step/step.types"
 import { Step } from "./step/step.web"
 import { Stepper } from "./stepper.web"
-import { StepperLabel } from "./stepperLabel/stepperLabel.web"
-import { Steps } from "./steps/steps.web"
 
 const items = () => screen.getAllByRole("listitem")
 
 const renderStepper = (props: Partial<ComponentProps<typeof Stepper>> = {}) =>
   render(
-    <Stepper testId="stepper" {...props}>
-      <StepperLabel testId="label" />
-      <Steps accessibilityLabel="Checkout" testId="steps">
-        <Step>Cart</Step>
-        <Step>Delivery</Step>
-        <Step>Payment</Step>
-        <Step>Confirmation</Step>
-      </Steps>
+    <Stepper testId="stepper" accessibilityLabel="Checkout" {...props}>
+      <Step>Cart</Step>
+      <Step>Delivery</Step>
+      <Step>Payment</Step>
+      <Step>Confirmation</Step>
     </Stepper>
   )
 
@@ -30,13 +25,6 @@ describe("Stepper web", () => {
       expect(screen.getByRole("list", { name: "Checkout" })).toBeInTheDocument()
       expect(items()).toHaveLength(4)
       expect(items()[0]).toHaveClass("step")
-    })
-
-    it("puts the label, then the steps", () => {
-      renderStepper()
-      const stepper = screen.getByTestId("stepper")
-      expect(stepper.children[0]).toBe(screen.getByTestId("label"))
-      expect(stepper.children[1]).toBe(screen.getByTestId("steps"))
     })
 
     it("marks the active step as the current one", () => {
@@ -55,72 +43,38 @@ describe("Stepper web", () => {
     })
   })
 
-  describe("StepperLabel", () => {
-    it("writes the active step and the number of steps", () => {
-      renderStepper({ value: 3 })
-      expect(screen.getByTestId("label")).toHaveTextContent("Step 3 of 4")
-      expect(screen.getByTestId("label")).toHaveClass("stepper-label")
+  describe("counter", () => {
+    it("shows and translates the active position", () => {
+      renderStepper({
+        value: 3,
+        getLabelText: (step, count) => `Étape ${step} sur ${count}`,
+      })
+      expect(screen.getByText("Étape 3 sur 4")).toHaveClass("stepper-label")
     })
 
-    it("writes the first step by default", () => {
-      renderStepper()
-      expect(screen.getByTestId("label")).toHaveTextContent("Step 1 of 4")
-    })
-
-    it("keeps the step between the first and the last one", () => {
+    it("clamps the counter and hides it when there are no steps", () => {
       const { unmount } = renderStepper({ value: 9 })
-      expect(screen.getByTestId("label")).toHaveTextContent("Step 4 of 4")
+      expect(screen.getByText("Step 4 of 4")).toBeInTheDocument()
       unmount()
-      renderStepper({ value: 0 })
-      expect(screen.getByTestId("label")).toHaveTextContent("Step 1 of 4")
+      const empty = render(<Stepper />)
+      expect(empty.container.querySelector(".stepper-label")).toBeNull()
     })
 
-    it("builds the text with getLabelText", () => {
-      render(
+    it("updates when the value changes", () => {
+      const { rerender } = render(
+        <Stepper value={1}>
+          <Step>Cart</Step>
+          <Step>Delivery</Step>
+        </Stepper>
+      )
+      rerender(
         <Stepper value={2}>
-          <StepperLabel
-            testId="label"
-            getLabelText={(step, count) => `Étape ${step} sur ${count}`}
-          />
-          <Steps>
-            <Step />
-            <Step />
-            <Step />
-          </Steps>
+          <Step>Cart</Step>
+          <Step>Delivery</Step>
         </Stepper>
       )
-      expect(screen.getByTestId("label")).toHaveTextContent("Étape 2 sur 3")
-    })
-
-    it("renders nothing when there are no steps", () => {
-      render(
-        <Stepper>
-          <StepperLabel testId="label" />
-        </Stepper>
-      )
-      expect(screen.queryByTestId("label")).not.toBeInTheDocument()
-    })
-
-    it("forwards id, className, ref, testId and style", () => {
-      const ref = createRef<HTMLSpanElement>()
-      render(
-        <Stepper>
-          <StepperLabel
-            ref={ref}
-            id="label-id"
-            className="custom"
-            testId="label"
-            style={{ width: 90 }}
-          />
-          <Steps>
-            <Step />
-          </Steps>
-        </Stepper>
-      )
-      expect(screen.getByTestId("label")).toBe(ref.current)
-      expect(ref.current).toHaveAttribute("id", "label-id")
-      expect(ref.current).toHaveClass("stepper-label", "custom")
-      expect(ref.current).toHaveStyle({ width: "90px" })
+      expect(screen.getByText("Step 2 of 2")).toBeInTheDocument()
+      expect(screen.getByText("Delivery")).toBeInTheDocument()
     })
   })
 
@@ -157,9 +111,7 @@ describe("Stepper web", () => {
     ])("colors a step with the %s status", (status) => {
       render(
         <Stepper value={1}>
-          <Steps>
-            <Step status={status} testId="step" />
-          </Steps>
+          <Step status={status} testId="step" />
         </Stepper>
       )
       expect(screen.getByTestId("step")).toHaveClass(`step--status-${status}`)
@@ -168,9 +120,7 @@ describe("Stepper web", () => {
     it("accepts the status as a string", () => {
       render(
         <Stepper>
-          <Steps>
-            <Step status="error" testId="step" />
-          </Steps>
+          <Step status="error" testId="step" />
         </Stepper>
       )
       expect(screen.getByTestId("step")).toHaveClass("step--status-error")
@@ -179,10 +129,8 @@ describe("Stepper web", () => {
     it("applies to a step that is not reached yet", () => {
       render(
         <Stepper value={1}>
-          <Steps>
-            <Step />
-            <Step status="warning" testId="step" />
-          </Steps>
+          <Step />
+          <Step status="warning" testId="step" />
         </Stepper>
       )
       expect(screen.getByTestId("step")).toHaveClass("step--status-warning")
@@ -198,7 +146,9 @@ describe("Stepper web", () => {
   describe("step label", () => {
     it("shows the children of the active step above the bars", () => {
       renderStepper({ value: 2 })
-      const steps = screen.getByTestId("steps")
+      const steps = screen.getByRole("list", {
+        name: "Checkout",
+      }).parentElement!
       expect(screen.getByText("Delivery")).toBeInTheDocument()
       expect(screen.queryByText("Cart")).not.toBeInTheDocument()
       expect(steps.firstElementChild).toHaveClass("steps-label")
@@ -214,11 +164,9 @@ describe("Stepper web", () => {
     it("accepts elements as the label", () => {
       render(
         <Stepper>
-          <Steps testId="steps">
-            <Step>
-              <strong>Cart</strong>
-            </Step>
-          </Steps>
+          <Step>
+            <strong>Cart</strong>
+          </Step>
         </Stepper>
       )
       expect(screen.getByText("Cart").tagName.toLowerCase()).toBe("strong")
@@ -227,14 +175,12 @@ describe("Stepper web", () => {
     it("shows nothing when the active step has no children", () => {
       render(
         <Stepper>
-          <Steps testId="steps">
-            <Step />
-            <Step>Next</Step>
-          </Steps>
+          <Step />
+          <Step>Next</Step>
         </Stepper>
       )
       expect(
-        screen.getByTestId("steps").querySelector(".steps-label")
+        screen.getByRole("list").parentElement?.querySelector(".steps-label")
       ).toBeNull()
     })
 
@@ -258,10 +204,8 @@ describe("Stepper web", () => {
     it("adds the status to the name, so it is not only a color", () => {
       render(
         <Stepper>
-          <Steps>
-            <Step />
-            <Step status="error" testId="step" />
-          </Steps>
+          <Step />
+          <Step status="error" testId="step" />
         </Stepper>
       )
       expect(screen.getByTestId("step")).toHaveAttribute(
@@ -282,9 +226,7 @@ describe("Stepper web", () => {
     it("lets a step set its own name", () => {
       render(
         <Stepper>
-          <Steps>
-            <Step accessibilityLabel="Done" testId="step" />
-          </Steps>
+          <Step accessibilityLabel="Done" testId="step" />
         </Stepper>
       )
       expect(screen.getByTestId("step")).toHaveAttribute("aria-label", "Done")
@@ -302,9 +244,7 @@ describe("Stepper web", () => {
           testId="stepper"
           style={{ width: 300 }}
         >
-          <Steps>
-            <Step />
-          </Steps>
+          <Step />
         </Stepper>
       )
       expect(screen.getByTestId("stepper")).toBe(ref.current)
@@ -313,40 +253,17 @@ describe("Stepper web", () => {
       expect(ref.current).toHaveStyle({ width: "300px" })
     })
 
-    it("forwards id, className, ref, testId and style of the steps", () => {
-      const ref = createRef<HTMLDivElement>()
-      render(
-        <Stepper>
-          <Steps
-            ref={ref}
-            id="steps-id"
-            className="custom"
-            testId="steps"
-            style={{ width: 200 }}
-          >
-            <Step />
-          </Steps>
-        </Stepper>
-      )
-      expect(screen.getByTestId("steps")).toBe(ref.current)
-      expect(ref.current).toHaveAttribute("id", "steps-id")
-      expect(ref.current).toHaveClass("steps", "custom")
-      expect(ref.current).toHaveStyle({ width: "200px" })
-    })
-
     it("forwards id, className, ref, testId and style of a step", () => {
       const ref = createRef<HTMLLIElement>()
       render(
         <Stepper>
-          <Steps>
-            <Step
-              ref={ref}
-              id="step-id"
-              className="custom"
-              testId="step"
-              style={{ width: 80 }}
-            />
-          </Steps>
+          <Step
+            ref={ref}
+            id="step-id"
+            className="custom"
+            testId="step"
+            style={{ width: 80 }}
+          />
         </Stepper>
       )
       expect(screen.getByTestId("step")).toBe(ref.current)
@@ -356,13 +273,9 @@ describe("Stepper web", () => {
     })
   })
 
-  it.each([
-    ["a step", () => <Step />],
-    ["the steps", () => <Steps />],
-    ["the label", () => <StepperLabel />],
-  ])("throws when %s is outside a stepper", (_, element) => {
+  it("throws when a step is outside a stepper", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => {})
-    expect(() => render(element())).toThrow("Step must be inside a Stepper")
+    expect(() => render(<Step />)).toThrow("Step must be inside a Stepper")
     error.mockRestore()
   })
 })

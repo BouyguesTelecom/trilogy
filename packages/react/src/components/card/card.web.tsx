@@ -1,8 +1,10 @@
 import {
   forwardRef,
+  useId,
   type CSSProperties,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
+  type Ref,
   type RefAttributes,
 } from "react"
 import { clsx } from "@/utils/clsx"
@@ -17,6 +19,9 @@ import { CardOrientation, type CardProps } from "./card.types"
  * @param orientation {CardOrientation} Layout direction: `vertical` or `horizontal`; defaults to vertical
  * @param borderRadius {CardBorderRadius} Corner radius token (`full`, `lg`, `md`, `sm`, `xs`, `none`); omitted keeps `lg`
  * @param padding {CardPadding} Padding spacing token (`xxxl` to `none`); omitted adds none
+ * @param href {string} Link destination
+ * @param onClick {(event: ClickEvent) => void} Called with the original activation event
+ * @param accessibilityLabel {string} Accessible name for the interactive card
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Style override
@@ -26,8 +31,12 @@ import { CardOrientation, type CardProps } from "./card.types"
  * None.
  */
 export const Card: ForwardRefExoticComponent<
-  PropsWithChildren<CardProps> & RefAttributes<HTMLDivElement>
-> = forwardRef<HTMLDivElement, PropsWithChildren<CardProps>>(
+  PropsWithChildren<CardProps> &
+    RefAttributes<HTMLDivElement | HTMLAnchorElement>
+> = forwardRef<
+  HTMLDivElement | HTMLAnchorElement,
+  PropsWithChildren<CardProps>
+>(
   (
     {
       children,
@@ -39,6 +48,9 @@ export const Card: ForwardRefExoticComponent<
       testId,
       className,
       style,
+      href,
+      onClick,
+      accessibilityLabel,
     },
     ref
   ) => {
@@ -52,15 +64,43 @@ export const Card: ForwardRefExoticComponent<
         className
       )
     )
+    const generatedId = useId()
+    const cardId = id ?? generatedId
+    const actionClass = useHashClass("card-action")
+    if (href !== undefined) {
+      return (
+        <a
+          ref={ref as Ref<HTMLAnchorElement>}
+          id={id}
+          data-testid={testId}
+          className={classes}
+          style={style as CSSProperties}
+          href={href}
+          onClick={onClick}
+          aria-label={accessibilityLabel}
+        >
+          {children}
+        </a>
+      )
+    }
     return (
       <div
-        ref={ref}
-        id={id}
+        ref={ref as Ref<HTMLDivElement>}
+        id={onClick ? cardId : id}
         data-testid={testId}
         className={classes}
         style={style as CSSProperties}
       >
         {children}
+        {onClick && (
+          <button
+            type="button"
+            className={actionClass}
+            onClick={onClick}
+            aria-label={accessibilityLabel}
+            aria-labelledby={accessibilityLabel ? undefined : cardId}
+          />
+        )}
       </div>
     )
   }

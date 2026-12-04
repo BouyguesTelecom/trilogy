@@ -1,4 +1,5 @@
 import {
+  Children,
   forwardRef,
   useMemo,
   type CSSProperties,
@@ -16,15 +17,18 @@ import {
   StepperContext,
   type StepperState,
 } from "./stepperContext"
-import { getStepCount } from "./stepperCount"
+import { defaultLabelText, getDisplayedStep } from "./stepperLabelText"
+import { getStepElements, withStepPosition } from "./stepperSteps"
 
 type Props = PropsWithChildren<StepperProps>
 
 /**
- * Stepper shows the progress through a sequence of steps. Compose it with a `StepperLabel`, which writes the active step, and `Steps`, which wraps the `Step`.
- * @param children {ReactNode} A `StepperLabel` and `Steps`
+ * Stepper shows the progress through a sequence of steps.
+ * @param children {ReactNode} Step elements in sequence
  * @param value {number} Position of the active step, from 1; defaults to 1
  * @param stepLabel {(step: number, count: number, status?: StepStatus) => string} Builds the accessible name of a step; defaults to `Step <position> of <count>`, followed by the status when there is one
+ * @param getLabelText {(step: number, count: number) => string} Builds the visible step counter; defaults to `Step <step> of <count>`
+ * @param accessibilityLabel {string} Accessible name of the step list
  * @param id {string} Element identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -40,6 +44,8 @@ export const Stepper: ForwardRefExoticComponent<
     {
       value = 1,
       stepLabel = defaultStepLabel,
+      getLabelText = defaultLabelText,
+      accessibilityLabel,
       id,
       testId,
       className,
@@ -48,12 +54,19 @@ export const Stepper: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const count = useMemo(() => getStepCount(children), [children])
+    const steps = useMemo(() => getStepElements(children), [children])
+    const content = useMemo(() => withStepPosition(children), [children])
+    const count = steps.length
+    const label = steps[value - 1]?.props.children
     const state = useMemo<StepperState>(
       () => ({ value, count, stepLabel }),
       [value, count, stepLabel]
     )
     const classes = useHashClass(clsx("stepper", className))
+    const counterClass = useHashClass("stepper-label")
+    const stepsClass = useHashClass("steps")
+    const labelClass = useHashClass("steps-label")
+    const listClass = useHashClass("steps-list")
 
     return (
       <StepperContext.Provider value={state}>
@@ -64,7 +77,19 @@ export const Stepper: ForwardRefExoticComponent<
           className={classes}
           style={style as CSSProperties}
         >
-          {children}
+          {count > 0 && (
+            <span className={counterClass}>
+              {getLabelText(getDisplayedStep(value, count), count)}
+            </span>
+          )}
+          <div className={stepsClass}>
+            {Children.count(label) > 0 && (
+              <div className={labelClass}>{label}</div>
+            )}
+            <ol className={listClass} aria-label={accessibilityLabel}>
+              {content}
+            </ol>
+          </div>
         </div>
       </StepperContext.Provider>
     )

@@ -1,5 +1,7 @@
 import type { theme } from "@/constants/theme"
+import type { AccessibilityProps } from "@/interfaces/accessibilityProps"
 import type { CommonProps } from "@/interfaces/commonProps"
+import type { OnClickProps } from "@/interfaces/onClickProps"
 import type { ThemeTokenSuffix } from "@/interfaces/themeTokens"
 
 export enum CardVariant {
@@ -33,4 +35,13 @@ export interface CardHelperProps {
   /** Adds padding around the sections with a theme spacing token; omitted adds none. */
   padding?: CardPadding
 }
-export interface CardProps extends CardUiProps, CardHelperProps, CommonProps {}
+export interface CardProps
+  extends
+    CardUiProps,
+    CardHelperProps,
+    CommonProps,
+    AccessibilityProps,
+    OnClickProps {
+  /** Destination opened as a link; on Native, the URL is opened with Linking. */
+  href?: string
+}

@@ -1,5 +1,3 @@
 export { Stepper } from "./stepper"
 export * from "./stepper.types"
-export * from "./stepperLabel"
-export * from "./steps"
 export * from "./step"
