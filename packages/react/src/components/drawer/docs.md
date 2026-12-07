@@ -46,7 +46,7 @@ Use normalized height or width ratios for sheets that snap at 25%, 50% and 100%.
 
 On Native, wrap the application in `SafeAreaProvider` from `react-native-safe-area-context` so the drawer follows system insets, including after rotation. `DrawerBody` scrolls when the selected snap point cannot show all its content; very small snap points may leave little room between the header and footer.
 
-Scroll inside `DrawerBody` to read long content. Drag the drawer header to change snap points or dismiss a draggable drawer without interrupting the body scroll.
+Scroll inside `DrawerBody` to read long content. Drag the drawer header to change snap points or dismiss a draggable drawer without interrupting the body scroll. On Native, a horizontal swipe inside the body also moves a left or right drawer. For a draggable bottom drawer with snap points, swiping the body moves the drawer first; the body scrolls after the largest point is reached. Once the body is back at the top, a downward swipe moves the drawer again.
 
 `unClosable` prevents backdrop dismissal only. `onClose` reports close requests, including in controlled mode; the event is undefined for Native hardware back and gesture completion.
 

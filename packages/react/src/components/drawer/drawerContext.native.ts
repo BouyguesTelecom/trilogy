@@ -26,9 +26,14 @@ export interface DrawerNativeState {
 export const DrawerNativeContext: Context<DrawerNativeState | null> =
   createContext<DrawerNativeState | null>(null)
 
-export const DrawerPanContext: Context<ReturnType<
-  typeof usePanGesture
-> | null> = createContext<ReturnType<typeof usePanGesture> | null>(null)
+export interface DrawerPanState {
+  pan: ReturnType<typeof usePanGesture>
+  bodyWaitsForPan: boolean
+  setBodyAtTop: (atTop: boolean) => void
+}
+
+export const DrawerPanContext: Context<DrawerPanState | null> =
+  createContext<DrawerPanState | null>(null)
 
 export function useDrawerNative(): DrawerNativeState {
   const state = useContext(DrawerNativeContext)

@@ -110,8 +110,8 @@ it("updates the native snap position from a pan gesture", async () => {
   expect(screen.getByTestId("drawer")).toBeTruthy()
 })
 
-it("gives the scrollable body priority over the drawer pan", async () => {
-  const { container } = await renderNative(
+it("gives the bottom drawer priority until the largest snap point", async () => {
+  const tree = () => (
     <Drawer defaultOpen draggable snapPoints={[0.25, 0.5]}>
       <DrawerContent testId="drawer">
         <DrawerHeader>
@@ -123,13 +123,145 @@ it("gives the scrollable body priority over the drawer pan", async () => {
       </DrawerContent>
     </Drawer>
   )
+  const { container, rerender } = await renderNative(tree())
   const pan = panGestures.last
   expect(pan?.enabled).toBe(true)
   expect(
-    container.queryAll((node) => node.props.block === pan).length
+    container.queryAll((node) => node.props.requireToFail === pan).length
   ).toBeGreaterThan(0)
+  const gesture = pan as {
+    onBegin: () => void
+    onUpdate: (event: { translationY: number }) => void
+    onDeactivate: (event: { translationY: number }) => void
+  }
+  await act(async () => {
+    gesture.onBegin()
+    gesture.onUpdate({ translationY: -10000 })
+    gesture.onDeactivate({ translationY: -10000 })
+  })
+  await rerender(tree())
+  const expandedPan = panGestures.last
+  expect(
+    container.queryAll((node) => node.props.requireToFail === expandedPan)
+      .length
+  ).toBeGreaterThan(0)
+  expect(expandedPan?.activeOffsetY).toBe(10)
+  expect(expandedPan?.failOffsetY).toBe(-10)
   expect(screen.getByText("Long content")).toBeTruthy()
 })
+
+it("hands a downward swipe to the drawer only when the body is at the top", async () => {
+  const onClose = jest.fn()
+  const { container } = await renderNative(
+    <Drawer defaultOpen draggable snapPoints={[0.25, 1]} onClose={onClose}>
+      <DrawerContent testId="drawer">
+        <DrawerBody>
+          <Text>Long content</Text>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  )
+  const scroll = container.queryAll(
+    (node) => typeof node.props.onScroll === "function"
+  )[0]
+  await fireEvent(scroll, "scroll", {
+    nativeEvent: { contentOffset: { y: 120 } },
+  })
+  await fireEvent(screen.getByTestId("drawer"), "accessibilityAction", {
+    nativeEvent: { actionName: "increment" },
+  })
+  expect(
+    container.queryAll((node) => node.props.block === panGestures.last).length
+  ).toBeGreaterThan(0)
+  await fireEvent(scroll, "scroll", {
+    nativeEvent: { contentOffset: { y: 0 } },
+  })
+  const pan = panGestures.last as {
+    activeOffsetY: number
+    failOffsetY: number
+    onBegin: () => void
+    onUpdate: (event: { translationY: number }) => void
+    onDeactivate: (event: { translationY: number }) => void
+  }
+  expect(pan.activeOffsetY).toBe(10)
+  expect(pan.failOffsetY).toBe(-10)
+  expect(
+    container.queryAll((node) => node.props.requireToFail === pan).length
+  ).toBeGreaterThan(0)
+  await act(async () => {
+    pan.onBegin()
+    pan.onUpdate({ translationY: 10000 })
+    pan.onDeactivate({ translationY: 10000 })
+  })
+  expect(onClose).toHaveBeenCalledWith(undefined)
+})
+
+it("keeps body scrolling available without snap points", async () => {
+  const { container } = await renderNative(
+    <Drawer defaultOpen draggable>
+      <DrawerContent>
+        <DrawerBody>
+          <Text>Long content</Text>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  )
+  expect(
+    container.queryAll((node) => node.props.block === panGestures.last).length
+  ).toBeGreaterThan(0)
+})
+
+it("allows dismissal from the body at the top with a single snap point", async () => {
+  const onClose = jest.fn()
+  const { container } = await renderNative(
+    <Drawer defaultOpen draggable snapPoints={[1]} onClose={onClose}>
+      <DrawerContent>
+        <DrawerBody>
+          <Text>Content</Text>
+        </DrawerBody>
+      </DrawerContent>
+    </Drawer>
+  )
+  const pan = panGestures.last as {
+    activeOffsetY: number
+    failOffsetY: number
+    onBegin: () => void
+    onUpdate: (event: { translationY: number }) => void
+    onDeactivate: (event: { translationY: number }) => void
+  }
+  expect(pan.activeOffsetY).toBe(10)
+  expect(pan.failOffsetY).toBe(-10)
+  expect(
+    container.queryAll((node) => node.props.requireToFail === pan).length
+  ).toBeGreaterThan(0)
+  await act(async () => {
+    pan.onBegin()
+    pan.onUpdate({ translationY: 10000 })
+    pan.onDeactivate({ translationY: 10000 })
+  })
+  expect(onClose).toHaveBeenCalledWith(undefined)
+})
+
+it.each(["left", "right"] as const)(
+  "distinguishes horizontal drags from vertical scrolling on %s",
+  async (side) => {
+    const { container } = await renderNative(
+      <Drawer defaultOpen draggable side={side} snapPoints={[0.25, 0.5]}>
+        <DrawerContent>
+          <DrawerBody>
+            <Text>Long content</Text>
+          </DrawerBody>
+        </DrawerContent>
+      </Drawer>
+    )
+    const pan = panGestures.last
+    expect(pan?.activeOffsetX).toEqual([-10, 10])
+    expect(pan?.failOffsetY).toEqual([-10, 10])
+    expect(
+      container.queryAll((node) => node.props.requireToFail === pan).length
+    ).toBeGreaterThan(0)
+  }
+)
 
 it("requests close after dragging past the smallest snap point", async () => {
   const onClose = jest.fn()

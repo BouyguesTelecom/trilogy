@@ -2,6 +2,7 @@ import {
   forwardRef,
   useCallback,
   useContext,
+  useEffect,
   useState,
   type ComponentRef,
   type ForwardRefExoticComponent,
@@ -11,12 +12,14 @@ import {
 import {
   View,
   type LayoutChangeEvent,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 import { ScrollView } from "react-native-gesture-handler"
 
-import { DrawerPanContext } from "../drawerContext.native"
+import { DrawerNativeContext, DrawerPanContext } from "../drawerContext.native"
 import { useDrawerBodyStyles } from "./drawerBody.styles.native"
 import type { DrawerBodyProps } from "./drawerBody.types"
 
@@ -35,9 +38,22 @@ export const DrawerBody: ForwardRefExoticComponent<
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<DrawerBodyProps>>(
   ({ children, id, testId, style }, ref) => {
     const styles = useDrawerBodyStyles()
-    const pan = useContext(DrawerPanContext)
+    const panState = useContext(DrawerPanContext)
+    const pan = panState?.pan
+    const state = useContext(DrawerNativeContext)
+    const horizontal = state?.side === "left" || state?.side === "right"
     const [compact, setCompact] = useState(true)
     const padding = Number(styles.content.view.padding) || 0
+    const setBodyAtTop = panState?.setBodyAtTop
+    useEffect(() => {
+      setBodyAtTop?.(true)
+    }, [setBodyAtTop])
+    const handleScroll = useCallback(
+      (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+        setBodyAtTop?.(event.nativeEvent.contentOffset.y <= 0)
+      },
+      [setBodyAtTop]
+    )
     const handleLayout = useCallback(
       (event: LayoutChangeEvent) => {
         const next = event.nativeEvent.layout.height < padding * 4
@@ -54,7 +70,12 @@ export const DrawerBody: ForwardRefExoticComponent<
         style={[styles.base.view, style as StyleProp<ViewStyle>]}
       >
         <ScrollView
-          block={pan ?? undefined}
+          block={horizontal || panState?.bodyWaitsForPan ? undefined : pan}
+          requireToFail={
+            horizontal || panState?.bodyWaitsForPan ? pan : undefined
+          }
+          onScroll={handleScroll}
+          scrollEventThrottle={16}
           style={styles.scroll.view}
           contentContainerStyle={[
             styles.content.view,

@@ -96,6 +96,8 @@ export const DrawerContent: ForwardRefExoticComponent<
   const gestureOpen = useSharedValue(state.open)
   const reducedMotion = useReducedMotion()
   const [present, setPresent] = useState(state.open)
+  const [settledSnap, setSettledSnap] = useState(initialSnap)
+  const [bodyAtTop, setBodyAtTop] = useState(true)
   const openRef = useRef(state.open)
   const initializedOpen = useRef(false)
   const resetFrame = useRef<number | null>(null)
@@ -132,6 +134,7 @@ export const DrawerContent: ForwardRefExoticComponent<
       }
       offset.set(dimension)
       snap.set(initialSnap ?? 1)
+      setSettledSnap(initialSnap)
     } else if (!state.open && initializedOpen.current) {
       cancelAnimation(snap)
     }
@@ -142,6 +145,7 @@ export const DrawerContent: ForwardRefExoticComponent<
       setPresent(true)
       if (points.length && !points.includes(snap.get())) {
         snap.set(initialSnap ?? 1)
+        setSettledSnap(initialSnap)
       }
       offset.set(reducedMotion ? 0 : withTiming(0, { duration: 250 }))
       return
@@ -182,9 +186,21 @@ export const DrawerContent: ForwardRefExoticComponent<
         : [{ translateX: displacement }],
     }
   })
+  const bottomAtMaximum =
+    side === "bottom" &&
+    state.draggable &&
+    points.length > 0 &&
+    settledSnap === points[points.length - 1]
   const pan = usePanGesture({
     enabled: state.draggable && state.open,
-    minDistance: 0,
+    minDistance: vertical && !(bottomAtMaximum && bodyAtTop) ? 0 : undefined,
+    activeOffsetX: vertical ? undefined : [-10, 10],
+    activeOffsetY: bottomAtMaximum && bodyAtTop ? 10 : undefined,
+    failOffsetY: !vertical
+      ? [-10, 10]
+      : bottomAtMaximum && bodyAtTop
+        ? -10
+        : undefined,
     onBegin: () => {
       "worklet"
       if (!gestureOpen.get()) return
@@ -219,6 +235,7 @@ export const DrawerContent: ForwardRefExoticComponent<
           Math.abs(point - current) < Math.abs(best - current) ? point : best
         )
         snap.set(reducedMotion ? target : withTiming(target, { duration: 250 }))
+        scheduleOnRN(setSettledSnap, target)
       } else if (movement > dimension / 3) {
         scheduleOnRN(closeFromGesture)
       } else offset.set(reducedMotion ? 0 : withTiming(0, { duration: 250 }))
@@ -234,6 +251,18 @@ export const DrawerContent: ForwardRefExoticComponent<
       offset.set(reducedMotion ? 0 : withTiming(0, { duration: 250 }))
     },
   })
+  const panContext = useMemo(
+    () => ({
+      pan,
+      bodyWaitsForPan:
+        side === "bottom" &&
+        state.draggable &&
+        points.length > 0 &&
+        (settledSnap !== points[points.length - 1] || bodyAtTop),
+      setBodyAtTop,
+    }),
+    [pan, side, state.draggable, points, settledSnap, bodyAtTop]
+  )
   if (!state.open && !present) return null
   return (
     <RNModal
@@ -288,6 +317,7 @@ export const DrawerContent: ForwardRefExoticComponent<
               snap.set(
                 reducedMotion ? value : withTiming(value, { duration: 250 })
               )
+              setSettledSnap(value)
             }}
             style={[
               styles.panel.view,
@@ -297,7 +327,7 @@ export const DrawerContent: ForwardRefExoticComponent<
               style as StyleProp<ViewStyle>,
             ]}
           >
-            <DrawerPanContext.Provider value={pan}>
+            <DrawerPanContext.Provider value={panContext}>
               {children}
             </DrawerPanContext.Provider>
           </Animated.View>
