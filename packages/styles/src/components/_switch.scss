@@ -4,7 +4,6 @@ $switch-travel: calc(
 
 // The control is a single checkbox drawn as a track, with its thumb as a pseudo-element.
 .switch {
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-md);
@@ -23,7 +22,6 @@ $switch-travel: calc(
 .switch-control {
   appearance: none;
   position: relative;
-  box-sizing: border-box;
   flex: none;
   width: var(--size-md);
   height: var(--spacing-lg);
@@ -39,7 +37,6 @@ $switch-travel: calc(
   position: absolute;
   inset-block-start: var(--border-width-md);
   inset-inline-start: var(--border-width-md);
-  box-sizing: border-box;
   width: var(--icon-size-sm);
   height: var(--icon-size-sm);
   border: var(--border-width-sm) solid var(--border-primary);

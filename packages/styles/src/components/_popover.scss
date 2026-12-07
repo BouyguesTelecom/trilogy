@@ -19,7 +19,6 @@
 .popover-content {
   position: absolute;
   z-index: 1000;
-  box-sizing: border-box;
   width: max-content;
   overflow-x: hidden;
   padding: var(--spacing-md);

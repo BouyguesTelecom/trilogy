@@ -48,12 +48,12 @@ Force the side of the trigger where the content opens with `placement`: `top`, `
 
 On Web, the content is rendered in a portal on `document.body`, so no parent can clip it, and keeps the theme of its trigger. Focus moves into the content when it opens; outside pointer presses and Escape close the popover, Escape and tabbing out of the content return focus to the trigger. Without `placement`, the content is positioned from the trigger and viewport and opens above when below-space is insufficient; with `placement`, it opens from the trigger edge, never flips and is not clamped to the viewport. Page scrolling is not locked. On Native, the content is portaled above its parents and anchored to the trigger. Tapping outside or using Android back closes it. Native requires `OverlayPortalProvider` at the application root.
 
-| Prop                | Type                                      | Default | Support         | Description                                                                 |
-|---------------------|-------------------------------------------|---------|------------------|-----------------------------------------------------------------------------|
-| `open`              | `boolean`                                 | —       | Web · Mobile      | Controlled visibility.                                                      |
-| `defaultOpen`       | `boolean`                                 | `false` | Web · Mobile      | Initial uncontrolled visibility.                                            |
-| `onChange`          | `(open: boolean, event?: InteractionEvent) => void` | —       | Web · Mobile      | Reports the next visibility and causing event.                             |
-| `placement`         | `PopoverPlacement`                        | auto    | Web · Mobile      | Side of the trigger: `top`, `right`, `bottom`, `left`.                   |
-| `onClick`           | `ClickEvent` handler                     | —       | Web · Mobile      | Trigger activation callback.                                               |
-| `children`          | `ReactNode`                               | —       | Web · Mobile      | Trigger and content.                                                       |
-| `id`, `testId`, `className`, `style` | `CommonProps`                     | —       | Web · Mobile      | Identifiers and style overrides.                                          |
+| Prop                                 | Type                                                | Default | Support      | Description                                            |
+| ------------------------------------ | --------------------------------------------------- | ------- | ------------ | ------------------------------------------------------ |
+| `open`                               | `boolean`                                           | —       | Web · Mobile | Controlled visibility.                                 |
+| `defaultOpen`                        | `boolean`                                           | `false` | Web · Mobile | Initial uncontrolled visibility.                       |
+| `onChange`                           | `(open: boolean, event?: InteractionEvent) => void` | —       | Web · Mobile | Reports the next visibility and causing event.         |
+| `placement`                          | `PopoverPlacement`                                  | auto    | Web · Mobile | Side of the trigger: `top`, `right`, `bottom`, `left`. |
+| `onClick`                            | `ClickEvent` handler                                | —       | Web · Mobile | Trigger activation callback.                           |
+| `children`                           | `ReactNode`                                         | —       | Web · Mobile | Trigger and content.                                   |
+| `id`, `testId`, `className`, `style` | `CommonProps`                                       | —       | Web · Mobile | Identifiers and style overrides.                       |

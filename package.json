@@ -18,6 +18,7 @@
     "docs:dev": "pnpm --filter @trilogy-ds/doc dev",
     "docs:build": "pnpm --filter @trilogy-ds/doc build",
     "generate:scss": "pnpm --filter @trilogy-ds/styles generate:scss",
+    "generate:theme": "pnpm --filter @trilogy-ds/styles generate:theme",
     "generate:interfaces": "node packages/styles/scripts/tokens.js interfaces",
     "figma:fetch": "pnpm --filter @trilogy-ds/figma fetch",
     "storybook": "npm run storybook --prefix packages/storybook",

@@ -1,6 +1,5 @@
 .card {
   position: relative;
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   background: var(--background-primary);
@@ -60,7 +59,6 @@
 
 .card-image {
   display: block;
-  box-sizing: border-box;
   max-width: 100%;
   aspect-ratio: 2;
   object-fit: cover;

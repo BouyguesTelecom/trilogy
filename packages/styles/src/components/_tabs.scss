@@ -12,7 +12,6 @@ $tab-list-colors: (
 
 .tabs {
   display: block;
-  box-sizing: border-box;
 }
 
 .tab-list {
@@ -20,7 +19,6 @@ $tab-list-colors: (
   --tab-line: var(--border-primary);
   --tab-duration: 250ms;
   position: relative;
-  box-sizing: border-box;
   display: flex;
   align-items: stretch;
   width: 100%;
@@ -53,7 +51,6 @@ $tab-list-colors: (
 
 .tab-list-tabs {
   position: relative;
-  box-sizing: border-box;
   display: flex;
   align-items: stretch;
   width: max-content;
@@ -88,7 +85,6 @@ $tab-list-colors: (
 
 .tab {
   position: relative;
-  box-sizing: border-box;
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;

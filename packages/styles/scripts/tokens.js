@@ -4,11 +4,14 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 import StyleDictionary from "style-dictionary"
 
+import { buildTheme, renderTheme } from "./theme-tokens.js"
+
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(scriptDir, "../../..")
 const figmaDir = path.join(repoRoot, "packages/figma/src")
 const outputDir = path.join(repoRoot, "packages/styles/src/variables")
 const interfacesDir = path.join(repoRoot, "packages/react/src/interfaces")
+const themeFile = path.join(repoRoot, "packages/react/src/constants/theme.ts")
 
 const tokenSources = {
   primitives: {
@@ -122,6 +125,20 @@ async function generateColorEnums() {
   console.log(`Color enums generated from Figma tokens in ${interfacesDir}`)
 }
 
+async function generateReactTheme() {
+  const names = ["light", "dark", "dimensions", "fonts"]
+  const sources = await Promise.all(
+    names.map(async (name) => [
+      name,
+      JSON.parse(await readFile(tokenSources[name].source, "utf8")),
+    ])
+  )
+  await writeFile(
+    themeFile,
+    renderTheme(buildTheme(Object.fromEntries(sources)))
+  )
+}
+
 function tokenNameFromPath(parts) {
   const [category, ...rest] = parts
   const normalizedCategory = kebabCase(String(category))
@@ -164,6 +181,12 @@ function cssValue(token, unitStrategy) {
 
   if (type === "color" && value && typeof value === "object") {
     if (value.alpha === 0) return "transparent"
+    if (typeof value.alpha === "number" && value.alpha < 1) {
+      const rgb = value.components.map((component) =>
+        Math.round(component * 255)
+      )
+      return `rgba(${rgb.join(", ")}, ${value.alpha})`
+    }
     if (typeof value.hex === "string") return value.hex.toLowerCase()
   }
 
@@ -250,6 +273,10 @@ async function main() {
     await generateColorEnums()
     return
   }
+  if (task === "theme") {
+    await generateReactTheme()
+    return
+  }
   if (task !== "all" && task !== "scss") {
     throw new Error(`Unsupported generation task "${task}".`)
   }
@@ -285,6 +312,7 @@ async function main() {
   )
 
   await Promise.all([
+    generateReactTheme(),
     writeFile(path.join(outputDir, "_primitives.scss"), primitives),
     writeFile(
       path.join(outputDir, "_colors.scss"),

@@ -77,7 +77,7 @@ Les exports principaux `Breadcrumb` et `BreadcrumbItem` restent disponibles.
 ## ButtonList
 
 | Élément                | Avant                                                                       | Maintenant                                                                                |
-| ---------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ---------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | Direction              | `direction="row"` ou `"column"` sur Web.                                    | `orientation="horizontal"` ou `"vertical"` sur Web et Native.                             |
 | Alignement             | Prop Web `align`.                                                           | Utiliser `alignItems` et/ou `justifyContent` selon l’axe concerné.                        |
 | Disposition par défaut | Colonne sur mobile, ligne sur tablette et au-delà sur Web.                  | Colonne par défaut sur Web et Native ; définir `orientation` explicitement si nécessaire. |
@@ -114,7 +114,7 @@ Les exports `Card`, `CardContent` et `CardImage` restent disponibles ; `CardHead
 
 | Élément         | Avant                                                                                                     | Maintenant                                                                                                                             |
 | --------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Ouverture       | `isActive`, `defaultOpen`, `onToggle(open)`.                                                              | `open`, `defaultOpen`, `onChange(open, event?)`.                                                                                        |
+| Ouverture       | `isActive`, `defaultOpen`, `onToggle(open)`.                                                              | `open`, `defaultOpen`, `onChange(open, event?)`.                                                                                       |
 | Composition     | `DropdownTrigger`, `DropdownGroup`, `DropdownItem` ; contenu et menu gérés par le parent.                 | Composer `DropdownTrigger`, `DropdownMenu`, `DropdownItem` et éventuellement `DropdownSeparator` ; `DropdownGroup` n’est plus exporté. |
 | Items           | `iconName` et `onSelect()` sans argument.                                                                 | Icône à composer dans `children` ; `onSelect(event)` reçoit l’événement.                                                               |
 | HTML et classes | Conteneurs `.dropdown-menu`, `.dropdown-content`, `.dropdown-manual` créés par l’ancienne implémentation. | La structure dépend des sous-composants ; vérifier les sélecteurs et le rendu du menu en portail.                                      |
@@ -170,19 +170,19 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 
 ## SegmentedControl — ancien SegmentControl
 
-| Élément              | Avant                                                                            | Maintenant                                                                                                              |
-| -------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Élément              | Avant                                                                            | Maintenant                                                                                                         |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Exports et sélection | `SegmentControl`, `SegmentControlItem`, `activeIndex` et `active` sur les items. | `SegmentedControl`, `SegmentedControlItem` ; utiliser `value`, `defaultValue`, `onChange` et une `value` par item. |
-| Alignement           | `align` sur le parent.                                                           | Plus déclaré sur `SegmentedControl`.                                                                                    |
-| HTML et classes      | `.segmented-control` et `.segmented-control-item`.                               | Classes principales conservées, mais composition et indicateur `.segmented-control-indicator` ont changé.               |
+| Alignement           | `align` sur le parent.                                                           | Plus déclaré sur `SegmentedControl`.                                                                               |
+| HTML et classes      | `.segmented-control` et `.segmented-control-item`.                               | Classes principales conservées, mais composition et indicateur `.segmented-control-indicator` ont changé.          |
 
 ## Slider — ancien Range
 
-| Élément              | Avant                                                                | Maintenant                                                                                                                          |
-| -------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| Export et valeur     | `Range`, avec notamment `value`, `valueMin`, `valueMax` et `simple`. | `Slider` ; `value` et `defaultValue` sont des tableaux, avec un curseur par valeur.                                                 |
+| Élément              | Avant                                                                | Maintenant                                                                                                                     |
+| -------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Export et valeur     | `Range`, avec notamment `value`, `valueMin`, `valueMax` et `simple`. | `Slider` ; `value` et `defaultValue` sont des tableaux, avec un curseur par valeur.                                            |
 | Événements et bornes | `onChange`, `onChangeMin`, `onChangeMax`, `gap`, `unit`.             | `onChange(values, event?)`, `onValueCommit(values, event?)`, `minStepsBetweenThumbs` et `getValueText` ; migration nécessaire. |
-| HTML et classes      | Éléments et classes `.range-*`.                                      | Éléments et classes `.slider-*`, avec une structure de piste et de curseurs différente.                                             |
+| HTML et classes      | Éléments et classes `.range-*`.                                      | Éléments et classes `.slider-*`, avec une structure de piste et de curseurs différente.                                        |
 
 ## Stepper
 
@@ -203,7 +203,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 
 | Élément         | Avant                                          | Maintenant                                                                                                             |
 | --------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Événements      | `onChange`, `onClick`.                         | `onChange(checked, event)`.                                                                                           |
+| Événements      | `onChange`, `onClick`.                         | `onChange(checked, event)`.                                                                                            |
 | Props           | `reversed`, `readonly`, `value`, `name`.       | `labelPlacement` choisit le côté du label ; les autres props citées ne sont plus déclarées.                            |
 | HTML et classes | `.switch` et structure historique du contrôle. | `.switch` reste, mais les descendants utilisent notamment `.switch-control`, `.switch-label` et `.switch--full-width`. |
 
@@ -225,7 +225,7 @@ L’ancien dossier `dropdown` possède ses propres exports, mais n’apparaît p
 ## Tooltip — comparaison avec l’ancien Popover
 
 | Élément         | Avant                                                                       | Maintenant                                                                                                                                                                |
-| --------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Export          | `Popover`.                                                                  | `Tooltip` avec `TooltipTrigger` et `TooltipContent` ; ce n’est pas un remplacement automatique. Un nouveau `Popover` distinct existe aussi pour les contenus interactifs. |
 | Props           | `trigger`, `active`, `direction`, `arrowPosition`, contenu dans `children`. | Composition trigger / contenu ; `open`, `defaultOpen`, `onChange`, `placement`, `delay` et `timeout`.                                                                     |
 | Interactions    | Ancien conteneur piloté notamment par `active`.                             | Tooltip survol / focus sur Web, appui long sur Native ; le contenu est rendu dans un portail.                                                                             |

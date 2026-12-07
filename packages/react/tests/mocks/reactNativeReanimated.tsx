@@ -25,6 +25,8 @@ export const useAnimatedStyle = <T,>(factory: () => T): T => factory()
 
 export const withTiming = <T,>(value: T): T => value
 
+export const cancelAnimation = jest.fn()
+
 export const useReducedMotion = (): boolean => false
 
 export default { View }

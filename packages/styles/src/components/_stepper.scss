@@ -1,6 +1,5 @@
 // A Step is one bar; its children are shown by Stepper, above the bars.
 .stepper {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xxs);

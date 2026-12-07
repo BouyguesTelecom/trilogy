@@ -15,7 +15,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:3",
+          "com.figma.variableId": "VariableID:22:19",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -36,7 +36,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:4",
+          "com.figma.variableId": "VariableID:22:20",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -57,7 +57,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:5",
+          "com.figma.variableId": "VariableID:22:21",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -78,7 +78,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:6",
+          "com.figma.variableId": "VariableID:22:22",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -99,7 +99,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:7",
+          "com.figma.variableId": "VariableID:22:23",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -120,7 +120,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:8",
+          "com.figma.variableId": "VariableID:22:24",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -141,7 +141,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:9",
+          "com.figma.variableId": "VariableID:22:25",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -162,7 +162,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:10",
+          "com.figma.variableId": "VariableID:22:26",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -183,7 +183,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:11",
+          "com.figma.variableId": "VariableID:22:27",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -204,7 +204,7 @@
         },
         "$description": "Valeur reprise de la capture fournie.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:12",
+          "com.figma.variableId": "VariableID:22:28",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -227,7 +227,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:13",
+          "com.figma.variableId": "VariableID:22:29",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -248,7 +248,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:14",
+          "com.figma.variableId": "VariableID:22:30",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -269,7 +269,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:15",
+          "com.figma.variableId": "VariableID:22:31",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -290,7 +290,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:16",
+          "com.figma.variableId": "VariableID:22:32",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -311,7 +311,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:17",
+          "com.figma.variableId": "VariableID:22:33",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -332,7 +332,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:18",
+          "com.figma.variableId": "VariableID:22:34",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -353,7 +353,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:19",
+          "com.figma.variableId": "VariableID:22:35",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -374,7 +374,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:20",
+          "com.figma.variableId": "VariableID:22:36",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -395,7 +395,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:21",
+          "com.figma.variableId": "VariableID:22:37",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -416,7 +416,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:22",
+          "com.figma.variableId": "VariableID:22:38",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -439,7 +439,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:23",
+          "com.figma.variableId": "VariableID:22:39",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -460,7 +460,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:24",
+          "com.figma.variableId": "VariableID:22:40",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -481,7 +481,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:25",
+          "com.figma.variableId": "VariableID:22:41",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -502,7 +502,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:26",
+          "com.figma.variableId": "VariableID:22:42",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -523,7 +523,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:27",
+          "com.figma.variableId": "VariableID:22:43",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -544,7 +544,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:28",
+          "com.figma.variableId": "VariableID:22:44",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -565,7 +565,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:29",
+          "com.figma.variableId": "VariableID:22:45",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -586,7 +586,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:30",
+          "com.figma.variableId": "VariableID:22:46",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -607,7 +607,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:31",
+          "com.figma.variableId": "VariableID:22:47",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -628,7 +628,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:32",
+          "com.figma.variableId": "VariableID:22:48",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -651,7 +651,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:33",
+          "com.figma.variableId": "VariableID:22:49",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -672,7 +672,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:34",
+          "com.figma.variableId": "VariableID:22:50",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -693,7 +693,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:35",
+          "com.figma.variableId": "VariableID:22:51",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -714,7 +714,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:36",
+          "com.figma.variableId": "VariableID:22:52",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -735,7 +735,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:37",
+          "com.figma.variableId": "VariableID:22:53",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -756,7 +756,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:38",
+          "com.figma.variableId": "VariableID:22:54",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -777,7 +777,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:39",
+          "com.figma.variableId": "VariableID:22:55",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -798,7 +798,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:40",
+          "com.figma.variableId": "VariableID:22:56",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -819,7 +819,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:41",
+          "com.figma.variableId": "VariableID:22:57",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -840,7 +840,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:42",
+          "com.figma.variableId": "VariableID:22:58",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -863,7 +863,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:43",
+          "com.figma.variableId": "VariableID:22:59",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -884,7 +884,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:44",
+          "com.figma.variableId": "VariableID:22:60",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -905,7 +905,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:45",
+          "com.figma.variableId": "VariableID:22:61",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -926,7 +926,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:46",
+          "com.figma.variableId": "VariableID:22:62",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -947,7 +947,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:47",
+          "com.figma.variableId": "VariableID:22:63",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -968,7 +968,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:48",
+          "com.figma.variableId": "VariableID:22:64",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -989,7 +989,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:49",
+          "com.figma.variableId": "VariableID:22:65",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1010,7 +1010,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:50",
+          "com.figma.variableId": "VariableID:22:66",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1031,7 +1031,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:51",
+          "com.figma.variableId": "VariableID:22:67",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1052,7 +1052,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:52",
+          "com.figma.variableId": "VariableID:22:68",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1075,7 +1075,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:53",
+          "com.figma.variableId": "VariableID:22:69",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1096,7 +1096,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:54",
+          "com.figma.variableId": "VariableID:22:70",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1117,7 +1117,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:55",
+          "com.figma.variableId": "VariableID:22:71",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1138,7 +1138,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:56",
+          "com.figma.variableId": "VariableID:22:72",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1159,7 +1159,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:57",
+          "com.figma.variableId": "VariableID:22:73",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1180,7 +1180,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:58",
+          "com.figma.variableId": "VariableID:22:74",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1201,7 +1201,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:59",
+          "com.figma.variableId": "VariableID:22:75",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1222,7 +1222,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:60",
+          "com.figma.variableId": "VariableID:22:76",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1243,7 +1243,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:61",
+          "com.figma.variableId": "VariableID:22:77",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1264,7 +1264,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:62",
+          "com.figma.variableId": "VariableID:22:78",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1287,7 +1287,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:63",
+          "com.figma.variableId": "VariableID:22:79",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1308,7 +1308,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:64",
+          "com.figma.variableId": "VariableID:22:80",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1329,7 +1329,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:65",
+          "com.figma.variableId": "VariableID:22:81",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1350,7 +1350,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:66",
+          "com.figma.variableId": "VariableID:22:82",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1371,7 +1371,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:67",
+          "com.figma.variableId": "VariableID:22:83",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1392,7 +1392,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:68",
+          "com.figma.variableId": "VariableID:22:84",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1413,7 +1413,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:69",
+          "com.figma.variableId": "VariableID:22:85",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1434,7 +1434,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:70",
+          "com.figma.variableId": "VariableID:22:86",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1455,7 +1455,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:71",
+          "com.figma.variableId": "VariableID:22:87",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1476,7 +1476,7 @@
         },
         "$description": "Gamme proposée, à valider ; ne constitue pas une palette officielle.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:3:72",
+          "com.figma.variableId": "VariableID:22:88",
           "com.figma.scopes": [
             "ALL_FILLS",
             "STROKE_COLOR"
@@ -1498,7 +1498,26 @@
       },
       "$description": "Couleur transparente, alpha 0.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:6",
+        "com.figma.variableId": "VariableID:22:115",
+        "com.figma.scopes": [
+          "ALL_SCOPES"
+        ]
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0,
+          0,
+          0
+        ],
+        "alpha": 0.5,
+        "hex": "#000000"
+      },
+      "$extensions": {
+        "com.figma.variableId": "VariableID:2135:2125",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -1519,7 +1538,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #E5EEF3.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:7",
+          "com.figma.variableId": "VariableID:22:116",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1539,7 +1558,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #BBC6CD.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:8",
+          "com.figma.variableId": "VariableID:22:117",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1559,7 +1578,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #9BAAB5.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:9",
+          "com.figma.variableId": "VariableID:22:118",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1579,7 +1598,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #6D8394.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:10",
+          "com.figma.variableId": "VariableID:22:119",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1599,7 +1618,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #516B7F.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:11",
+          "com.figma.variableId": "VariableID:22:120",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1619,7 +1638,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #062B3F.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:12",
+          "com.figma.variableId": "VariableID:22:121",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1639,7 +1658,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #042435.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:13",
+          "com.figma.variableId": "VariableID:22:122",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1659,7 +1678,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #041C29.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:14",
+          "com.figma.variableId": "VariableID:22:123",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1679,7 +1698,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #04141D.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:15",
+          "com.figma.variableId": "VariableID:22:124",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1699,7 +1718,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #040C10.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:16",
+          "com.figma.variableId": "VariableID:22:125",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1721,7 +1740,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #E5F1F2.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:17",
+          "com.figma.variableId": "VariableID:22:126",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1741,7 +1760,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #CBE8EC.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:18",
+          "com.figma.variableId": "VariableID:22:127",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1761,7 +1780,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #A6DFE8.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:19",
+          "com.figma.variableId": "VariableID:22:128",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1781,7 +1800,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #7ED8E7.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:20",
+          "com.figma.variableId": "VariableID:22:129",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1801,7 +1820,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #57D2E5.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:21",
+          "com.figma.variableId": "VariableID:22:130",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1821,7 +1840,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #CCF2F8.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:22",
+          "com.figma.variableId": "VariableID:22:131",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1841,7 +1860,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #82E2F1.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:23",
+          "com.figma.variableId": "VariableID:22:132",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1861,7 +1880,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #41CFE5.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:24",
+          "com.figma.variableId": "VariableID:22:133",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1881,7 +1900,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #22A2B7.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:25",
+          "com.figma.variableId": "VariableID:22:134",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1901,7 +1920,7 @@
         },
         "$description": "Valeur exacte de la capture utilisateur du 2 novembre 2026 : #205E68.",
         "$extensions": {
-          "com.figma.variableId": "VariableID:24:26",
+          "com.figma.variableId": "VariableID:22:135",
           "com.figma.scopes": [
             "ALL_SCOPES"
           ]
@@ -1915,7 +1934,7 @@
       "$value": 4,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:73",
+        "com.figma.variableId": "VariableID:22:89",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1927,7 +1946,7 @@
       "$value": 8,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:74",
+        "com.figma.variableId": "VariableID:22:90",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1939,7 +1958,7 @@
       "$value": 12,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:75",
+        "com.figma.variableId": "VariableID:22:91",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1951,7 +1970,7 @@
       "$value": 16,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:76",
+        "com.figma.variableId": "VariableID:22:92",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1963,7 +1982,7 @@
       "$value": 24,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:77",
+        "com.figma.variableId": "VariableID:22:93",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1975,7 +1994,7 @@
       "$value": 32,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:78",
+        "com.figma.variableId": "VariableID:22:94",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1987,7 +2006,7 @@
       "$value": 40,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:79",
+        "com.figma.variableId": "VariableID:22:95",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -1999,7 +2018,7 @@
       "$value": 48,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:80",
+        "com.figma.variableId": "VariableID:22:96",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -2011,7 +2030,7 @@
       "$value": 56,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:81",
+        "com.figma.variableId": "VariableID:22:97",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -2023,7 +2042,7 @@
       "$value": 64,
       "$description": "Espacement en px, repris de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:82",
+        "com.figma.variableId": "VariableID:22:98",
         "com.figma.scopes": [
           "WIDTH_HEIGHT",
           "GAP"
@@ -2035,7 +2054,7 @@
       "$value": 0,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:27",
+        "com.figma.variableId": "VariableID:22:136",
         "com.figma.scopes": [
           "GAP"
         ]
@@ -2048,7 +2067,7 @@
       "$value": "roboto",
       "$description": "Famille de texte, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:83",
+        "com.figma.variableId": "VariableID:22:99",
         "com.figma.scopes": [
           "FONT_FAMILY"
         ]
@@ -2059,7 +2078,7 @@
       "$value": "alatsi",
       "$description": "Famille de titres, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:84",
+        "com.figma.variableId": "VariableID:22:100",
         "com.figma.scopes": [
           "FONT_FAMILY"
         ]
@@ -2070,7 +2089,7 @@
       "$value": 12,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:85",
+        "com.figma.variableId": "VariableID:22:101",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2081,7 +2100,7 @@
       "$value": 14,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:86",
+        "com.figma.variableId": "VariableID:22:102",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2092,7 +2111,7 @@
       "$value": 16,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:87",
+        "com.figma.variableId": "VariableID:22:103",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2103,7 +2122,7 @@
       "$value": 18,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:88",
+        "com.figma.variableId": "VariableID:22:104",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2114,7 +2133,7 @@
       "$value": 20,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:89",
+        "com.figma.variableId": "VariableID:22:105",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2125,7 +2144,7 @@
       "$value": 22,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:90",
+        "com.figma.variableId": "VariableID:22:106",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2136,7 +2155,7 @@
       "$value": 24,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:91",
+        "com.figma.variableId": "VariableID:22:107",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2147,7 +2166,7 @@
       "$value": 28,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:92",
+        "com.figma.variableId": "VariableID:22:108",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2158,7 +2177,7 @@
       "$value": 36,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:93",
+        "com.figma.variableId": "VariableID:22:109",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2169,7 +2188,7 @@
       "$value": 48,
       "$description": "Taille en px, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:94",
+        "com.figma.variableId": "VariableID:22:110",
         "com.figma.scopes": [
           "FONT_SIZE"
         ]
@@ -2180,7 +2199,7 @@
       "$value": 400,
       "$description": "Graisse numérique, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:95",
+        "com.figma.variableId": "VariableID:22:111",
         "com.figma.scopes": [
           "FONT_STYLE"
         ]
@@ -2191,7 +2210,7 @@
       "$value": 500,
       "$description": "Graisse numérique, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:96",
+        "com.figma.variableId": "VariableID:22:112",
         "com.figma.scopes": [
           "FONT_STYLE"
         ]
@@ -2202,7 +2221,7 @@
       "$value": 600,
       "$description": "Graisse numérique, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:97",
+        "com.figma.variableId": "VariableID:22:113",
         "com.figma.scopes": [
           "FONT_STYLE"
         ]
@@ -2213,7 +2232,7 @@
       "$value": 700,
       "$description": "Graisse numérique, reprise de la capture.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:3:98",
+        "com.figma.variableId": "VariableID:22:114",
         "com.figma.scopes": [
           "FONT_STYLE"
         ]
@@ -2224,7 +2243,7 @@
       "$value": 400,
       "$description": "Graisse — capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:28",
+        "com.figma.variableId": "VariableID:22:137",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -2235,7 +2254,7 @@
       "$value": 500,
       "$description": "Graisse — capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:29",
+        "com.figma.variableId": "VariableID:22:138",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -2246,7 +2265,7 @@
       "$value": 600,
       "$description": "Graisse — capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:30",
+        "com.figma.variableId": "VariableID:22:139",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -2257,7 +2276,7 @@
       "$value": 700,
       "$description": "Graisse — capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:31",
+        "com.figma.variableId": "VariableID:22:140",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -2270,7 +2289,7 @@
       "$value": 0,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:32",
+        "com.figma.variableId": "VariableID:22:141",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ]
@@ -2281,7 +2300,7 @@
       "$value": 4,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:33",
+        "com.figma.variableId": "VariableID:22:142",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ]
@@ -2292,7 +2311,7 @@
       "$value": 8,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:34",
+        "com.figma.variableId": "VariableID:22:143",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ]
@@ -2303,7 +2322,7 @@
       "$value": 16,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:35",
+        "com.figma.variableId": "VariableID:22:144",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ]
@@ -2314,7 +2333,7 @@
       "$value": 24,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:36",
+        "com.figma.variableId": "VariableID:22:145",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ]
@@ -2325,7 +2344,7 @@
       "$value": 9999,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:37",
+        "com.figma.variableId": "VariableID:22:146",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ]
@@ -2338,7 +2357,7 @@
       "$value": 1,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:38",
+        "com.figma.variableId": "VariableID:22:147",
         "com.figma.scopes": [
           "STROKE_FLOAT"
         ]
@@ -2349,7 +2368,7 @@
       "$value": 2,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:39",
+        "com.figma.variableId": "VariableID:22:148",
         "com.figma.scopes": [
           "STROKE_FLOAT"
         ]
@@ -2360,7 +2379,7 @@
       "$value": 4,
       "$description": "Valeur proposée : absente des captures utilisateur. À valider. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:40",
+        "com.figma.variableId": "VariableID:22:149",
         "com.figma.scopes": [
           "STROKE_FLOAT"
         ]
@@ -2373,7 +2392,7 @@
       "$value": 16,
       "$description": "Taille d’icône en px, valeur exacte de la capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:41",
+        "com.figma.variableId": "VariableID:22:150",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ]
@@ -2384,7 +2403,7 @@
       "$value": 20,
       "$description": "Taille d’icône en px, valeur exacte de la capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:42",
+        "com.figma.variableId": "VariableID:22:151",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ]
@@ -2395,7 +2414,7 @@
       "$value": 32,
       "$description": "Taille d’icône en px, valeur exacte de la capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:43",
+        "com.figma.variableId": "VariableID:22:152",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ]
@@ -2406,7 +2425,7 @@
       "$value": 66,
       "$description": "Taille d’icône en px, valeur exacte de la capture utilisateur.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:44",
+        "com.figma.variableId": "VariableID:22:153",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ]
@@ -2418,7 +2437,7 @@
       "$type": "number",
       "$value": 16,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:45",
+        "com.figma.variableId": "VariableID:22:154",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -2428,7 +2447,7 @@
       "$type": "number",
       "$value": 32,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:46",
+        "com.figma.variableId": "VariableID:22:155",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]
@@ -2438,7 +2457,7 @@
       "$type": "number",
       "$value": 48,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:47",
+        "com.figma.variableId": "VariableID:22:156",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ]

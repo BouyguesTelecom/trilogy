@@ -10,7 +10,10 @@
     "build": "sass --no-source-map src/trilogy.scss dist/default/trilogy.css",
     "test": "echo \"Error: no test specified\" && exit 1",
     "generate:scss": "node scripts/tokens.js scss",
-    "generate:interfaces": "node scripts/tokens.js interfaces"
+    "generate:theme": "node scripts/tokens.js theme",
+    "generate:interfaces": "node scripts/tokens.js interfaces",
+    "test:tokens": "node --test scripts/theme-tokens.test.js",
+    "test:reflow": "node --test scripts/modal-reflow.test.mjs"
   },
   "keywords": [],
   "author": "",

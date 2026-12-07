@@ -5,7 +5,7 @@
       "$value": "roboto",
       "$description": "Token typographique sémantique → Font/font-family-1. Valeur commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:142",
+        "com.figma.variableId": "VariableID:22:251",
         "com.figma.scopes": [
           "FONT_FAMILY"
         ],
@@ -13,9 +13,9 @@
           "WEB": "var(--font-family-primary)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:83",
+          "targetVariableId": "VariableID:22:99",
           "targetVariableName": "Font/font-family-1",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -25,7 +25,7 @@
       "$value": "alatsi",
       "$description": "Token typographique sémantique → Font/font-family-2. Valeur commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:143",
+        "com.figma.variableId": "VariableID:22:252",
         "com.figma.scopes": [
           "FONT_FAMILY"
         ],
@@ -33,9 +33,9 @@
           "WEB": "var(--font-family-secondary)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:84",
+          "targetVariableId": "VariableID:22:100",
           "targetVariableName": "Font/font-family-2",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -46,7 +46,7 @@
       "$type": "number",
       "$value": 12,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:148",
+        "com.figma.variableId": "VariableID:22:253",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -54,9 +54,9 @@
           "WEB": "var(--font-size-xs)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:85",
+          "targetVariableId": "VariableID:22:101",
           "targetVariableName": "Font/font-size-50",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -65,7 +65,7 @@
       "$type": "number",
       "$value": 14,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:149",
+        "com.figma.variableId": "VariableID:22:254",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -73,9 +73,9 @@
           "WEB": "var(--font-size-sm)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:86",
+          "targetVariableId": "VariableID:22:102",
           "targetVariableName": "Font/font-size-100",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -84,7 +84,7 @@
       "$type": "number",
       "$value": 16,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:150",
+        "com.figma.variableId": "VariableID:22:255",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -92,9 +92,9 @@
           "WEB": "var(--font-size-base)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:87",
+          "targetVariableId": "VariableID:22:103",
           "targetVariableName": "Font/font-size-200",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -103,7 +103,7 @@
       "$type": "number",
       "$value": 20,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:151",
+        "com.figma.variableId": "VariableID:22:256",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -111,9 +111,9 @@
           "WEB": "var(--font-size-md)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:89",
+          "targetVariableId": "VariableID:22:105",
           "targetVariableName": "Font/font-size-400",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -122,7 +122,7 @@
       "$type": "number",
       "$value": 22,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:152",
+        "com.figma.variableId": "VariableID:22:257",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -130,9 +130,9 @@
           "WEB": "var(--font-size-lg)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:90",
+          "targetVariableId": "VariableID:22:106",
           "targetVariableName": "Font/font-size-500",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -141,7 +141,7 @@
       "$type": "number",
       "$value": 24,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:153",
+        "com.figma.variableId": "VariableID:22:258",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -149,9 +149,9 @@
           "WEB": "var(--font-size-xl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:91",
+          "targetVariableId": "VariableID:22:107",
           "targetVariableName": "Font/font-size-600",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -160,7 +160,7 @@
       "$type": "number",
       "$value": 28,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:154",
+        "com.figma.variableId": "VariableID:22:259",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -168,9 +168,9 @@
           "WEB": "var(--font-size-xxl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:92",
+          "targetVariableId": "VariableID:22:108",
           "targetVariableName": "Font/font-size-700",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -179,7 +179,7 @@
       "$type": "number",
       "$value": 36,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:155",
+        "com.figma.variableId": "VariableID:22:260",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -187,9 +187,9 @@
           "WEB": "var(--font-size-xxxl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:93",
+          "targetVariableId": "VariableID:22:109",
           "targetVariableName": "Font/font-size-800",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -198,7 +198,7 @@
       "$type": "number",
       "$value": 48,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:156",
+        "com.figma.variableId": "VariableID:22:261",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -206,9 +206,9 @@
           "WEB": "var(--font-size-xxxxl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:94",
+          "targetVariableId": "VariableID:22:110",
           "targetVariableName": "Font/font-size-900",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -220,7 +220,7 @@
       "$value": 400,
       "$description": "Token typographique sémantique → Font/font-weight-100. Valeur commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:28:18",
+        "com.figma.variableId": "VariableID:22:262",
         "com.figma.scopes": [
           "FONT_STYLE"
         ],
@@ -228,9 +228,9 @@
           "WEB": "var(--font-weight-regular)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:28",
+          "targetVariableId": "VariableID:22:137",
           "targetVariableName": "Font/font-weight-100",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -240,7 +240,7 @@
       "$value": 500,
       "$description": "Token typographique sémantique → Font/font-weight-200. Valeur commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:28:19",
+        "com.figma.variableId": "VariableID:22:263",
         "com.figma.scopes": [
           "FONT_STYLE"
         ],
@@ -248,9 +248,9 @@
           "WEB": "var(--font-weight-medium)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:29",
+          "targetVariableId": "VariableID:22:138",
           "targetVariableName": "Font/font-weight-200",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -260,7 +260,7 @@
       "$value": 600,
       "$description": "Token typographique sémantique → Font/font-weight-300. Valeur commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:28:20",
+        "com.figma.variableId": "VariableID:22:264",
         "com.figma.scopes": [
           "FONT_STYLE"
         ],
@@ -268,9 +268,9 @@
           "WEB": "var(--font-weight-semibold)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:30",
+          "targetVariableId": "VariableID:22:139",
           "targetVariableName": "Font/font-weight-300",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -280,7 +280,7 @@
       "$value": 700,
       "$description": "Token typographique sémantique → Font/font-weight-400. Valeur commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:28:21",
+        "com.figma.variableId": "VariableID:22:265",
         "com.figma.scopes": [
           "FONT_STYLE"
         ],
@@ -288,9 +288,9 @@
           "WEB": "var(--font-weight-bold)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:31",
+          "targetVariableId": "VariableID:22:140",
           "targetVariableName": "Font/font-weight-400",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }

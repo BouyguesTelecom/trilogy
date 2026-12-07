@@ -5,7 +5,7 @@
       "$value": 9999,
       "$description": "Alias de Radius/radius-500. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:117",
+        "com.figma.variableId": "VariableID:22:226",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ],
@@ -13,9 +13,9 @@
           "WEB": "var(--radius-full)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:37",
+          "targetVariableId": "VariableID:22:146",
           "targetVariableName": "Radius/radius-500",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -25,7 +25,7 @@
       "$value": 24,
       "$description": "Alias de Radius/radius-400. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:118",
+        "com.figma.variableId": "VariableID:22:227",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ],
@@ -33,9 +33,9 @@
           "WEB": "var(--radius-lg)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:36",
+          "targetVariableId": "VariableID:22:145",
           "targetVariableName": "Radius/radius-400",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -45,7 +45,7 @@
       "$value": 16,
       "$description": "Alias de Radius/radius-300. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:119",
+        "com.figma.variableId": "VariableID:22:228",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ],
@@ -53,9 +53,9 @@
           "WEB": "var(--radius-md)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:35",
+          "targetVariableId": "VariableID:22:144",
           "targetVariableName": "Radius/radius-300",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -65,7 +65,7 @@
       "$value": 8,
       "$description": "Alias de Radius/radius-200. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:120",
+        "com.figma.variableId": "VariableID:22:229",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ],
@@ -73,9 +73,9 @@
           "WEB": "var(--radius-sm)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:34",
+          "targetVariableId": "VariableID:22:143",
           "targetVariableName": "Radius/radius-200",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -85,7 +85,7 @@
       "$value": 4,
       "$description": "Alias de Radius/radius-100. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:121",
+        "com.figma.variableId": "VariableID:22:230",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ],
@@ -93,9 +93,9 @@
           "WEB": "var(--radius-xs)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:33",
+          "targetVariableId": "VariableID:22:142",
           "targetVariableName": "Radius/radius-100",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -105,7 +105,7 @@
       "$value": 0,
       "$description": "Alias de Radius/radius-000. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:122",
+        "com.figma.variableId": "VariableID:22:231",
         "com.figma.scopes": [
           "CORNER_RADIUS"
         ],
@@ -113,9 +113,9 @@
           "WEB": "var(--radius-none)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:32",
+          "targetVariableId": "VariableID:22:141",
           "targetVariableName": "Radius/radius-000",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -127,7 +127,7 @@
       "$value": 40,
       "$description": "Alias de Spacing/Space07. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:123",
+        "com.figma.variableId": "VariableID:22:232",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -135,9 +135,9 @@
           "WEB": "var(--spacing-xxxl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:79",
+          "targetVariableId": "VariableID:22:95",
           "targetVariableName": "Spacing/Space07",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -147,7 +147,7 @@
       "$value": 40,
       "$description": "Alias de Spacing/Space07. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:124",
+        "com.figma.variableId": "VariableID:22:233",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -155,9 +155,9 @@
           "WEB": "var(--spacing-xxl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:79",
+          "targetVariableId": "VariableID:22:95",
           "targetVariableName": "Spacing/Space07",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -167,7 +167,7 @@
       "$value": 32,
       "$description": "Alias de Spacing/Space06. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:125",
+        "com.figma.variableId": "VariableID:22:234",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -175,9 +175,9 @@
           "WEB": "var(--spacing-xl)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:78",
+          "targetVariableId": "VariableID:22:94",
           "targetVariableName": "Spacing/Space06",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -187,7 +187,7 @@
       "$value": 24,
       "$description": "Alias de Spacing/Space05. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:126",
+        "com.figma.variableId": "VariableID:22:235",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -195,9 +195,9 @@
           "WEB": "var(--spacing-lg)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:77",
+          "targetVariableId": "VariableID:22:93",
           "targetVariableName": "Spacing/Space05",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -207,7 +207,7 @@
       "$value": 16,
       "$description": "Alias de Spacing/Space04. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:127",
+        "com.figma.variableId": "VariableID:22:236",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -215,9 +215,9 @@
           "WEB": "var(--spacing-md)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:76",
+          "targetVariableId": "VariableID:22:92",
           "targetVariableName": "Spacing/Space04",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -227,7 +227,7 @@
       "$value": 12,
       "$description": "Alias de Spacing/Space03. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:128",
+        "com.figma.variableId": "VariableID:22:237",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -235,9 +235,9 @@
           "WEB": "var(--spacing-sm)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:75",
+          "targetVariableId": "VariableID:22:91",
           "targetVariableName": "Spacing/Space03",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -247,7 +247,7 @@
       "$value": 8,
       "$description": "Alias de Spacing/Space02. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:129",
+        "com.figma.variableId": "VariableID:22:238",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -255,9 +255,9 @@
           "WEB": "var(--spacing-xs)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:74",
+          "targetVariableId": "VariableID:22:90",
           "targetVariableName": "Spacing/Space02",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -267,7 +267,7 @@
       "$value": 4,
       "$description": "Alias de Spacing/Space01. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:130",
+        "com.figma.variableId": "VariableID:22:239",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -275,9 +275,9 @@
           "WEB": "var(--spacing-xxs)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:3:73",
+          "targetVariableId": "VariableID:22:89",
           "targetVariableName": "Spacing/Space01",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -287,7 +287,7 @@
       "$value": 0,
       "$description": "Alias de Spacing/Space00. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:131",
+        "com.figma.variableId": "VariableID:22:240",
         "com.figma.scopes": [
           "GAP"
         ],
@@ -295,9 +295,9 @@
           "WEB": "var(--spacing-none)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:27",
+          "targetVariableId": "VariableID:22:136",
           "targetVariableName": "Spacing/Space00",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -309,7 +309,7 @@
       "$value": 1,
       "$description": "Alias de Border/border-width-100. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:132",
+        "com.figma.variableId": "VariableID:22:241",
         "com.figma.scopes": [
           "STROKE_FLOAT"
         ],
@@ -317,9 +317,9 @@
           "WEB": "var(--border-width-sm)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:38",
+          "targetVariableId": "VariableID:22:147",
           "targetVariableName": "Border/border-width-100",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -329,7 +329,7 @@
       "$value": 2,
       "$description": "Alias de Border/border-width-200. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:133",
+        "com.figma.variableId": "VariableID:22:242",
         "com.figma.scopes": [
           "STROKE_FLOAT"
         ],
@@ -337,9 +337,9 @@
           "WEB": "var(--border-width-md)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:39",
+          "targetVariableId": "VariableID:22:148",
           "targetVariableName": "Border/border-width-200",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -349,7 +349,7 @@
       "$value": 4,
       "$description": "Alias de Border/border-width-300. Mappage repris de la capture utilisateur. Unité px.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:134",
+        "com.figma.variableId": "VariableID:22:243",
         "com.figma.scopes": [
           "STROKE_FLOAT"
         ],
@@ -357,9 +357,9 @@
           "WEB": "var(--border-width-lg)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:40",
+          "targetVariableId": "VariableID:22:149",
           "targetVariableName": "Border/border-width-300",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -371,7 +371,7 @@
       "$value": 16,
       "$description": "Taille d’icône xs : 16 px. Alias direct de Icon/icon-size-100. Commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:135",
+        "com.figma.variableId": "VariableID:22:244",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ],
@@ -379,9 +379,9 @@
           "WEB": "var(--icon-size-xs)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:41",
+          "targetVariableId": "VariableID:22:150",
           "targetVariableName": "Icon/icon-size-100",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -391,7 +391,7 @@
       "$value": 20,
       "$description": "Taille d’icône sm : 20 px. Alias direct de Icon/icon-size-200. Commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:136",
+        "com.figma.variableId": "VariableID:22:245",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ],
@@ -399,9 +399,9 @@
           "WEB": "var(--icon-size-sm)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:42",
+          "targetVariableId": "VariableID:22:151",
           "targetVariableName": "Icon/icon-size-200",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -411,7 +411,7 @@
       "$value": 32,
       "$description": "Taille d’icône md : 32 px. Alias direct de Icon/icon-size-300. Commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:137",
+        "com.figma.variableId": "VariableID:22:246",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ],
@@ -419,9 +419,9 @@
           "WEB": "var(--icon-size-md)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:43",
+          "targetVariableId": "VariableID:22:152",
           "targetVariableName": "Icon/icon-size-300",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -431,7 +431,7 @@
       "$value": 66,
       "$description": "Taille d’icône lg : 66 px. Alias direct de Icon/icon-size-400. Commune à Light et Dark.",
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:138",
+        "com.figma.variableId": "VariableID:22:247",
         "com.figma.scopes": [
           "WIDTH_HEIGHT"
         ],
@@ -439,9 +439,9 @@
           "WEB": "var(--icon-size-lg)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:44",
+          "targetVariableId": "VariableID:22:153",
           "targetVariableName": "Icon/icon-size-400",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -452,7 +452,7 @@
       "$type": "number",
       "$value": 16,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:139",
+        "com.figma.variableId": "VariableID:22:248",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -460,9 +460,9 @@
           "WEB": "var(--size-xs)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:45",
+          "targetVariableId": "VariableID:22:154",
           "targetVariableName": "size/size01",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -471,7 +471,7 @@
       "$type": "number",
       "$value": 32,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:140",
+        "com.figma.variableId": "VariableID:22:249",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -479,9 +479,9 @@
           "WEB": "var(--size-sm)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:46",
+          "targetVariableId": "VariableID:22:155",
           "targetVariableName": "size/size02",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }
@@ -490,7 +490,7 @@
       "$type": "number",
       "$value": 48,
       "$extensions": {
-        "com.figma.variableId": "VariableID:24:141",
+        "com.figma.variableId": "VariableID:22:250",
         "com.figma.scopes": [
           "ALL_SCOPES"
         ],
@@ -498,9 +498,9 @@
           "WEB": "var(--size-md)"
         },
         "com.figma.aliasData": {
-          "targetVariableId": "VariableID:24:47",
+          "targetVariableId": "VariableID:22:156",
           "targetVariableName": "size/size03",
-          "targetVariableSetId": "VariableCollectionId:3:2",
+          "targetVariableSetId": "VariableCollectionId:22:15",
           "targetVariableSetName": "Primitive_BouyguesTelecom"
         }
       }

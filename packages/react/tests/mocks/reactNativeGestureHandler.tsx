@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { ScrollView as NativeScrollView } from "react-native"
 
 type PanConfig = Record<string, unknown>
 
@@ -22,3 +23,5 @@ export const GestureHandlerRootView = ({
 }: {
   children: ReactNode
 }): ReactNode => children
+
+export const ScrollView: typeof NativeScrollView = NativeScrollView

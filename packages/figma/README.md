@@ -31,3 +31,9 @@ pnpm generate:interfaces
 ```
 
 Le script lit `variables/Light.tokens.json` et met à jour les fichiers correspondants dans `packages/react/src/interfaces/`.
+
+## Générer les styles et le thème React
+
+Après la récupération des tokens, `pnpm generate:scss` régénère les variables SCSS et le thème React Native à partir des modes Light et Dark, des dimensions et des polices. `pnpm generate:theme` permet de régénérer uniquement le thème React. Les valeurs de couleurs avec transparence conservent leur canal alpha.
+
+Le thème généré contient les mêmes clés dans les deux modes : la génération échoue si les tokens de couleurs Light et Dark divergent. Les thèmes personnalisés doivent fournir les nouvelles clés sémantiques ajoutées aux exports Figma, notamment `backgroundOverlay` dans chaque mode.

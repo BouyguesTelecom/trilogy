@@ -87,16 +87,16 @@ A disabled switch ignores the user and is greyed, with its label.
 
 ## API Reference
 
-| Prop                        | Type                                                        | Default  | Support        | Description                                                        |
-| --------------------------- | ----------------------------------------------------------- | -------- | --------------- | ------------------------------------------------------------------ |
-| `label`                     | `ReactNode`                                                | —        | Web · Mobile    | Optional label of the switch.                                    |
-| `labelPlacement`            | `SwitchLabelPlacement`                                    | `right`  | Web · Mobile    | Side of the label: `left` or `right`.                          |
-| `fullWidth`                 | `boolean`                                                  | `false`  | Web · Mobile    | Expands the switch to its container width.                      |
-| `checked`                   | `boolean`                                                  | —        | Web · Mobile    | Controlled checked state.                                        |
-| `defaultChecked`            | `boolean`                                                  | `false`  | Web · Mobile    | Initial uncontrolled checked state.                              |
-| `onChange`                  | `(checked: boolean, event: InteractionEvent) => void`    | —        | Web · Mobile    | Reports the next checked value and event.                        |
-| `disabled`                  | `boolean`                                                  | `false`  | Web · Mobile    | Prevents toggling.                                              |
-| `id`, `testId`, `style`, `className` | `CommonProps`                                      | —        | Web · Mobile    | Identifiers and style override.                                  |
-| `accessibilityLabel`        | `string`                                                  | —        | Web · Mobile    | Accessible name, replacing the label's name.                    |
+| Prop                                 | Type                                                  | Default | Support      | Description                                  |
+| ------------------------------------ | ----------------------------------------------------- | ------- | ------------ | -------------------------------------------- |
+| `label`                              | `ReactNode`                                           | —       | Web · Mobile | Optional label of the switch.                |
+| `labelPlacement`                     | `SwitchLabelPlacement`                                | `right` | Web · Mobile | Side of the label: `left` or `right`.        |
+| `fullWidth`                          | `boolean`                                             | `false` | Web · Mobile | Expands the switch to its container width.   |
+| `checked`                            | `boolean`                                             | —       | Web · Mobile | Controlled checked state.                    |
+| `defaultChecked`                     | `boolean`                                             | `false` | Web · Mobile | Initial uncontrolled checked state.          |
+| `onChange`                           | `(checked: boolean, event: InteractionEvent) => void` | —       | Web · Mobile | Reports the next checked value and event.    |
+| `disabled`                           | `boolean`                                             | `false` | Web · Mobile | Prevents toggling.                           |
+| `id`, `testId`, `style`, `className` | `CommonProps`                                         | —       | Web · Mobile | Identifiers and style override.              |
+| `accessibilityLabel`                 | `string`                                              | —       | Web · Mobile | Accessible name, replacing the label's name. |
 
 On Web, the control is a native checkbox with the `switch` role, so the Space key and the form behavior come with it, and the label is a `label` linked to it. On Native, the whole `Switch` is the pressable element, with the `switch` role and its checked and disabled states, and the thumb slides unless reduced motion is on.

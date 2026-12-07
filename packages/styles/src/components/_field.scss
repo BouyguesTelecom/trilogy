@@ -1,6 +1,5 @@
 // A Field is a control with its label, description and error.
 .field {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xs);
@@ -51,7 +50,6 @@ $field-justify-content: (
 
 // A fieldset is reset, and gaps its fields; a legend is not a flex item, so it keeps its own space.
 .field-set {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-md);
@@ -70,7 +68,6 @@ $field-justify-content: (
 }
 
 .field-group {
-  box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-lg);
