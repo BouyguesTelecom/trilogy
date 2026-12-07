@@ -10,6 +10,7 @@ import {
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
+  StyleSheet,
   Text,
   TextInput,
   View,
@@ -27,7 +28,7 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Label } from "../label/label.native"
-import { useInputStyles } from "./input.styles.native"
+import { themedStyles } from "./input.styles.native"
 import { InputStatus, InputType, type InputProps } from "./input.types"
 import { InputProgressBar } from "./progressBar/inputProgressBar.native"
 import { InputRule } from "./rule/inputRule.native"
@@ -35,6 +36,16 @@ import { InputRules } from "./rules/inputRules.native"
 import { InputSecurity } from "./security/inputSecurity.native"
 
 export type InputNativeRef = ComponentRef<typeof TextInput>
+
+const styles = StyleSheet.create({
+  containerView: { alignSelf: "stretch" },
+  controlBase: { flexDirection: "row", alignItems: "center" },
+  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
+  addOnView: { justifyContent: "center", alignItems: "center" },
+  inputBase: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  inputAddOn: { flexGrow: 1, flexShrink: 1, minWidth: 0, borderWidth: 0 },
+  inputFocused: { outlineStyle: "solid", outlineOffset: 0 },
+})
 
 const KEYBOARDS: Partial<Record<InputType, KeyboardTypeOptions>> = {
   [InputType.email]: "email-address",
@@ -127,7 +138,6 @@ export const Input: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useInputStyles()
     const { colors, mode } = useTrilogyContext()
     const sampleId = useId()
     const helpId = useId()
@@ -192,30 +202,9 @@ export const Input: ForwardRefExoticComponent<
         onMouseLeave?.(event as unknown as InteractionEvent),
       [onMouseLeave]
     )
-    const inputStyle = useMemo(
-      () => [
-        styles.input.base,
-        hasAddOn && styles.input.addOn,
-        !hasAddOn && focused && styles.input.focused,
-        !hasAddOn && status && styles.input[status],
-        disabled && styles.input.disabled,
-        style as StyleProp<TextStyle>,
-      ],
-      [styles, hasAddOn, focused, status, disabled, style]
-    )
     const accessibilityState = useMemo(
       () => ({ disabled: !!disabled }),
       [disabled]
-    )
-    const containerStyle = styles.container.view
-    const controlStyle = useMemo(
-      () => [
-        styles.control.base,
-        focused && styles.control.focused,
-        status && styles.control[status],
-        disabled && styles.control.disabled,
-      ],
-      [styles, focused, status, disabled]
     )
     const capitalize =
       autoCapitalize ??
@@ -230,7 +219,6 @@ export const Input: ForwardRefExoticComponent<
         .filter(Boolean)
         .join(" ") ||
         undefined)
-    const helpStyleKey = disabled ? "disabled" : (status ?? "default")
     const securityValue =
       value !== undefined
         ? formatPattern
@@ -289,29 +277,74 @@ export const Input: ForwardRefExoticComponent<
         accessibilityState={accessibilityState}
         aria-invalid={status === InputStatus.error || undefined}
         aria-required={required}
-        style={inputStyle}
+        style={[
+          themedStyles.default[mode].inputBase,
+          styles.inputBase,
+          hasAddOn && themedStyles.default[mode].inputAddOn,
+          hasAddOn && styles.inputAddOn,
+          !hasAddOn && focused && themedStyles.default[mode].inputFocused,
+          !hasAddOn && focused && styles.inputFocused,
+          !hasAddOn &&
+            status === InputStatus.success &&
+            themedStyles.default[mode].inputSuccess,
+          !hasAddOn &&
+            status === InputStatus.warning &&
+            themedStyles.default[mode].inputWarning,
+          !hasAddOn &&
+            status === InputStatus.error &&
+            themedStyles.default[mode].inputError,
+          disabled && themedStyles.default[mode].inputDisabled,
+          style as StyleProp<TextStyle>,
+        ]}
       />
     )
     return (
-      <View style={containerStyle}>
+      <View
+        style={[themedStyles.default[mode].containerView, styles.containerView]}
+      >
         {label ? (
           <Label>
             {label}
-            {required ? <Text style={styles.required.text}>{" *"}</Text> : null}
+            {required ? (
+              <Text style={themedStyles.default[mode].requiredText}>
+                {" *"}
+              </Text>
+            ) : null}
           </Label>
         ) : null}
         {label && sample ? (
-          <Text nativeID={sampleId} style={styles.sample.text}>
+          <Text
+            nativeID={sampleId}
+            style={themedStyles.default[mode].sampleText}
+          >
             {sample}
           </Text>
         ) : null}
         {hasAddOn ? (
-          <View style={controlStyle}>
+          <View
+            style={[
+              themedStyles.default[mode].controlBase,
+              styles.controlBase,
+              focused && themedStyles.default[mode].controlFocused,
+              focused && styles.controlFocused,
+              status === InputStatus.success &&
+                themedStyles.default[mode].controlSuccess,
+              status === InputStatus.warning &&
+                themedStyles.default[mode].controlWarning,
+              status === InputStatus.error &&
+                themedStyles.default[mode].controlError,
+              disabled && themedStyles.default[mode].controlDisabled,
+            ]}
+          >
             {addOnStart !== undefined && (
-              <View style={styles.addOn.view}>
+              <View
+                style={[themedStyles.default[mode].addOnView, styles.addOnView]}
+              >
                 {typeof addOnStart === "string" ||
                 typeof addOnStart === "number" ? (
-                  <Text style={styles.addOn.text}>{addOnStart}</Text>
+                  <Text style={themedStyles.default[mode].addOnText}>
+                    {addOnStart}
+                  </Text>
                 ) : (
                   addOnStart
                 )}
@@ -319,10 +352,14 @@ export const Input: ForwardRefExoticComponent<
             )}
             {inputField}
             {addOnEnd !== undefined && (
-              <View style={styles.addOn.view}>
+              <View
+                style={[themedStyles.default[mode].addOnView, styles.addOnView]}
+              >
                 {typeof addOnEnd === "string" ||
                 typeof addOnEnd === "number" ? (
-                  <Text style={styles.addOn.text}>{addOnEnd}</Text>
+                  <Text style={themedStyles.default[mode].addOnText}>
+                    {addOnEnd}
+                  </Text>
                 ) : (
                   addOnEnd
                 )}
@@ -336,7 +373,17 @@ export const Input: ForwardRefExoticComponent<
           <Text
             nativeID={helpId}
             testID="input-help"
-            style={styles.help[helpStyleKey]}
+            style={
+              disabled
+                ? themedStyles.default[mode].helpDisabled
+                : status === InputStatus.success
+                  ? themedStyles.default[mode].helpSuccess
+                  : status === InputStatus.warning
+                    ? themedStyles.default[mode].helpWarning
+                    : status === InputStatus.error
+                      ? themedStyles.default[mode].helpError
+                      : themedStyles.default[mode].helpDefault
+            }
           >
             {help}
           </Text>

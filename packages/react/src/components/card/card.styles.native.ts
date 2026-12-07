@@ -1,50 +1,73 @@
-import type { ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
-
-import type {
-  CardBorderRadius,
-  CardOrientation,
-  CardPadding,
-  CardVariant,
-} from "./card.types"
+import type { CardBorderRadius, CardPadding } from "./card.types"
 import { tokenStyles } from "./cardTokens.native"
 
-type CardStyles = {
-  base: { view: ViewStyle }
-  orientation: Record<CardOrientation, ViewStyle>
-  variant: Record<CardVariant, ViewStyle>
-  borderRadius: Record<CardBorderRadius, ViewStyle>
-  padding: Record<CardPadding, ViewStyle>
-}
+type ComponentThemeStyles = {
+  baseView: ViewStyle
+  variantOutlined: ViewStyle
+  variantAccentStart: ViewStyle
+} & Record<`borderRadius${Capitalize<CardBorderRadius>}`, ViewStyle> &
+  Record<`padding${Capitalize<CardPadding>}`, ViewStyle>
 
-export const useCardStyles: () => CardStyles = makeStyle((theme) => ({
-  base: {
-    view: {
-      borderRadius: theme.radius.radiusLg,
-      backgroundColor: theme.colors.backgroundPrimary,
-      overflow: "hidden",
-    },
-  },
-  orientation: {
-    vertical: { flexDirection: "column" },
-    horizontal: { flexDirection: "row" },
-  },
-  variant: {
-    shadow: { boxShadow: "0px 4px 12px rgba(0,0,0,0.14)" },
-    outlined: {
-      boxShadow: `0px 0px 0px ${theme.borderWidths.borderWidthSm}px ${theme.colors.borderMain}`,
-    },
-    "accent-start": {
-      boxShadow: `${-theme.borderWidths.borderWidthLg}px 0px 0px ${theme.colors.borderMain}`,
-    },
-  },
-  borderRadius: tokenStyles<CardBorderRadius>(
+const capitalize = (value: string): string =>
+  value.charAt(0).toUpperCase() + value.slice(1)
+
+const prefixedTokenStyles = <Token extends string, Prefix extends string>(
+  tokenStyles: Record<Token, ViewStyle>,
+  prefix: Prefix
+): Record<`${Prefix}${Capitalize<Token>}`, ViewStyle> =>
+  Object.fromEntries(
+    Object.entries(tokenStyles).map(([token, style]) => [
+      `${prefix}${capitalize(token)}`,
+      style,
+    ])
+  ) as Record<`${Prefix}${Capitalize<Token>}`, ViewStyle>
+
+const styleFactory = (theme: ActiveTrilogyTheme): ComponentThemeStyles => {
+  const borderRadius = tokenStyles<CardBorderRadius>(
     theme.radius,
     "radius",
-    (borderRadius) => ({ borderRadius })
-  ),
-  padding: tokenStyles<CardPadding>(theme.spacings, "spacing", (padding) => ({
-    padding,
-  })),
-}))
+    (value) => ({ borderRadius: value })
+  )
+  const padding = tokenStyles<CardPadding>(
+    theme.spacings,
+    "spacing",
+    (value) => ({ padding: value })
+  )
+
+  return {
+    baseView: {
+      borderRadius: theme.radius.radiusLg,
+      backgroundColor: theme.colors.backgroundPrimary,
+    },
+    variantOutlined: {
+      boxShadow: `0px 0px 0px ${theme.borderWidths.borderWidthSm}px ${theme.colors.borderMain}`,
+    },
+    variantAccentStart: {
+      boxShadow: `${-theme.borderWidths.borderWidthLg}px 0px 0px ${theme.colors.borderMain}`,
+    },
+    ...prefixedTokenStyles(borderRadius, "borderRadius"),
+    ...prefixedTokenStyles(padding, "padding"),
+  }
+}
+
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ComponentThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ComponentThemeStyles>(styleFactory(theme)),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>

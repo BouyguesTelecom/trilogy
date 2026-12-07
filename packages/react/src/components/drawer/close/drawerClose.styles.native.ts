@@ -1,24 +1,38 @@
-import type { TextStyle, ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type DrawerCloseStyles = {
+  baseView: ViewStyle
+  baseText: TextStyle
+  iconText: TextStyle
+}
 
-export const useDrawerCloseStyles: () => {
-  base: { view: ViewStyle; text: TextStyle }
-  icon: { text: TextStyle }
-} = makeStyle((theme) => ({
-  base: {
-    view: {
-      minWidth: theme.sizes.sizeMd,
-      minHeight: theme.sizes.sizeMd,
-      alignItems: "flex-end",
-      justifyContent: "center",
-      flexShrink: 0,
-    },
-    text: {
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeBase,
-    },
-  },
-  icon: { text: { fontSize: theme.fonts.fontSizeXxl } },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, DrawerCloseStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<DrawerCloseStyles>({
+            baseView: {
+              minWidth: theme.sizes.sizeMd,
+              minHeight: theme.sizes.sizeMd,
+            },
+            baseText: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+            },
+            iconText: { fontSize: theme.fonts.fontSizeXxl },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, DrawerCloseStyles>>

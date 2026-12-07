@@ -1,118 +1,88 @@
-import type { TextStyle, ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type ComponentThemeStyles = Record<string, TextStyle | ViewStyle>
 
-type ButtonVariantStyles = {
-  view: ViewStyle
-  pressed: ViewStyle
-  disabled: ViewStyle
-  text: TextStyle
-  disabledText: TextStyle
-}
-
-type ButtonStyles = {
-  base: {
-    layout: ViewStyle
-    button: ViewStyle
-  }
-  primary: ButtonVariantStyles
-  secondary: ButtonVariantStyles
-  ghost: ButtonVariantStyles
-  conversion: ButtonVariantStyles
-}
-
-export const useButtonStyles: () => ButtonStyles = makeStyle((theme) => ({
-  base: {
-    layout: {
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: theme.spacings.spacingSm,
-    },
-    button: {
-      borderRadius: theme.radius.radiusSm,
-      borderWidth: theme.borderWidths.borderWidthSm,
-      height: theme.sizes.sizeMd,
-      padding: theme.spacings.spacingSm,
-    },
-  },
-  primary: {
-    view: {
-      backgroundColor: theme.colors.backgroundSecondary,
-      borderColor: theme.colors.borderMain,
-    },
-    pressed: {
-      backgroundColor: theme.colors.backgroundSecondaryPressed,
-      borderColor: theme.colors.borderMainPressed,
-    },
-    disabled: {
-      backgroundColor: theme.colors.backgroundField,
-      borderColor: theme.colors.borderDisabled,
-    },
-    text: {
-      color: theme.colors.colorInverse,
-    },
-    disabledText: {
-      color: theme.colors.colorDisabled,
-    },
-  },
-  secondary: {
-    view: {
-      backgroundColor: theme.colors.backgroundPrimary,
-      borderColor: theme.colors.borderPrimary,
-    },
-    pressed: {
-      backgroundColor: theme.colors.backgroundPrimaryPressed,
-      borderColor: theme.colors.borderMainPressed,
-    },
-    disabled: {
-      backgroundColor: theme.colors.backgroundField,
-      borderColor: theme.colors.borderDisabled,
-    },
-    text: {
-      color: theme.colors.colorPrimary,
-    },
-    disabledText: {
-      color: theme.colors.colorDisabled,
-    },
-  },
-  ghost: {
-    view: {
-      backgroundColor: theme.colors.backgroundTransparent,
-      borderColor: theme.colors.borderTransparent,
-    },
-    pressed: {
-      backgroundColor: theme.colors.backgroundPrimaryPressed,
-    },
-    disabled: {
-      backgroundColor: theme.colors.backgroundField,
-      borderColor: theme.colors.borderDisabled,
-    },
-    text: {
-      color: theme.colors.colorPrimary,
-    },
-    disabledText: {
-      color: theme.colors.colorDisabled,
-    },
-  },
-  conversion: {
-    view: {
-      backgroundColor: theme.colors.backgroundAccent,
-      borderColor: theme.colors.borderAccent,
-    },
-    pressed: {
-      backgroundColor: theme.colors.backgroundAccentPressed,
-      borderColor: theme.colors.borderAccentPressed,
-    },
-    disabled: {
-      backgroundColor: theme.colors.backgroundField,
-      borderColor: theme.colors.borderDisabled,
-    },
-    text: {
-      color: theme.colors.colorInverse,
-    },
-    disabledText: {
-      color: theme.colors.colorDisabled,
-    },
-  },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ComponentThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ComponentThemeStyles>({
+            baseLayout: {
+              gap: theme.spacings.spacingSm,
+            },
+            baseButton: {
+              borderRadius: theme.radius.radiusSm,
+              borderWidth: theme.borderWidths.borderWidthSm,
+              height: theme.sizes.sizeMd,
+              padding: theme.spacings.spacingSm,
+            },
+            primaryView: {
+              backgroundColor: theme.colors.backgroundSecondary,
+              borderColor: theme.colors.borderMain,
+            },
+            primaryPressed: {
+              backgroundColor: theme.colors.backgroundSecondaryPressed,
+              borderColor: theme.colors.borderMainPressed,
+            },
+            primaryDisabled: {
+              backgroundColor: theme.colors.backgroundField,
+              borderColor: theme.colors.borderDisabled,
+            },
+            primaryText: { color: theme.colors.colorInverse },
+            primaryDisabledText: { color: theme.colors.colorDisabled },
+            secondaryView: {
+              backgroundColor: theme.colors.backgroundPrimary,
+              borderColor: theme.colors.borderPrimary,
+            },
+            secondaryPressed: {
+              backgroundColor: theme.colors.backgroundPrimaryPressed,
+              borderColor: theme.colors.borderMainPressed,
+            },
+            secondaryDisabled: {
+              backgroundColor: theme.colors.backgroundField,
+              borderColor: theme.colors.borderDisabled,
+            },
+            secondaryText: { color: theme.colors.colorPrimary },
+            secondaryDisabledText: { color: theme.colors.colorDisabled },
+            ghostView: {
+              backgroundColor: theme.colors.backgroundTransparent,
+              borderColor: theme.colors.borderTransparent,
+            },
+            ghostPressed: {
+              backgroundColor: theme.colors.backgroundPrimaryPressed,
+            },
+            ghostDisabled: {
+              backgroundColor: theme.colors.backgroundField,
+              borderColor: theme.colors.borderDisabled,
+            },
+            ghostText: { color: theme.colors.colorPrimary },
+            ghostDisabledText: { color: theme.colors.colorDisabled },
+            conversionView: {
+              backgroundColor: theme.colors.backgroundAccent,
+              borderColor: theme.colors.borderAccent,
+            },
+            conversionPressed: {
+              backgroundColor: theme.colors.backgroundAccentPressed,
+              borderColor: theme.colors.borderAccentPressed,
+            },
+            conversionDisabled: {
+              backgroundColor: theme.colors.backgroundField,
+              borderColor: theme.colors.borderDisabled,
+            },
+            conversionText: { color: theme.colors.colorInverse },
+            conversionDisabledText: { color: theme.colors.colorDisabled },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>

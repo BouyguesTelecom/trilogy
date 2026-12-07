@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -8,7 +7,9 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTimelineItemContentStyles } from "./timelineItemContent.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./timelineItemContent.styles.native"
 import type { TimelineItemContentProps } from "./timelineItemContent.types"
 
 export type TimelineItemContentNativeRef = ComponentRef<typeof View>
@@ -29,14 +30,15 @@ export const TimelineItemContent: ForwardRefExoticComponent<
   Props & RefAttributes<TimelineItemContentNativeRef>
 > = forwardRef<TimelineItemContentNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
-    const styles = useTimelineItemContentStyles()
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
+    const { mode } = useTrilogyContext()
 
     return (
-      <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[themedStyles.default[mode].root, style as StyleProp<ViewStyle>]}
+      >
         {children}
       </View>
     )

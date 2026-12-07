@@ -1,6 +1,6 @@
-import type { TextStyle, ViewStyle } from "react-native"
-
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 import { TextColor } from "../text/text.types"
 import { PriceSize } from "./price.types"
@@ -32,139 +32,93 @@ const TOKENS: Record<
   },
 }
 
-type PriceStyles = {
-  base: {
-    container: ViewStyle
-    row: ViewStyle
-    inlineRow: ViewStyle
-    group: ViewStyle
-    side: ViewStyle
-    top: ViewStyle
-  }
-  // Number, cents and mention (bold) at the size of the amount.
-  amount: Record<PriceSize, TextStyle>
-  // Cents and mention (bold) next to the amount.
-  suffix: Record<PriceSize, TextStyle>
-  // Period (regular) next to the amount.
-  period: Record<PriceSize, TextStyle>
-  // Period (regular) at the size of the amount, inline variant.
-  inlinePeriod: Record<PriceSize, TextStyle>
-  // Old amount.
-  old: Record<PriceSize, TextStyle>
-  oldSuffix: Record<PriceSize, TextStyle>
-  oldPeriod: Record<PriceSize, TextStyle>
-  inlineOldPeriod: Record<PriceSize, TextStyle>
-  label: Record<PriceSize, TextStyle>
-  // Diagonal line over the old amount.
-  strike: Record<TextColor, ViewStyle>
-  colors: Record<TextColor, TextStyle>
-  muted: Record<TextColor, TextStyle>
-}
+type PriceStyles = Record<string, ViewStyle | TextStyle>
 
-export const usePriceStyles: () => PriceStyles = makeStyle((theme) => {
-  const sizes = Object.values(PriceSize)
-  const sizeKey: Record<FontToken, number> = {
-    xs: theme.fonts.fontSizeXs,
-    sm: theme.fonts.fontSizeSm,
-    base: theme.fonts.fontSizeBase,
-    md: theme.fonts.fontSizeMd,
-    lg: theme.fonts.fontSizeLg,
-    xl: theme.fonts.fontSizeXl,
-    xxl: theme.fonts.fontSizeXxl,
-    xxxl: theme.fonts.fontSizeXxxl,
-    xxxxl: theme.fonts.fontSizeXxxxl,
-  }
-  // The bold numbers use the secondary family from xxxl.
-  const font = (token: FontToken, bold: boolean): TextStyle => ({
-    fontFamily:
-      bold && (token === "xxxl" || token === "xxxxl")
-        ? theme.fonts.fontFamilySecondary
-        : theme.fonts.fontFamilyPrimary,
-    fontSize: sizeKey[token],
-    fontWeight: String(
-      bold ? theme.fonts.fontWeightBold : theme.fonts.fontWeightRegular
-    ) as TextStyle["fontWeight"],
-  })
-  const forSizes = (
-    build: (size: PriceSize) => TextStyle
-  ): Record<PriceSize, TextStyle> =>
-    Object.fromEntries(sizes.map((size) => [size, build(size)])) as Record<
-      PriceSize,
-      TextStyle
-    >
-  const colorStyles = (muted: boolean): Record<TextColor, TextStyle> => ({
-    [TextColor.primary]: {
-      color: muted ? theme.colors.colorSecondary : theme.colors.colorPrimary,
-    },
-    [TextColor.secondary]: { color: theme.colors.colorSecondary },
-    [TextColor.information]: {
-      color: muted
-        ? theme.colors.colorSecondary
-        : theme.colors.colorInformation,
-    },
-    [TextColor.accent]: {
-      color: muted ? theme.colors.colorSecondary : theme.colors.colorAccent,
-    },
-    [TextColor.success]: {
-      color: muted ? theme.colors.colorSecondary : theme.colors.colorSuccess,
-    },
-    [TextColor.warning]: {
-      color: muted ? theme.colors.colorSecondary : theme.colors.colorWarning,
-    },
-    [TextColor.error]: {
-      color: muted ? theme.colors.colorSecondary : theme.colors.colorError,
-    },
-    [TextColor.brand]: {
-      color: muted ? theme.colors.colorSecondary : theme.colors.colorBrand,
-    },
-    [TextColor.inverse]: { color: theme.colors.colorInverse },
-  })
+const capitalize = (value: string): string =>
+  value.charAt(0).toUpperCase() + value.slice(1)
 
-  return {
-    base: {
-      container: { alignItems: "flex-start", gap: theme.spacings.spacingXxs },
-      row: {
-        flexDirection: "row",
-        alignItems: "flex-end",
-        gap: theme.spacings.spacingSm,
-      },
-      inlineRow: {
-        flexDirection: "row",
-        alignItems: "baseline",
-        gap: theme.spacings.spacingSm,
-      },
-      group: {
-        flexDirection: "row",
-        alignItems: "stretch",
-        gap: theme.spacings.spacingXxs,
-      },
-      side: { flexDirection: "column", justifyContent: "space-between" },
-      top: { flexDirection: "row", gap: theme.spacings.spacingXxs },
-    },
-    amount: forSizes((size) => ({
-      ...font(size, true),
-      alignSelf: "flex-end",
-    })),
-    suffix: forSizes((size) => font(TOKENS[size].suffix, true)),
-    period: forSizes((size) => font(TOKENS[size].suffix, false)),
-    inlinePeriod: forSizes((size) => font(size, false)),
-    old: forSizes((size) => ({
-      ...font(TOKENS[size].old, true),
-      alignSelf: "flex-end",
-    })),
-    oldSuffix: forSizes((size) => ({
-      ...font(TOKENS[size].oldSuffix, true),
-    })),
-    oldPeriod: forSizes((size) => font(TOKENS[size].oldSuffix, false)),
-    inlineOldPeriod: forSizes((size) => font(TOKENS[size].old, false)),
-    label: forSizes((size) => font(TOKENS[size].label, false)),
-    strike: Object.fromEntries(
-      Object.entries(colorStyles(true)).map(([color, { color: value }]) => [
-        color,
-        { height: theme.borderWidths.borderWidthSm, backgroundColor: value },
-      ])
-    ) as Record<TextColor, ViewStyle>,
-    colors: colorStyles(false),
-    muted: colorStyles(true),
-  }
-})
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, PriceStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, modeColors]) => {
+        const theme = { ...modes, colors: modeColors } as ActiveTrilogyTheme
+        const fontSizes: Record<FontToken, number> = {
+          xs: theme.fonts.fontSizeXs,
+          sm: theme.fonts.fontSizeSm,
+          base: theme.fonts.fontSizeBase,
+          md: theme.fonts.fontSizeMd,
+          lg: theme.fonts.fontSizeLg,
+          xl: theme.fonts.fontSizeXl,
+          xxl: theme.fonts.fontSizeXxl,
+          xxxl: theme.fonts.fontSizeXxxl,
+          xxxxl: theme.fonts.fontSizeXxxxl,
+        }
+        const font = (token: FontToken, bold: boolean): TextStyle => ({
+          fontFamily:
+            bold && (token === "xxxl" || token === "xxxxl")
+              ? theme.fonts.fontFamilySecondary
+              : theme.fonts.fontFamilyPrimary,
+          fontSize: fontSizes[token],
+          fontWeight: String(
+            bold ? theme.fonts.fontWeightBold : theme.fonts.fontWeightRegular
+          ) as TextStyle["fontWeight"],
+        })
+        const styleRules: PriceStyles = {
+          container: { gap: theme.spacings.spacingXxs },
+          row: { gap: theme.spacings.spacingSm },
+          inlineRow: { gap: theme.spacings.spacingSm },
+          group: { gap: theme.spacings.spacingXxs },
+          side: { gap: theme.spacings.spacingXxs },
+          top: { gap: theme.spacings.spacingXxs },
+        }
+        const sizes = Object.values(PriceSize)
+        for (const size of sizes) {
+          const suffixToken = TOKENS[size].suffix
+          const oldToken = TOKENS[size].old
+          const oldSuffixToken = TOKENS[size].oldSuffix
+          const suffix = capitalize(size)
+          Object.assign(styleRules, {
+            [`amount${suffix}`]: font(size, true),
+            [`suffix${suffix}`]: font(suffixToken, true),
+            [`period${suffix}`]: font(suffixToken, false),
+            [`inlinePeriod${suffix}`]: font(size, false),
+            [`old${suffix}`]: font(oldToken, true),
+            [`oldSuffix${suffix}`]: font(oldSuffixToken, true),
+            [`oldPeriod${suffix}`]: font(oldSuffixToken, false),
+            [`inlineOldPeriod${suffix}`]: font(oldToken, false),
+            [`label${suffix}`]: font(TOKENS[size].label, false),
+          })
+        }
+        const colorTokens: Record<TextColor, string> = {
+          [TextColor.primary]: theme.colors.colorPrimary,
+          [TextColor.secondary]: theme.colors.colorSecondary,
+          [TextColor.information]: theme.colors.colorInformation,
+          [TextColor.accent]: theme.colors.colorAccent,
+          [TextColor.success]: theme.colors.colorSuccess,
+          [TextColor.warning]: theme.colors.colorWarning,
+          [TextColor.error]: theme.colors.colorError,
+          [TextColor.brand]: theme.colors.colorBrand,
+          [TextColor.inverse]: theme.colors.colorInverse,
+        }
+        for (const [color, value] of Object.entries(colorTokens)) {
+          const suffix = capitalize(color)
+          const muted =
+            color === TextColor.inverse ? value : theme.colors.colorSecondary
+          Object.assign(styleRules, {
+            [`strike${suffix}`]: {
+              height: theme.borderWidths.borderWidthSm,
+              backgroundColor: muted,
+            },
+            [`colors${suffix}`]: { color: value },
+            [`muted${suffix}`]: { color: muted },
+          })
+        }
+        return [mode, StyleSheet.create<PriceStyles>(styleRules)]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, PriceStyles>>

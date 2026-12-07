@@ -4,15 +4,37 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Text as TrilogyText } from "../text/text.native"
 import { Title } from "../title/title.native"
-import { useAlertStyles } from "./alert.styles.native"
+import { themedStyles } from "./alert.styles.native"
 import { AlertStatus } from "./alert.types"
 import type { AlertProps } from "./alert.types"
 
 export type AlertNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  container: {
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+  },
+  content: {
+    flexShrink: 1,
+    flexDirection: "column",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+  },
+})
 
 /**
  * Alert Component
@@ -45,8 +67,7 @@ export const Alert: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useAlertStyles()
-    const generatedStyles = styles[status]
+    const { mode } = useTrilogyContext()
 
     return (
       <View
@@ -56,26 +77,36 @@ export const Alert: ForwardRefExoticComponent<
         nativeID={testId}
         accessibilityRole="alert"
         style={[
-          styles.base.container,
-          generatedStyles.view,
+          themedStyles.default[mode].baseContainer,
+          styles.container,
+          themedStyles.default[mode][`${status}View`],
           style as StyleProp<ViewStyle>,
         ]}
       >
         {typeof icon === "string" || typeof icon === "number" ? (
-          <Text style={generatedStyles.text}>{icon}</Text>
+          <Text style={themedStyles.default[mode][`${status}Text`]}>
+            {icon}
+          </Text>
         ) : (
           icon
         )}
         {(title != null || description != null) && (
-          <View style={styles.base.content}>
+          <View
+            style={[themedStyles.default[mode].baseContent, styles.content]}
+          >
             {typeof title === "string" || typeof title === "number" ? (
-              <Title style={styles.base.title}>{title}</Title>
+              <Title style={themedStyles.default[mode].baseTitle}>
+                {title}
+              </Title>
             ) : (
               title
             )}
             {typeof description === "string" ||
             typeof description === "number" ? (
-              <TrilogyText size="sm" style={styles.base.description}>
+              <TrilogyText
+                size="sm"
+                style={themedStyles.default[mode].baseDescription}
+              >
                 {description}
               </TrilogyText>
             ) : (

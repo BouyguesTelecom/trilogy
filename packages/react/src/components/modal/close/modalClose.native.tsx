@@ -7,15 +7,22 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useModalNative } from "../modalContext.native"
-import { useModalCloseStyles } from "./modalClose.styles.native"
+import { themedStyles } from "./modalClose.styles.native"
 import type { ModalCloseProps } from "./modalClose.types"
+
+const styles = StyleSheet.create({
+  view: { alignItems: "flex-end", justifyContent: "center", flexShrink: 0 },
+})
 
 /** ModalClose requests closing the modal with a default XXL icon.
  * @param children {ReactNode} Optional visible close content
@@ -33,7 +40,7 @@ export const ModalClose: ForwardRefExoticComponent<
 > = forwardRef<ComponentRef<typeof Pressable>, ModalCloseProps>(
   ({ accessibilityLabel, children, id, testId, style }, ref) => {
     const state = useModalNative()
-    const styles = useModalCloseStyles()
+    const { mode } = useTrilogyContext()
     const handlePress = (event: GestureResponderEvent) =>
       state.setOpen(false, event as unknown as InteractionEvent)
     return (
@@ -46,13 +53,24 @@ export const ModalClose: ForwardRefExoticComponent<
           accessibilityLabel ?? (children ? undefined : "Close")
         }
         onPress={handlePress}
-        style={[styles.base.view, style as StyleProp<ViewStyle>]}
+        style={[
+          themedStyles.default[mode].view,
+          styles.view,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {typeof children === "string" ? (
-          <Text style={styles.base.text}>{children}</Text>
+          <Text style={themedStyles.default[mode].text}>{children}</Text>
         ) : (
           children || (
-            <Text style={[styles.base.text, styles.icon.text]}>×</Text>
+            <Text
+              style={[
+                themedStyles.default[mode].text,
+                themedStyles.default[mode].icon,
+              ]}
+            >
+              ×
+            </Text>
           )
         )}
       </Pressable>

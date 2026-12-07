@@ -29,6 +29,14 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
     )
   }
 
+  if (moduleName === "@trilogy-react/constants/theme/theme") {
+    return context.resolveRequest(
+      context,
+      path.join(projectRoot, "theme.ts"),
+      platform
+    )
+  }
+
   if (
     moduleName.startsWith("@/") &&
     context.originModulePath.startsWith(`${trilogyRoot}${path.sep}`)

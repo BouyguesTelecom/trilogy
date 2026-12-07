@@ -16,6 +16,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  StyleSheet,
   useWindowDimensions,
   View,
   type GestureResponderEvent,
@@ -28,8 +29,22 @@ import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { DropdownContext, useDropdown } from "../dropdownContext"
 import { useDropdownNativeAnchor } from "../dropdownNativeAnchorContext.native"
-import { useDropdownMenuStyles } from "./dropdownMenu.styles.native"
+import { themedStyles } from "./dropdownMenu.styles.native"
 import type { DropdownMenuProps } from "./dropdownMenu.types"
+
+const styles = StyleSheet.create({
+  overlayView: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+  backdropView: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+  menuView: {
+    position: "absolute",
+    alignSelf: "flex-start",
+    minWidth: 200,
+    boxShadow: "0px 4px 12px rgba(0,0,0,0.14)",
+    elevation: 8,
+    flexGrow: 0,
+    flexShrink: 1,
+  },
+})
 
 /** DropdownMenu portals its contents above Native parents while preserving background scrolling by default.
  * @param children {ReactNode} Menu items and separators
@@ -51,8 +66,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
   const state = useDropdown()
   const anchor = useDropdownNativeAnchor()
   const { setMenuFrame, setTriggerFrame, triggerFrame, triggerRef } = anchor
-  const styles = useDropdownMenuStyles()
-  const { spacings } = useTrilogyContext()
+  const { mode, spacings } = useTrilogyContext()
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const menuRef = useRef<ComponentRef<typeof ScrollView>>(null)
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 })
@@ -147,13 +161,13 @@ export const DropdownMenu: ForwardRefExoticComponent<
   if (!state.open) return null
 
   const menuLayer = (
-    <View pointerEvents="box-none" style={styles.overlay.view}>
+    <View pointerEvents="box-none" style={styles.overlayView}>
       {state.scrollLock && (
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close dropdown menu"
           onPress={handleMenuClose}
-          style={styles.backdrop.view}
+          style={styles.backdropView}
         />
       )}
       <ScrollView
@@ -163,7 +177,12 @@ export const DropdownMenu: ForwardRefExoticComponent<
         accessibilityRole="menu"
         onLayout={measureMenu}
         onContentSizeChange={handleContentSizeChange}
-        style={[styles.menu.view, panelPosition, style as StyleProp<ViewStyle>]}
+        style={[
+          styles.menuView,
+          themedStyles.default[mode].menuView,
+          panelPosition,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {children}
       </ScrollView>

@@ -12,15 +12,23 @@ import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useDropdown } from "../dropdownContext"
-import { useDropdownItemStyles } from "./dropdownItem.styles.native"
+import { themedStyles } from "./dropdownItem.styles.native"
 import type { DropdownItemProps } from "./dropdownItem.types"
+
+const styles = StyleSheet.create({
+  baseView: { flexDirection: "row", alignItems: "center" },
+  baseText: { flexShrink: 1, flexWrap: "wrap" },
+})
 
 /** DropdownItem selects an action and closes the menu.
  * @param children {ReactNode} Item content
@@ -48,16 +56,17 @@ export const DropdownItem: ForwardRefExoticComponent<
   ) => {
     const state = useDropdown()
     const { setOpen } = state
-    const styles = useDropdownItemStyles()
+    const { mode } = useTrilogyContext()
     const content = useMemo(
       () =>
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
             <Text
               style={[
-                styles.base.text,
-                active && styles.state.activeText,
-                disabled && styles.state.disabledText,
+                styles.baseText,
+                themedStyles.default[mode].baseText,
+                active && themedStyles.default[mode].activeText,
+                disabled && themedStyles.default[mode].disabledText,
               ]}
             >
               {child}
@@ -66,14 +75,7 @@ export const DropdownItem: ForwardRefExoticComponent<
             child
           )
         ),
-      [
-        active,
-        children,
-        disabled,
-        styles.base.text,
-        styles.state.activeText,
-        styles.state.disabledText,
-      ]
+      [active, children, disabled, mode]
     )
     const handlePress = useCallback(
       (event: GestureResponderEvent) => {
@@ -94,8 +96,9 @@ export const DropdownItem: ForwardRefExoticComponent<
         disabled={disabled}
         onPress={handlePress}
         style={[
-          styles.base.view,
-          active && styles.state.active,
+          styles.baseView,
+          themedStyles.default[mode].baseView,
+          active && themedStyles.default[mode].activeView,
           style as StyleProp<ViewStyle>,
         ]}
       >

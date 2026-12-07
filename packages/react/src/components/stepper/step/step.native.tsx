@@ -1,13 +1,12 @@
 import {
   forwardRef,
   useEffect,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -15,14 +14,21 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useStepper, useStepPosition } from "../stepperContext"
-import { useStepStyles } from "./step.styles.native"
+import { themedStyles } from "./step.styles.native"
 import type { StepProps, StepStatus } from "./step.types"
 
 export type StepNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<StepProps>
 
 const FILL_DURATION = 400
+
+const styles = StyleSheet.create({
+  step: { flex: 1, overflow: "hidden" },
+  fill: { position: "absolute", top: 0, bottom: 0, left: 0 },
+})
 
 /**
  * Step is one bar of a stepper. It fills with dark blue when it is the active step or comes before it, or with the color of its `status`. Its children are shown by `Stepper` above the bars while it is the active step, as the label of the step.
@@ -43,7 +49,7 @@ export const Step: ForwardRefExoticComponent<
   ({ status, accessibilityLabel, id, testId, style }, ref) => {
     const { value, count, stepLabel } = useStepper()
     const position = useStepPosition()
-    const styles = useStepStyles()
+    const { mode } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const reached = position <= value
     const filled = reached || !!status
@@ -65,19 +71,6 @@ export const Step: ForwardRefExoticComponent<
       width: `${progress.get() * 100}%`,
     }))
 
-    const stepStyle = useMemo(
-      () => [styles.step.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
-    const fillStyle = useMemo(
-      () => [
-        styles.step.fill,
-        styles.fillColor[(status as StepStatus | undefined) ?? "reached"],
-        fillAnimated,
-      ],
-      [styles, status, fillAnimated]
-    ) as StyleProp<ViewStyle>
-
     return (
       <View
         ref={ref}
@@ -89,9 +82,22 @@ export const Step: ForwardRefExoticComponent<
           accessibilityLabel ?? stepLabel(position, count, status)
         }
         accessibilityState={{ selected: position === value }}
-        style={stepStyle}
+        style={[
+          styles.step,
+          themedStyles.default[mode].step,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
-        <Animated.View testID="step-fill" style={fillStyle} />
+        <Animated.View
+          testID="step-fill"
+          style={[
+            styles.fill,
+            status
+              ? themedStyles.default[mode][status]
+              : themedStyles.default[mode].fill,
+            fillAnimated,
+          ]}
+        />
       </View>
     )
   }

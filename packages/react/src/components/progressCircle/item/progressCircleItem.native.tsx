@@ -6,11 +6,13 @@ import {
 } from "react"
 import { Circle } from "react-native-svg"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import {
   useProgressCircle,
   useProgressCircleItem,
 } from "../progressCircleContext"
-import { useProgressCircleItemStyles } from "./progressCircleItem.styles.native"
+import { themedStyles } from "./progressCircleItem.styles.native"
 import type { ProgressCircleItemProps } from "./progressCircleItem.types"
 
 export type ProgressCircleItemNativeRef = ComponentRef<typeof Circle>
@@ -32,7 +34,7 @@ export const ProgressCircleItem: ForwardRefExoticComponent<
   ({ id, testId }, ref) => {
     const { diameter, stroke, radius, circumference } = useProgressCircle()
     const { ratio, start, color } = useProgressCircleItem()
-    const styles = useProgressCircleItemStyles()
+    const { mode } = useTrilogyContext()
     return (
       <Circle
         ref={ref}
@@ -42,7 +44,9 @@ export const ProgressCircleItem: ForwardRefExoticComponent<
         cy={diameter / 2}
         r={radius}
         stroke={
-          styles.colors[color as keyof typeof styles.colors].color as string
+          themedStyles.default[mode][
+            color as keyof (typeof themedStyles.default)[typeof mode]
+          ].color as string
         }
         strokeWidth={stroke}
         fill="none"

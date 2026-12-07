@@ -1,73 +1,76 @@
-import type { TextStyle, ViewStyle } from "react-native"
-
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 type PaginationStyles = {
-  root: { view: ViewStyle }
-  control: {
-    view: ViewStyle
-    arrow: ViewStyle
-    current: ViewStyle
-    pressed: ViewStyle
-    disabled: ViewStyle
-    text: TextStyle
-    currentText: TextStyle
-    disabledText: TextStyle
-  }
-  ellipsis: { view: ViewStyle; text: TextStyle }
+  rootView: ViewStyle
+  controlView: ViewStyle
+  controlArrow: ViewStyle
+  controlCurrent: ViewStyle
+  controlPressed: ViewStyle
+  controlDisabled: ViewStyle
+  controlText: TextStyle
+  controlCurrentText: TextStyle
+  controlDisabledText: TextStyle
+  ellipsisView: ViewStyle
+  ellipsisText: TextStyle
 }
 
-export const usePaginationStyles: () => PaginationStyles = makeStyle(
-  (theme) => ({
-    root: {
-      view: {
-        flexDirection: "row",
-        alignItems: "center",
-        flexWrap: "wrap",
-        columnGap: theme.spacings.spacingXxs,
-        rowGap: theme.spacings.spacingXxs,
-      },
-    },
-    control: {
-      view: {
-        alignItems: "center",
-        justifyContent: "center",
-        minWidth: theme.sizes.sizeSm,
-        height: theme.sizes.sizeSm,
-        paddingHorizontal: theme.spacings.spacingXxs,
-        borderRadius: theme.radius.radiusFull,
-      },
-      arrow: {
-        flexDirection: "row",
-        columnGap: theme.spacings.spacingXs,
-        paddingHorizontal: theme.spacings.spacingXs,
-      },
-      current: { backgroundColor: theme.colors.backgroundSecondary },
-      pressed: { backgroundColor: theme.colors.backgroundBrandSubtle },
-      disabled: { backgroundColor: theme.colors.background },
-      text: {
-        color: theme.colors.colorPrimary,
-        fontFamily: theme.fonts.fontFamilyPrimary,
-        fontSize: theme.fonts.fontSizeBase,
-        fontWeight: String(
-          theme.fonts.fontWeightRegular
-        ) as TextStyle["fontWeight"],
-      },
-      currentText: { color: theme.colors.colorInverse },
-      disabledText: { color: theme.colors.colorDisabled },
-    },
-    ellipsis: {
-      view: {
-        alignItems: "center",
-        justifyContent: "center",
-        minWidth: theme.sizes.sizeSm,
-        height: theme.sizes.sizeSm,
-      },
-      text: {
-        color: theme.colors.colorPrimary,
-        fontFamily: theme.fonts.fontFamilyPrimary,
-        fontSize: theme.fonts.fontSizeBase,
-      },
-    },
-  })
-)
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, PaginationStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<PaginationStyles>({
+            rootView: {
+              columnGap: theme.spacings.spacingXxs,
+              rowGap: theme.spacings.spacingXxs,
+            },
+            controlView: {
+              minWidth: theme.sizes.sizeSm,
+              height: theme.sizes.sizeSm,
+              paddingHorizontal: theme.spacings.spacingXxs,
+              borderRadius: theme.radius.radiusFull,
+            },
+            controlArrow: {
+              columnGap: theme.spacings.spacingXs,
+              paddingHorizontal: theme.spacings.spacingXs,
+            },
+            controlCurrent: {
+              backgroundColor: theme.colors.backgroundSecondary,
+            },
+            controlPressed: {
+              backgroundColor: theme.colors.backgroundBrandSubtle,
+            },
+            controlDisabled: { backgroundColor: theme.colors.background },
+            controlText: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+              fontWeight: String(
+                theme.fonts.fontWeightRegular
+              ) as TextStyle["fontWeight"],
+            },
+            controlCurrentText: { color: theme.colors.colorInverse },
+            controlDisabledText: { color: theme.colors.colorDisabled },
+            ellipsisView: {
+              minWidth: theme.sizes.sizeSm,
+              height: theme.sizes.sizeSm,
+            },
+            ellipsisText: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+            },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, PaginationStyles>>

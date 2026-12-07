@@ -8,12 +8,29 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
-import { useBreadcrumbStyles } from "./breadcrumb.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./breadcrumb.styles.native"
 import type { BreadcrumbProps } from "./breadcrumb.types"
 
 export type BreadcrumbNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  view: {
+    flexDirection: "row",
+    alignItems: "center",
+    flexWrap: "wrap",
+  },
+  separatorView: { flexShrink: 0 },
+})
 /**
  * Breadcrumb navigation.
  * @param children {ReactNode} Ordered breadcrumb items
@@ -41,7 +58,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useBreadcrumbStyles()
+    const { mode } = useTrilogyContext()
     const content = useMemo(
       () =>
         Children.toArray(children).map((child, index) => (
@@ -56,11 +73,13 @@ export const Breadcrumb: ForwardRefExoticComponent<
               <View
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
-                style={styles.separator.view}
+                style={styles.separatorView}
               >
                 {typeof separator === "string" ||
                 typeof separator === "number" ? (
-                  <Text style={styles.separator.text}>{separator}</Text>
+                  <Text style={themedStyles.default[mode].separatorText}>
+                    {separator}
+                  </Text>
                 ) : (
                   separator
                 )}
@@ -69,7 +88,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
             {child}
           </Fragment>
         )),
-      [children, separator, styles.separator.view, styles.separator.text]
+      [children, separator, mode]
     )
     return (
       <View
@@ -78,7 +97,11 @@ export const Breadcrumb: ForwardRefExoticComponent<
         testID={testId}
         role="navigation"
         accessibilityLabel={accessibilityLabel}
-        style={[styles.root.view, style as StyleProp<ViewStyle>]}
+        style={[
+          themedStyles.default[mode].view,
+          styles.view,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {content}
       </View>

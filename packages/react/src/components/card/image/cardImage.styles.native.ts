@@ -1,18 +1,29 @@
-import type { ImageStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ImageStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type CardImageStyles = {
+  insetImage: ImageStyle
+}
 
-export const useCardImageStyles: () => {
-  base: { image: ImageStyle }
-  inset: { image: ImageStyle }
-  horizontal: { image: ImageStyle }
-} = makeStyle((theme) => ({
-  base: { image: { alignSelf: "stretch" } },
-  inset: {
-    image: {
-      margin: theme.spacings.spacingMd,
-      borderRadius: theme.radius.radiusMd,
-    },
+const styleFactory = (theme: ActiveTrilogyTheme): CardImageStyles => ({
+  insetImage: {
+    margin: theme.spacings.spacingMd,
+    borderRadius: theme.radius.radiusMd,
   },
-  horizontal: { image: { flex: 1, minWidth: 0 } },
-}))
+})
+
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, CardImageStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [mode, StyleSheet.create<CardImageStyles>(styleFactory(theme))]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, CardImageStyles>>

@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useCallback,
   useMemo,
   useState,
   type ComponentRef,
@@ -8,19 +9,34 @@ import {
   type RefAttributes,
 } from "react"
 import {
+  StyleSheet,
   View,
   type LayoutChangeEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
-import { useCardGroupAddOnStyles } from "./cardGroupAddOn.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./cardGroupAddOn.styles.native"
 import {
   CardGroupAddOnAlign,
   type CardGroupAddOnProps,
 } from "./cardGroupAddOn.types"
 
 export type CardGroupAddOnNativeRef = ComponentRef<typeof View>
+// A zero-height box collapses its text on iOS, so the component offsets half its measured height instead.
+const styles = StyleSheet.create({
+  baseView: {
+    zIndex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    overflow: "visible",
+  },
+  alignStart: { justifyContent: "flex-start" },
+  alignCenter: { justifyContent: "center" },
+  alignEnd: { justifyContent: "flex-end" },
+})
 /** CardGroupAddOn Component.
  * @param children {ReactNode} Content straddling the edge of the adjacent Card
  * @param align {CardGroupAddOnAlign} Logical alignment: `start`, `center` or `end`; defaults to `center`
@@ -40,14 +56,16 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
     { children, align = CardGroupAddOnAlign.center, id, testId, style },
     ref
   ) => {
-    const styles = useCardGroupAddOnStyles()
+    const { mode } = useTrilogyContext()
     const [height, setHeight] = useState(0)
     const overlapStyle = useMemo(
       () => ({ marginTop: -height / 2, marginBottom: -height / 2 }),
       [height]
     )
-    const onLayout = (event: LayoutChangeEvent) =>
-      setHeight(event.nativeEvent.layout.height)
+    const onLayout = useCallback(
+      (event: LayoutChangeEvent) => setHeight(event.nativeEvent.layout.height),
+      []
+    )
     return (
       <View
         ref={ref}
@@ -55,9 +73,14 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
         testID={testId}
         onLayout={onLayout}
         style={[
-          styles.base.view,
-          styles.align[align],
+          styles.baseView,
+          align === CardGroupAddOnAlign.start
+            ? styles.alignStart
+            : align === CardGroupAddOnAlign.center
+              ? styles.alignCenter
+              : styles.alignEnd,
           overlapStyle,
+          themedStyles.default[mode].paddingHorizontal,
           style as StyleProp<ViewStyle>,
         ]}
       >

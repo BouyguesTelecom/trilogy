@@ -16,6 +16,7 @@ import type { InteractionEvent } from "@/interfaces/interactionEvent/interaction
 import {
   Pressable,
   Modal as RNModal,
+  StyleSheet,
   useWindowDimensions,
   View,
   type StyleProp,
@@ -39,9 +40,21 @@ import {
 } from "react-native-safe-area-context"
 import { scheduleOnRN } from "react-native-worklets"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { DrawerPanContext, useDrawerNative } from "../drawerContext.native"
-import { useDrawerContentStyles } from "./drawerContent.styles.native"
+import { themedStyles } from "./drawerContent.styles.native"
 import type { DrawerContentProps } from "./drawerContent.types"
+
+const styles = StyleSheet.create({
+  overlayView: { flex: 1 },
+  backdropView: StyleSheet.absoluteFill,
+  panelView: { position: "absolute", overflow: "hidden" },
+  panelBottom: { bottom: 0, left: 0, right: 0, maxHeight: "90%" },
+  panelTop: { top: 0, left: 0, right: 0, maxHeight: "90%" },
+  panelLeft: { top: 0, bottom: 0, left: 0, width: "90%", maxWidth: 480 },
+  panelRight: { top: 0, bottom: 0, right: 0, width: "90%", maxWidth: 480 },
+})
 
 /** DrawerContent renders the drawer panel and backdrop.
  * @param children {ReactNode} Drawer content
@@ -61,7 +74,7 @@ export const DrawerContent: ForwardRefExoticComponent<
   PropsWithChildren<DrawerContentProps>
 >(({ children, id, testId, style }, ref) => {
   const state = useDrawerNative()
-  const styles = useDrawerContentStyles()
+  const { mode } = useTrilogyContext()
   const { width, height } = useWindowDimensions()
   const side = state.side ?? "bottom"
   const vertical = side === "top" || side === "bottom"
@@ -273,7 +286,7 @@ export const DrawerContent: ForwardRefExoticComponent<
       statusBarTranslucent
       onRequestClose={() => state.setOpen(false)}
     >
-      <GestureHandlerRootView style={styles.overlay.view}>
+      <GestureHandlerRootView style={styles.overlayView}>
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Close drawer"
@@ -282,7 +295,7 @@ export const DrawerContent: ForwardRefExoticComponent<
           onPress={(event) =>
             state.setOpen(false, event as unknown as InteractionEvent)
           }
-          style={styles.backdrop.view}
+          style={[styles.backdropView, themedStyles.default[mode].backdropView]}
         />
         <GestureDetector gesture={pan}>
           <Animated.View
@@ -320,8 +333,14 @@ export const DrawerContent: ForwardRefExoticComponent<
               setSettledSnap(value)
             }}
             style={[
-              styles.panel.view,
-              styles.sides[side],
+              styles.panelView,
+              themedStyles.default[mode].panelView,
+              side === "bottom" && styles.panelBottom,
+              side === "bottom" && themedStyles.default[mode].panelBottom,
+              side === "top" && styles.panelTop,
+              side === "top" && themedStyles.default[mode].panelTop,
+              side === "left" && styles.panelLeft,
+              side === "right" && styles.panelRight,
               animatedStyle,
               safeAreaStyle,
               style as StyleProp<ViewStyle>,

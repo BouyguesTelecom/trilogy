@@ -6,9 +6,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useProgressBarStyles } from "./progressBar.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./progressBar.styles.native"
 import type { ProgressBarProps } from "./progressBar.types"
 import {
   getChildrenText,
@@ -19,6 +21,15 @@ import { getSegmentColor, getSegments, getTotal } from "./progressBarMath"
 
 export type ProgressBarNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<ProgressBarProps>
+
+const styles = StyleSheet.create({
+  root: {
+    alignSelf: "stretch",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+  },
+})
 
 /**
  * ProgressBar shows how far a task has progressed, or a distribution with several stacked segments. Compose it with `ProgressBarLabel`, `ProgressBarValue`, `ProgressBarItems` and `ProgressBarMarks` placed directly inside it.
@@ -55,7 +66,7 @@ export const ProgressBar: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useProgressBarStyles()
+    const { mode } = useTrilogyContext()
     const prepared = useMemo(
       () => prepareProgressBarChildren(children, value, color),
       [children, value, color]
@@ -84,14 +95,18 @@ export const ProgressBar: ForwardRefExoticComponent<
         })),
       }
     }, [prepared, accessibilityLabel, min, max, getValueText])
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
-
     return (
       <ProgressBarContext.Provider value={state}>
-        <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+        <View
+          ref={ref}
+          nativeID={id}
+          testID={testId}
+          style={[
+            themedStyles.default[mode].root,
+            styles.root,
+            style as StyleProp<ViewStyle>,
+          ]}
+        >
           {prepared.children}
         </View>
       </ProgressBarContext.Provider>

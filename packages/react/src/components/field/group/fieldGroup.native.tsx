@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -8,7 +7,9 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useFieldGroupStyles } from "./fieldGroup.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./fieldGroup.styles.native"
 import type { FieldGroupProps } from "./fieldGroup.types"
 
 export type FieldGroupNativeRef = ComponentRef<typeof View>
@@ -29,14 +30,17 @@ export const FieldGroup: ForwardRefExoticComponent<
   Props & RefAttributes<FieldGroupNativeRef>
 > = forwardRef<FieldGroupNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
-    const styles = useFieldGroupStyles()
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
-
+    const { mode } = useTrilogyContext()
     return (
-      <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          themedStyles.default[mode].rootView,
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
         {children}
       </View>
     )

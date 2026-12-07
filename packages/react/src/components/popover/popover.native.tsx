@@ -11,13 +11,18 @@ import {
   type RefAttributes,
   type SetStateAction,
 } from "react"
-import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  BackHandler,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import {
   useOverlayPortalRegistry,
   type OverlayOutsideTouch,
 } from "../overlayPortalProvider/overlayPortalProviderContext.native"
-import { usePopoverStyles } from "./popover.styles.native"
 import type { PopoverProps } from "./popover.types"
 import { PopoverContext, usePopoverState } from "./popoverContext"
 import {
@@ -25,6 +30,10 @@ import {
   PopoverNativeAnchorContext,
   type PopoverNativeFrame,
 } from "./popoverNativeAnchorContext.native"
+
+const styles = StyleSheet.create({
+  root: { alignSelf: "flex-start", position: "relative", zIndex: 1 },
+})
 
 /** Popover container. Requires `OverlayPortalProvider` at the application root.
  * @param children {ReactNode} Trigger and content
@@ -66,7 +75,6 @@ export const Popover: ForwardRefExoticComponent<
       onClick,
     })
     const { open: isOpen, setOpen } = state
-    const styles = usePopoverStyles()
     const triggerRef = useRef<ComponentRef<typeof View>>(null)
     const [triggerFrame, setTriggerFrameState] =
       useState<PopoverNativeFrame | null>(null)
@@ -147,7 +155,7 @@ export const Popover: ForwardRefExoticComponent<
             ref={ref}
             nativeID={id}
             testID={testId}
-            style={[styles.root.view, style as StyleProp<ViewStyle>]}
+            style={[styles.root, style as StyleProp<ViewStyle>]}
           >
             {children}
           </View>

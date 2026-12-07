@@ -1,6 +1,6 @@
-import type { ViewStyle } from "react-native"
-
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
 
 import {
   FieldAlignItems,
@@ -9,30 +9,28 @@ import {
 } from "./field.types"
 
 type FieldStyles = {
-  root: Record<FieldOrientation, ViewStyle>
-  alignItems: Record<FieldAlignItems, ViewStyle>
-  justifyContent: Record<FieldJustifyContent, ViewStyle>
+  rootVertical: ViewStyle
+  rootHorizontal: ViewStyle
 }
 
-export const useFieldStyles: () => FieldStyles = makeStyle((theme) => ({
-  root: {
-    [FieldOrientation.vertical]: { gap: theme.spacings.spacingXs },
-    [FieldOrientation.horizontal]: {
-      flexDirection: "row",
-      gap: theme.spacings.spacingMd,
-    },
+const styleFactory = (theme: ActiveTrilogyTheme): FieldStyles => ({
+  rootVertical: { gap: theme.spacings.spacingXs },
+  rootHorizontal: {
+    gap: theme.spacings.spacingMd,
   },
-  alignItems: {
-    [FieldAlignItems.center]: { alignItems: "center" },
-    [FieldAlignItems.flexStart]: { alignItems: "flex-start" },
-    [FieldAlignItems.flexEnd]: { alignItems: "flex-end" },
-    [FieldAlignItems.stretch]: { alignItems: "stretch" },
-  },
-  justifyContent: {
-    [FieldJustifyContent.center]: { justifyContent: "center" },
-    [FieldJustifyContent.flexStart]: { justifyContent: "flex-start" },
-    [FieldJustifyContent.flexEnd]: { justifyContent: "flex-end" },
-    [FieldJustifyContent.spaceBetween]: { justifyContent: "space-between" },
-    [FieldJustifyContent.spaceAround]: { justifyContent: "space-around" },
-  },
-}))
+})
+
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, FieldStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [mode, StyleSheet.create<FieldStyles>(styleFactory(theme))]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, FieldStyles>>

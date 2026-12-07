@@ -12,11 +12,11 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
   type StyleProp,
-  type TextStyle,
   type ViewStyle,
 } from "react-native"
 import Animated, {
@@ -26,16 +26,36 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useTabList } from "../list/tabListContext"
 import { useTabs } from "../tabsContext"
 import { useTabsIndex } from "../tabsIndex"
-import { useTabStyles } from "./tab.styles.native"
+import { themedStyles } from "./tab.styles.native"
 import type { TabProps } from "./tab.types"
 
 export type TabNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TabProps>
 
 const SLIDE_DURATION = 250
+
+const styles = StyleSheet.create({
+  tabRoot: { alignItems: "center", justifyContent: "flex-end", flexShrink: 0 },
+  tabFullWidth: { flexGrow: 1 },
+  tabPressed: { opacity: 0.7 },
+  labelView: { alignItems: "center", justifyContent: "center" },
+  labelSizer: { textAlign: "center", opacity: 0 },
+  labelOverlay: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    textAlign: "center",
+  },
+  lineTrack: { position: "absolute", left: 0, right: 0, bottom: 0 },
+  lineIndicator: { position: "absolute", left: 0, right: 0, bottom: 0 },
+})
 
 const isText = (child: ReactNode): child is string | number =>
   typeof child === "string" || typeof child === "number"
@@ -60,7 +80,7 @@ export const Tab: ForwardRefExoticComponent<
     const tabs = useTabs()
     const list = useTabList()
     const index = useTabsIndex()
-    const styles = useTabStyles()
+    const { mode } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const tabValue = value ?? index
     const selected = tabs.value === tabValue
@@ -80,35 +100,37 @@ export const Tab: ForwardRefExoticComponent<
       transform: [{ scaleX: progress.get() }],
     }))
 
-    const labelStyle = useMemo(
-      () => [
-        styles.label.text,
-        styles.label.overlay,
-        styles.textColor[color],
-        selected && styles.weight.selected,
-        disabled && styles.disabled.text,
-      ],
-      [styles, color, selected, disabled]
-    ) as StyleProp<TextStyle>
-    const sizerStyle = useMemo(
-      () => [styles.label.sizer, styles.textColor[color]],
-      [styles, color]
-    )
     // Texts become the label, with a bold invisible copy that keeps the width of the tab when it is selected.
     const content = useMemo(
       () =>
         Children.map(children, (child) =>
           isText(child) ? (
-            <View style={styles.label.view}>
+            <View style={styles.labelView}>
               <View
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
               >
-                <Text numberOfLines={1} style={sizerStyle}>
+                <Text
+                  numberOfLines={1}
+                  style={[
+                    themedStyles.default[mode].labelSizer,
+                    styles.labelSizer,
+                    themedStyles.default[mode][`textColor_${color}`],
+                  ]}
+                >
                   {child}
                 </Text>
               </View>
-              <Text numberOfLines={1} style={labelStyle}>
+              <Text
+                numberOfLines={1}
+                style={[
+                  themedStyles.default[mode].labelText,
+                  styles.labelOverlay,
+                  themedStyles.default[mode][`textColor_${color}`],
+                  selected && themedStyles.default[mode].weightSelected,
+                  disabled && themedStyles.default[mode].disabledText,
+                ]}
+              >
                 {child}
               </Text>
             </View>
@@ -116,7 +138,7 @@ export const Tab: ForwardRefExoticComponent<
             child
           )
         ),
-      [children, styles, sizerStyle, labelStyle]
+      [children, mode, color, selected, disabled]
     )
     const name = useMemo(
       () =>
@@ -124,34 +146,18 @@ export const Tab: ForwardRefExoticComponent<
         (Children.toArray(children).filter(isText).join(" ") || undefined),
       [accessibilityLabel, children]
     )
-    const trackStyle = useMemo(
-      () => [
-        styles.line.track,
-        color === "inverse" && styles.line.trackInverse,
-        disabled && styles.disabled.line,
-      ],
-      [styles, color, disabled]
-    )
-    const indicatorStyle = useMemo(
-      () => [styles.line.indicator, styles.lineColor[color], indicatorAnimated],
-      [styles, color, indicatorAnimated]
-    ) as StyleProp<ViewStyle>
-    const tabStyle = useMemo(
-      () =>
-        ({ pressed }: { pressed: boolean }) => [
-          styles.tab.view,
-          list.fullWidth && styles.tab.fullWidth,
-          pressed && !disabled && styles.tab.pressed,
-          style as StyleProp<ViewStyle>,
-        ],
-      [styles, list.fullWidth, disabled, style]
-    )
 
     return (
       <Pressable
         ref={ref}
         testID={testId}
-        style={tabStyle}
+        style={({ pressed }) => [
+          styles.tabRoot,
+          themedStyles.default[mode].tabView,
+          list.fullWidth && styles.tabFullWidth,
+          pressed && !disabled && styles.tabPressed,
+          style as StyleProp<ViewStyle>,
+        ]}
         disabled={disabled}
         accessibilityRole="tab"
         accessibilityLabel={name}
@@ -161,8 +167,24 @@ export const Tab: ForwardRefExoticComponent<
         }
       >
         {content}
-        <View style={trackStyle} pointerEvents="none" />
-        <Animated.View style={indicatorStyle} pointerEvents="none" />
+        <View
+          style={[
+            styles.lineTrack,
+            themedStyles.default[mode].lineTrack,
+            color === "inverse" && themedStyles.default[mode].lineTrackInverse,
+            disabled && themedStyles.default[mode].disabledLine,
+          ]}
+          pointerEvents="none"
+        />
+        <Animated.View
+          style={[
+            styles.lineIndicator,
+            themedStyles.default[mode].lineIndicator,
+            themedStyles.default[mode][`lineColor_${color}`],
+            indicatorAnimated,
+          ]}
+          pointerEvents="none"
+        />
       </Pressable>
     )
   }

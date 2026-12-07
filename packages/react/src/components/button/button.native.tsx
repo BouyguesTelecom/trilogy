@@ -7,21 +7,31 @@ import {
   type RefAttributes,
 } from "react"
 import {
+  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 import {
   Pressable,
   type PressableRef,
 } from "@/components/pressable/pressable.native"
 
-import { useButtonStyles } from "./button.styles.native"
+import { themedStyles } from "./button.styles.native"
 import { ButtonVariant, type ButtonProps } from "./button.types"
 
 export type ButtonNativeRef = PressableRef
+
+const styles = StyleSheet.create({
+  baseLayout: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})
 
 /**
  * Button Component
@@ -63,26 +73,27 @@ export const Button: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useButtonStyles()
-    const generatedStyles = styles[variant]
-
-    const textStyle = useMemo(
-      () => [generatedStyles.text, disabled && generatedStyles.disabledText],
-      [generatedStyles.text, generatedStyles.disabledText, disabled]
-    )
+    const { mode } = useTrilogyContext()
 
     const content = useMemo(
       () =>
         Children.map(children, (child) => {
           return typeof child === "string" || typeof child === "number" ? (
-            <Text style={textStyle}>{child}</Text>
+            <Text
+              style={[
+                themedStyles.default[mode][`${variant}Text`],
+                disabled &&
+                  themedStyles.default[mode][`${variant}DisabledText`],
+              ]}
+            >
+              {child}
+            </Text>
           ) : (
             child
           )
         }),
-      [children, textStyle]
+      [children, mode, variant, disabled]
     )
-
     return (
       <Pressable
         ref={ref}
@@ -95,11 +106,14 @@ export const Button: ForwardRefExoticComponent<
         disabled={disabled}
         onPress={onClick as unknown as (event: GestureResponderEvent) => void}
         style={({ pressed }) => [
-          styles.base.layout,
-          styles.base.button,
-          generatedStyles.view,
-          pressed && !disabled && generatedStyles.pressed,
-          disabled && generatedStyles.disabled,
+          themedStyles.default[mode].baseLayout,
+          styles.baseLayout,
+          themedStyles.default[mode].baseButton,
+          themedStyles.default[mode][`${variant}View`],
+          pressed &&
+            !disabled &&
+            themedStyles.default[mode][`${variant}Pressed`],
+          disabled && themedStyles.default[mode][`${variant}Disabled`],
           style as StyleProp<ViewStyle>,
         ]}
       >

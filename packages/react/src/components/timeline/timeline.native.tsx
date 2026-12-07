@@ -6,10 +6,9 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTimelineStyles } from "./timeline.styles.native"
-import type { TimelineProps } from "./timeline.types"
+import { TimelineOrientation, type TimelineProps } from "./timeline.types"
 import {
   defaultStateText,
   TimelineContext,
@@ -22,6 +21,11 @@ import {
 
 export type TimelineNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TimelineProps>
+
+const styles = StyleSheet.create({
+  vertical: { flexDirection: "column" },
+  horizontal: { flexDirection: "row" },
+})
 
 /**
  * Timeline lists the steps of a process with a marker and a connector for each item, vertically or horizontally, and tells which ones are completed, current or upcoming. Its direct children are `TimelineItem`.
@@ -54,7 +58,6 @@ export const Timeline: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useTimelineStyles()
     const count = useMemo(
       () => getTimelineItemElements(children).length,
       [children]
@@ -67,11 +70,6 @@ export const Timeline: ForwardRefExoticComponent<
       () => ({ orientation, numbered, count, getStateText }),
       [orientation, numbered, count, getStateText]
     )
-    const rootStyle = useMemo(
-      () => [styles.root[orientation], style as StyleProp<ViewStyle>],
-      [styles, orientation, style]
-    )
-
     return (
       <TimelineContext.Provider value={state}>
         <View
@@ -80,7 +78,12 @@ export const Timeline: ForwardRefExoticComponent<
           testID={testId}
           role="list"
           accessibilityLabel={accessibilityLabel}
-          style={rootStyle}
+          style={[
+            orientation === TimelineOrientation.horizontal
+              ? styles.horizontal
+              : styles.vertical,
+            style as StyleProp<ViewStyle>,
+          ]}
         >
           {content}
         </View>

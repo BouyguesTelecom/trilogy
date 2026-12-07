@@ -1,57 +1,47 @@
-import type { TextStyle, ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type SwitchStyles = Record<string, ViewStyle | TextStyle>
 
-type SwitchStyles = {
-  root: { view: ViewStyle; fit: ViewStyle; fullWidth: ViewStyle }
-  track: {
-    view: ViewStyle
-    unchecked: ViewStyle
-    checked: ViewStyle
-    disabled: ViewStyle
-  }
-  thumb: {
-    view: ViewStyle
-    unchecked: ViewStyle
-    checked: ViewStyle
-    disabled: ViewStyle
-  }
-  label: { disabled: TextStyle }
-}
-
-export const useSwitchStyles: () => SwitchStyles = makeStyle((theme) => ({
-  root: {
-    view: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: theme.spacings.spacingMd,
-    },
-    fit: { alignSelf: "auto" },
-    fullWidth: { alignSelf: "stretch", justifyContent: "space-between" },
-  },
-  track: {
-    view: {
-      width: theme.sizes.sizeMd,
-      height: theme.spacings.spacingLg,
-      padding: theme.borderWidths.borderWidthMd,
-      justifyContent: "center",
-      borderRadius: theme.radius.radiusFull,
-    },
-    unchecked: { backgroundColor: theme.colors.borderPrimary },
-    checked: { backgroundColor: theme.colors.backgroundSecondary },
-    disabled: { backgroundColor: theme.colors.backgroundFieldDisabled },
-  },
-  thumb: {
-    view: {
-      width: theme.iconSizes.iconSizeSm,
-      height: theme.iconSizes.iconSizeSm,
-      borderWidth: theme.borderWidths.borderWidthSm,
-      borderRadius: theme.radius.radiusFull,
-      backgroundColor: theme.colors.backgroundPrimary,
-    },
-    unchecked: { borderColor: theme.colors.borderPrimary },
-    checked: { borderColor: theme.colors.borderMain },
-    disabled: { borderColor: theme.colors.borderDisabled },
-  },
-  label: { disabled: { color: theme.colors.colorDisabled } },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, SwitchStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<SwitchStyles>({
+            rootView: { gap: theme.spacings.spacingMd },
+            trackView: {
+              width: theme.sizes.sizeMd,
+              height: theme.spacings.spacingLg,
+              padding: theme.borderWidths.borderWidthMd,
+              borderRadius: theme.radius.radiusFull,
+            },
+            trackUnchecked: { backgroundColor: theme.colors.borderPrimary },
+            trackChecked: { backgroundColor: theme.colors.backgroundSecondary },
+            trackDisabled: {
+              backgroundColor: theme.colors.backgroundFieldDisabled,
+            },
+            thumbView: {
+              width: theme.iconSizes.iconSizeSm,
+              height: theme.iconSizes.iconSizeSm,
+              borderWidth: theme.borderWidths.borderWidthSm,
+              borderRadius: theme.radius.radiusFull,
+              backgroundColor: theme.colors.backgroundPrimary,
+            },
+            thumbUnchecked: { borderColor: theme.colors.borderPrimary },
+            thumbChecked: { borderColor: theme.colors.borderMain },
+            thumbDisabled: { borderColor: theme.colors.borderDisabled },
+            labelDisabled: { color: theme.colors.colorDisabled },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, SwitchStyles>>

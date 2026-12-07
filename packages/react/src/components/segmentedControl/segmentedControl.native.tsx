@@ -10,6 +10,7 @@ import {
   type RefAttributes,
 } from "react"
 import {
+  StyleSheet,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -24,7 +25,7 @@ import Animated, {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useSegmentedControlStyles } from "./segmentedControl.styles.native"
+import { themedStyles } from "./segmentedControl.styles.native"
 import type { SegmentedControlProps } from "./segmentedControl.types"
 import {
   SegmentedControlContext,
@@ -38,6 +39,12 @@ type Props = PropsWithChildren<SegmentedControlProps>
 
 const SLIDE_DURATION = 250
 const DISABLED_OPACITY = 0.6
+
+const styles = StyleSheet.create({
+  root: { alignSelf: "stretch", borderWidth: 1 },
+  track: { flexDirection: "row" },
+  indicator: { position: "absolute", top: 0, bottom: 0, left: 0 },
+})
 
 /**
  * SegmentedControl is a group of exclusive options. The selected item is highlighted by a marker that slides to it. Compose it with `SegmentedControlItem` placed directly inside it.
@@ -72,8 +79,7 @@ export const SegmentedControl: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useSegmentedControlStyles()
-    const { spacings } = useTrilogyContext()
+    const { mode, spacings } = useTrilogyContext()
     const gap = spacings.spacingXxs
     const reducedMotion = useReducedMotion()
     const { value: current, select } = useSegmentedControlValue({
@@ -120,14 +126,6 @@ export const SegmentedControl: ForwardRefExoticComponent<
         selectedIndex >= 0 ? (selectedDisabled ? DISABLED_OPACITY : 1) : 0,
       transform: [{ translateX: position.get() }],
     }))
-    const indicatorStyle = useMemo(
-      () => [styles.indicator.view, indicatorAnimated],
-      [styles, indicatorAnimated]
-    ) as StyleProp<ViewStyle>
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
     const onLayout = (event: LayoutChangeEvent) =>
       setWidth(event.nativeEvent.layout.width)
 
@@ -137,20 +135,28 @@ export const SegmentedControl: ForwardRefExoticComponent<
           ref={ref}
           nativeID={id}
           testID={testId}
-          style={rootStyle}
+          style={[
+            styles.root,
+            themedStyles.default[mode].root,
+            style as StyleProp<ViewStyle>,
+          ]}
           accessibilityRole="radiogroup"
           accessibilityLabel={accessibilityLabel}
           accessibilityState={{ disabled }}
         >
           <View
             testID="segmented-control-track"
-            style={styles.track.view}
+            style={[styles.track, themedStyles.default[mode].track]}
             onLayout={onLayout}
           >
             <Animated.View
               testID="segmented-control-indicator"
               pointerEvents="none"
-              style={indicatorStyle}
+              style={[
+                styles.indicator,
+                themedStyles.default[mode].indicator,
+                indicatorAnimated,
+              ]}
             />
             {children}
           </View>

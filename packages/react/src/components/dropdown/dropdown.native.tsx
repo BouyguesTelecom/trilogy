@@ -11,13 +11,18 @@ import {
   type RefAttributes,
   type SetStateAction,
 } from "react"
-import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  BackHandler,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import {
   useOverlayPortalRegistry,
   type OverlayOutsideTouch,
 } from "../overlayPortalProvider/overlayPortalProviderContext.native"
-import { useDropdownStyles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
 import {
@@ -25,6 +30,10 @@ import {
   DropdownNativeAnchorContext,
   type DropdownNativeFrame,
 } from "./dropdownNativeAnchorContext.native"
+
+const styles = StyleSheet.create({
+  root: { alignSelf: "flex-start", position: "relative", zIndex: 1 },
+})
 
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu
@@ -65,7 +74,6 @@ export const Dropdown: ForwardRefExoticComponent<
       onClick,
       scrollLock: scrollLock ?? false,
     })
-    const styles = useDropdownStyles()
     const anchorRef = useRef<ComponentRef<typeof View>>(null)
     const [triggerFrame, setTriggerFrameState] =
       useState<DropdownNativeFrame | null>(null)
@@ -158,7 +166,7 @@ export const Dropdown: ForwardRefExoticComponent<
             ref={ref}
             nativeID={id}
             testID={testId}
-            style={[styles.root.view, style as StyleProp<ViewStyle>]}
+            style={[styles.root, style as StyleProp<ViewStyle>]}
           >
             {children}
           </View>

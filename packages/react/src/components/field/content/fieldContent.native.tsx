@@ -1,15 +1,18 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useFieldContentStyles } from "./fieldContent.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./fieldContent.styles.native"
 import type { FieldContentProps } from "./fieldContent.types"
+
+const styles = StyleSheet.create({ root: { flexShrink: 1 } })
 
 export type FieldContentNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<FieldContentProps>
@@ -29,14 +32,19 @@ export const FieldContent: ForwardRefExoticComponent<
   Props & RefAttributes<FieldContentNativeRef>
 > = forwardRef<FieldContentNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
-    const styles = useFieldContentStyles()
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
+    const { mode } = useTrilogyContext()
 
     return (
-      <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          themedStyles.default[mode].root,
+          styles.root,
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
         {children}
       </View>
     )

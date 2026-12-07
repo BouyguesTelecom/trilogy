@@ -9,14 +9,30 @@ import {
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useStickerStyles } from "./sticker.styles.native"
+import { themedStyles } from "./sticker.styles.native"
 import { StickerSize, type StickerProps } from "./sticker.types"
 
 export type StickerNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  base: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+})
 /** Sticker Component.
  * @param children {ReactNode} Short content: text, optionally with an icon; never wraps
  * @param size {StickerSize} Fixed size: `default` (32px high) or `small` (24px high); defaults to `default`
@@ -43,7 +59,6 @@ export const Sticker: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useStickerStyles()
     const { colors, mode } = useTrilogyContext()
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)
@@ -58,9 +73,13 @@ export const Sticker: ForwardRefExoticComponent<
             <Text
               numberOfLines={1}
               style={[
-                styles.base.text,
-                styles.sizeText[size],
-                styles.textColor[textColor],
+                themedStyles.default[mode].baseText,
+                size === StickerSize.small
+                  ? themedStyles.default[mode].sizeSmallText
+                  : themedStyles.default[mode].sizeDefaultText,
+                textColor === "inverse"
+                  ? themedStyles.default[mode].textColorInverse
+                  : themedStyles.default[mode].textColorPrimary,
               ]}
             >
               {child}
@@ -69,14 +88,7 @@ export const Sticker: ForwardRefExoticComponent<
             child
           )
         ),
-      [
-        children,
-        styles.base.text,
-        styles.sizeText,
-        styles.textColor,
-        size,
-        textColor,
-      ]
+      [children, mode, size, textColor]
     )
     return (
       <View
@@ -84,8 +96,11 @@ export const Sticker: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         style={[
-          styles.base.view,
-          styles.sizeView[size],
+          styles.base,
+          themedStyles.default[mode].baseView,
+          size === StickerSize.small
+            ? themedStyles.default[mode].sizeSmallView
+            : themedStyles.default[mode].sizeDefaultView,
           backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}

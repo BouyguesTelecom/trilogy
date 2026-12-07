@@ -6,7 +6,9 @@
     "orientation": "portrait",
     "scheme": "expoapp",
     "userInterfaceStyle": "automatic",
-    "ios": {},
+    "ios": {
+      "bundleIdentifier": "com.anonymous.expoapp"
+    },
     "android": {
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE"

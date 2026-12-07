@@ -1,10 +1,25 @@
-import type { ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type FieldGroupStyles = { rootView: ViewStyle }
 
-export const useFieldGroupStyles: () => { root: { view: ViewStyle } } =
-  makeStyle((theme) => ({
-    root: {
-      view: { gap: theme.spacings.spacingLg },
-    },
-  }))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, FieldGroupStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<FieldGroupStyles>({
+            rootView: { gap: theme.spacings.spacingLg },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, FieldGroupStyles>>

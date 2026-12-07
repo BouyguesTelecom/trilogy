@@ -7,13 +7,26 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useAccordionItem } from "../accordionContext"
-import { useAccordionBodyStyles } from "./accordionBody.styles.native"
+import { themedStyles } from "./accordionBody.styles.native"
 import type { AccordionBodyProps } from "./accordionBody.types"
 
 export type AccordionBodyNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  bodyView: { flexDirection: "column" },
+  bodyHidden: { display: "none" },
+})
 
 /**
  * AccordionBody Component
@@ -31,17 +44,17 @@ export const AccordionBody: ForwardRefExoticComponent<
 > = forwardRef<AccordionBodyNativeRef, PropsWithChildren<AccordionBodyProps>>(
   ({ children, id, testId, style }, ref) => {
     const state = useAccordionItem()
-    const styles = useAccordionBodyStyles()
+    const { mode } = useTrilogyContext()
     const content = useMemo(
       () =>
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text style={styles.body.text}>{child}</Text>
+            <Text style={themedStyles.default[mode].bodyText}>{child}</Text>
           ) : (
             child
           )
         ),
-      [children, styles.body.text]
+      [children, mode]
     )
     return (
       <View
@@ -51,9 +64,10 @@ export const AccordionBody: ForwardRefExoticComponent<
         accessibilityElementsHidden={!state.open}
         importantForAccessibility={state.open ? "auto" : "no-hide-descendants"}
         style={[
-          styles.body.view,
+          themedStyles.default[mode].bodyView,
+          styles.bodyView,
+          !state.open && styles.bodyHidden,
           style as StyleProp<ViewStyle>,
-          !state.open && styles.body.hidden,
         ]}
       >
         {content}

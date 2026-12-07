@@ -6,11 +6,20 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { TimelineItemMarker } from "../marker"
+import { TimelineOrientation } from "../timeline.types"
 import { useTimeline, useTimelineItemPosition } from "../timelineContext"
-import { useTimelineItemStyles } from "./timelineItem.styles.native"
+import { themedStyles } from "./timelineItem.styles.native"
 import type { TimelineItemProps } from "./timelineItem.types"
 import { splitMarker } from "./timelineItemChildren"
 import {
@@ -20,6 +29,15 @@ import {
 
 export type TimelineItemNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TimelineItemProps>
+
+const styles = StyleSheet.create({
+  itemVertical: { flexDirection: "row" },
+  itemHorizontal: { flex: 1, flexDirection: "column" },
+  railVertical: { alignItems: "center" },
+  railHorizontal: { flexDirection: "row", alignItems: "center" },
+  bodyVertical: { flex: 1 },
+  connector: { flex: 1 },
+})
 
 /**
  * TimelineItem is one step of a timeline. It shows its marker, a connector to the next item, the text of its state, for example "Completed", and its content. Compose it with a `TimelineItemMarker`, which replaces the default marker, and a `TimelineItemContent`. The state text is built by the `getStateText` of the timeline.
@@ -40,21 +58,12 @@ export const TimelineItem: ForwardRefExoticComponent<
   ({ state = "upcoming", status, id, testId, style, children }, ref) => {
     const { orientation, count, getStateText } = useTimeline()
     const position = useTimelineItemPosition()
-    const styles = useTimelineItemStyles()
+    const { mode } = useTrilogyContext()
     const { marker, content } = useMemo(() => splitMarker(children), [children])
     const caption = getStateText(state, status)
     const value = useMemo<TimelineItemValue>(
       () => ({ state, status }),
       [state, status]
-    )
-
-    const itemStyle = useMemo(
-      () => [styles.item[orientation], style as StyleProp<ViewStyle>],
-      [styles, orientation, style]
-    )
-    const connectorStyle = useMemo(
-      () => [styles.connector[orientation], styles.connector[state]],
-      [styles, orientation, state]
     )
 
     return (
@@ -65,20 +74,66 @@ export const TimelineItem: ForwardRefExoticComponent<
           testID={testId}
           role="listitem"
           accessibilityState={{ selected: state === "current" }}
-          style={itemStyle}
+          style={[
+            orientation === TimelineOrientation.vertical
+              ? styles.itemVertical
+              : styles.itemHorizontal,
+            themedStyles.default[mode][
+              orientation === TimelineOrientation.vertical
+                ? "itemVertical"
+                : "itemHorizontal"
+            ],
+            style as StyleProp<ViewStyle>,
+          ]}
         >
           <View
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            style={styles.rail[orientation]}
+            style={[
+              orientation === TimelineOrientation.vertical
+                ? styles.railVertical
+                : styles.railHorizontal,
+              themedStyles.default[mode][
+                orientation === TimelineOrientation.vertical
+                  ? "railVertical"
+                  : "railHorizontal"
+              ],
+            ]}
           >
             {marker ?? <TimelineItemMarker />}
             {position < count && (
-              <View testID="timeline-item-connector" style={connectorStyle} />
+              <View
+                testID="timeline-item-connector"
+                style={[
+                  styles.connector,
+                  themedStyles.default[mode][
+                    orientation === TimelineOrientation.vertical
+                      ? "connectorVertical"
+                      : "connectorHorizontal"
+                  ],
+                  themedStyles.default[mode][
+                    `connector${state[0].toUpperCase()}${state.slice(1)}`
+                  ],
+                ]}
+              />
             )}
           </View>
-          <View style={styles.body[orientation]}>
-            {caption && <Text style={styles.caption.text}>{caption}</Text>}
+          <View
+            style={[
+              orientation === TimelineOrientation.vertical &&
+                styles.bodyVertical,
+              themedStyles.default[mode][
+                orientation === TimelineOrientation.vertical
+                  ? "bodyVertical"
+                  : "bodyHorizontal"
+              ],
+            ]}
+          >
+            {caption && (
+              <Text style={themedStyles.default[mode].captionText}>
+                {caption}
+              </Text>
+            )}
             {content}
           </View>
         </View>

@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -12,7 +11,9 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useLabelStyles } from "./label.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./label.styles.native"
 import { LabelSize, type LabelProps } from "./label.types"
 
 export type LabelNativeRef = ComponentRef<typeof NativeText>
@@ -38,17 +39,10 @@ export const Label: ForwardRefExoticComponent<
     { children, size = LabelSize.base, accessibilityLabel, id, testId, style },
     ref
   ) => {
-    const styles = useLabelStyles()
-    const safeSize = styles.sizes[size] ? size : LabelSize.base
-    const textStyle = useMemo(
-      () => [
-        styles.text.view,
-        styles.sizes[safeSize],
-        style as StyleProp<TextStyle>,
-      ],
-      [styles, safeSize, style]
-    )
-
+    const { mode } = useTrilogyContext()
+    const safeSize = Object.values(LabelSize).includes(size as LabelSize)
+      ? size
+      : LabelSize.base
     return (
       <NativeText
         ref={ref}
@@ -56,7 +50,13 @@ export const Label: ForwardRefExoticComponent<
         testID={testId}
         accessibilityRole="text"
         accessibilityLabel={accessibilityLabel}
-        style={textStyle}
+        style={[
+          themedStyles.default[mode].text,
+          themedStyles.default[mode][
+            `size${safeSize.charAt(0).toUpperCase()}${safeSize.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+          ],
+          style as StyleProp<TextStyle>,
+        ]}
       >
         {children}
       </NativeText>

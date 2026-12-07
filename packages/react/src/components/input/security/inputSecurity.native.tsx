@@ -6,15 +6,21 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useInputSecurityStyles } from "./inputSecurity.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./inputSecurity.styles.native"
 import type { InputSecurityProps } from "./inputSecurity.types"
 import { InputSecurityContext } from "./inputSecurityContext"
 import { getInputSecurityProgress } from "./inputSecurityProgress"
 
 export type InputSecurityNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<InputSecurityProps>
+
+const styles = StyleSheet.create({
+  rootView: { alignSelf: "stretch", width: "100%" },
+})
 
 /**
  * InputSecurity wraps the requirements of an input. The `InputProgressBar` inside it follows the `valid` rules of the `InputRules` inside it, with no value to compute.
@@ -31,18 +37,23 @@ export const InputSecurity: ForwardRefExoticComponent<
   Props & RefAttributes<InputSecurityNativeRef>
 > = forwardRef<InputSecurityNativeRef, Props>(
   ({ children, id, testId, style }, ref) => {
-    const styles = useInputSecurityStyles()
+    const { mode } = useTrilogyContext()
     const progress = useMemo(
       () => getInputSecurityProgress(children),
       [children]
     )
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
     return (
       <InputSecurityContext.Provider value={progress}>
-        <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+        <View
+          ref={ref}
+          nativeID={id}
+          testID={testId}
+          style={[
+            themedStyles.default[mode].rootView,
+            styles.rootView,
+            style as StyleProp<ViewStyle>,
+          ]}
+        >
           {children}
         </View>
       </InputSecurityContext.Provider>

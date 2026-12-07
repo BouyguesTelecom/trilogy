@@ -1,18 +1,29 @@
-import type { ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type ProgressBarItemsThemeStyles = { track: ViewStyle }
 
-export const useProgressBarItemsStyles: () => {
-  items: { track: ViewStyle; fill: ViewStyle }
-} = makeStyle((theme) => ({
-  items: {
-    track: {
-      width: "100%",
-      height: theme.spacings.spacingXs,
-      overflow: "hidden",
-      borderRadius: theme.radius.radiusFull,
-      backgroundColor: theme.colors.borderPrimary,
-    },
-    fill: { flexDirection: "row", height: "100%" },
-  },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ProgressBarItemsThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ProgressBarItemsThemeStyles>({
+            track: {
+              height: theme.spacings.spacingXs,
+              borderRadius: theme.radius.radiusFull,
+              backgroundColor: theme.colors.borderPrimary,
+            },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ProgressBarItemsThemeStyles>>

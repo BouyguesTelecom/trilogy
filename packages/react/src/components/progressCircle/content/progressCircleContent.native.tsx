@@ -1,19 +1,29 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useProgressCircle } from "../progressCircleContext"
-import { useProgressCircleContentStyles } from "./progressCircleContent.styles.native"
 import type { ProgressCircleContentProps } from "./progressCircleContent.types"
 
 export type ProgressCircleContentNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<ProgressCircleContentProps>
+
+const styles = StyleSheet.create({
+  content: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})
 
 /**
  * ProgressCircleContent is the centered area of a progress circle. It holds the value and the label, and is hidden from assistive technologies because the circle already announces its value.
@@ -31,17 +41,12 @@ export const ProgressCircleContent: ForwardRefExoticComponent<
 > = forwardRef<ProgressCircleContentNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
     useProgressCircle()
-    const styles = useProgressCircleContentStyles()
-    const contentStyle = useMemo(
-      () => [styles.content.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={contentStyle}
+        style={[styles.content, style as StyleProp<ViewStyle>]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >

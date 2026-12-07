@@ -5,15 +5,26 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import { Image, type ImageStyle, type StyleProp } from "react-native"
+import {
+  Image,
+  StyleSheet,
+  type ImageStyle,
+  type StyleProp,
+} from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { CardOrientation } from "../card.types"
 import { useCardOrientation } from "../cardOrientation.native"
-import { useCardImageStyles } from "./cardImage.styles.native"
+import { themedStyles } from "./cardImage.styles.native"
 import type { CardImageProps } from "./cardImage.types"
 import { useImageRatio } from "./cardImageRatio.native"
 
 export type CardImageNativeRef = ComponentRef<typeof Image>
+const styles = StyleSheet.create({
+  baseImage: { alignSelf: "stretch" },
+  horizontalImage: { flex: 1, minWidth: 0 },
+})
 /** CardImage Component.
  * @param src {string} Image URI
  * @param alt {string} Accessible description
@@ -31,7 +42,7 @@ export const CardImage: ForwardRefExoticComponent<
   CardImageProps & RefAttributes<CardImageNativeRef>
 > = forwardRef<CardImageNativeRef, CardImageProps>(
   ({ src, alt, aspectRatio, inset = false, id, testId, style }, ref) => {
-    const styles = useCardImageStyles()
+    const { mode } = useTrilogyContext()
     const horizontal = useCardOrientation() === CardOrientation.horizontal
     const naturalRatio = useImageRatio(
       src,
@@ -52,9 +63,9 @@ export const CardImage: ForwardRefExoticComponent<
         accessibilityLabel={alt || undefined}
         resizeMode="cover"
         style={[
-          styles.base.image,
-          horizontal && styles.horizontal.image,
-          inset && styles.inset.image,
+          styles.baseImage,
+          horizontal && styles.horizontalImage,
+          inset && themedStyles.default[mode].insetImage,
           ratioStyle,
           style as StyleProp<ImageStyle>,
         ]}

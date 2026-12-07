@@ -11,6 +11,7 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -18,11 +19,24 @@ import {
   type ViewStyle,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useAccordionItem } from "../accordionContext"
-import { useAccordionHeaderStyles } from "./accordionHeader.styles.native"
+import { themedStyles } from "./accordionHeader.styles.native"
 import type { AccordionHeaderProps } from "./accordionHeader.types"
 
 export type AccordionHeaderNativeRef = ComponentRef<typeof Pressable>
+
+const styles = StyleSheet.create({
+  headerText: { flexShrink: 1 },
+  headerView: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  iconView: { marginLeft: "auto", flexShrink: 0 },
+  iconOpen: { transform: [{ rotate: "180deg" }] },
+})
 
 /**
  * AccordionHeader Component
@@ -45,7 +59,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
   PropsWithChildren<AccordionHeaderProps>
 >(({ children, expandIcon, id, testId, style, accessibilityLabel }, ref) => {
   const state = useAccordionItem()
-  const styles = useAccordionHeaderStyles()
+  const { mode } = useTrilogyContext()
   const { toggle } = state
   const handlePress = useCallback(
     (event: GestureResponderEvent) => toggle(event as unknown as ClickEvent),
@@ -57,8 +71,9 @@ export const AccordionHeader: ForwardRefExoticComponent<
         typeof child === "string" || typeof child === "number" ? (
           <Text
             style={[
-              styles.header.text,
-              state.disabled && styles.header.disabledText,
+              styles.headerText,
+              themedStyles.default[mode].headerText,
+              state.disabled && themedStyles.default[mode].headerDisabledText,
             ]}
           >
             {child}
@@ -67,7 +82,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
           child
         )
       ),
-    [children, styles.header.text, state.disabled, styles.header.disabledText]
+    [children, mode, state.disabled]
   )
   return (
     <Pressable
@@ -79,14 +94,18 @@ export const AccordionHeader: ForwardRefExoticComponent<
       accessibilityState={{ expanded: state.open, disabled: state.disabled }}
       disabled={state.disabled}
       onPress={handlePress}
-      style={[styles.header.view, style as StyleProp<ViewStyle>]}
+      style={[
+        themedStyles.default[mode].headerView,
+        styles.headerView,
+        style as StyleProp<ViewStyle>,
+      ]}
     >
       {content}
       {expandIcon != null && (
         <View
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
-          style={[styles.icon.view, state.open && styles.icon.open]}
+          style={[styles.iconView, state.open && styles.iconOpen]}
         >
           {expandIcon}
         </View>

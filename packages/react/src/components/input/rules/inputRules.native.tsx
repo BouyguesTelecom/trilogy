@@ -8,14 +8,25 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useInputRulesStyles } from "./inputRules.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./inputRules.styles.native"
 import type { InputRulesProps } from "./inputRules.types"
 import { InputRulesContext, InputRulesEndContext } from "./inputRulesContext"
 
 export type InputRulesNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<InputRulesProps>
+
+const styles = StyleSheet.create({
+  rootView: {
+    alignSelf: "stretch",
+    width: "100%",
+    flexDirection: "row",
+    flexWrap: "wrap",
+  },
+})
 
 /**
  * InputRules lists the requirements of an input, one `InputRule` each.
@@ -38,11 +49,7 @@ export const InputRules: ForwardRefExoticComponent<
     { children, validIcon, invalidIcon, accessibilityLabel, id, testId, style },
     ref
   ) => {
-    const styles = useInputRulesStyles()
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
+    const { mode } = useTrilogyContext()
     const icons = useMemo(
       () => ({ validIcon, invalidIcon }),
       [validIcon, invalidIcon]
@@ -69,7 +76,11 @@ export const InputRules: ForwardRefExoticComponent<
           testID={testId}
           role="list"
           accessibilityLabel={accessibilityLabel}
-          style={rootStyle}
+          style={[
+            themedStyles.default[mode].rootView,
+            styles.rootView,
+            style as StyleProp<ViewStyle>,
+          ]}
         >
           {items}
         </View>

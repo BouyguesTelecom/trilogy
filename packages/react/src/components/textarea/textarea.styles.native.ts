@@ -1,98 +1,87 @@
-import type { TextStyle, ViewStyle } from "react-native"
-
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 type Styles = {
-  container: { view: ViewStyle }
-  control: Record<
-    "base" | "focused" | "disabled" | "success" | "warning" | "error",
-    ViewStyle
-  >
-  input: { text: TextStyle; disabled: TextStyle }
-  sample: { text: TextStyle }
-  help: Record<
-    "default" | "success" | "warning" | "error" | "disabled",
-    TextStyle
-  >
-  required: { text: TextStyle }
-  counter: { text: TextStyle; disabled: TextStyle }
+  container: ViewStyle
+  controlBase: ViewStyle
+  controlFocused: ViewStyle
+  controlDisabled: ViewStyle
+  controlSuccess: ViewStyle
+  controlWarning: ViewStyle
+  controlError: ViewStyle
+  inputText: TextStyle
+  inputDisabled: TextStyle
+  sampleText: TextStyle
+  helpDefault: TextStyle
+  helpSuccess: TextStyle
+  helpWarning: TextStyle
+  helpError: TextStyle
+  helpDisabled: TextStyle
+  requiredText: TextStyle
+  counterText: TextStyle
+  counterDisabled: TextStyle
 }
 
-export const useTextareaStyles: () => Styles = makeStyle((theme) => ({
-  container: { view: { alignSelf: "stretch", gap: theme.spacings.spacingXxs } },
-  control: {
-    base: {
-      borderWidth: theme.borderWidths.borderWidthSm,
-      borderColor: theme.colors.borderMainHover,
-      borderRadius: theme.radius.radiusSm,
-      backgroundColor: theme.colors.backgroundPrimary,
-    },
-    focused: {
-      outlineWidth: theme.borderWidths.borderWidthMd,
-      outlineColor: theme.colors.borderMainHover,
-      outlineStyle: "solid",
-      outlineOffset: 0,
-    },
-    disabled: { borderColor: theme.colors.borderDisabled },
-    success: { borderColor: theme.colors.borderSuccess },
-    warning: { borderColor: theme.colors.borderWarning },
-    error: { borderColor: theme.colors.borderError },
-  },
-  input: {
-    text: {
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeBase,
-      paddingHorizontal: theme.spacings.spacingSm,
-      paddingVertical: theme.spacings.spacingXs,
-      textAlignVertical: "top",
-    },
-    disabled: { color: theme.colors.colorDisabled },
-  },
-  sample: {
-    text: {
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-  },
-  help: {
-    default: {
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    success: {
-      color: theme.colors.colorSuccess,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    warning: {
-      color: theme.colors.colorWarning,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    error: {
-      color: theme.colors.colorError,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    disabled: {
-      color: theme.colors.colorDisabled,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-  },
-  required: { text: { color: theme.colors.colorAccent } },
-  counter: {
-    text: {
-      position: "absolute",
-      right: theme.spacings.spacingSm,
-      bottom: theme.spacings.spacingXs,
-      color: theme.colors.colorSecondary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    disabled: { color: theme.colors.colorDisabled },
-  },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, Styles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        const helpText: TextStyle = {
+          fontFamily: theme.fonts.fontFamilyPrimary,
+          fontSize: theme.fonts.fontSizeSm,
+        }
+        return [
+          mode,
+          StyleSheet.create<Styles>({
+            container: { gap: theme.spacings.spacingXxs },
+            controlBase: {
+              borderWidth: theme.borderWidths.borderWidthSm,
+              borderColor: theme.colors.borderMainHover,
+              borderRadius: theme.radius.radiusSm,
+              backgroundColor: theme.colors.backgroundPrimary,
+            },
+            controlFocused: {
+              outlineWidth: theme.borderWidths.borderWidthMd,
+              outlineColor: theme.colors.borderMainHover,
+            },
+            controlDisabled: { borderColor: theme.colors.borderDisabled },
+            controlSuccess: { borderColor: theme.colors.borderSuccess },
+            controlWarning: { borderColor: theme.colors.borderWarning },
+            controlError: { borderColor: theme.colors.borderError },
+            inputText: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+              paddingHorizontal: theme.spacings.spacingSm,
+              paddingVertical: theme.spacings.spacingXs,
+            },
+            inputDisabled: { color: theme.colors.colorDisabled },
+            sampleText: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeSm,
+            },
+            helpDefault: { ...helpText, color: theme.colors.colorPrimary },
+            helpSuccess: { ...helpText, color: theme.colors.colorSuccess },
+            helpWarning: { ...helpText, color: theme.colors.colorWarning },
+            helpError: { ...helpText, color: theme.colors.colorError },
+            helpDisabled: { ...helpText, color: theme.colors.colorDisabled },
+            requiredText: { color: theme.colors.colorAccent },
+            counterText: {
+              color: theme.colors.colorSecondary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeSm,
+            },
+            counterDisabled: { color: theme.colors.colorDisabled },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, Styles>>

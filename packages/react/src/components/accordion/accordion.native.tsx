@@ -5,12 +5,18 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useAccordionStyles } from "./accordion.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./accordion.styles.native"
 import type { AccordionProps } from "./accordion.types"
 
 export type AccordionNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  groupView: { flexDirection: "column" },
+})
 
 /**
  * Accordion Component
@@ -27,13 +33,17 @@ export const Accordion: ForwardRefExoticComponent<
   PropsWithChildren<AccordionProps> & RefAttributes<AccordionNativeRef>
 > = forwardRef<AccordionNativeRef, PropsWithChildren<AccordionProps>>(
   ({ children, id, testId, style }, ref) => {
-    const styles = useAccordionStyles()
+    const { mode } = useTrilogyContext()
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={[styles.group.view, style as StyleProp<ViewStyle>]}
+        style={[
+          themedStyles.default[mode].groupView,
+          styles.groupView,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {children}
       </View>

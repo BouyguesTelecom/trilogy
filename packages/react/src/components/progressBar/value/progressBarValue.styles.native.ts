@@ -1,17 +1,32 @@
-import type { TextStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type ProgressBarValueThemeStyles = { text: TextStyle }
 
-export const useProgressBarValueStyles: () => {
-  value: { text: TextStyle }
-} = makeStyle((theme) => ({
-  value: {
-    text: {
-      marginLeft: "auto",
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeBase,
-      fontWeight: String(theme.fonts.fontWeightBold) as TextStyle["fontWeight"],
-    },
-  },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ProgressBarValueThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ProgressBarValueThemeStyles>({
+            text: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+              fontWeight: String(
+                theme.fonts.fontWeightBold
+              ) as TextStyle["fontWeight"],
+            },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ProgressBarValueThemeStyles>>

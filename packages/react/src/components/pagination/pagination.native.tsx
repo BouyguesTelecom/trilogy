@@ -9,6 +9,7 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -16,11 +17,20 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { usePaginationStyles } from "./pagination.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./pagination.styles.native"
 import type { PaginationProps } from "./pagination.types"
 import { usePagination } from "./usePagination"
 
 export type PaginationNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  root: { flexDirection: "row", alignItems: "center", flexWrap: "wrap" },
+  control: { alignItems: "center", justifyContent: "center" },
+  arrow: { flexDirection: "row" },
+  ellipsis: { alignItems: "center", justifyContent: "center" },
+})
 
 const defaultPageLabel = (value: number): string => `Page ${value}`
 
@@ -43,7 +53,7 @@ const PaginationControl = ({
   onPress,
   children,
 }: PaginationControlProps) => {
-  const styles = usePaginationStyles()
+  const { mode } = useTrilogyContext()
   return (
     <Pressable
       testID={testId}
@@ -53,11 +63,14 @@ const PaginationControl = ({
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [
-        styles.control.view,
-        arrow && styles.control.arrow,
-        current && styles.control.current,
-        disabled && styles.control.disabled,
-        pressed && !current && !disabled ? styles.control.pressed : undefined,
+        styles.control,
+        themedStyles.default[mode].controlView,
+        arrow && [styles.arrow, themedStyles.default[mode].controlArrow],
+        current && themedStyles.default[mode].controlCurrent,
+        disabled && themedStyles.default[mode].controlDisabled,
+        pressed && !current && !disabled
+          ? themedStyles.default[mode].controlPressed
+          : undefined,
       ]}
     >
       {children}
@@ -118,7 +131,7 @@ export const Pagination: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = usePaginationStyles()
+    const { mode } = useTrilogyContext()
     const {
       count,
       page: current,
@@ -140,8 +153,8 @@ export const Pagination: ForwardRefExoticComponent<
         typeof value === "string" || typeof value === "number" ? (
           <Text
             style={[
-              styles.control.text,
-              disabled && styles.control.disabledText,
+              themedStyles.default[mode].controlText,
+              disabled && themedStyles.default[mode].controlDisabledText,
             ]}
           >
             {value}
@@ -173,8 +186,9 @@ export const Pagination: ForwardRefExoticComponent<
             >
               <Text
                 style={[
-                  styles.control.text,
-                  entry === current && styles.control.currentText,
+                  themedStyles.default[mode].controlText,
+                  entry === current &&
+                    themedStyles.default[mode].controlCurrentText,
                 ]}
               >
                 {entry}
@@ -185,9 +199,9 @@ export const Pagination: ForwardRefExoticComponent<
               key={entry}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
-              style={styles.ellipsis.view}
+              style={[styles.ellipsis, themedStyles.default[mode].ellipsisView]}
             >
-              <Text style={styles.ellipsis.text}>…</Text>
+              <Text style={themedStyles.default[mode].ellipsisText}>…</Text>
             </View>
           )
         ),
@@ -214,7 +228,7 @@ export const Pagination: ForwardRefExoticComponent<
       previousContent,
       previousLabel,
       select,
-      styles,
+      mode,
     ])
 
     if (count < 1) return null
@@ -225,7 +239,11 @@ export const Pagination: ForwardRefExoticComponent<
         testID={testId}
         accessibilityRole="none"
         accessibilityLabel={label}
-        style={[styles.root.view, style as StyleProp<ViewStyle>]}
+        style={[
+          styles.root,
+          themedStyles.default[mode].rootView,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {content}
       </View>

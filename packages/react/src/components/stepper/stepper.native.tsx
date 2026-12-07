@@ -7,9 +7,17 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
-import { useStepperStyles } from "./stepper.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./stepper.styles.native"
 import type { StepperProps } from "./stepper.types"
 import {
   defaultStepLabel,
@@ -21,6 +29,11 @@ import { getStepElements, withStepPosition } from "./stepperSteps"
 
 export type StepperNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<StepperProps>
+
+const styles = StyleSheet.create({
+  root: { alignSelf: "stretch" },
+  list: { flexDirection: "row" },
+})
 
 /**
  * Stepper shows the progress through a sequence of steps.
@@ -53,7 +66,7 @@ export const Stepper: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useStepperStyles()
+    const { mode } = useTrilogyContext()
     const steps = useMemo(() => getStepElements(children), [children])
     const content = useMemo(() => withStepPosition(children), [children])
     const count = steps.length
@@ -62,36 +75,40 @@ export const Stepper: ForwardRefExoticComponent<
       () =>
         Children.map(active, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text style={styles.label.text}>{child}</Text>
+            <Text style={themedStyles.default[mode].label}>{child}</Text>
           ) : (
             child
           )
         ),
-      [active, styles.label.text]
+      [active, mode]
     )
     const state = useMemo<StepperState>(
       () => ({ value, count, stepLabel }),
       [value, count, stepLabel]
     )
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
-
     return (
       <StepperContext.Provider value={state}>
-        <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+        <View
+          ref={ref}
+          nativeID={id}
+          testID={testId}
+          style={[
+            styles.root,
+            themedStyles.default[mode].root,
+            style as StyleProp<ViewStyle>,
+          ]}
+        >
           {count > 0 && (
-            <Text style={styles.counter.text}>
+            <Text style={themedStyles.default[mode].counter}>
               {getLabelText(getDisplayedStep(value, count), count)}
             </Text>
           )}
-          <View style={styles.steps.view}>
+          <View style={themedStyles.default[mode].steps}>
             {Children.count(active) > 0 && <View>{label}</View>}
             <View
               role="list"
               accessibilityLabel={accessibilityLabel}
-              style={styles.list.view}
+              style={[styles.list, themedStyles.default[mode].list]}
             >
               {content}
             </View>

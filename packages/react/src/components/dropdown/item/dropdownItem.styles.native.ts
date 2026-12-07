@@ -1,35 +1,50 @@
-import type { TextStyle, ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type DropdownItemStyles = {
+  baseView: ViewStyle
+  baseText: TextStyle
+  activeView: ViewStyle
+  activeText: TextStyle
+  disabledText: TextStyle
+}
 
-export const useDropdownItemStyles: () => {
-  base: { view: ViewStyle; text: TextStyle }
-  state: { active: ViewStyle; activeText: TextStyle; disabledText: TextStyle }
-} = makeStyle((theme) => ({
-  base: {
-    view: {
-      flexDirection: "row",
-      alignItems: "center",
-      gap: theme.spacings.spacingXs,
-      padding: theme.spacings.spacingSm,
-      borderRadius: theme.radius.radiusSm,
-      backgroundColor: theme.colors.backgroundPrimary,
-    },
-    text: {
-      flexShrink: 1,
-      flexWrap: "wrap",
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeBase,
-    },
-  },
-  state: {
-    active: { backgroundColor: theme.colors.backgroundPrimaryHover },
-    activeText: {
-      fontWeight: String(
-        theme.fonts.fontWeightSemibold
-      ) as TextStyle["fontWeight"],
-    },
-    disabledText: { color: theme.colors.colorDisabled },
-  },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, DropdownItemStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<DropdownItemStyles>({
+            baseView: {
+              gap: theme.spacings.spacingXs,
+              padding: theme.spacings.spacingSm,
+              borderRadius: theme.radius.radiusSm,
+              backgroundColor: theme.colors.backgroundPrimary,
+            },
+            baseText: {
+              color: theme.colors.colorPrimary,
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+            },
+            activeView: {
+              backgroundColor: theme.colors.backgroundPrimaryHover,
+            },
+            activeText: {
+              fontWeight: String(
+                theme.fonts.fontWeightSemibold
+              ) as TextStyle["fontWeight"],
+            },
+            disabledText: { color: theme.colors.colorDisabled },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, DropdownItemStyles>>

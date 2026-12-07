@@ -6,11 +6,17 @@ import {
   type RefAttributes,
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useCountdownStyles } from "./countdown.styles.native"
+import { themedStyles } from "./countdown.styles.native"
 import {
   CountdownFormat,
   CountdownSize,
@@ -19,6 +25,14 @@ import {
 import { useCountdown } from "./countdownTimer"
 
 export type CountdownNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  view: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+})
 /**
  * Countdown displays the remaining time until a deadline.
  * @param deadline {Date} Date and time at which the countdown reaches zero
@@ -51,7 +65,6 @@ export const Countdown: ForwardRefExoticComponent<
     ref
   ) => {
     const parts = useCountdown(deadline, format)
-    const styles = useCountdownStyles()
     const { colors, mode } = useTrilogyContext()
     const backgroundColor = background
       ? colors[mode][getBackgroundThemeKey(background)]
@@ -76,21 +89,31 @@ export const Countdown: ForwardRefExoticComponent<
         accessibilityLabel={label}
         accessibilityValue={accessibilityValue}
         style={[
-          styles.base.view,
-          styles.sizeView[size],
+          themedStyles.default[mode].baseView,
+          styles.view,
+          size === CountdownSize.small
+            ? themedStyles.default[mode].sizeViewSmall
+            : themedStyles.default[mode].sizeViewDefault,
           backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}
       >
         <Text
           numberOfLines={1}
-          style={[styles.base.text, styles.sizeText[size]]}
+          style={[
+            themedStyles.default[mode].baseText,
+            size === CountdownSize.small
+              ? themedStyles.default[mode].sizeTextSmall
+              : themedStyles.default[mode].sizeTextDefault,
+          ]}
         >
           {parts.map(({ value, label }, i) => (
             <Text key={label}>
-              {i > 0 && <Text style={styles.base.unit}>:</Text>}
+              {i > 0 && (
+                <Text style={themedStyles.default[mode].baseUnit}>:</Text>
+              )}
               {value}
-              <Text style={styles.base.unit}>{label}</Text>
+              <Text style={themedStyles.default[mode].baseUnit}>{label}</Text>
             </Text>
           ))}
         </Text>

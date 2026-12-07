@@ -9,16 +9,23 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Linking,
+  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
   type TextStyle,
 } from "react-native"
 
-import { useLinkStyles } from "./link.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./link.styles.native"
 import type { LinkProps } from "./link.types"
 
 export type LinkNativeRef = ComponentRef<typeof Text>
+
+const styles = StyleSheet.create({ text: { textDecorationLine: "underline" } })
+const capitalize = (value: string): string =>
+  value.charAt(0).toUpperCase() + value.slice(1)
 
 /**
  * Link navigates to a destination. It can stand alone or sit inside a text.
@@ -58,7 +65,7 @@ export const Link: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useLinkStyles()
+    const { mode } = useTrilogyContext()
     const destination = href ?? to
 
     const handlePress = useCallback(
@@ -70,13 +77,6 @@ export const Link: ForwardRefExoticComponent<
       [RouterLink, destination, onClick]
     )
 
-    const textStyle = [
-      styles.base.text,
-      size && styles.sizes[size as keyof typeof styles.sizes],
-      color && styles.colors[color as keyof typeof styles.colors],
-      style as StyleProp<TextStyle>,
-    ]
-
     if (RouterLink && destination) {
       return (
         <RouterLink
@@ -87,7 +87,19 @@ export const Link: ForwardRefExoticComponent<
           accessibilityRole="link"
           accessibilityLabel={accessibilityLabel}
           onPress={handlePress}
-          style={textStyle}
+          style={[
+            themedStyles.default[mode].baseText,
+            styles.text,
+            size &&
+              themedStyles.default[mode][
+                `size${capitalize(size)}` as keyof (typeof themedStyles.default)[typeof mode]
+              ],
+            color &&
+              themedStyles.default[mode][
+                `color${capitalize(color)}` as keyof (typeof themedStyles.default)[typeof mode]
+              ],
+            style as StyleProp<TextStyle>,
+          ]}
         >
           {children}
         </RouterLink>
@@ -101,7 +113,19 @@ export const Link: ForwardRefExoticComponent<
         accessibilityRole="link"
         accessibilityLabel={accessibilityLabel}
         onPress={handlePress}
-        style={textStyle}
+        style={[
+          themedStyles.default[mode].baseText,
+          styles.text,
+          size &&
+            themedStyles.default[mode][
+              `size${capitalize(size)}` as keyof (typeof themedStyles.default)[typeof mode]
+            ],
+          color &&
+            themedStyles.default[mode][
+              `color${capitalize(color)}` as keyof (typeof themedStyles.default)[typeof mode]
+            ],
+          style as StyleProp<TextStyle>,
+        ]}
       >
         {children}
       </Text>

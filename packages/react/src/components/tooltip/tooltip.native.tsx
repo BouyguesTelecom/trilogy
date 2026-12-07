@@ -11,13 +11,18 @@ import {
   type RefAttributes,
   type SetStateAction,
 } from "react"
-import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  BackHandler,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
 import {
   useOverlayPortalRegistry,
   type OverlayOutsideTouch,
 } from "../overlayPortalProvider/overlayPortalProviderContext.native"
-import { useTooltipStyles } from "./tooltip.styles.native"
 import type { TooltipProps } from "./tooltip.types"
 import { TooltipContext, useTooltipState } from "./tooltipContext"
 import {
@@ -25,6 +30,10 @@ import {
   TooltipNativeAnchorContext,
   type TooltipNativeFrame,
 } from "./tooltipNativeAnchorContext.native"
+
+const styles = StyleSheet.create({
+  root: { alignSelf: "flex-start", position: "relative", zIndex: 1 },
+})
 
 /** Tooltip container: opens its content when the trigger is long-pressed. Requires `OverlayPortalProvider` at the application root.
  * @param children {ReactNode} Trigger and content
@@ -69,7 +78,6 @@ export const Tooltip: ForwardRefExoticComponent<
       timeout,
     })
     const { open: isOpen, setOpen } = state
-    const styles = useTooltipStyles()
     const triggerRef = useRef<ComponentRef<typeof View>>(null)
     const [triggerFrame, setTriggerFrameState] =
       useState<TooltipNativeFrame | null>(null)
@@ -150,7 +158,7 @@ export const Tooltip: ForwardRefExoticComponent<
             ref={ref}
             nativeID={id}
             testID={testId}
-            style={[styles.root.view, style as StyleProp<ViewStyle>]}
+            style={[styles.root, style as StyleProp<ViewStyle>]}
           >
             {children}
           </View>

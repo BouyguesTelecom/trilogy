@@ -12,6 +12,7 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { Portal } from "@gorhom/portal"
 import {
+  StyleSheet,
   Text,
   useWindowDimensions,
   View,
@@ -33,11 +34,38 @@ import {
   type PressableRef,
 } from "@/components/pressable/pressable.native"
 
-import { useFabStyles } from "./fab.styles.native"
+import { themedStyles } from "./fab.styles.native"
 import type { FabProps } from "./fab.types"
 import { useFab } from "./useFab"
 
 export type FabNativeRef = PressableRef
+
+const styles = StyleSheet.create({
+  baseView: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: "0px 4px 12px rgba(0,0,0,0.14)",
+  },
+  baseIcon: { alignItems: "center", justifyContent: "center" },
+  baseLabel: { alignSelf: "stretch", overflow: "hidden" },
+  baseLabelContent: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    justifyContent: "center",
+  },
+  baseMeasure: { position: "absolute", flexDirection: "row", opacity: 0 },
+  baseFixedLayer: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
+})
 
 const DEFAULT_LONG_PRESS_DELAY = 500
 const EXPAND_DURATION = 200
@@ -97,8 +125,7 @@ export const Fab: ForwardRefExoticComponent<
       onChange,
       timeout,
     })
-    const styles = useFabStyles()
-    const { spacings } = useTrilogyContext()
+    const { mode, spacings } = useTrilogyContext()
     const { width: screenWidth } = useWindowDimensions()
     const reducedMotion = useReducedMotion()
     const gap = spacings.spacingSm
@@ -135,22 +162,24 @@ export const Fab: ForwardRefExoticComponent<
       () => ({ width: screenWidth }),
       [screenWidth]
     )
-    const textStyle = useMemo(
-      () => [styles.base.text, disabled && styles.state.disabledText],
-      [styles.base.text, styles.state.disabledText, disabled]
-    )
     const label = useMemo(
       () =>
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text numberOfLines={1} style={textStyle}>
+            <Text
+              numberOfLines={1}
+              style={[
+                themedStyles.default[mode].baseText,
+                disabled && themedStyles.default[mode].disabledText,
+              ]}
+            >
               {child}
             </Text>
           ) : (
             child
           )
         ),
-      [children, textStyle]
+      [children, mode, disabled]
     )
 
     const handleLabelLayout = useCallback(
@@ -192,10 +221,11 @@ export const Fab: ForwardRefExoticComponent<
         onLongPress={handleLongPress}
         onPress={handlePress}
         style={({ pressed }) => [
-          styles.base.view,
+          themedStyles.default[mode].baseView,
+          styles.baseView,
           placementStyle,
-          pressed && !disabled && styles.state.pressed,
-          disabled && styles.state.disabled,
+          pressed && !disabled && themedStyles.default[mode].pressed,
+          disabled && themedStyles.default[mode].disabled,
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -203,15 +233,21 @@ export const Fab: ForwardRefExoticComponent<
           <View
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            style={styles.base.icon}
+            style={[themedStyles.default[mode].baseIcon, styles.baseIcon]}
           >
             {icon}
           </View>
         )}
         {label != null && (
           <>
-            <Animated.View style={[styles.base.label, labelStyle]}>
-              <View style={[styles.base.labelContent, labelContentStyle]}>
+            <Animated.View style={[styles.baseLabel, labelStyle]}>
+              <View
+                style={[
+                  themedStyles.default[mode].baseLabelContent,
+                  styles.baseLabelContent,
+                  labelContentStyle,
+                ]}
+              >
                 {label}
               </View>
             </Animated.View>
@@ -219,7 +255,7 @@ export const Fab: ForwardRefExoticComponent<
               pointerEvents="none"
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
-              style={[styles.base.measure, measureStyle]}
+              style={[styles.baseMeasure, measureStyle]}
             >
               <View onLayout={handleLabelLayout}>{label}</View>
             </View>
@@ -231,7 +267,7 @@ export const Fab: ForwardRefExoticComponent<
     if (!fixed) return button
     return (
       <Portal>
-        <View pointerEvents="box-none" style={styles.base.fixedLayer}>
+        <View pointerEvents="box-none" style={styles.baseFixedLayer}>
           {button}
         </View>
       </Portal>

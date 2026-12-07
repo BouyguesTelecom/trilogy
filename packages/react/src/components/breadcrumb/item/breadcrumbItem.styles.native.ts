@@ -1,24 +1,34 @@
-import type { TextStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
-
-type BreadcrumbItemStyles = {
-  base: { text: TextStyle }
-  state: { active: TextStyle }
+type ComponentThemeStyles = {
+  text: TextStyle
 }
-export const useBreadcrumbItemStyles: () => BreadcrumbItemStyles = makeStyle(
-  (theme) => ({
-    base: {
-      text: {
-        fontFamily: theme.fonts.fontFamilyPrimary,
-        fontSize: theme.fonts.fontSizeBase,
-        fontWeight: String(
-          theme.fonts.fontWeightRegular
-        ) as TextStyle["fontWeight"],
-        color: theme.colors.colorPrimary,
-        textDecorationLine: "underline",
-      },
-    },
-    state: { active: { textDecorationLine: "none" } },
-  })
-)
+
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ComponentThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ComponentThemeStyles>({
+            text: {
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+              fontWeight: String(
+                theme.fonts.fontWeightRegular
+              ) as TextStyle["fontWeight"],
+              color: theme.colors.colorPrimary,
+            },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>

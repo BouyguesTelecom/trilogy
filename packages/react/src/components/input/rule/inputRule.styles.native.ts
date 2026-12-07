@@ -1,43 +1,48 @@
-import type { TextStyle, ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
-
-type Styles = {
-  root: { view: ViewStyle; end: ViewStyle }
-  icon: { view: TextStyle; valid: TextStyle; invalid: TextStyle }
-  text: { view: TextStyle; end: TextStyle }
+type InputRuleStyles = {
+  rootView: ViewStyle
+  rootEnd: ViewStyle
+  iconView: TextStyle
+  iconValid: TextStyle
+  iconInvalid: TextStyle
+  textView: TextStyle
 }
 
-export const useInputRuleStyles: () => Styles = makeStyle((theme) => ({
-  root: {
-    view: {
-      width: "50%",
-      paddingRight: theme.spacings.spacingXs,
-      flexDirection: "row",
-      alignItems: "flex-start",
-      gap: theme.spacings.spacingXs,
-    },
-    end: {
-      flexDirection: "row-reverse",
-      paddingRight: 0,
-      paddingLeft: theme.spacings.spacingXs,
-    },
+const styleFactory = (theme: ActiveTrilogyTheme): InputRuleStyles => ({
+  rootView: {
+    paddingRight: theme.spacings.spacingXs,
+    gap: theme.spacings.spacingXs,
   },
-  icon: {
-    view: {
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    valid: { color: theme.colors.colorSuccess },
-    invalid: { color: theme.colors.colorSecondary },
+  rootEnd: {
+    paddingLeft: theme.spacings.spacingXs,
   },
-  text: {
-    view: {
-      flexShrink: 1,
-      color: theme.colors.colorPrimary,
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontSize: theme.fonts.fontSizeSm,
-    },
-    end: { textAlign: "right" },
+  iconView: {
+    fontFamily: theme.fonts.fontFamilyPrimary,
+    fontSize: theme.fonts.fontSizeSm,
   },
-}))
+  iconValid: { color: theme.colors.colorSuccess },
+  iconInvalid: { color: theme.colors.colorSecondary },
+  textView: {
+    color: theme.colors.colorPrimary,
+    fontFamily: theme.fonts.fontFamilyPrimary,
+    fontSize: theme.fonts.fontSizeSm,
+  },
+})
+
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, InputRuleStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [mode, StyleSheet.create<InputRuleStyles>(styleFactory(theme))]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, InputRuleStyles>>

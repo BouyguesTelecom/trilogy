@@ -11,6 +11,7 @@ import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import {
   Pressable,
+  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -20,10 +21,45 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { useBadgeStyles } from "./badge.styles.native"
+import { themedStyles } from "./badge.styles.native"
 import { BadgePlacement, BadgeSize, type BadgeProps } from "./badge.types"
 
 export type BadgeNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  baseContainer: { alignSelf: "flex-start" },
+  baseView: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  anchorTopLeft: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    transform: [{ translateX: "-25%" }, { translateY: "-25%" }],
+  },
+  anchorTopRight: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    transform: [{ translateX: "25%" }, { translateY: "-25%" }],
+  },
+  anchorBottomLeft: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    transform: [{ translateX: "-25%" }, { translateY: "25%" }],
+  },
+  anchorBottomRight: {
+    position: "absolute",
+    bottom: 0,
+    right: 0,
+    transform: [{ translateX: "25%" }, { translateY: "25%" }],
+  },
+})
 /** Badge Component.
  * @param children {ReactNode} Optional element to wrap and decorate with the badge
  * @param label {ReactNode} Content displayed inside the badge
@@ -58,7 +94,6 @@ export const Badge: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useBadgeStyles()
     const { colors, mode } = useTrilogyContext()
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)
@@ -73,9 +108,9 @@ export const Badge: ForwardRefExoticComponent<
             <Text
               numberOfLines={1}
               style={[
-                styles.base.text,
-                styles.sizeText[size],
-                styles.textColor[textColor],
+                themedStyles.default[mode].baseText,
+                themedStyles.default[mode][`${size}Text`],
+                themedStyles.default[mode][`${textColor}Text`],
               ]}
             >
               {child}
@@ -84,14 +119,7 @@ export const Badge: ForwardRefExoticComponent<
             child
           )
         ),
-      [
-        label,
-        styles.base.text,
-        styles.sizeText,
-        styles.textColor,
-        size,
-        textColor,
-      ]
+      [label, size, mode, textColor]
     )
     const wrappedContent = useMemo(
       () =>
@@ -113,10 +141,22 @@ export const Badge: ForwardRefExoticComponent<
         accessibilityLabel={accessibilityLabel}
         onPress={onClick as unknown as (event: GestureResponderEvent) => void}
         style={[
-          styles.base.view,
-          styles.sizeView[size],
+          themedStyles.default[mode].baseView,
+          styles.baseView,
+          themedStyles.default[mode][`${size}View`],
           backgroundStyle,
-          children != null && styles.anchored[placement],
+          children != null &&
+            placement === BadgePlacement.topLeft &&
+            styles.anchorTopLeft,
+          children != null &&
+            placement === BadgePlacement.topRight &&
+            styles.anchorTopRight,
+          children != null &&
+            placement === BadgePlacement.bottomLeft &&
+            styles.anchorBottomLeft,
+          children != null &&
+            placement === BadgePlacement.bottomRight &&
+            styles.anchorBottomRight,
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -129,10 +169,22 @@ export const Badge: ForwardRefExoticComponent<
         testID={children == null ? testId : undefined}
         accessibilityLabel={accessibilityLabel}
         style={[
-          styles.base.view,
-          styles.sizeView[size],
+          themedStyles.default[mode].baseView,
+          styles.baseView,
+          themedStyles.default[mode][`${size}View`],
           backgroundStyle,
-          children != null && styles.anchored[placement],
+          children != null &&
+            placement === BadgePlacement.topLeft &&
+            styles.anchorTopLeft,
+          children != null &&
+            placement === BadgePlacement.topRight &&
+            styles.anchorTopRight,
+          children != null &&
+            placement === BadgePlacement.bottomLeft &&
+            styles.anchorBottomLeft,
+          children != null &&
+            placement === BadgePlacement.bottomRight &&
+            styles.anchorBottomRight,
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -142,7 +194,7 @@ export const Badge: ForwardRefExoticComponent<
     return children == null ? (
       badge
     ) : (
-      <View testID={testId} style={styles.base.container}>
+      <View testID={testId} style={styles.baseContainer}>
         {wrappedContent}
         {badge}
       </View>

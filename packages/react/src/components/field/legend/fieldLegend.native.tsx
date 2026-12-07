@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -8,7 +7,9 @@ import {
 } from "react"
 import { Text, type StyleProp, type TextStyle } from "react-native"
 
-import { useFieldLegendStyles } from "./fieldLegend.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./fieldLegend.styles.native"
 import type { FieldLegendProps } from "./fieldLegend.types"
 
 export type FieldLegendNativeRef = ComponentRef<typeof Text>
@@ -29,14 +30,18 @@ export const FieldLegend: ForwardRefExoticComponent<
   Props & RefAttributes<FieldLegendNativeRef>
 > = forwardRef<FieldLegendNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
-    const styles = useFieldLegendStyles()
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<TextStyle>],
-      [styles, style]
-    )
+    const { mode } = useTrilogyContext()
 
     return (
-      <Text ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+      <Text
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          themedStyles.default[mode].rootView,
+          style as StyleProp<TextStyle>,
+        ]}
+      >
         {children}
       </Text>
     )

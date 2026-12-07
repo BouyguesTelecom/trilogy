@@ -7,7 +7,9 @@ import {
 } from "react"
 import { Text, type StyleProp, type TextStyle } from "react-native"
 
-import { useTitleStyles } from "./title.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./title.styles.native"
 import { TitleColor, TitleSize, type TitleProps } from "./title.types"
 
 export type TitleNativeRef = ComponentRef<typeof Text>
@@ -44,8 +46,10 @@ export const Title: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useTitleStyles()
-    const safeSize = styles.sizes[size] ? size : TitleSize.base
+    const { mode } = useTrilogyContext()
+    const safeSize = themedStyles.default[mode][`size_${size}`]
+      ? size
+      : TitleSize.base
 
     return (
       <Text
@@ -56,10 +60,10 @@ export const Title: ForwardRefExoticComponent<
         accessibilityRole="header"
         accessibilityLabel={accessibilityLabel}
         style={[
-          styles.sizes[safeSize],
-          styles.colors[TitleColor.primary],
-          color && styles.colors[color],
-          fontWeight && styles.weights[fontWeight],
+          themedStyles.default[mode][`size_${safeSize}`],
+          themedStyles.default[mode][`color_${TitleColor.primary}`],
+          color && themedStyles.default[mode][`color_${color}`],
+          fontWeight && themedStyles.default[mode][`weight_${fontWeight}`],
           style as StyleProp<TextStyle>,
         ]}
       >

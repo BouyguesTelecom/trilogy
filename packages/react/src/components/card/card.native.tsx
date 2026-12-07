@@ -1,7 +1,6 @@
 import {
   forwardRef,
   useCallback,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -11,13 +10,16 @@ import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Linking,
   Pressable,
+  StyleSheet,
   View,
   type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
-import { useCardStyles } from "./card.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./card.styles.native"
 import { CardOrientation, type CardProps } from "./card.types"
 import { CardOrientationProvider } from "./cardOrientation.native"
 
@@ -58,18 +60,7 @@ export const Card: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useCardStyles()
-    const cardStyle = useMemo(
-      () => [
-        styles.base.view,
-        styles.orientation[orientation],
-        variant && styles.variant[variant],
-        borderRadius && styles.borderRadius[borderRadius],
-        padding && styles.padding[padding],
-        style as StyleProp<ViewStyle>,
-      ],
-      [styles, orientation, variant, borderRadius, padding, style]
-    )
+    const { mode } = useTrilogyContext()
     const handlePress = useCallback(
       (event: GestureResponderEvent) => {
         onClick?.(event as unknown as ClickEvent)
@@ -87,7 +78,29 @@ export const Card: ForwardRefExoticComponent<
           accessibilityRole={href !== undefined ? "link" : "button"}
           accessibilityLabel={accessibilityLabel}
           onPress={handlePress}
-          style={cardStyle}
+          style={[
+            themedStyles.default[mode].baseView,
+            styles.baseView,
+            orientation === CardOrientation.vertical
+              ? styles.orientationVertical
+              : styles.orientationHorizontal,
+            variant === "shadow"
+              ? styles.variantShadow
+              : variant === "outlined"
+                ? themedStyles.default[mode].variantOutlined
+                : variant === "accent-start"
+                  ? themedStyles.default[mode].variantAccentStart
+                  : undefined,
+            borderRadius &&
+              themedStyles.default[mode][
+                `borderRadius${borderRadius.charAt(0).toUpperCase()}${borderRadius.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+              ],
+            padding &&
+              themedStyles.default[mode][
+                `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+              ],
+            style as StyleProp<ViewStyle>,
+          ]}
         >
           <CardOrientationProvider value={orientation}>
             {children}
@@ -96,7 +109,34 @@ export const Card: ForwardRefExoticComponent<
       )
     }
     return (
-      <View ref={ref} nativeID={id} testID={testId} style={cardStyle}>
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          themedStyles.default[mode].baseView,
+          styles.baseView,
+          orientation === CardOrientation.vertical
+            ? styles.orientationVertical
+            : styles.orientationHorizontal,
+          variant === "shadow"
+            ? styles.variantShadow
+            : variant === "outlined"
+              ? themedStyles.default[mode].variantOutlined
+              : variant === "accent-start"
+                ? themedStyles.default[mode].variantAccentStart
+                : undefined,
+          borderRadius &&
+            themedStyles.default[mode][
+              `borderRadius${borderRadius.charAt(0).toUpperCase()}${borderRadius.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+            ],
+          padding &&
+            themedStyles.default[mode][
+              `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+            ],
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
         <CardOrientationProvider value={orientation}>
           {children}
         </CardOrientationProvider>
@@ -105,3 +145,10 @@ export const Card: ForwardRefExoticComponent<
   }
 )
 Card.displayName = "Card"
+
+const styles = StyleSheet.create({
+  baseView: { overflow: "hidden" },
+  orientationVertical: { flexDirection: "column" },
+  orientationHorizontal: { flexDirection: "row" },
+  variantShadow: { boxShadow: "0px 4px 12px rgba(0,0,0,0.14)" },
+})

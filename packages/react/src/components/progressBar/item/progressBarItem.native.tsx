@@ -5,13 +5,19 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressBarItem } from "../progressBarContext"
-import { useProgressBarItemStyles } from "./progressBarItem.styles.native"
+import { themedStyles } from "./progressBarItem.styles.native"
 import type { ProgressBarItemProps } from "./progressBarItem.types"
 
 export type ProgressBarItemNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  base: { flexBasis: 0, flexShrink: 0, minWidth: 0 },
+})
 
 /**
  * ProgressBarItem is one segment of a progress bar; several items stack in the order they are written.
@@ -30,17 +36,21 @@ export const ProgressBarItem: ForwardRefExoticComponent<
 > = forwardRef<ProgressBarItemNativeRef, ProgressBarItemProps>(
   ({ id, testId, style }, ref) => {
     const { ratio, color } = useProgressBarItem()
-    const styles = useProgressBarItemStyles()
-    const itemStyle = useMemo(
-      () => [
-        styles.base.view,
-        styles.colors[color as keyof typeof styles.colors],
-        { flexGrow: ratio },
-        style as StyleProp<ViewStyle>,
-      ],
-      [styles, color, ratio, style]
+    const { mode } = useTrilogyContext()
+    const ratioStyle = useMemo(() => ({ flexGrow: ratio }), [ratio])
+    return (
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          styles.base,
+          themedStyles.default[mode][color],
+          ratioStyle,
+          style as StyleProp<ViewStyle>,
+        ]}
+      />
     )
-    return <View ref={ref} nativeID={id} testID={testId} style={itemStyle} />
   }
 )
 ProgressBarItem.displayName = "ProgressBarItem"

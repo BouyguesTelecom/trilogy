@@ -1,5 +1,6 @@
 import {
   forwardRef,
+  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -9,14 +10,27 @@ import type { InteractionEvent } from "@/interfaces/interactionEvent/interaction
 import {
   Pressable,
   Modal as RNModal,
+  StyleSheet,
   View,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useModalNative } from "../modalContext.native"
-import { useModalContentStyles } from "./modalContent.styles.native"
+import { themedStyles } from "./modalContent.styles.native"
 import type { ModalContentProps } from "./modalContent.types"
+
+const styles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  backdrop: StyleSheet.absoluteFill,
+  content: { width: "90%", maxHeight: "90%", overflow: "hidden" },
+})
 
 /** ModalContent renders the native dialog above a backdrop.
  * @param children {ReactNode} Header, body and footer
@@ -34,7 +48,11 @@ export const ModalContent: ForwardRefExoticComponent<
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<ModalContentProps>>(
   ({ children, id, testId, style }, ref) => {
     const state = useModalNative()
-    const styles = useModalContentStyles()
+    const { mode, colors } = useTrilogyContext()
+    const customBackdropStyle = useMemo(
+      () => ({ backgroundColor: colors[mode].backgroundOverlay }),
+      [colors, mode]
+    )
 
     if (!state.open) return null
 
@@ -47,7 +65,7 @@ export const ModalContent: ForwardRefExoticComponent<
         statusBarTranslucent
         onRequestClose={() => state.setOpen(false)}
       >
-        <View style={styles.overlay.view}>
+        <View style={[styles.overlay, themedStyles.default[mode].overlay]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Close modal"
@@ -56,7 +74,11 @@ export const ModalContent: ForwardRefExoticComponent<
             onPress={(event) =>
               state.setOpen(false, event as unknown as InteractionEvent)
             }
-            style={styles.backdrop.view}
+            style={[
+              styles.backdrop,
+              themedStyles.default[mode].backdrop,
+              customBackdropStyle,
+            ]}
           />
           <View
             ref={ref}
@@ -64,7 +86,11 @@ export const ModalContent: ForwardRefExoticComponent<
             testID={testId}
             role="dialog"
             accessibilityViewIsModal
-            style={[styles.content.view, style as StyleProp<ViewStyle>]}
+            style={[
+              styles.content,
+              themedStyles.default[mode].content,
+              style as StyleProp<ViewStyle>,
+            ]}
           >
             {children}
           </View>

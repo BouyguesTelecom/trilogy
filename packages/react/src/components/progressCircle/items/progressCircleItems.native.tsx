@@ -9,9 +9,11 @@ import {
 import { View, type StyleProp, type ViewStyle } from "react-native"
 import Svg, { Circle, G } from "react-native-svg"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useProgressCircle } from "../progressCircleContext"
 import { provideItemStates } from "../progressCircleItemStates"
-import { useProgressCircleItemsStyles } from "./progressCircleItems.styles.native"
+import { themedStyles } from "./progressCircleItems.styles.native"
 import type { ProgressCircleItemsProps } from "./progressCircleItems.types"
 
 export type ProgressCircleItemsNativeRef = ComponentRef<typeof View>
@@ -43,14 +45,11 @@ export const ProgressCircleItems: ForwardRefExoticComponent<
       valueText,
       items,
     } = useProgressCircle()
-    const styles = useProgressCircleItemsStyles()
+    const { mode } = useTrilogyContext()
     const center = diameter / 2
-    const ringStyle = useMemo(
-      () => [
-        { width: diameter, height: diameter },
-        style as StyleProp<ViewStyle>,
-      ],
-      [diameter, style]
+    const dimensions = useMemo(
+      () => ({ width: diameter, height: diameter }),
+      [diameter]
     )
     const content = useMemo(
       () => provideItemStates(children, items),
@@ -61,7 +60,7 @@ export const ProgressCircleItems: ForwardRefExoticComponent<
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={ringStyle}
+        style={[dimensions, style as StyleProp<ViewStyle>]}
         accessible
         accessibilityRole="progressbar"
         accessibilityLabel={accessibilityLabel}
@@ -76,7 +75,7 @@ export const ProgressCircleItems: ForwardRefExoticComponent<
             cx={center}
             cy={center}
             r={radius}
-            stroke={styles.track.color.color as string}
+            stroke={themedStyles.default[mode].track.color as string}
             strokeWidth={stroke}
             fill="none"
           />

@@ -1,21 +1,31 @@
-import type { ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type DrawerBodyStyles = {
+  baseView: ViewStyle
+  contentView: ViewStyle
+}
 
-export const useDrawerBodyStyles: () => {
-  base: { view: ViewStyle }
-  scroll: { view: ViewStyle }
-  content: { view: ViewStyle }
-  compact: { view: ViewStyle }
-} = makeStyle((theme) => ({
-  base: {
-    view: {
-      backgroundColor: theme.colors.backgroundPrimary,
-      flexShrink: 1,
-      minHeight: 0,
-    },
-  },
-  scroll: { view: { flexGrow: 0, flexShrink: 1 } },
-  content: { view: { padding: theme.spacings.spacingMd } },
-  compact: { view: { paddingVertical: 0 } },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, DrawerBodyStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<DrawerBodyStyles>({
+            baseView: {
+              backgroundColor: theme.colors.backgroundPrimary,
+            },
+            contentView: { padding: theme.spacings.spacingMd },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, DrawerBodyStyles>>

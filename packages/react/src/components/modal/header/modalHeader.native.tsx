@@ -5,10 +5,20 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useModalHeaderStyles } from "./modalHeader.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./modalHeader.styles.native"
 import type { ModalHeaderProps } from "./modalHeader.types"
+
+const styles = StyleSheet.create({
+  view: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+})
 
 /** ModalHeader lays out the title and close action.
  * @param children {ReactNode} Header content
@@ -24,13 +34,17 @@ export const ModalHeader: ForwardRefExoticComponent<
   PropsWithChildren<ModalHeaderProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<ModalHeaderProps>>(
   ({ children, id, testId, style }, ref) => {
-    const styles = useModalHeaderStyles()
+    const { mode } = useTrilogyContext()
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={[styles.base.view, style as StyleProp<ViewStyle>]}
+        style={[
+          styles.view,
+          themedStyles.default[mode].view,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {children}
       </View>

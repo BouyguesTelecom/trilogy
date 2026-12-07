@@ -12,6 +12,7 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -26,14 +27,29 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { useSegmentedControl } from "../segmentedControlContext"
-import { useSegmentedControlItemStyles } from "./segmentedControlItem.styles.native"
+import { themedStyles } from "./segmentedControlItem.styles.native"
 import type { SegmentedControlItemProps } from "./segmentedControlItem.types"
 
 export type SegmentedControlItemNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<SegmentedControlItemProps>
 
 const FADE_DURATION = 250
+
+const styles = StyleSheet.create({
+  item: { flex: 1, alignItems: "center", justifyContent: "center" },
+  layer: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})
 
 const withText = (children: ReactNode, style: StyleProp<TextStyle>) =>
   Children.map(children, (child) =>
@@ -68,7 +84,7 @@ export const SegmentedControlItem: ForwardRefExoticComponent<
     ref
   ) => {
     const control = useSegmentedControl()
-    const styles = useSegmentedControlItemStyles()
+    const { mode } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const checked = control.value === value
     const off = control.disabled || !!disabled
@@ -89,34 +105,31 @@ export const SegmentedControlItem: ForwardRefExoticComponent<
     }))
 
     const normalChildren = useMemo(
-      () => withText(children, off ? styles.text.disabled : styles.text.normal),
-      [children, styles, off]
+      () =>
+        withText(
+          children,
+          off
+            ? themedStyles.default[mode].textDisabled
+            : themedStyles.default[mode].textNormal
+        ),
+      [children, mode, off]
     )
     const checkedChildren = useMemo(
-      () => withText(children, styles.text.checked),
-      [children, styles]
+      () => withText(children, themedStyles.default[mode].textChecked),
+      [children, mode]
     )
-    const checkedLayerStyle = useMemo(
-      () => [styles.layer.checked, checkedAnimated],
-      [styles, checkedAnimated]
-    ) as StyleProp<ViewStyle>
-    const itemStyle = useMemo(
-      () =>
-        ({ pressed }: { pressed: boolean }) => [
-          styles.item.view,
-          off && !checked && styles.item.disabled,
-          pressed && !checked && !off && styles.item.pressed,
-          style as StyleProp<ViewStyle>,
-        ],
-      [styles, off, checked, style]
-    )
-
     return (
       <Pressable
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={itemStyle}
+        style={({ pressed }) => [
+          styles.item,
+          themedStyles.default[mode].item,
+          off && !checked && themedStyles.default[mode].itemDisabled,
+          pressed && !checked && !off && themedStyles.default[mode].itemPressed,
+          style as StyleProp<ViewStyle>,
+        ]}
         disabled={off}
         accessibilityRole="radio"
         accessibilityLabel={accessibilityLabel}
@@ -127,7 +140,7 @@ export const SegmentedControlItem: ForwardRefExoticComponent<
       >
         <Animated.View style={normalAnimated}>{normalChildren}</Animated.View>
         <Animated.View
-          style={checkedLayerStyle}
+          style={[styles.layer, checkedAnimated]}
           pointerEvents="none"
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"

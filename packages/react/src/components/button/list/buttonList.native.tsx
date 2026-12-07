@@ -4,13 +4,29 @@ import {
   PropsWithChildren,
   RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { buttonListStyles } from "./buttonList.styles.native"
 import { ButtonListProps } from "./buttonList.types"
 
 export type ButtonListRef = React.ComponentRef<typeof View>
 type Props = PropsWithChildren<ButtonListProps>
+type ButtonListNativeStyles = Record<string, ViewStyle>
+
+const styles = StyleSheet.create<ButtonListNativeStyles>({
+  aligncenter: { alignItems: "center" },
+  "alignflex-start": { alignItems: "flex-start" },
+  "alignflex-end": { alignItems: "flex-end" },
+  alignstretch: { alignItems: "stretch" },
+  justifycenter: { justifyContent: "center" },
+  "justifyflex-start": { justifyContent: "flex-start" },
+  "justifyflex-end": { justifyContent: "flex-end" },
+  "justifyspace-between": { justifyContent: "space-between" },
+  "justifyspace-around": { justifyContent: "space-around" },
+  orientationhorizontal: { flexDirection: "row" },
+  orientationvertical: { flexDirection: "column" },
+  wrapwrap: { flexWrap: "wrap" },
+  wrapnowrap: { flexWrap: "nowrap" },
+})
 
 /**
  * ButtonList Component
@@ -51,10 +67,10 @@ export const ButtonList: ForwardRefExoticComponent<
         testID={testId}
         nativeID={testId}
         style={[
-          alignItems && buttonListStyles[`align${alignItems}`],
-          justifyContent && buttonListStyles[`justify${justifyContent}`],
-          orientation && buttonListStyles[`orientation${orientation}`],
-          wrap && buttonListStyles[`wrap${wrap}`],
+          alignItems && styles[`align${alignItems}`],
+          justifyContent && styles[`justify${justifyContent}`],
+          orientation && styles[`orientation${orientation}`],
+          wrap && styles[`wrap${wrap}`],
           style as StyleProp<ViewStyle>,
         ]}
       >

@@ -10,6 +10,7 @@ import {
   type RefAttributes,
 } from "react"
 import {
+  StyleSheet,
   View,
   type LayoutChangeEvent,
   type NativeScrollEvent,
@@ -19,9 +20,17 @@ import {
 } from "react-native"
 import { ScrollView } from "react-native-gesture-handler"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { DrawerNativeContext, DrawerPanContext } from "../drawerContext.native"
-import { useDrawerBodyStyles } from "./drawerBody.styles.native"
+import { themedStyles } from "./drawerBody.styles.native"
 import type { DrawerBodyProps } from "./drawerBody.types"
+
+const styles = StyleSheet.create({
+  baseView: { flexShrink: 1, minHeight: 0 },
+  scrollView: { flexGrow: 0, flexShrink: 1 },
+  compactView: { paddingVertical: 0 },
+})
 
 /** DrawerBody contains the drawer's scrollable body.
  * @param children {ReactNode} Body content
@@ -37,13 +46,13 @@ export const DrawerBody: ForwardRefExoticComponent<
   PropsWithChildren<DrawerBodyProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<DrawerBodyProps>>(
   ({ children, id, testId, style }, ref) => {
-    const styles = useDrawerBodyStyles()
+    const { mode } = useTrilogyContext()
     const panState = useContext(DrawerPanContext)
     const pan = panState?.pan
     const state = useContext(DrawerNativeContext)
     const horizontal = state?.side === "left" || state?.side === "right"
     const [compact, setCompact] = useState(true)
-    const padding = Number(styles.content.view.padding) || 0
+    const padding = Number(themedStyles.default[mode].contentView.padding) || 0
     const setBodyAtTop = panState?.setBodyAtTop
     useEffect(() => {
       setBodyAtTop?.(true)
@@ -67,7 +76,11 @@ export const DrawerBody: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         onLayout={handleLayout}
-        style={[styles.base.view, style as StyleProp<ViewStyle>]}
+        style={[
+          styles.baseView,
+          themedStyles.default[mode].baseView,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         <ScrollView
           block={horizontal || panState?.bodyWaitsForPan ? undefined : pan}
@@ -76,10 +89,10 @@ export const DrawerBody: ForwardRefExoticComponent<
           }
           onScroll={handleScroll}
           scrollEventThrottle={16}
-          style={styles.scroll.view}
+          style={styles.scrollView}
           contentContainerStyle={[
-            styles.content.view,
-            compact ? styles.compact.view : undefined,
+            themedStyles.default[mode].contentView,
+            compact ? styles.compactView : undefined,
           ]}
         >
           {children}

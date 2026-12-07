@@ -1,79 +1,40 @@
-import type { TextStyle, ViewStyle } from "react-native"
-
-import { makeStyle } from "@/hooks/useMakeStyle.native"
-
-export const ARROW_SIZE = 6
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 type TooltipContentStyles = {
-  overlay: { view: ViewStyle }
-  content: { view: ViewStyle; text: TextStyle }
-  textColor: Record<"primary" | "inverse", TextStyle>
-  arrow: Record<"top" | "right" | "bottom" | "left", ViewStyle>
+  contentView: ViewStyle
+  contentText: TextStyle
+  textColorPrimary: TextStyle
+  textColorInverse: TextStyle
 }
 
-// The arrow is a border triangle drawn on the content edge facing the trigger.
-export const useTooltipContentStyles: () => TooltipContentStyles = makeStyle(
-  (theme) => ({
-    overlay: {
-      view: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
-    },
-    content: {
-      view: {
-        position: "absolute",
-        alignSelf: "flex-start",
-        paddingVertical: theme.spacings.spacingSm,
-        paddingHorizontal: theme.spacings.spacingMd,
-        borderRadius: theme.radius.radiusMd,
-        flexGrow: 0,
-        flexShrink: 1,
-      },
-      text: {
-        fontFamily: theme.fonts.fontFamilyPrimary,
-        fontSize: theme.fonts.fontSizeBase,
-      },
-    },
-    textColor: {
-      primary: { color: theme.colors.colorPrimary },
-      inverse: { color: theme.colors.colorInverse },
-    },
-    arrow: {
-      // Content below the trigger: the arrow sits on its top edge and points up.
-      bottom: {
-        position: "absolute",
-        top: -ARROW_SIZE,
-        borderLeftWidth: ARROW_SIZE,
-        borderRightWidth: ARROW_SIZE,
-        borderBottomWidth: ARROW_SIZE,
-        borderLeftColor: "transparent",
-        borderRightColor: "transparent",
-      },
-      top: {
-        position: "absolute",
-        bottom: -ARROW_SIZE,
-        borderLeftWidth: ARROW_SIZE,
-        borderRightWidth: ARROW_SIZE,
-        borderTopWidth: ARROW_SIZE,
-        borderLeftColor: "transparent",
-        borderRightColor: "transparent",
-      },
-      right: {
-        position: "absolute",
-        left: -ARROW_SIZE,
-        borderTopWidth: ARROW_SIZE,
-        borderBottomWidth: ARROW_SIZE,
-        borderRightWidth: ARROW_SIZE,
-        borderTopColor: "transparent",
-        borderBottomColor: "transparent",
-      },
-      left: {
-        position: "absolute",
-        right: -ARROW_SIZE,
-        borderTopWidth: ARROW_SIZE,
-        borderBottomWidth: ARROW_SIZE,
-        borderLeftWidth: ARROW_SIZE,
-        borderTopColor: "transparent",
-        borderBottomColor: "transparent",
-      },
-    },
-  })
-)
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, TooltipContentStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<TooltipContentStyles>({
+            contentView: {
+              paddingVertical: theme.spacings.spacingSm,
+              paddingHorizontal: theme.spacings.spacingMd,
+              borderRadius: theme.radius.radiusMd,
+            },
+            contentText: {
+              fontFamily: theme.fonts.fontFamilyPrimary,
+              fontSize: theme.fonts.fontSizeBase,
+            },
+            textColorPrimary: { color: theme.colors.colorPrimary },
+            textColorInverse: { color: theme.colors.colorInverse },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, TooltipContentStyles>>

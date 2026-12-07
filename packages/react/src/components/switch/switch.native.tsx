@@ -10,10 +10,10 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
+  StyleSheet,
   View,
   type GestureResponderEvent,
   type StyleProp,
-  type TextStyle,
   type ViewStyle,
 } from "react-native"
 import Animated, {
@@ -23,14 +23,23 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { Label } from "../label/label.native"
-import { useSwitchStyles } from "./switch.styles.native"
+import { themedStyles } from "./switch.styles.native"
 import { SwitchLabelPlacement, type SwitchProps } from "./switch.types"
 import { useSwitchState } from "./switchState"
 
 export type SwitchNativeRef = ComponentRef<typeof Pressable>
 
 const SLIDE_DURATION = 150
+
+const styles = StyleSheet.create({
+  root: { flexDirection: "row", alignItems: "center" },
+  fit: { alignSelf: "auto" },
+  fullWidth: { alignSelf: "stretch", justifyContent: "space-between" },
+  track: { justifyContent: "center" },
+})
 
 /**
  * Switch turns a setting on or off. It is a pressable element with the `switch` role, drawn as a track with a thumb that slides, and an optional label before or after it.
@@ -76,12 +85,12 @@ export const Switch: ForwardRefExoticComponent<
       onChange,
     })
     const { setChecked } = state
-    const styles = useSwitchStyles()
+    const { mode } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const travel =
-      (styles.track.view.width as number) -
-      (styles.track.view.padding as number) * 2 -
-      (styles.thumb.view.width as number)
+      (themedStyles.default[mode].trackView.width as number) -
+      (themedStyles.default[mode].trackView.padding as number) * 2 -
+      (themedStyles.default[mode].thumbView.width as number)
 
     const progress = useSharedValue(state.checked ? 1 : 0)
     useEffect(() => {
@@ -101,50 +110,17 @@ export const Switch: ForwardRefExoticComponent<
         setChecked(!state.checked, event as unknown as InteractionEvent),
       [setChecked, state.checked]
     )
-    const rootStyle = useMemo(
-      () => [
-        styles.root.view,
-        fullWidth ? styles.root.fullWidth : styles.root.fit,
-        style as StyleProp<ViewStyle>,
-      ],
-      [styles, fullWidth, style]
-    )
     const accessibilityState = useMemo(
       () => ({ checked: state.checked, disabled }),
       [state.checked, disabled]
     )
-    const trackStyle = useMemo(
-      () => [
-        styles.track.view,
-        disabled
-          ? styles.track.disabled
-          : state.checked
-            ? styles.track.checked
-            : styles.track.unchecked,
-      ],
-      [styles, disabled, state.checked]
-    )
-    const thumbStyle = useMemo(
-      () => [
-        styles.thumb.view,
-        disabled
-          ? styles.thumb.disabled
-          : state.checked
-            ? styles.thumb.checked
-            : styles.thumb.unchecked,
-        slide,
-      ],
-      [styles, disabled, state.checked, slide]
-    ) as StyleProp<ViewStyle>
-    const labelStyle = useMemo(
-      () =>
-        (disabled ? styles.label.disabled : undefined) as
-          StyleProp<TextStyle> | undefined,
-      [styles, disabled]
-    )
-
-    const labelNode = label ? <Label style={labelStyle}>{label}</Label> : null
-
+    const labelNode = label ? (
+      <Label
+        style={disabled ? themedStyles.default[mode].labelDisabled : undefined}
+      >
+        {label}
+      </Label>
+    ) : null
     return (
       <Pressable
         ref={ref}
@@ -155,11 +131,40 @@ export const Switch: ForwardRefExoticComponent<
         accessibilityState={accessibilityState}
         disabled={disabled}
         onPress={onPress}
-        style={rootStyle}
+        style={[
+          styles.root,
+          themedStyles.default[mode].rootView,
+          fullWidth ? styles.fullWidth : styles.fit,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {labelPlacement === SwitchLabelPlacement.left && labelNode}
-        <View testID="switch-track" style={trackStyle}>
-          <Animated.View testID="switch-thumb" style={thumbStyle} />
+        <View
+          testID="switch-track"
+          style={[
+            styles.track,
+            themedStyles.default[mode].trackView,
+            disabled
+              ? themedStyles.default[mode].trackDisabled
+              : state.checked
+                ? themedStyles.default[mode].trackChecked
+                : themedStyles.default[mode].trackUnchecked,
+          ]}
+        >
+          <Animated.View
+            testID="switch-thumb"
+            style={
+              [
+                themedStyles.default[mode].thumbView,
+                disabled
+                  ? themedStyles.default[mode].thumbDisabled
+                  : state.checked
+                    ? themedStyles.default[mode].thumbChecked
+                    : themedStyles.default[mode].thumbUnchecked,
+                slide,
+              ] as StyleProp<ViewStyle>
+            }
+          />
         </View>
         {labelPlacement !== SwitchLabelPlacement.left && labelNode}
       </Pressable>

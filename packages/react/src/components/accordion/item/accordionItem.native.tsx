@@ -1,20 +1,28 @@
 import {
   forwardRef,
+  useCallback,
+  useState,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import {
   AccordionItemContext,
   useAccordionItemState,
 } from "../accordionContext"
-import { useAccordionItemStyles } from "./accordionItem.styles.native"
+import { themedStyles } from "./accordionItem.styles.native"
 import type { AccordionItemProps } from "./accordionItem.types"
 
 export type AccordionItemNativeRef = ComponentRef<typeof View>
+
+const styles = StyleSheet.create({
+  itemView: { flexDirection: "column" },
+})
 
 /**
  * AccordionItem Component
@@ -44,16 +52,28 @@ export const AccordionItem: ForwardRefExoticComponent<
       onClick,
       disabled,
     })
-    const styles = useAccordionItemStyles()
+    const { mode } = useTrilogyContext()
+    const [hovered, setHovered] = useState(false)
+    const handlePointerEnter = useCallback(
+      (event: { nativeEvent: { pointerType?: string } }) => {
+        if (event.nativeEvent.pointerType === "mouse") setHovered(true)
+      },
+      []
+    )
+    const handlePointerLeave = useCallback(() => setHovered(false), [])
     return (
       <AccordionItemContext.Provider value={state}>
         <View
           ref={ref}
           nativeID={id}
           testID={testId}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
           style={[
-            styles.item.view,
-            state.disabled && styles.item.disabled,
+            themedStyles.default[mode].itemView,
+            styles.itemView,
+            hovered && !state.disabled && themedStyles.default[mode].itemHover,
+            state.disabled && themedStyles.default[mode].itemDisabled,
             style as StyleProp<ViewStyle>,
           ]}
         >

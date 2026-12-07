@@ -7,18 +7,33 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import {
   InputRulesContext,
   InputRulesEndContext,
 } from "../rules/inputRulesContext"
-import { useInputRuleStyles } from "./inputRule.styles.native"
+import { themedStyles } from "./inputRule.styles.native"
 import type { InputRuleProps } from "./inputRule.types"
 import { resolveInputRuleIcon } from "./inputRuleIcon"
 
 export type InputRuleNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<InputRuleProps>
+
+const styles = StyleSheet.create({
+  rootView: { width: "50%", flexDirection: "row", alignItems: "flex-start" },
+  rootEnd: { flexDirection: "row-reverse", paddingRight: 0 },
+  textView: { flexShrink: 1 },
+  textEnd: { textAlign: "right" },
+})
 
 /**
  * InputRule is one requirement of an input, with its state: a check mark when satisfied, a cross otherwise. The state is also exposed as the accessibility value.
@@ -57,28 +72,12 @@ export const InputRule: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useInputRuleStyles()
+    const { mode } = useTrilogyContext()
     const icons = useContext(InputRulesContext)
     const atEnd = useContext(InputRulesEndContext)
     const custom = valid
       ? resolveInputRuleIcon(validIcon, icons?.validIcon)
       : resolveInputRuleIcon(invalidIcon, icons?.invalidIcon)
-    const rootStyle = useMemo(
-      () => [
-        styles.root.view,
-        atEnd && styles.root.end,
-        style as StyleProp<ViewStyle>,
-      ],
-      [styles, atEnd, style]
-    )
-    const textStyle = useMemo(
-      () => [styles.text.view, atEnd && styles.text.end],
-      [styles, atEnd]
-    )
-    const iconStyle = useMemo(
-      () => [styles.icon.view, valid ? styles.icon.valid : styles.icon.invalid],
-      [styles, valid]
-    )
     const accessibilityValue = useMemo(
       () => ({ text: valid ? validLabel : invalidLabel }),
       [valid, validLabel, invalidLabel]
@@ -93,7 +92,12 @@ export const InputRule: ForwardRefExoticComponent<
         accessible
         accessibilityLabel={accessibilityLabel}
         accessibilityValue={accessibilityValue}
-        style={rootStyle}
+        style={[
+          themedStyles.default[mode].rootView,
+          styles.rootView,
+          atEnd && [themedStyles.default[mode].rootEnd, styles.rootEnd],
+          style as StyleProp<ViewStyle>,
+        ]}
       >
         {custom !== undefined ? (
           <View
@@ -105,14 +109,27 @@ export const InputRule: ForwardRefExoticComponent<
           </View>
         ) : (
           <Text
-            style={iconStyle}
+            style={[
+              themedStyles.default[mode].iconView,
+              valid
+                ? themedStyles.default[mode].iconValid
+                : themedStyles.default[mode].iconInvalid,
+            ]}
             accessibilityElementsHidden
             importantForAccessibility="no"
           >
             {valid ? "✓" : "✕"}
           </Text>
         )}
-        <Text style={textStyle}>{children}</Text>
+        <Text
+          style={[
+            themedStyles.default[mode].textView,
+            styles.textView,
+            atEnd && styles.textEnd,
+          ]}
+        >
+          {children}
+        </Text>
       </View>
     )
   }

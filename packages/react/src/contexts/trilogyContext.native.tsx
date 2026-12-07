@@ -5,11 +5,10 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react"
-import {
-  theme as defaultTheme,
-  type TrilogyTheme,
-  type TrilogyThemeMode,
-} from "@/constants/theme"
+import type { TrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import consumerThemes from "@trilogy-react/constants/theme/theme"
+
+const defaultTheme = consumerThemes.default as TrilogyTheme
 
 export type TrilogyContextValue = TrilogyTheme & { mode: TrilogyThemeMode }
 

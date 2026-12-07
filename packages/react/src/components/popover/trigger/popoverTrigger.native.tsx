@@ -13,15 +13,18 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
+  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
   type PressableProps,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { usePopover } from "../popoverContext"
 import { usePopoverNativeAnchor } from "../popoverNativeAnchorContext.native"
-import { usePopoverTriggerStyles } from "./popoverTrigger.styles.native"
+import { themedStyles } from "./popoverTrigger.styles.native"
 import type { PopoverTriggerProps } from "./popoverTrigger.types"
 
 interface TriggerElementProps {
@@ -31,6 +34,10 @@ interface TriggerElementProps {
   accessibilityRole?: PressableProps["accessibilityRole"]
   accessibilityState?: PressableProps["accessibilityState"]
 }
+
+const styles = StyleSheet.create({
+  view: { alignSelf: "flex-start" },
+})
 
 /** PopoverTrigger toggles its popover content and exposes its child as the native anchor.
  * @param children {ReactNode} Text rendered in a pressable, or a single element used as the trigger
@@ -44,7 +51,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
 > = forwardRef<unknown, PopoverTriggerProps>(({ children }, ref) => {
   const { open, onClick, setOpen } = usePopover()
   const { triggerRef } = usePopoverNativeAnchor()
-  const styles = usePopoverTriggerStyles()
+  const { mode } = useTrilogyContext()
   const isText = typeof children === "string" || typeof children === "number"
   const validChild = isValidElement(children)
   const childProps = (validChild ? children.props : {}) as TriggerElementProps
@@ -92,9 +99,9 @@ export const PopoverTrigger: ForwardRefExoticComponent<
         accessibilityRole="button"
         accessibilityState={accessibilityState}
         onPress={handlePress}
-        style={styles.base.view}
+        style={styles.view}
       >
-        <Text style={styles.base.text}>{children}</Text>
+        <Text style={themedStyles.default[mode].text}>{children}</Text>
       </Pressable>
     )
 

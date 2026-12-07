@@ -10,16 +10,24 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Linking,
+  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
   type TextStyle,
 } from "react-native"
 
-import { useBreadcrumbItemStyles } from "./breadcrumbItem.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./breadcrumbItem.styles.native"
 import type { BreadcrumbItemProps } from "./breadcrumbItem.types"
 
 export type BreadcrumbItemNativeRef = ComponentRef<typeof Text>
+
+const styles = StyleSheet.create({
+  linkText: { textDecorationLine: "underline" },
+  activeText: { textDecorationLine: "none" },
+})
 /**
  * BreadcrumbItem navigation link or current page.
  * @param children {ReactNode} Item label
@@ -54,19 +62,13 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useBreadcrumbItemStyles()
-    const textStyle = useMemo(
-      () => [
-        styles.base.text,
-        active && styles.state.active,
-        style as StyleProp<TextStyle>,
-      ],
-      [styles, active, style]
-    )
+    const { mode } = useTrilogyContext()
+
     const accessibilityState = useMemo(
       () => (active ? { selected: true } : undefined),
       [active]
     )
+
     const handlePress = useCallback(
       (event: GestureResponderEvent) => {
         onClick?.(event as unknown as ClickEvent)
@@ -75,6 +77,7 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
       },
       [onClick, RouterLink, href]
     )
+
     if (href && RouterLink) {
       return (
         <RouterLink
@@ -86,7 +89,12 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
           accessibilityLabel={accessibilityLabel}
           accessibilityState={accessibilityState}
           onPress={onClick ? handlePress : undefined}
-          style={textStyle}
+          style={[
+            themedStyles.default[mode].text,
+            styles.linkText,
+            active && styles.activeText,
+            style as StyleProp<TextStyle>,
+          ]}
         >
           {children}
         </RouterLink>
@@ -101,7 +109,12 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
         accessibilityLabel={accessibilityLabel}
         accessibilityState={accessibilityState}
         onPress={href || onClick ? handlePress : undefined}
-        style={textStyle}
+        style={[
+          themedStyles.default[mode].text,
+          styles.linkText,
+          active && styles.activeText,
+          style as StyleProp<TextStyle>,
+        ]}
       >
         {children}
       </Text>

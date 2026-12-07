@@ -5,11 +5,14 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, type StyleProp, type TextStyle } from "react-native"
+import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
 
 import { Title } from "../../title/title.native"
-import { useModalTitleStyles } from "./modalTitle.styles.native"
 import { ModalTitleMarkup, type ModalTitleProps } from "./modalTitle.types"
+
+const styles = StyleSheet.create({
+  text: { flexShrink: 1 },
+})
 
 /** ModalTitle renders Trilogy Title typography at size `xxl`.
  * @param children {ReactNode} Title content
@@ -26,13 +29,12 @@ export const ModalTitle: ForwardRefExoticComponent<
   PropsWithChildren<ModalTitleProps> & RefAttributes<ComponentRef<typeof Text>>
 > = forwardRef<ComponentRef<typeof Text>, PropsWithChildren<ModalTitleProps>>(
   ({ children, id, testId, style, markup = ModalTitleMarkup.h1 }, ref) => {
-    const styles = useModalTitleStyles()
     return (
       <Title
         ref={ref}
         id={id}
         testId={testId}
-        style={[styles.base.text, style as StyleProp<TextStyle>]}
+        style={[styles.text, style as StyleProp<TextStyle>]}
         markup={markup}
         size="xxl"
       >

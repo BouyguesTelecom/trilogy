@@ -1,11 +1,25 @@
-import type { ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+type ComponentThemeStyles = { groupView: ViewStyle }
 
-type AccordionStyles = {
-  group: { view: ViewStyle }
-}
-
-export const useAccordionStyles: () => AccordionStyles = makeStyle((theme) => ({
-  group: { view: { flexDirection: "column", gap: theme.spacings.spacingSm } },
-}))
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ComponentThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ComponentThemeStyles>({
+            groupView: { gap: theme.spacings.spacingSm },
+          }),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>

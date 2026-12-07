@@ -2,19 +2,21 @@ import { useCallback, useMemo, useRef, type PropsWithChildren } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { PortalProvider } from "@gorhom/portal"
 import {
+  StyleSheet,
   View,
   type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
 
-import { useOverlayPortalProviderStyles } from "./overlayPortalProvider.styles.native"
 import type { OverlayPortalProviderProps } from "./overlayPortalProvider.types"
 import {
   OverlayPortalRegistryContext,
   type OverlayOutsideTouchHandler,
   type OverlayPortalRegistry,
 } from "./overlayPortalProviderContext.native"
+
+const styles = StyleSheet.create({ root: { flex: 1 } })
 
 /** Hosts overlay portals (Dropdown, Popover, ...) and tracks outside touches on the Native application root.
  * @param children {ReactNode} Application subtree
@@ -32,7 +34,6 @@ export function OverlayPortalProvider({
   style,
 }: PropsWithChildren<OverlayPortalProviderProps>): React.JSX.Element {
   const handlers = useRef(new Set<OverlayOutsideTouchHandler>())
-  const styles = useOverlayPortalProviderStyles()
 
   const registerOutsideTouchHandler = useCallback(
     (handler: OverlayOutsideTouchHandler) => {
@@ -65,7 +66,7 @@ export function OverlayPortalProvider({
           nativeID={id}
           testID={testId}
           onTouchStartCapture={handleTouchStartCapture}
-          style={[styles.root.view, style as StyleProp<ViewStyle>]}
+          style={[styles.root, style as StyleProp<ViewStyle>]}
         >
           {children}
         </View>

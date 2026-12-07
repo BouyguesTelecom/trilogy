@@ -7,15 +7,24 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import {
+  StyleSheet,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { CardOrientation } from "../card.types"
 import { useCardBackground } from "../cardBackground.native"
 import { useCardOrientation } from "../cardOrientation.native"
-import { useCardContentStyles } from "./cardContent.styles.native"
+import { themedStyles } from "./cardContent.styles.native"
 import type { CardContentProps } from "./cardContent.types"
 
 export type CardContentNativeRef = ComponentRef<typeof View>
+const styles = StyleSheet.create({ horizontalView: { flex: 1, minWidth: 0 } })
 /** CardContent Component.
  * @param children {ReactNode} Card content
  * @param background {BackgroundColors} Optional semantic background
@@ -32,7 +41,7 @@ export const CardContent: ForwardRefExoticComponent<
   PropsWithChildren<CardContentProps> & RefAttributes<CardContentNativeRef>
 > = forwardRef<CardContentNativeRef, PropsWithChildren<CardContentProps>>(
   ({ children, background, padding, id, testId, style }, ref) => {
-    const styles = useCardContentStyles()
+    const { mode } = useTrilogyContext()
     const color = useCardBackground(background)
     const orientation = useCardOrientation()
     const backgroundStyle = useMemo(
@@ -43,12 +52,12 @@ export const CardContent: ForwardRefExoticComponent<
       () =>
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text style={styles.base.text}>{child}</Text>
+            <Text style={themedStyles.default[mode].baseText}>{child}</Text>
           ) : (
             child
           )
         ),
-      [children, styles.base.text]
+      [children, mode]
     )
     return (
       <View
@@ -56,9 +65,12 @@ export const CardContent: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         style={[
-          styles.base.view,
-          padding && styles.padding[padding],
-          orientation === CardOrientation.horizontal && styles.horizontal.view,
+          themedStyles.default[mode].baseView,
+          padding &&
+            themedStyles.default[mode][
+              `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+            ],
+          orientation === CardOrientation.horizontal && styles.horizontalView,
           backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}

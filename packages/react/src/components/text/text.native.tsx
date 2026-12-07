@@ -11,7 +11,9 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useTextStyles } from "./text.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./text.styles.native"
 import {
   TextColor,
   TextFontWeight,
@@ -55,8 +57,10 @@ export const Text: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useTextStyles()
-    const safeSize = styles.sizes[size] ? size : TextSize.base
+    const { mode } = useTrilogyContext()
+    const safeSize = themedStyles.default[mode][`size_${size}`]
+      ? size
+      : TextSize.base
 
     return (
       <NativeText
@@ -68,11 +72,11 @@ export const Text: ForwardRefExoticComponent<
         accessibilityRole={role ? undefined : "text"}
         accessibilityLabel={accessibilityLabel}
         style={[
-          styles.sizes[safeSize],
-          styles.colors[TextColor.primary],
-          styles.weights[TextFontWeight.regular],
-          color && styles.colors[color],
-          fontWeight && styles.weights[fontWeight],
+          themedStyles.default[mode][`size_${safeSize}`],
+          themedStyles.default[mode][`color_${TextColor.primary}`],
+          themedStyles.default[mode][`weight_${TextFontWeight.regular}`],
+          color && themedStyles.default[mode][`color_${color}`],
+          fontWeight && themedStyles.default[mode][`weight_${fontWeight}`],
           style as StyleProp<TextStyle>,
         ]}
       >

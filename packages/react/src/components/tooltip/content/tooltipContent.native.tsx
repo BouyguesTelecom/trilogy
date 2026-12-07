@@ -16,6 +16,7 @@ import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import { Portal } from "@gorhom/portal"
 import {
   Platform,
+  StyleSheet,
   Text,
   useWindowDimensions,
   View,
@@ -33,15 +34,59 @@ import {
   useTooltipNativeAnchor,
   type TooltipNativeFrame,
 } from "../tooltipNativeAnchorContext.native"
-import {
-  ARROW_SIZE,
-  useTooltipContentStyles,
-} from "./tooltipContent.styles.native"
+import { themedStyles } from "./tooltipContent.styles.native"
 import type { TooltipContentProps } from "./tooltipContent.types"
 
 const MAX_CONTENT_WIDTH = 320
+const ARROW_SIZE = 6
 // Keeps the arrow clear of the rounded corners.
 const ARROW_MARGIN = ARROW_SIZE * 2
+
+const styles = StyleSheet.create({
+  overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
+  content: {
+    position: "absolute",
+    alignSelf: "flex-start",
+    flexGrow: 0,
+    flexShrink: 1,
+  },
+  arrowBottom: {
+    position: "absolute",
+    top: -ARROW_SIZE,
+    borderLeftWidth: ARROW_SIZE,
+    borderRightWidth: ARROW_SIZE,
+    borderBottomWidth: ARROW_SIZE,
+    borderLeftColor: "transparent",
+    borderRightColor: "transparent",
+  },
+  arrowTop: {
+    position: "absolute",
+    bottom: -ARROW_SIZE,
+    borderLeftWidth: ARROW_SIZE,
+    borderRightWidth: ARROW_SIZE,
+    borderTopWidth: ARROW_SIZE,
+    borderLeftColor: "transparent",
+    borderRightColor: "transparent",
+  },
+  arrowRight: {
+    position: "absolute",
+    left: -ARROW_SIZE,
+    borderTopWidth: ARROW_SIZE,
+    borderBottomWidth: ARROW_SIZE,
+    borderRightWidth: ARROW_SIZE,
+    borderTopColor: "transparent",
+    borderBottomColor: "transparent",
+  },
+  arrowLeft: {
+    position: "absolute",
+    right: -ARROW_SIZE,
+    borderTopWidth: ARROW_SIZE,
+    borderBottomWidth: ARROW_SIZE,
+    borderLeftWidth: ARROW_SIZE,
+    borderTopColor: "transparent",
+    borderBottomColor: "transparent",
+  },
+})
 
 interface PositionInput {
   anchor: TooltipNativeFrame
@@ -131,7 +176,6 @@ export const TooltipContent: ForwardRefExoticComponent<
   const { placement } = state
   const { setContentFrame, setTriggerFrame, triggerFrame, triggerRef } =
     useTooltipNativeAnchor()
-  const styles = useTooltipContentStyles()
   const { spacings, colors, mode } = useTrilogyContext()
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const contentRef = useRef<ComponentRef<typeof View>>(null)
@@ -175,14 +219,21 @@ export const TooltipContent: ForwardRefExoticComponent<
     () =>
       Children.map(children, (child) =>
         typeof child === "string" || typeof child === "number" ? (
-          <Text style={[styles.content.text, styles.textColor[textColor]]}>
+          <Text
+            style={[
+              themedStyles.default[mode].contentText,
+              textColor === "inverse"
+                ? themedStyles.default[mode].textColorInverse
+                : themedStyles.default[mode].textColorPrimary,
+            ]}
+          >
             {child}
           </Text>
         ) : (
           child
         )
       ),
-    [children, styles.content.text, styles.textColor, textColor]
+    [children, mode, textColor]
   )
 
   useEffect(() => {
@@ -220,14 +271,15 @@ export const TooltipContent: ForwardRefExoticComponent<
   if (!state.open) return null
 
   const layer = (
-    <View pointerEvents="box-none" style={styles.overlay.view}>
+    <View pointerEvents="box-none" style={styles.overlay}>
       <View
         ref={setRef}
         nativeID={id ?? state.contentId}
         testID={testId}
         onLayout={handleLayout}
         style={[
-          styles.content.view,
+          styles.content,
+          themedStyles.default[mode].contentView,
           contentPosition,
           style as StyleProp<ViewStyle>,
         ]}
@@ -236,7 +288,16 @@ export const TooltipContent: ForwardRefExoticComponent<
         <View
           testID={testId ? `${testId}-arrow` : undefined}
           pointerEvents="none"
-          style={[styles.arrow[placement], arrowStyle]}
+          style={[
+            placement === "bottom"
+              ? styles.arrowBottom
+              : placement === "top"
+                ? styles.arrowTop
+                : placement === "right"
+                  ? styles.arrowRight
+                  : styles.arrowLeft,
+            arrowStyle,
+          ]}
         />
       </View>
     </View>

@@ -1,19 +1,22 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, type StyleProp, type TextStyle } from "react-native"
+import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
+
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressCircle } from "../progressCircleContext"
-import { useProgressCircleValueStyles } from "./progressCircleValue.styles.native"
+import { themedStyles } from "./progressCircleValue.styles.native"
 import type { ProgressCircleValueProps } from "./progressCircleValue.types"
 
 export type ProgressCircleValueNativeRef = ComponentRef<typeof Text>
 type Props = PropsWithChildren<ProgressCircleValueProps>
+
+const styles = StyleSheet.create({ value: { textAlign: "center" } })
 
 /**
  * ProgressCircleValue shows the current value of a progress circle in its center.
@@ -31,17 +34,19 @@ export const ProgressCircleValue: ForwardRefExoticComponent<
 > = forwardRef<ProgressCircleValueNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
     const { text, size } = useProgressCircle()
-    const styles = useProgressCircleValueStyles()
-    const textStyle = useMemo(
-      () => [
-        styles.value.text,
-        styles.sizes[size as keyof typeof styles.sizes],
-        style as StyleProp<TextStyle>,
-      ],
-      [styles, size, style]
-    )
+    const { mode } = useTrilogyContext()
     return (
-      <Text ref={ref} nativeID={id} testID={testId} style={textStyle}>
+      <Text
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          themedStyles.default[mode].value,
+          styles.value,
+          themedStyles.default[mode][size],
+          style as StyleProp<TextStyle>,
+        ]}
+      >
         {children ?? text}
       </Text>
     )

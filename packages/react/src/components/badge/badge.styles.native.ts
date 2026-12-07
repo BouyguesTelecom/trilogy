@@ -1,82 +1,62 @@
-import type { TextStyle, ViewStyle } from "react-native"
+import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
+import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
-import { makeStyle } from "@/hooks/useMakeStyle.native"
+import type { BadgeSize } from "./badge.types"
 
-import type { BadgePlacement, BadgeSize } from "./badge.types"
-
-type BadgeStyles = {
-  base: { view: ViewStyle; text: TextStyle; container: ViewStyle }
-  sizeView: Record<BadgeSize, ViewStyle>
-  sizeText: Record<BadgeSize, TextStyle>
-  anchored: Record<BadgePlacement, ViewStyle>
-  textColor: Record<"primary" | "inverse", TextStyle>
+type ComponentThemeStyles = {
+  baseView: ViewStyle
+  baseText: TextStyle
+  defaultView: ViewStyle
+  smallView: ViewStyle
+  defaultText: TextStyle
+  smallText: TextStyle
+  primaryText: TextStyle
+  inverseText: TextStyle
 }
 
-export const useBadgeStyles: () => BadgeStyles = makeStyle((theme) => ({
-  base: {
-    container: { alignSelf: "flex-start" },
-    view: {
-      alignSelf: "flex-start",
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0,
-      paddingHorizontal: theme.spacings.spacingXxs,
-      gap: theme.spacings.spacingXxs,
-      borderRadius: theme.radius.radiusFull,
-      backgroundColor: theme.colors.backgroundSecondary,
-    },
-    text: {
-      fontFamily: theme.fonts.fontFamilyPrimary,
-      fontWeight: String(theme.fonts.fontWeightBold) as TextStyle["fontWeight"],
-    },
+const styleFactory = (theme: ActiveTrilogyTheme): ComponentThemeStyles => ({
+  baseView: {
+    paddingHorizontal: theme.spacings.spacingXxs,
+    gap: theme.spacings.spacingXxs,
+    borderRadius: theme.radius.radiusFull,
+    backgroundColor: theme.colors.backgroundSecondary,
   },
-  sizeView: {
-    default: {
-      height: theme.spacings.spacingLg,
-      minWidth: theme.spacings.spacingLg,
-    },
-    small: { height: theme.sizes.sizeXs, minWidth: theme.sizes.sizeXs },
+  baseText: {
+    fontFamily: theme.fonts.fontFamilyPrimary,
+    fontWeight: String(theme.fonts.fontWeightBold) as TextStyle["fontWeight"],
   },
-  sizeText: {
-    default: {
-      fontSize: theme.fonts.fontSizeSm,
-      lineHeight: theme.spacings.spacingLg,
-    },
-    small: {
-      fontSize: theme.fonts.fontSizeXs,
-      lineHeight: theme.sizes.sizeXs,
-    },
+  defaultView: {
+    height: theme.spacings.spacingLg,
+    minWidth: theme.spacings.spacingLg,
   },
-  // The badge center sits a quarter of its own size inside the corner of the anchored element.
-  anchored: {
-    "top-left": {
-      position: "absolute",
-      top: 0,
-      left: 0,
-      transform: [{ translateX: "-25%" }, { translateY: "-25%" }],
-    },
-    "top-right": {
-      position: "absolute",
-      top: 0,
-      right: 0,
-      transform: [{ translateX: "25%" }, { translateY: "-25%" }],
-    },
-    "bottom-left": {
-      position: "absolute",
-      bottom: 0,
-      left: 0,
-      transform: [{ translateX: "-25%" }, { translateY: "25%" }],
-    },
-    "bottom-right": {
-      position: "absolute",
-      bottom: 0,
-      right: 0,
-      transform: [{ translateX: "25%" }, { translateY: "25%" }],
-    },
+  smallView: { height: theme.sizes.sizeXs, minWidth: theme.sizes.sizeXs },
+  defaultText: {
+    fontSize: theme.fonts.fontSizeSm,
+    lineHeight: theme.spacings.spacingLg,
   },
-  textColor: {
-    primary: { color: theme.colors.colorPrimary },
-    inverse: { color: theme.colors.colorInverse },
+  smallText: {
+    fontSize: theme.fonts.fontSizeXs,
+    lineHeight: theme.sizes.sizeXs,
   },
-}))
+  primaryText: { color: theme.colors.colorPrimary },
+  inverseText: { color: theme.colors.colorInverse },
+})
+
+export const themedStyles: Record<
+  string,
+  Record<TrilogyThemeMode, ComponentThemeStyles>
+> = Object.fromEntries(
+  Object.entries(themes).map(([themeName, modes]) => [
+    themeName,
+    Object.fromEntries(
+      Object.entries(modes.colors).map(([mode, colors]) => {
+        const theme = { ...modes, colors } as ActiveTrilogyTheme
+        return [
+          mode,
+          StyleSheet.create<ComponentThemeStyles>(styleFactory(theme)),
+        ]
+      })
+    ),
+  ])
+) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>

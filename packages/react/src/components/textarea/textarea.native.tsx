@@ -9,6 +9,7 @@ import {
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
+  StyleSheet,
   Text,
   TextInput,
   useWindowDimensions,
@@ -25,8 +26,15 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Label } from "../label/label.native"
-import { useTextareaStyles } from "./textarea.styles.native"
+import { themedStyles } from "./textarea.styles.native"
 import { TextareaStatus, type TextareaProps } from "./textarea.types"
+
+const styles = StyleSheet.create({
+  container: { alignSelf: "stretch" },
+  input: { textAlignVertical: "top" },
+  counter: { position: "absolute", right: 0, bottom: 0 },
+  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
+})
 
 /** Textarea is a multiline text field with an optional character counter.
  * @param label {ReactNode} Visible label; text labels name the field
@@ -99,7 +107,6 @@ export const Textarea: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useTextareaStyles()
     const { colors, mode, fonts, spacings } = useTrilogyContext()
     const { fontScale } = useWindowDimensions()
     const [focused, setFocused] = useState(false)
@@ -124,24 +131,6 @@ export const Textarea: ForwardRefExoticComponent<
         spacings.spacingXs,
         maxLength,
       ]
-    )
-    const inputStyles = useMemo(
-      () => [
-        styles.input.text,
-        disabled && styles.input.disabled,
-        sizing,
-        style as StyleProp<TextStyle>,
-      ],
-      [styles, disabled, sizing, style]
-    )
-    const controlStyles = useMemo(
-      () => [
-        styles.control.base,
-        focused && styles.control.focused,
-        status && styles.control[status],
-        disabled && styles.control.disabled,
-      ],
-      [styles, focused, status, disabled]
     )
     const accessibilityState = useMemo(
       () => ({ disabled: !!disabled }),
@@ -198,13 +187,13 @@ export const Textarea: ForwardRefExoticComponent<
         .join(" ") ||
         undefined)
     return (
-      <View style={styles.container.view}>
+      <View style={[styles.container, themedStyles.default[mode].container]}>
         {label ? (
           <Label>
             {label}
             {required ? (
               <Text
-                style={styles.required.text}
+                style={themedStyles.default[mode].requiredText}
                 accessibilityElementsHidden
                 importantForAccessibility="no"
               >
@@ -213,8 +202,23 @@ export const Textarea: ForwardRefExoticComponent<
             ) : null}
           </Label>
         ) : null}
-        {sample ? <Text style={styles.sample.text}>{sample}</Text> : null}
-        <View style={controlStyles}>
+        {sample ? (
+          <Text style={themedStyles.default[mode].sampleText}>{sample}</Text>
+        ) : null}
+        <View
+          style={[
+            themedStyles.default[mode].controlBase,
+            focused && styles.controlFocused,
+            focused && themedStyles.default[mode].controlFocused,
+            status === TextareaStatus.success &&
+              themedStyles.default[mode].controlSuccess,
+            status === TextareaStatus.warning &&
+              themedStyles.default[mode].controlWarning,
+            status === TextareaStatus.error &&
+              themedStyles.default[mode].controlError,
+            disabled && themedStyles.default[mode].controlDisabled,
+          ]}
+        >
           <TextInput
             ref={ref}
             nativeID={id}
@@ -251,14 +255,24 @@ export const Textarea: ForwardRefExoticComponent<
             accessibilityState={accessibilityState}
             aria-invalid={status === TextareaStatus.error || undefined}
             aria-required={required}
-            style={inputStyles}
+            style={[
+              styles.input,
+              themedStyles.default[mode].inputText,
+              disabled && themedStyles.default[mode].inputDisabled,
+              sizing,
+              style as StyleProp<TextStyle>,
+            ]}
           />
           {maxLength !== undefined && (
             <Text
               accessibilityElementsHidden
               importantForAccessibility="no"
               pointerEvents="none"
-              style={[styles.counter.text, disabled && styles.counter.disabled]}
+              style={[
+                styles.counter,
+                themedStyles.default[mode].counterText,
+                disabled && themedStyles.default[mode].counterDisabled,
+              ]}
             >
               {(value ?? internalValue).length}/{maxLength}
             </Text>
@@ -266,7 +280,17 @@ export const Textarea: ForwardRefExoticComponent<
         </View>
         {typeof help === "string" && help ? (
           <Text
-            style={styles.help[disabled ? "disabled" : (status ?? "default")]}
+            style={
+              disabled
+                ? themedStyles.default[mode].helpDisabled
+                : status === TextareaStatus.success
+                  ? themedStyles.default[mode].helpSuccess
+                  : status === TextareaStatus.warning
+                    ? themedStyles.default[mode].helpWarning
+                    : status === TextareaStatus.error
+                      ? themedStyles.default[mode].helpError
+                      : themedStyles.default[mode].helpDefault
+            }
           >
             {help}
           </Text>

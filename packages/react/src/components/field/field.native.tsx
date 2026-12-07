@@ -6,9 +6,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { View, type StyleProp, type ViewStyle } from "react-native"
+import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useFieldStyles } from "./field.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./field.styles.native"
 import {
   FieldAlignItems,
   FieldJustifyContent,
@@ -18,6 +20,19 @@ import {
 
 export type FieldNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<FieldProps>
+
+const styles = StyleSheet.create({
+  rootHorizontal: { flexDirection: "row" },
+  alignCenter: { alignItems: "center" },
+  alignFlexStart: { alignItems: "flex-start" },
+  alignFlexEnd: { alignItems: "flex-end" },
+  alignStretch: { alignItems: "stretch" },
+  justifyCenter: { justifyContent: "center" },
+  justifyFlexStart: { justifyContent: "flex-start" },
+  justifyFlexEnd: { justifyContent: "flex-end" },
+  justifySpaceBetween: { justifyContent: "space-between" },
+  justifySpaceAround: { justifyContent: "space-around" },
+})
 
 /**
  * Field arranges a control with its label, description and error. Vertically, the parts are stacked; horizontally, they sit in a row, the control next to the content. `alignItems` and `justifyContent` place them, and are unset by default.
@@ -48,23 +63,33 @@ export const Field: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = useFieldStyles()
-    const safeOrientation = styles.root[orientation as FieldOrientation]
-      ? (orientation as FieldOrientation)
-      : FieldOrientation.vertical
-    const rootStyle = useMemo(
-      () => [
-        styles.root[safeOrientation],
-        alignItems && styles.alignItems[alignItems as FieldAlignItems],
-        justifyContent &&
-          styles.justifyContent[justifyContent as FieldJustifyContent],
-        style as StyleProp<ViewStyle>,
-      ],
-      [styles, safeOrientation, alignItems, justifyContent, style]
-    )
+    const { mode } = useTrilogyContext()
 
     return (
-      <View ref={ref} nativeID={id} testID={testId} style={rootStyle}>
+      <View
+        ref={ref}
+        nativeID={id}
+        testID={testId}
+        style={[
+          orientation === FieldOrientation.horizontal
+            ? [themedStyles.default[mode].rootHorizontal, styles.rootHorizontal]
+            : themedStyles.default[mode].rootVertical,
+          alignItems === FieldAlignItems.center && styles.alignCenter,
+          alignItems === FieldAlignItems.flexStart && styles.alignFlexStart,
+          alignItems === FieldAlignItems.flexEnd && styles.alignFlexEnd,
+          alignItems === FieldAlignItems.stretch && styles.alignStretch,
+          justifyContent === FieldJustifyContent.center && styles.justifyCenter,
+          justifyContent === FieldJustifyContent.flexStart &&
+            styles.justifyFlexStart,
+          justifyContent === FieldJustifyContent.flexEnd &&
+            styles.justifyFlexEnd,
+          justifyContent === FieldJustifyContent.spaceBetween &&
+            styles.justifySpaceBetween,
+          justifyContent === FieldJustifyContent.spaceAround &&
+            styles.justifySpaceAround,
+          style as StyleProp<ViewStyle>,
+        ]}
+      >
         {children}
       </View>
     )

@@ -5,9 +5,17 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type TextStyle } from "react-native"
+import {
+  Text,
+  View,
+  type StyleProp,
+  type TextStyle,
+  type ViewStyle,
+} from "react-native"
 
-import { usePriceStyles } from "./price.styles.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
+import { themedStyles } from "./price.styles.native"
 import {
   PriceCents,
   PriceSize,
@@ -18,6 +26,9 @@ import { getPriceLabel, getPriceParts } from "./priceParts"
 import { PriceStrike } from "./priceStrike.native"
 
 export type PriceNativeRef = ComponentRef<typeof View>
+
+const capitalize = (value: string): string =>
+  value.charAt(0).toUpperCase() + value.slice(1)
 
 /**
  * Price displays an amount with its cents, period, mention, label and old amount.
@@ -62,9 +73,11 @@ export const Price: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const styles = usePriceStyles()
+    const { mode } = useTrilogyContext()
     const inline = variant === PriceVariant.inline
     const sizeKey = size as PriceSize
+    const sizeSuffix = capitalize(sizeKey)
+    const colorSuffix = capitalize(color)
 
     const current = useMemo(() => getPriceParts(amount, cents), [amount, cents])
     const old = useMemo(
@@ -95,100 +108,172 @@ export const Price: ForwardRefExoticComponent<
       ]
     )
 
-    const text = useMemo(() => {
-      const colorStyle = styles.colors[color as keyof typeof styles.colors]
-      const mutedStyle = styles.muted[color as keyof typeof styles.muted]
-      return {
-        label: [styles.label[sizeKey], mutedStyle] as StyleProp<TextStyle>,
-        amount: [styles.amount[sizeKey], colorStyle] as StyleProp<TextStyle>,
-        suffix: [
-          inline ? styles.amount[sizeKey] : styles.suffix[sizeKey],
-          colorStyle,
-        ] as StyleProp<TextStyle>,
-        period: [
-          inline ? styles.inlinePeriod[sizeKey] : styles.period[sizeKey],
-          colorStyle,
-        ] as StyleProp<TextStyle>,
-        strike: styles.strike[color as keyof typeof styles.strike],
-        oldAmount: [styles.old[sizeKey], mutedStyle] as StyleProp<TextStyle>,
-        oldSuffix: [
-          inline ? styles.old[sizeKey] : styles.oldSuffix[sizeKey],
-          mutedStyle,
-        ] as StyleProp<TextStyle>,
-        oldPeriod: [
-          inline ? styles.inlineOldPeriod[sizeKey] : styles.oldPeriod[sizeKey],
-          mutedStyle,
-        ] as StyleProp<TextStyle>,
-      }
-    }, [styles, color, sizeKey, inline])
-    const containerStyle = useMemo(
-      () => [styles.base.container, style as StyleProp<TextStyle>],
-      [styles, style]
-    )
-
     const renderInline = () => (
-      <View style={styles.base.inlineRow}>
+      <View style={themedStyles.default[mode].inlineRow}>
         {old && (
-          <PriceStrike lineStyle={text.strike}>
+          <PriceStrike
+            lineStyle={
+              themedStyles.default[mode][`strike${colorSuffix}`] as ViewStyle
+            }
+          >
             <Text>
-              <Text style={text.oldAmount}>
+              <Text
+                style={[
+                  themedStyles.default[mode][`old${sizeSuffix}`],
+                  themedStyles.default[mode][`muted${colorSuffix}`],
+                ]}
+              >
                 {old.sign}
                 {old.integer}
               </Text>
-              <Text style={text.oldSuffix}>
+              <Text
+                style={[
+                  themedStyles.default[mode][`old${sizeSuffix}`],
+                  themedStyles.default[mode][`muted${colorSuffix}`],
+                ]}
+              >
                 {currency}
                 {old.cents}
               </Text>
-              {period && <Text style={text.oldPeriod}>/{period}</Text>}
+              {period && (
+                <Text
+                  style={[
+                    themedStyles.default[mode][`inlineOldPeriod${sizeSuffix}`],
+                    themedStyles.default[mode][`muted${colorSuffix}`],
+                  ]}
+                >
+                  /{period}
+                </Text>
+              )}
             </Text>
           </PriceStrike>
         )}
         <Text>
-          <Text style={text.amount}>
+          <Text
+            style={[
+              themedStyles.default[mode][`amount${sizeSuffix}`],
+              themedStyles.default[mode][`colors${colorSuffix}`],
+            ]}
+          >
             {current.sign}
             {current.integer}
           </Text>
-          <Text style={text.suffix}>
+          <Text
+            style={[
+              themedStyles.default[mode][`amount${sizeSuffix}`],
+              themedStyles.default[mode][`colors${colorSuffix}`],
+            ]}
+          >
             {currency}
             {current.cents}
           </Text>
-          {period && <Text style={text.period}>/{period}</Text>}
-          {mention && <Text style={text.suffix}>{mention}</Text>}
+          {period && (
+            <Text
+              style={[
+                themedStyles.default[mode][`inlinePeriod${sizeSuffix}`],
+                themedStyles.default[mode][`colors${colorSuffix}`],
+              ]}
+            >
+              /{period}
+            </Text>
+          )}
+          {mention && (
+            <Text
+              style={[
+                themedStyles.default[mode][`amount${sizeSuffix}`],
+                themedStyles.default[mode][`colors${colorSuffix}`],
+              ]}
+            >
+              {mention}
+            </Text>
+          )}
         </Text>
       </View>
     )
 
     const renderStacked = () => (
-      <View style={styles.base.row}>
+      <View style={themedStyles.default[mode].row}>
         {old && (
-          <PriceStrike style={styles.base.group} lineStyle={text.strike}>
-            <Text style={text.oldAmount}>
+          <PriceStrike
+            style={themedStyles.default[mode].group}
+            lineStyle={
+              themedStyles.default[mode][`strike${colorSuffix}`] as ViewStyle
+            }
+          >
+            <Text
+              style={[
+                themedStyles.default[mode][`old${sizeSuffix}`],
+                themedStyles.default[mode][`muted${colorSuffix}`],
+              ]}
+            >
               {old.sign}
               {old.integer}
             </Text>
-            <View style={styles.base.side}>
-              <Text style={text.oldSuffix}>
+            <View style={themedStyles.default[mode].side}>
+              <Text
+                style={[
+                  themedStyles.default[mode][`oldSuffix${sizeSuffix}`],
+                  themedStyles.default[mode][`muted${colorSuffix}`],
+                ]}
+              >
                 {currency}
                 {old.cents}
               </Text>
-              {period && <Text style={text.oldPeriod}>/{period}</Text>}
+              {period && (
+                <Text
+                  style={[
+                    themedStyles.default[mode][`oldPeriod${sizeSuffix}`],
+                    themedStyles.default[mode][`muted${colorSuffix}`],
+                  ]}
+                >
+                  /{period}
+                </Text>
+              )}
             </View>
           </PriceStrike>
         )}
-        <View style={styles.base.group}>
-          <Text style={text.amount}>
+        <View style={themedStyles.default[mode].group}>
+          <Text
+            style={[
+              themedStyles.default[mode][`amount${sizeSuffix}`],
+              themedStyles.default[mode][`colors${colorSuffix}`],
+            ]}
+          >
             {current.sign}
             {current.integer}
           </Text>
-          <View style={styles.base.side}>
-            <View style={styles.base.top}>
-              <Text style={text.suffix}>
+          <View style={themedStyles.default[mode].side}>
+            <View style={themedStyles.default[mode].top}>
+              <Text
+                style={[
+                  themedStyles.default[mode][`suffix${sizeSuffix}`],
+                  themedStyles.default[mode][`colors${colorSuffix}`],
+                ]}
+              >
                 {currency}
                 {current.cents}
               </Text>
-              {mention && <Text style={text.suffix}>{mention}</Text>}
+              {mention && (
+                <Text
+                  style={[
+                    themedStyles.default[mode][`suffix${sizeSuffix}`],
+                    themedStyles.default[mode][`colors${colorSuffix}`],
+                  ]}
+                >
+                  {mention}
+                </Text>
+              )}
             </View>
-            {period && <Text style={text.period}>/{period}</Text>}
+            {period && (
+              <Text
+                style={[
+                  themedStyles.default[mode][`period${sizeSuffix}`],
+                  themedStyles.default[mode][`colors${colorSuffix}`],
+                ]}
+              >
+                /{period}
+              </Text>
+            )}
           </View>
         </View>
       </View>
@@ -202,9 +287,21 @@ export const Price: ForwardRefExoticComponent<
         accessibilityLabel={name}
         nativeID={id}
         testID={testId}
-        style={containerStyle}
+        style={[
+          themedStyles.default[mode].container,
+          style as StyleProp<ViewStyle>,
+        ]}
       >
-        {label && <Text style={text.label}>{label}</Text>}
+        {label && (
+          <Text
+            style={[
+              themedStyles.default[mode][`label${sizeSuffix}`],
+              themedStyles.default[mode][`muted${colorSuffix}`],
+            ]}
+          >
+            {label}
+          </Text>
+        )}
         {inline ? renderInline() : renderStacked()}
       </View>
     )

@@ -12,6 +12,7 @@ import {
 import {
   Pressable,
   ScrollView,
+  StyleSheet,
   Text,
   View,
   type LayoutChangeEvent,
@@ -21,11 +22,13 @@ import {
   type ViewStyle,
 } from "react-native"
 
+import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+
 import { TextColor } from "../../text/text.types"
 import { Tab } from "../tab"
 import { useTabs } from "../tabsContext"
 import { withTabsIndex } from "../tabsIndex"
-import { useTabListStyles } from "./tabList.styles.native"
+import { themedStyles } from "./tabList.styles.native"
 import { TabListAlign, type TabListProps } from "./tabList.types"
 import { TabListContext, type TabListState } from "./tabListContext"
 import { getTabEntries, getTabStop } from "./tabListEntries"
@@ -38,6 +41,16 @@ type ScrollReach = { overflow: boolean; previous: boolean; next: boolean }
 const NO_SCROLL: ScrollReach = { overflow: false, previous: false, next: false }
 /** Share of the visible width that an arrow scrolls by. */
 const SCROLL_STEP = 0.75
+
+const styles = StyleSheet.create({
+  root: { flexDirection: "row", alignItems: "stretch", alignSelf: "stretch" },
+  scroll: { flexShrink: 1, flexGrow: 1 },
+  contentStart: { flexGrow: 1, justifyContent: "flex-start" },
+  contentCenter: { flexGrow: 1, justifyContent: "center" },
+  contentEnd: { flexGrow: 1, justifyContent: "flex-end" },
+  arrow: { alignItems: "center", justifyContent: "center" },
+  disabled: { opacity: 0.3 },
+})
 
 /**
  * TabList is the strip of `Tab`. Arrows appear on each side when the tabs do not fit, and the tabs are cut before them. Each tab is read by the screen reader in turn, so the arrows are hidden from it.
@@ -75,7 +88,7 @@ export const TabList: ForwardRefExoticComponent<
     ref
   ) => {
     const tabs = useTabs()
-    const styles = useTabListStyles()
+    const { mode } = useTrilogyContext()
     const entries = useMemo(() => getTabEntries(children), [children])
     const content = useMemo(() => withTabsIndex(children, Tab), [children])
     const tabStop = getTabStop(entries, tabs.value)
@@ -140,19 +153,6 @@ export const TabList: ForwardRefExoticComponent<
     const scrollToPrevious = useCallback(() => scrollBy(-1), [scrollBy])
     const scrollToNext = useCallback(() => scrollBy(1), [scrollBy])
 
-    const rootStyle = useMemo(
-      () => [styles.root.view, style as StyleProp<ViewStyle>],
-      [styles, style]
-    )
-    const previousStyle = useMemo(
-      () => [styles.arrow.view, !view.previous && styles.arrow.disabled],
-      [styles, view.previous]
-    )
-    const nextStyle = useMemo(
-      () => [styles.arrow.view, !view.next && styles.arrow.disabled],
-      [styles, view.next]
-    )
-    const arrowTextStyle = styles.arrowText[color]
     const hidden = {
       accessible: false,
       accessibilityElementsHidden: true,
@@ -165,7 +165,7 @@ export const TabList: ForwardRefExoticComponent<
           ref={ref}
           nativeID={id}
           testID={testId}
-          style={rootStyle}
+          style={[styles.root, style as StyleProp<ViewStyle>]}
           onLayout={handleRootLayout}
         >
           {view.overflow && (
@@ -173,10 +173,18 @@ export const TabList: ForwardRefExoticComponent<
               testID="tab-list-previous"
               {...hidden}
               disabled={!view.previous}
-              style={previousStyle}
+              style={[
+                styles.arrow,
+                themedStyles.default[mode].arrow,
+                !view.previous && styles.disabled,
+              ]}
               onPress={scrollToPrevious}
             >
-              {previousIcon ?? <Text style={arrowTextStyle}>{"<"}</Text>}
+              {previousIcon ?? (
+                <Text style={themedStyles.default[mode][`arrowText_${color}`]}>
+                  {"<"}
+                </Text>
+              )}
             </Pressable>
           )}
           <ScrollView
@@ -185,8 +193,14 @@ export const TabList: ForwardRefExoticComponent<
             horizontal
             showsHorizontalScrollIndicator={false}
             scrollEventThrottle={16}
-            style={styles.scroll.view}
-            contentContainerStyle={styles.content[align as TabListAlign]}
+            style={styles.scroll}
+            contentContainerStyle={
+              align === TabListAlign.start
+                ? styles.contentStart
+                : align === TabListAlign.end
+                  ? styles.contentEnd
+                  : styles.contentCenter
+            }
             accessibilityRole="tablist"
             accessibilityLabel={accessibilityLabel}
             onLayout={handleViewportLayout}
@@ -200,10 +214,18 @@ export const TabList: ForwardRefExoticComponent<
               testID="tab-list-next"
               {...hidden}
               disabled={!view.next}
-              style={nextStyle}
+              style={[
+                styles.arrow,
+                themedStyles.default[mode].arrow,
+                !view.next && styles.disabled,
+              ]}
               onPress={scrollToNext}
             >
-              {nextIcon ?? <Text style={arrowTextStyle}>{">"}</Text>}
+              {nextIcon ?? (
+                <Text style={themedStyles.default[mode][`arrowText_${color}`]}>
+                  {">"}
+                </Text>
+              )}
             </Pressable>
           )}
         </View>
