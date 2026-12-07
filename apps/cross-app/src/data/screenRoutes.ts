@@ -24,6 +24,7 @@ export const SCREEN_ROUTES = [
   "switch",
   "field",
   "input",
+  "textarea",
   "timeline",
   "drawer",
   "modal",

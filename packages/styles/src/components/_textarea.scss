@@ -1,0 +1,28 @@
+.textarea-control {
+  position: relative;
+  align-items: stretch;
+}
+
+.textarea {
+  width: 100%;
+  resize: vertical;
+  line-height: normal;
+}
+
+.textarea-control[data-counter="true"] .textarea {
+  padding-bottom: calc(var(--spacing-sm) + var(--font-size-sm));
+}
+
+.textarea-counter {
+  position: absolute;
+  right: var(--spacing-sm);
+  bottom: var(--spacing-xs);
+  color: var(--color-secondary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  pointer-events: none;
+}
+
+.textarea-control[data-disabled="true"] .textarea-counter {
+  color: var(--color-disabled);
+}
