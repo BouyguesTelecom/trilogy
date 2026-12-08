@@ -14,9 +14,11 @@ import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass"
 
+import { Control } from "../control"
 import { Help } from "../help"
 import { Label } from "../label/label.web"
 import { Sample } from "../sample"
+import { Text } from "../text"
 import { InputStatus, InputType, type InputProps } from "./input.types"
 import { getFormattedCaret } from "./inputFormat"
 import { InputProgressBar } from "./progressBar/inputProgressBar.web"
@@ -126,7 +128,6 @@ export const Input: ForwardRefExoticComponent<
       formatPattern ? formatPattern(defaultValue ?? "") : (defaultValue ?? "")
     )
     const classes = useHashClass(clsx("input", className))
-    const controlClasses = useHashClass("input-control")
     const addOnClasses = useHashClass("input-addon")
     const labelClasses = useHashClass("input-label")
     const requiredClass = useHashClass("input-required")
@@ -214,18 +215,14 @@ export const Input: ForwardRefExoticComponent<
           <Label htmlFor={inputId} className={labelClasses}>
             {label}
             {required && (
-              <span className={requiredClass} aria-hidden="true">
+              <Text color="error" aria-hidden="true" markup="span">
                 {" *"}
-              </span>
+              </Text>
             )}
           </Label>
         )}
         {sample && <Sample id={sampleId}>{sample}</Sample>}
-        <div
-          className={controlClasses}
-          data-status={status}
-          data-disabled={disabled || undefined}
-        >
+        <Control status={status} disabled={disabled}>
           {addOnStart !== undefined && (
             <span className={addOnClasses}>{addOnStart}</span>
           )}
@@ -266,7 +263,7 @@ export const Input: ForwardRefExoticComponent<
           {addOnEnd !== undefined && (
             <span className={addOnClasses}>{addOnEnd}</span>
           )}
-        </div>
+        </Control>
         {typeof help === "string" && help ? (
           <Help id={helpId} status={status} disabled={disabled}>
             {help}

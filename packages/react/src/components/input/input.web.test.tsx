@@ -87,9 +87,7 @@ describe("Input web", () => {
       expect(label).toHaveAttribute("for", "email")
       expect(input).toHaveAttribute("id", "email")
       expect(label).toHaveClass("input-label")
-      expect(input.closest(".input-control")?.previousElementSibling).toBe(
-        label
-      )
+      expect(input.closest(".control")?.previousElementSibling).toBe(label)
     })
     it("generates an id and gives one per input", () => {
       render(
@@ -109,7 +107,7 @@ describe("Input web", () => {
     })
     it("renders the input without a label", () => {
       render(<Input accessibilityLabel="Name" testId="input" />)
-      expect(screen.getByTestId("input").closest(".input-control")).toBeTruthy()
+      expect(screen.getByTestId("input").closest(".control")).toBeTruthy()
     })
   })
   describe("sample and help", () => {
@@ -168,7 +166,7 @@ describe("Input web", () => {
         />
       )
       const input = screen.getByRole("textbox", { name: "Amount" })
-      const control = input.closest(".input-control")!
+      const control = input.closest(".control")!
       expect(
         Array.from(control.children).map((child) => child.textContent)
       ).toEqual(["€", "", "EUR"])

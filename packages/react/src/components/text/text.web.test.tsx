@@ -17,7 +17,8 @@ describe("Text web", () => {
     render(<Text>Bonjour</Text>)
     const text = screen.getByText("Bonjour")
     expect(text.tagName).toBe("P")
-    expect(text).toHaveClass("text", "text--size-base")
+    expect(text).toHaveClass("text")
+    expect(text).not.toHaveClass("text--size-base")
     expect(text).not.toHaveClass(
       "font-size-base",
       "text-primary",
@@ -149,5 +150,10 @@ describe("Text web", () => {
     expect(screen.getByText("Styled text")).toHaveStyle({
       color: "rgb(255, 0, 0)",
     })
+  })
+
+  it("applies the base modifier only when explicitly requested", () => {
+    render(<Text size={TextSize.base}>Base explicite</Text>)
+    expect(screen.getByText("Base explicite")).toHaveClass("text--size-base")
   })
 })

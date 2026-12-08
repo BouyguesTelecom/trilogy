@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react"
 import {
   Button,
+  Control,
   Field,
   FieldError,
   FieldLabel,
@@ -211,6 +212,11 @@ export default function InputScreen() {
         <Input accessibilityLabel="Succès" status="success" />
         <Input accessibilityLabel="Avertissement" status="warning" />
         <Input accessibilityLabel="Recherche" type="search" />
+      </Wrapper>
+      <Wrapper title="Control réutilisable">
+        <Control status="error">
+          <Text>Champ personnalisé dans Control</Text>
+        </Control>
       </Wrapper>
     </ScrollView>
   )

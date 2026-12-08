@@ -26,6 +26,7 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
+import { Control } from "../control"
 import { Help } from "../help"
 import { Label } from "../label/label.native"
 import { Sample } from "../sample"
@@ -120,7 +121,7 @@ export const Textarea: ForwardRefExoticComponent<
           spacings.spacingXs * 2 +
           (maxLength !== undefined ? fonts.fontSizeSm * fontScale : 0),
         paddingBottom:
-          spacings.spacingXs +
+          spacings.spacingSm +
           (maxLength !== undefined ? fonts.fontSizeSm * fontScale : 0),
       }),
       [
@@ -129,6 +130,7 @@ export const Textarea: ForwardRefExoticComponent<
         fonts.fontSizeSm,
         fontScale,
         spacings.spacingXs,
+        spacings.spacingSm,
         maxLength,
       ]
     )
@@ -203,19 +205,11 @@ export const Textarea: ForwardRefExoticComponent<
           </Label>
         ) : null}
         {sample ? <Sample id={sampleId}>{sample}</Sample> : null}
-        <View
-          style={[
-            themedStyles[theme][mode].controlBase,
-            focused && styles.controlFocused,
-            focused && themedStyles[theme][mode].controlFocused,
-            status === TextareaStatus.success &&
-              themedStyles[theme][mode].controlSuccess,
-            status === TextareaStatus.warning &&
-              themedStyles[theme][mode].controlWarning,
-            status === TextareaStatus.error &&
-              themedStyles[theme][mode].controlError,
-            disabled && themedStyles[theme][mode].controlDisabled,
-          ]}
+        <Control
+          status={status}
+          disabled={disabled}
+          focused={focused}
+          counter={maxLength !== undefined}
         >
           <TextInput
             ref={ref}
@@ -275,7 +269,7 @@ export const Textarea: ForwardRefExoticComponent<
               {(value ?? internalValue).length}/{maxLength}
             </Text>
           )}
-        </View>
+        </Control>
         {typeof help === "string" && help ? (
           <Help id={helpId} status={status} disabled={disabled}>
             {help}

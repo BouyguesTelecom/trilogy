@@ -4,8 +4,6 @@ import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 type InputFixedStyles = {
   containerView: ViewStyle
-  controlBase: ViewStyle
-  controlFocused: ViewStyle
   addOnView: ViewStyle
   inputBase: TextStyle
   inputAddOn: TextStyle
@@ -14,8 +12,6 @@ type InputFixedStyles = {
 
 export const styles: InputFixedStyles = StyleSheet.create({
   containerView: { alignSelf: "stretch" },
-  controlBase: { flexDirection: "row", alignItems: "center" },
-  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
   addOnView: { justifyContent: "center", alignItems: "center" },
   inputBase: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   inputAddOn: { flexGrow: 1, flexShrink: 1, minWidth: 0, borderWidth: 0 },
@@ -24,12 +20,6 @@ export const styles: InputFixedStyles = StyleSheet.create({
 
 type InputStyles = {
   containerView: ViewStyle
-  controlBase: ViewStyle
-  controlFocused: ViewStyle
-  controlDisabled: ViewStyle
-  controlSuccess: ViewStyle
-  controlWarning: ViewStyle
-  controlError: ViewStyle
   addOnView: ViewStyle
   addOnText: TextStyle
   requiredText: TextStyle
@@ -44,24 +34,7 @@ type InputStyles = {
 
 const styleFactory = (theme: ActiveTrilogyTheme): InputStyles => ({
   containerView: { gap: theme.spacings.spacingXxs },
-  controlBase: {
-    minHeight: theme.sizes.sizeMd,
-    borderWidth: theme.borderWidths.borderWidthSm,
-    borderColor: theme.colors.borderMainHover,
-    borderRadius: theme.radius.radiusSm,
-    backgroundColor: theme.colors.backgroundPrimary,
-  },
-  controlFocused: {
-    outlineWidth: theme.borderWidths.borderWidthMd,
-    outlineColor: theme.colors.borderMainHover,
-  },
-  controlDisabled: { borderColor: theme.colors.borderDisabled },
-  controlSuccess: { borderColor: theme.colors.borderSuccess },
-  controlWarning: { borderColor: theme.colors.borderWarning },
-  controlError: { borderColor: theme.colors.borderError },
-  addOnView: {
-    paddingHorizontal: theme.spacings.spacingXs,
-  },
+  addOnView: { paddingHorizontal: theme.spacings.spacingXs },
   addOnText: {
     color: theme.colors.colorSecondary,
     fontFamily: theme.fonts.fontFamilyPrimary,
@@ -80,9 +53,7 @@ const styleFactory = (theme: ActiveTrilogyTheme): InputStyles => ({
     fontFamily: theme.fonts.fontFamilyPrimary,
     fontSize: theme.fonts.fontSizeBase,
   },
-  inputAddOn: {
-    backgroundColor: theme.colors.backgroundTransparent,
-  },
+  inputAddOn: { backgroundColor: theme.colors.backgroundTransparent },
   inputFocused: {
     outlineWidth: theme.borderWidths.borderWidthMd,
     outlineColor: theme.colors.borderMainHover,

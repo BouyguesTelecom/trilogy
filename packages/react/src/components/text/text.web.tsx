@@ -38,7 +38,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
     (
       {
         children,
-        size = TextSize.base,
+        size,
         color,
         fontWeight,
         accessibilityLabel,
@@ -51,9 +51,12 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
       },
       ref
     ) => {
-      const safeSize = Object.values(TextSize).includes(size as TextSize)
-        ? size
-        : TextSize.base
+      const safeSize =
+        size === undefined
+          ? undefined
+          : Object.values(TextSize).includes(size as TextSize)
+            ? size
+            : TextSize.base
       const Component: ElementType = Object.values(TextMarkup).includes(
         markup as TextMarkup
       )
@@ -62,7 +65,7 @@ export const Text: ForwardRefExoticComponent<Props & RefAttributes<TextRef>> =
       const classes = useHashClass(
         clsx(
           "text",
-          `text--size-${safeSize}`,
+          safeSize && `text--size-${safeSize}`,
           color && `text-${color}`,
           fontWeight && `font-weight-${fontWeight}`,
           className

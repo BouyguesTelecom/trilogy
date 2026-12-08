@@ -23,9 +23,7 @@ export const Wrapper = ({
           {title}
         </div>
       )}
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {children}
-      </div>
+      <div style={{ display: "flex", flexDirection: "column" }}>{children}</div>
     </div>
   )
 }

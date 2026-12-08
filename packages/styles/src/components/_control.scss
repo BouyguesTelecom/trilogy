@@ -1,0 +1,45 @@
+$control-statuses: (success, warning, error);
+
+.control {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-width: 0;
+  min-height: var(--size-md);
+  border: var(--border-width-sm) solid var(--border-main);
+  border-radius: var(--radius-sm);
+  background: var(--background-primary);
+}
+
+.control:focus-within {
+  outline: var(--border-width-md) solid var(--border-main);
+  outline-offset: 0;
+}
+
+@each $status in $control-statuses {
+  .control[data-status="#{$status}"] {
+    border-color: var(--border-#{$status});
+  }
+
+  .control[data-status="#{$status}"]:focus-within {
+    outline-color: var(--border-#{$status});
+  }
+}
+
+.control:has(.input:disabled),
+.control[data-disabled="true"] {
+  border-color: var(--border-disabled);
+}
+
+.control .input:focus-visible,
+.control .textarea:focus-visible {
+  outline: none;
+}
+
+.control[data-counter="true"] {
+  align-items: stretch;
+}
+
+.control[data-counter="true"] .textarea {
+  padding-bottom: calc(var(--spacing-sm) + var(--font-size-sm));
+}

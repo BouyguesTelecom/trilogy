@@ -1,16 +1,7 @@
-.textarea-control {
-  position: relative;
-  align-items: stretch;
-}
-
 .textarea {
   width: 100%;
   resize: vertical;
   line-height: normal;
-}
-
-.textarea-control[data-counter="true"] .textarea {
-  padding-bottom: calc(var(--spacing-sm) + var(--font-size-sm));
 }
 
 .textarea-counter {
@@ -23,6 +14,6 @@
   pointer-events: none;
 }
 
-.textarea-control[data-disabled="true"] .textarea-counter {
+.control[data-disabled="true"] .textarea-counter {
   color: var(--color-disabled);
 }

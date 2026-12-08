@@ -1,0 +1,21 @@
+.input,
+.textarea {
+  min-width: 0;
+  flex: 1 1 0;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  min-height: var(--size-md);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+
+  &::placeholder {
+    color: var(--color-placeholder);
+  }
+
+  &:disabled {
+    color: var(--color-disabled);
+  }
+}

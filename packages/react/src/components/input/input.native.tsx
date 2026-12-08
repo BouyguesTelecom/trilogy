@@ -27,6 +27,7 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
+import { Control } from "../control"
 import { Help } from "../help"
 import { Label } from "../label/label.native"
 import { Sample } from "../sample"
@@ -304,55 +305,36 @@ export const Input: ForwardRefExoticComponent<
           </Label>
         ) : null}
         {label && sample ? <Sample id={sampleId}>{sample}</Sample> : null}
-        {hasAddOn ? (
-          <View
-            style={[
-              themedStyles[theme][mode].controlBase,
-              styles.controlBase,
-              focused && themedStyles[theme][mode].controlFocused,
-              focused && styles.controlFocused,
-              status === InputStatus.success &&
-                themedStyles[theme][mode].controlSuccess,
-              status === InputStatus.warning &&
-                themedStyles[theme][mode].controlWarning,
-              status === InputStatus.error &&
-                themedStyles[theme][mode].controlError,
-              disabled && themedStyles[theme][mode].controlDisabled,
-            ]}
-          >
-            {addOnStart !== undefined && (
-              <View
-                style={[themedStyles[theme][mode].addOnView, styles.addOnView]}
-              >
-                {typeof addOnStart === "string" ||
-                typeof addOnStart === "number" ? (
-                  <Text style={themedStyles[theme][mode].addOnText}>
-                    {addOnStart}
-                  </Text>
-                ) : (
-                  addOnStart
-                )}
-              </View>
-            )}
-            {inputField}
-            {addOnEnd !== undefined && (
-              <View
-                style={[themedStyles[theme][mode].addOnView, styles.addOnView]}
-              >
-                {typeof addOnEnd === "string" ||
-                typeof addOnEnd === "number" ? (
-                  <Text style={themedStyles[theme][mode].addOnText}>
-                    {addOnEnd}
-                  </Text>
-                ) : (
-                  addOnEnd
-                )}
-              </View>
-            )}
-          </View>
-        ) : (
-          inputField
-        )}
+        <Control status={status} disabled={disabled} focused={focused}>
+          {addOnStart !== undefined && (
+            <View
+              style={[themedStyles[theme][mode].addOnView, styles.addOnView]}
+            >
+              {typeof addOnStart === "string" ||
+              typeof addOnStart === "number" ? (
+                <Text style={themedStyles[theme][mode].addOnText}>
+                  {addOnStart}
+                </Text>
+              ) : (
+                addOnStart
+              )}
+            </View>
+          )}
+          {inputField}
+          {addOnEnd !== undefined && (
+            <View
+              style={[themedStyles[theme][mode].addOnView, styles.addOnView]}
+            >
+              {typeof addOnEnd === "string" || typeof addOnEnd === "number" ? (
+                <Text style={themedStyles[theme][mode].addOnText}>
+                  {addOnEnd}
+                </Text>
+              ) : (
+                addOnEnd
+              )}
+            </View>
+          )}
+        </Control>
         {typeof help === "string" && help ? (
           <Help
             id={helpId}

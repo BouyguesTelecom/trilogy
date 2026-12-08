@@ -3,6 +3,8 @@ $text-sizes: (xs, sm, base, md, lg, xl, xxl, xxxl, xxxxl);
 .text {
   color: var(--color-primary);
   font-weight: var(--font-weight-regular);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
 }
 
 @each $size in $text-sizes {

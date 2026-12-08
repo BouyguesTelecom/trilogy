@@ -15,9 +15,11 @@ import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass"
 
+import { Control } from "../control"
 import { Help } from "../help"
 import { Label } from "../label/label.web"
 import { Sample } from "../sample"
+import { Text } from "../text"
 import { TextareaStatus, type TextareaProps } from "./textarea.types"
 
 /** Textarea is a multiline text field with an optional character counter.
@@ -98,7 +100,19 @@ export const Textarea: ForwardRefExoticComponent<
     const sampleId = useId()
     const helpId = useId()
     const element = useRef<HTMLTextAreaElement | null>(null)
+
     const [internalValue, setInternalValue] = useState(defaultValue ?? "")
+
+    const inputClass = useHashClass(clsx("textarea", className))
+    const counterClass = useHashClass("textarea-counter")
+    const descriptions = [
+      describedBy,
+      sample && sampleId,
+      typeof help === "string" && help && helpId,
+    ]
+      .filter(Boolean)
+      .join(" ")
+
     const setRef = useCallback(
       (node: HTMLTextAreaElement | null) => {
         element.current = node
@@ -107,6 +121,26 @@ export const Textarea: ForwardRefExoticComponent<
       },
       [ref]
     )
+
+    const handleChange = useCallback(
+      (event: ChangeEvent<HTMLTextAreaElement>) => {
+        setInternalValue(event.currentTarget.value)
+        onChange?.(event.currentTarget.value, event)
+      },
+      [onChange]
+    )
+
+    const handleKeyUp = useCallback(
+      (event: KeyboardEvent<HTMLTextAreaElement>) =>
+        onKeyUp?.(event.key, event),
+      [onKeyUp]
+    )
+    const handleKeyPress = useCallback(
+      (event: KeyboardEvent<HTMLTextAreaElement>) =>
+        onKeyPress?.(event.key, event),
+      [onKeyPress]
+    )
+
     useEffect(() => {
       const form = element.current?.form
       if (!form) return
@@ -119,52 +153,24 @@ export const Textarea: ForwardRefExoticComponent<
       form.addEventListener("reset", reset)
       return () => form.removeEventListener("reset", reset)
     }, [value, defaultValue])
-    const controlClass = useHashClass("input-control textarea-control")
-    const inputClass = useHashClass(clsx("input", "textarea", className))
-    const requiredClass = useHashClass("input-required")
-    const counterClass = useHashClass("textarea-counter")
-    const descriptions = [
-      describedBy,
-      sample && sampleId,
-      typeof help === "string" && help && helpId,
-    ]
-      .filter(Boolean)
-      .join(" ")
-    const handleChange = useCallback(
-      (event: ChangeEvent<HTMLTextAreaElement>) => {
-        setInternalValue(event.currentTarget.value)
-        onChange?.(event.currentTarget.value, event)
-      },
-      [onChange]
-    )
-    const handleKeyUp = useCallback(
-      (event: KeyboardEvent<HTMLTextAreaElement>) =>
-        onKeyUp?.(event.key, event),
-      [onKeyUp]
-    )
-    const handleKeyPress = useCallback(
-      (event: KeyboardEvent<HTMLTextAreaElement>) =>
-        onKeyPress?.(event.key, event),
-      [onKeyPress]
-    )
+
     return (
       <>
         {label && (
           <Label htmlFor={fieldId}>
             {label}
             {required && (
-              <span className={requiredClass} aria-hidden="true">
+              <Text color="error" aria-hidden="true" markup="span">
                 {" *"}
-              </span>
+              </Text>
             )}
           </Label>
         )}
         {sample && <Sample id={sampleId}>{sample}</Sample>}
-        <div
-          className={controlClass}
-          data-status={status}
-          data-disabled={disabled || undefined}
-          data-counter={maxLength !== undefined ? "true" : undefined}
+        <Control
+          status={status}
+          disabled={disabled}
+          counter={maxLength !== undefined}
         >
           <textarea
             ref={setRef}
@@ -201,7 +207,7 @@ export const Textarea: ForwardRefExoticComponent<
               {(value ?? internalValue).length}/{maxLength}
             </span>
           )}
-        </div>
+        </Control>
         {typeof help === "string" && help ? (
           <Help id={helpId} status={status} disabled={disabled}>
             {help}
