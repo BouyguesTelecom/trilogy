@@ -1,17 +1,17 @@
 import {
   forwardRef,
   type CSSProperties,
+  type ElementType,
   type ForwardRefExoticComponent,
   type Ref,
   type RefAttributes,
 } from "react"
 import { clsx } from "@/utils/clsx"
+import { renderIcon } from "@/utils/icon.web"
 
 import { useHashClass } from "@/hooks/useHashClass"
 
-import { Text } from "../text/text.web"
-import { Title } from "../title/title.web"
-import { AlertMarkup, type AlertProps } from "./alert.types"
+import { AlertMarkup, AlertStatus, type AlertProps } from "./alert.types"
 
 export type AlertRef = HTMLElement
 
@@ -19,8 +19,7 @@ export type AlertRef = HTMLElement
  * Alert Component
  * @param title {ReactNode} Optional title above the description
  * @param description {ReactNode} Optional supporting message
- * @param icon {ReactNode} Optional icon before the message
- * @param status {AlertStatus | `${AlertStatus}`} Status variant: `information`, `warning`, `success`, or `error`; unset by default on Web
+ * @param status {AlertStatus | `${AlertStatus}`} Status variant: `information`, `warning`, `success`, or `error`; defaults to `information` on Web
  * @param testId {string} Test identifier
  * @param id {string} Custom element identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -36,16 +35,15 @@ export const Alert: ForwardRefExoticComponent<
 > = forwardRef<AlertRef, AlertProps>(
   (
     {
-      status,
+      status = AlertStatus.information,
       testId,
       className,
       id,
-      markupTitle,
-      markupDescription,
       style,
       title,
       description,
-      icon,
+      markupTitle,
+      markupDescription,
     },
     ref
   ) => {
@@ -53,12 +51,17 @@ export const Alert: ForwardRefExoticComponent<
       clsx("alert", status && `alert--${status}`, className)
     )
     const contentClass = useHashClass("alert-content")
-    const titleMarkup = Object.values(AlertMarkup).includes(
+    const iconClass = useHashClass(clsx("alert-icon"))
+    const iconNameClass = useHashClass(clsx(status && `alert-${status}`))
+    const titleClass = useHashClass(clsx("alert-title"))
+    const descriptionClass = useHashClass(clsx("alert-description"))
+
+    const TitleElement: ElementType = Object.values(AlertMarkup).includes(
       markupTitle as AlertMarkup
     )
       ? (markupTitle as AlertMarkup)
       : AlertMarkup.p
-    const descriptionMarkup = Object.values(AlertMarkup).includes(
+    const DescriptionElement: ElementType = Object.values(AlertMarkup).includes(
       markupDescription as AlertMarkup
     )
       ? (markupDescription as AlertMarkup)
@@ -73,19 +76,19 @@ export const Alert: ForwardRefExoticComponent<
         className={classes}
         style={style as CSSProperties}
       >
-        {icon}
+        {status && renderIcon(iconClass, iconNameClass)}
         {(title != null || description != null) && (
           <div className={contentClass}>
             {typeof title === "string" || typeof title === "number" ? (
-              <Title markup={titleMarkup}>{title}</Title>
+              <TitleElement className={titleClass}>{title}</TitleElement>
             ) : (
               title
             )}
             {typeof description === "string" ||
             typeof description === "number" ? (
-              <Text size="sm" markup={descriptionMarkup}>
+              <DescriptionElement className={descriptionClass}>
                 {description}
-              </Text>
+              </DescriptionElement>
             ) : (
               description
             )}

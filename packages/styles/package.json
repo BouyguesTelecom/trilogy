@@ -7,7 +7,7 @@
   ],
   "main": "index.js",
   "scripts": {
-    "build": "sass --no-source-map src/trilogy.scss dist/default/trilogy.css",
+    "build": "sass --no-source-map src/trilogy.scss dist/default/trilogy.css && node scripts/copy-assets.mjs",
     "test": "echo \"Error: no test specified\" && exit 1",
     "generate:scss": "node scripts/tokens.js scss",
     "generate:theme": "node scripts/tokens.js theme",

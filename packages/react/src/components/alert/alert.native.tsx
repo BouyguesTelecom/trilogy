@@ -20,15 +20,12 @@ export type AlertNativeRef = ComponentRef<typeof View>
  * Alert Component
  * @param title {ReactNode} Optional title above the description
  * @param description {ReactNode} Optional supporting message
- * @param icon {ReactNode} Optional icon before the message
  * @param status {AlertStatus | `${AlertStatus}`} Status variant: `information`, `warning`, `success`, or `error`; defaults to `information`
  * @param id {string} Custom native view identifier
  * @param testId {string} Test identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
  * - -------------------------- WEB PROPERTIES -------------------------------
  * @param className {string} Additional CSS classes
- * @param markupTitle {AlertMarkup | `${AlertMarkup}`} HTML element for a text or numeric title: `p` or `h2`–`h6`; defaults to `p`
- * @param markupDescription {AlertMarkup | `${AlertMarkup}`} HTML element for a text or numeric description: `p` or `h2`–`h6`; defaults to `p`
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */
@@ -36,15 +33,7 @@ export const Alert: ForwardRefExoticComponent<
   AlertProps & RefAttributes<AlertNativeRef>
 > = forwardRef<AlertNativeRef, AlertProps>(
   (
-    {
-      title,
-      description,
-      icon,
-      status = AlertStatus.information,
-      id,
-      testId,
-      style,
-    },
+    { title, description, status = AlertStatus.information, id, testId, style },
     ref
   ) => {
     const { mode, theme } = useTrilogyContext()
@@ -63,11 +52,6 @@ export const Alert: ForwardRefExoticComponent<
           style as StyleProp<ViewStyle>,
         ]}
       >
-        {typeof icon === "string" || typeof icon === "number" ? (
-          <Text style={themedStyles[theme][mode][`${status}Text`]}>{icon}</Text>
-        ) : (
-          icon
-        )}
         {(title != null || description != null) && (
           <View style={[themedStyles[theme][mode].baseContent, styles.content]}>
             {typeof title === "string" || typeof title === "number" ? (

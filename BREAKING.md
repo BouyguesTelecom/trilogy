@@ -4,17 +4,17 @@ Comparaison entre l’ancienne bibliothèque Trilogy et la version actuelle. Les
 
 ## Alert
 
-| Élément              | Avant                                                                            | Maintenant                                                                                                |
-| -------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Titre et description | `title`, `description`                                                           | Inchangés.                                                                                                |
-| Icône                | `iconName` et icône par défaut                                                   | `icon` accepte un nœud React ; aucune icône par défaut.                                                   |
-| Statut               | `INFO`, `SUCCESS`, `WARNING`, `ERROR`                                            | `information`, `success`, `warning`, `error`.                                                             |
-| Visibilité           | `display`                                                                        | Conditionner le rendu de `Alert`.                                                                         |
-| Autres props         | `banner`, `toaster`, `onClick`                                                   | Plus disponibles sur `Alert`.                                                                             |
-| `markup`             | Choisit la balise du titre                                                       | Utiliser `markupTitle` ; `markupDescription` choisit celle de la description. La racine est un `div`.     |
-| Structure HTML       | Icône `.alert-icon` et contenu `.body`                                           | Icône fournie par `icon` et contenu `.alert-content`, seulement si `title` ou `description` est présent.  |
-| Classes CSS          | `.has-body`, `.is-info`, `.is-success`, `.is-warning`, `.is-error`, `.is-banner` | `.alert--information`, `.alert--success`, `.alert--warning`, `.alert--error`. Adapter les sélecteurs CSS. |
-| Toaster              | `ToasterAlertProvider`                                                           | Plus exporté.                                                                                             |
+| Élément              | Avant                                                                            | Maintenant                                                                                                              |
+| -------------------- | -------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Titre et description | `title`, `description`                                                           | Inchangés.                                                                                                              |
+| Icône                | `iconName` et icône par défaut                                                   | Icône décorative automatique selon le statut, rendue en `<span><i>` avec mask-image.                                    |
+| Statut               | `INFO`, `SUCCESS`, `WARNING`, `ERROR`                                            | `information`, `success`, `warning`, `error`.                                                                           |
+| Visibilité           | `display`                                                                        | Conditionner le rendu de `Alert`.                                                                                       |
+| Autres props         | `banner`, `toaster`, `onClick`                                                   | Plus disponibles sur `Alert`.                                                                                           |
+| `markup`             | Choisit la balise du titre                                                       | Conservé via `markupTitle` / `markupDescription`; les classes `.alert-title` / `.alert-description` restent appliquées. |
+| Structure HTML       | Icône `.alert-icon` et contenu `.body`                                           | Icône fournie par `icon` et contenu `.alert-content`, seulement si `title` ou `description` est présent.                |
+| Classes CSS          | `.has-body`, `.is-info`, `.is-success`, `.is-warning`, `.is-error`, `.is-banner` | `.alert--information`, `.alert--success`, `.alert--warning`, `.alert--error`. Adapter les sélecteurs CSS.               |
+| Toaster              | `ToasterAlertProvider`                                                           | Plus exporté.                                                                                                           |
 
 Le balisage et les classes typographiques ont également changé : vérifier les styles personnalisés après migration.
 

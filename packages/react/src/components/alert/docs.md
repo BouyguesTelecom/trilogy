@@ -42,22 +42,9 @@ Choose the status that best communicates the message.
 </div>
 ```
 
-### Icon
+### HTML markup
 
-Provide a decorative icon alongside the message.
-
-```tsx
-<Alert
-  status="success"
-  icon={<CheckCircle2 aria-hidden="true" />}
-  title="Profile updated"
-  description="Your changes are saved."
-/>
-```
-
-### HTML semantics
-
-Choose the HTML tags of text content on Web; Native keeps its existing text elements.
+Choose the HTML element for text titles and descriptions on Web.
 
 ```tsx
 <Alert
@@ -73,15 +60,12 @@ Choose the HTML tags of text content on Web; Native keeps its existing text elem
 
 Alerts use `role="alert"` on Web and `accessibilityRole="alert"` on Native. Heading tags retain their semantics inside the alert; Native text titles use the header role. Hide decorative icons from assistive technologies.
 
-| Prop                    | Type          | Default                               | Support      | Description                                 |
-| ----------------------- | ------------- | ------------------------------------- | ------------ | ------------------------------------------- |
-| `title`                 | `ReactNode`   | —                                     | Web · Native | Optional title before the description.      |
-| `description`           | `ReactNode`   | —                                     | Web · Native | Optional supporting message.                |
-| `icon`                  | `ReactNode`   | —                                     | Web · Native | Optional icon before the message.           |
-| `status`                | `AlertStatus` | unset on Web; `information` on Native | Web · Native | Visual status.                              |
-| `id`, `testId`, `style` | `CommonProps` | —                                     | Web · Native | Identifiers and style override.             |
-| `className`             | `string`      | —                                     | Web          | Additional CSS classes.                     |
-| `markupTitle`           | `AlertMarkup` | `p`                                   | Web          | Title text element: `p` or `h2`–`h6`.       |
-| `markupDescription`     | `AlertMarkup` | `p`                                   | Web          | Description text element: `p` or `h2`–`h6`. |
-
-The markup props apply to string and numeric content. Custom React nodes are rendered unchanged.
+| Prop                    | Type          | Default                               | Support      | Description                            |
+| ----------------------- | ------------- | ------------------------------------- | ------------ | -------------------------------------- |
+| `title`                 | `ReactNode`   | —                                     | Web · Native | Optional title before the description. |
+| `description`           | `ReactNode`   | —                                     | Web · Native | Optional supporting message.           |
+| `status`                | `AlertStatus` | unset on Web; `information` on Native | Web · Native | Visual status.                         |
+| `id`, `testId`, `style` | `CommonProps` | —                                     | Web · Native | Identifiers and style override.        |
+| `className`             | `string`      | —                                     | Web          | Additional CSS classes.                |
+| `markupTitle`           | `AlertMarkup` | `p`                                   | Web          | Title element: `p` or `h2`–`h6`.       |
+| `markupDescription`     | `AlertMarkup` | `p`                                   | Web          | Description element: `p` or `h2`–`h6`. |

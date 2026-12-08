@@ -4,18 +4,22 @@ $alert-variants: (
   information: (
     background: var(--background-information-subtle),
     border: var(--border-information),
+    icon-color: var(--color-information),
   ),
   success: (
     background: var(--background-success-subtle),
     border: var(--border-success),
+    icon-color: var(--color-success),
   ),
   error: (
     background: var(--background-error-subtle),
     border: var(--border-error),
+    icon-color: var(--color-error),
   ),
   warning: (
     background: var(--background-warning-subtle),
     border: var(--border-warning),
+    icon-color: var(--color-warning),
   ),
 );
 
@@ -26,14 +30,19 @@ $alert-variants: (
   align-items: flex-start;
   gap: var(--spacing-sm);
   padding: var(--spacing-md);
-  border: var(--border-width-sm) solid;
+  border: var(--border-width-sm) solid var(--border-information);
   border-radius: var(--radius-md);
   color: var(--color-primary);
+  background-color: var(--background-information-subtle);
 
   @each $variant, $properties in $alert-variants {
     &.alert--#{$variant} {
       background-color: map.get($properties, background);
       border-color: map.get($properties, border);
+
+      & .alert-icon > i[data-role="icon"] {
+        background-color: map.get($properties, icon-color);
+      }
     }
   }
 
@@ -49,4 +58,43 @@ $alert-variants: (
   justify-content: flex-start;
   align-items: flex-start;
   gap: var(--spacing-xs);
+}
+
+.alert-icon {
+  display: inline-flex;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+
+  i.alert-error {
+    mask-image: var(--icon-alert-error);
+  }
+
+  i.alert-success {
+    mask-image: var(--icon-alert-success);
+  }
+
+  i.alert-warning {
+    mask-image: var(--icon-alert-warning);
+  }
+
+  i.alert-information {
+    mask-image: var(--icon-alert-information);
+  }
+}
+
+.alert-title {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.alert-description {
+  margin: 0;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
 }

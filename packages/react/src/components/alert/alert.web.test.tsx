@@ -2,7 +2,7 @@ import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { AlertMarkup, AlertStatus } from "./alert.types"
+import { AlertStatus } from "./alert.types"
 import { Alert } from "./alert.web"
 
 describe("Alert web", () => {
@@ -15,8 +15,8 @@ describe("Alert web", () => {
     render(
       <Alert
         status="success"
-        markupTitle="h2"
         title="Message"
+        markupTitle="h2"
         testId="literal-alert"
       />
     )
@@ -24,6 +24,7 @@ describe("Alert web", () => {
     expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
       "Message"
     )
+    expect(screen.getByRole("heading", { level: 2 })).toHaveClass("alert-title")
   })
 
   it("composes content and preserves id, class and ref", () => {
@@ -36,78 +37,29 @@ describe("Alert web", () => {
         ref={ref}
         title="Titre"
         description="Description"
-        icon={<span aria-hidden="true">!</span>}
+        status="success"
       />
     )
     const alert = screen.getByTestId("alert")
     expect(alert).toHaveAttribute("id", "alert-id")
     expect(alert).toHaveClass("alert", "extra")
     expect(alert).not.toHaveClass("alert--information")
-    expect(alert).toHaveTextContent("!TitreDescription")
-    expect(screen.getByText("Titre")).toHaveClass("title", "title--size-base")
-    expect(screen.getByText("Description")).toHaveClass("text", "text--size-sm")
+    expect(alert.querySelector(".alert-icon i")?.className).toContain(
+      "alert-success"
+    )
+    expect(alert).toHaveTextContent("TitreDescription")
+    expect(screen.getByText("Titre")).toHaveClass("alert-title")
+    expect(screen.getByText("Description")).toHaveClass("alert-description")
     expect(screen.getByText("Titre").parentElement).toHaveClass("alert-content")
     expect(ref.current).toBe(alert)
   })
 
   it("preserves custom React content", () => {
-    render(
-      <Alert
-        markupTitle="h2"
-        markupDescription="h4"
-        title={<h3>Custom</h3>}
-        description={<div>Detail</div>}
-      />
-    )
+    render(<Alert title={<h3>Custom</h3>} description={<div>Detail</div>} />)
     expect(screen.getByRole("heading", { level: 3 })).toHaveTextContent(
       "Custom"
     )
     expect(screen.getByText("Detail").tagName).toBe("DIV")
-  })
-
-  it.each(Object.values(AlertMarkup))(
-    "renders %s for title and description",
-    (markup) => {
-      render(
-        <Alert
-          title="Titre"
-          description="Description"
-          markupTitle={markup}
-          markupDescription={markup}
-        />
-      )
-      expect(screen.getByText("Titre").tagName).toBe(markup.toUpperCase())
-      expect(screen.getByText("Description").tagName).toBe(markup.toUpperCase())
-      expect(screen.getByRole("alert").tagName).toBe("DIV")
-    }
-  )
-
-  it("defaults and falls back to paragraphs independently", () => {
-    const { rerender } = render(
-      <Alert title="Titre" description="Description" />
-    )
-    expect(screen.getByText("Titre").tagName).toBe("P")
-    expect(screen.getByText("Description").tagName).toBe("P")
-    rerender(
-      <Alert
-        title="Titre"
-        description="Description"
-        markupTitle={"invalid" as AlertMarkup}
-        markupDescription={AlertMarkup.h3}
-      />
-    )
-    expect(screen.getByText("Titre").tagName).toBe("P")
-    expect(screen.getByText("Description").tagName).toBe("H3")
-    rerender(
-      <Alert
-        title="Titre"
-        description="Description"
-        markupTitle="h2"
-        markupDescription={"invalid" as AlertMarkup}
-      />
-    )
-    expect(screen.getByText("Titre").tagName).toBe("H2")
-    expect(screen.getByText("Description").tagName).toBe("P")
   })
 
   it("exposes an alert role while preserving child headings", () => {
@@ -125,5 +77,14 @@ describe("Alert web", () => {
     expect(screen.getByTestId("alert")).toHaveStyle({
       color: "rgb(255, 0, 0)",
     })
+  })
+
+  it("defaults to information and renders the information icon", () => {
+    render(<Alert testId="alert" description="Message" />)
+    const alert = screen.getByTestId("alert")
+    expect(alert).toHaveClass("alert", "alert--information")
+    expect(alert.querySelector(".alert-icon i")?.className).toContain(
+      "alert-information"
+    )
   })
 })

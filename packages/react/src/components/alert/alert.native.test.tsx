@@ -42,12 +42,7 @@ describe("Alert native", () => {
   it("renders content and uses the dark theme by default status", async () => {
     await render(
       <TrilogyContextProvider mode="dark">
-        <Alert
-          testId="alert"
-          title="Titre"
-          description="Description"
-          icon={<Text>Icon</Text>}
-        />
+        <Alert testId="alert" title="Titre" description="Description" />
       </TrilogyContextProvider>
     )
     expect(screen.getByTestId("alert").props.accessibilityRole).toBe("alert")
@@ -56,7 +51,6 @@ describe("Alert native", () => {
     })
     expect(screen.getByText("Titre")).toBeTruthy()
     expect(screen.getByText("Description")).toBeTruthy()
-    expect(screen.getByText("Icon")).toBeTruthy()
     expect(screen.getByRole("header")).toHaveTextContent("Titre")
     expect(screen.getByText("Titre")).toHaveStyle({
       fontFamily: theme.fonts.fontFamilySecondary,
@@ -68,26 +62,6 @@ describe("Alert native", () => {
       fontSize: theme.fonts.fontSizeSm,
       color: theme.colors.dark.colorPrimary,
     })
-  })
-
-  it("renders a text icon", async () => {
-    await render(<Alert icon="!" description="Attention" />)
-    expect(screen.getByText("!")).toBeTruthy()
-  })
-
-  it("accepts Web markup props without changing Native content", async () => {
-    await render(
-      <Alert
-        testId="alert"
-        title="Titre"
-        description="Description"
-        markupTitle="h2"
-        markupDescription="h3"
-      />
-    )
-    expect(screen.getByTestId("alert").props.accessibilityRole).toBe("alert")
-    expect(screen.getByText("Titre")).toBeTruthy()
-    expect(screen.getByText("Description")).toBeTruthy()
   })
 
   it("applies a caller-provided native style after component styles", async () => {

@@ -36,7 +36,6 @@ export const Success: AlertStory = {
     status: AlertStatus.success,
     title: "Saved",
     description: "Your changes were saved.",
-    icon: <span aria-hidden="true">✓</span>,
   },
 }
 
@@ -44,15 +43,6 @@ export const Warning: AlertStory = {
   args: {
     status: AlertStatus.warning,
     description: "Review this information.",
-  },
-}
-
-export const SemanticMarkup: AlertStory = {
-  args: {
-    title: "Maintenance",
-    description: "Service resumes shortly.",
-    markupTitle: "h2",
-    markupDescription: "p",
   },
 }
 
