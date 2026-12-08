@@ -12,12 +12,6 @@ type Styles = {
   controlError: ViewStyle
   inputText: TextStyle
   inputDisabled: TextStyle
-  sampleText: TextStyle
-  helpDefault: TextStyle
-  helpSuccess: TextStyle
-  helpWarning: TextStyle
-  helpError: TextStyle
-  helpDisabled: TextStyle
   requiredText: TextStyle
   counterText: TextStyle
   counterDisabled: TextStyle
@@ -45,10 +39,6 @@ export const themedStyles: Record<
     Object.fromEntries(
       Object.entries(modes.colors).map(([mode, colors]) => {
         const theme = { ...modes, colors } as ActiveTrilogyTheme
-        const helpText: TextStyle = {
-          fontFamily: theme.fonts.fontFamilyPrimary,
-          fontSize: theme.fonts.fontSizeSm,
-        }
         return [
           mode,
           StyleSheet.create<Styles>({
@@ -75,16 +65,6 @@ export const themedStyles: Record<
               paddingVertical: theme.spacings.spacingXs,
             },
             inputDisabled: { color: theme.colors.colorDisabled },
-            sampleText: {
-              color: theme.colors.colorPrimary,
-              fontFamily: theme.fonts.fontFamilyPrimary,
-              fontSize: theme.fonts.fontSizeSm,
-            },
-            helpDefault: { ...helpText, color: theme.colors.colorPrimary },
-            helpSuccess: { ...helpText, color: theme.colors.colorSuccess },
-            helpWarning: { ...helpText, color: theme.colors.colorWarning },
-            helpError: { ...helpText, color: theme.colors.colorError },
-            helpDisabled: { ...helpText, color: theme.colors.colorDisabled },
             requiredText: { color: theme.colors.colorAccent },
             counterText: {
               color: theme.colors.colorSecondary,

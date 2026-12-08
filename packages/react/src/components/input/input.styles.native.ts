@@ -32,12 +32,6 @@ type InputStyles = {
   controlError: ViewStyle
   addOnView: ViewStyle
   addOnText: TextStyle
-  sampleText: TextStyle
-  helpDefault: TextStyle
-  helpSuccess: TextStyle
-  helpWarning: TextStyle
-  helpError: TextStyle
-  helpDisabled: TextStyle
   requiredText: TextStyle
   inputBase: TextStyle
   inputAddOn: TextStyle
@@ -72,36 +66,6 @@ const styleFactory = (theme: ActiveTrilogyTheme): InputStyles => ({
     color: theme.colors.colorSecondary,
     fontFamily: theme.fonts.fontFamilyPrimary,
     fontSize: theme.fonts.fontSizeBase,
-  },
-  sampleText: {
-    color: theme.colors.colorPrimary,
-    fontFamily: theme.fonts.fontFamilyPrimary,
-    fontSize: theme.fonts.fontSizeSm,
-  },
-  helpDefault: {
-    color: theme.colors.colorPrimary,
-    fontFamily: theme.fonts.fontFamilyPrimary,
-    fontSize: theme.fonts.fontSizeSm,
-  },
-  helpSuccess: {
-    color: theme.colors.colorSuccess,
-    fontFamily: theme.fonts.fontFamilyPrimary,
-    fontSize: theme.fonts.fontSizeSm,
-  },
-  helpWarning: {
-    color: theme.colors.colorWarning,
-    fontFamily: theme.fonts.fontFamilyPrimary,
-    fontSize: theme.fonts.fontSizeSm,
-  },
-  helpError: {
-    color: theme.colors.colorError,
-    fontFamily: theme.fonts.fontFamilyPrimary,
-    fontSize: theme.fonts.fontSizeSm,
-  },
-  helpDisabled: {
-    color: theme.colors.colorDisabled,
-    fontFamily: theme.fonts.fontFamilyPrimary,
-    fontSize: theme.fonts.fontSizeSm,
   },
   requiredText: { color: theme.colors.colorAccent },
   inputBase: {

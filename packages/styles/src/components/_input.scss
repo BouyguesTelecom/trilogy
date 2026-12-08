@@ -72,27 +72,6 @@
   display: inline-block;
 }
 
-.input-sample,
-.input-help {
-  display: block;
-}
-
-.input-help--success {
-  color: var(--color-success);
-}
-
-.input-help--warning {
-  color: var(--color-warning);
-}
-
-.input-help--error {
-  color: var(--color-error);
-}
-
-.text.input-help--disabled {
-  color: var(--color-disabled);
-}
-
 .input-required {
   color: var(--color-accent);
 }

@@ -3,6 +3,10 @@ import type { AccessibilityProps } from "@/interfaces/accessibilityProps"
 import type { CommonProps } from "@/interfaces/commonProps"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
+import { HelpStatus as InputStatus } from "../help/help.types"
+
+export { HelpStatus as InputStatus } from "../help/help.types"
+
 export enum InputType {
   text = "text",
   email = "email",
@@ -30,12 +34,6 @@ export enum InputEnterKeyHint {
   previous = "previous",
   search = "search",
   send = "send",
-}
-
-export enum InputStatus {
-  success = "success",
-  warning = "warning",
-  error = "error",
 }
 
 export interface InputUiProps {

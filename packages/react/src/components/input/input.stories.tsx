@@ -2,6 +2,8 @@ import { useState } from "react"
 
 import { Field } from "../field/field.web"
 import { FieldLabel } from "../field/label/fieldLabel.web"
+import { Help, HelpStatus } from "../help"
+import { Sample } from "../sample/sample.web"
 import { Input } from "./input.web"
 import { InputProgressBar } from "./progressBar/inputProgressBar.web"
 import { InputRule } from "./rule/inputRule.web"
@@ -24,6 +26,16 @@ export const SampleAndHelp: { render: () => React.JSX.Element } = {
       sample="name@example.com"
       help="Use your work address."
     />
+  ),
+}
+export const ReusableSampleAndHelp: { render: () => React.JSX.Element } = {
+  render: () => (
+    <div>
+      <Sample id="story-sample">name@example.com</Sample>
+      <Help id="story-help" status={HelpStatus.error}>
+        Use a valid email address.
+      </Help>
+    </div>
   ),
 }
 export const InAField: { render: () => React.JSX.Element } = {

@@ -14,8 +14,9 @@ import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass"
 
+import { Help } from "../help"
 import { Label } from "../label/label.web"
-import { Text } from "../text/text.web"
+import { Sample } from "../sample"
 import { InputStatus, InputType, type InputProps } from "./input.types"
 import { getFormattedCaret } from "./inputFormat"
 import { InputProgressBar } from "./progressBar/inputProgressBar.web"
@@ -188,11 +189,6 @@ export const Input: ForwardRefExoticComponent<
     ]
       .filter(Boolean)
       .join(" ")
-    const helpClassName = clsx(
-      "input-help",
-      status && `input-help--${status}`,
-      disabled && "input-help--disabled"
-    )
     const securityRuleItems = useMemo(
       () =>
         securityRules?.map((rule, index) => {
@@ -224,16 +220,7 @@ export const Input: ForwardRefExoticComponent<
             )}
           </Label>
         )}
-        {sample && (
-          <Text
-            id={sampleId}
-            className="input-sample"
-            size="sm"
-            color="primary"
-          >
-            {sample}
-          </Text>
-        )}
+        {sample && <Sample id={sampleId}>{sample}</Sample>}
         <div
           className={controlClasses}
           data-status={status}
@@ -281,9 +268,9 @@ export const Input: ForwardRefExoticComponent<
           )}
         </div>
         {typeof help === "string" && help ? (
-          <Text id={helpId} className={helpClassName}>
+          <Help id={helpId} status={status} disabled={disabled}>
             {help}
-          </Text>
+          </Help>
         ) : (
           help
         )}

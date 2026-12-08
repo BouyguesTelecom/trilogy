@@ -22,7 +22,7 @@ type Props = PropsWithChildren<LabelProps>
 /**
  * Label names a form control. It is bold and in the primary text color; only its size changes.
  * @param children {ReactNode} Text of the label
- * @param size {LabelSize | `${LabelSize}`} Font size: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to `base`
+ * @param size {LabelSize | `${LabelSize}`} Optional font-size override: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, or `xxxxl`; defaults to base typography when omitted
  * @param accessibilityLabel {string} Accessible label announced by assistive technology
  * @param id {string} Element identifier
  * @param testId {string} Test identifier

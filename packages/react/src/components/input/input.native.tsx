@@ -27,7 +27,9 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
+import { Help } from "../help"
 import { Label } from "../label/label.native"
+import { Sample } from "../sample"
 import { styles, themedStyles } from "./input.styles.native"
 import { InputStatus, InputType, type InputProps } from "./input.types"
 import { InputProgressBar } from "./progressBar/inputProgressBar.native"
@@ -301,14 +303,7 @@ export const Input: ForwardRefExoticComponent<
             ) : null}
           </Label>
         ) : null}
-        {label && sample ? (
-          <Text
-            nativeID={sampleId}
-            style={themedStyles[theme][mode].sampleText}
-          >
-            {sample}
-          </Text>
-        ) : null}
+        {label && sample ? <Sample id={sampleId}>{sample}</Sample> : null}
         {hasAddOn ? (
           <View
             style={[
@@ -359,23 +354,14 @@ export const Input: ForwardRefExoticComponent<
           inputField
         )}
         {typeof help === "string" && help ? (
-          <Text
-            nativeID={helpId}
-            testID="input-help"
-            style={
-              disabled
-                ? themedStyles[theme][mode].helpDisabled
-                : status === InputStatus.success
-                  ? themedStyles[theme][mode].helpSuccess
-                  : status === InputStatus.warning
-                    ? themedStyles[theme][mode].helpWarning
-                    : status === InputStatus.error
-                      ? themedStyles[theme][mode].helpError
-                      : themedStyles[theme][mode].helpDefault
-            }
+          <Help
+            id={helpId}
+            testId="input-help"
+            status={status}
+            disabled={disabled}
           >
             {help}
-          </Text>
+          </Help>
         ) : (
           help
         )}

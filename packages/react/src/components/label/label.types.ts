@@ -14,7 +14,7 @@ export enum LabelSize {
 }
 
 export interface LabelUiProps {
-  /** Selects the typography size, the only thing a label changes. Values: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`. Default: `base`. */
+  /** Optional typography size override. Values: `xs`, `sm`, `base`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`. When omitted, base typography is used. */
   size?: LabelSize | `${LabelSize}`
 }
 

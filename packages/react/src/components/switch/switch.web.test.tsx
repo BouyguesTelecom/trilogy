@@ -68,7 +68,8 @@ describe("Switch web", () => {
       const control = screen.getByRole("switch", {
         name: "Enable notifications",
       })
-      expect(label).toHaveClass("label", "label--size-base", "switch-label")
+      expect(label).toHaveClass("label", "switch-label")
+      expect(label).not.toHaveClass("label--size-base")
       expect(label).toHaveAttribute("for", control.id)
       expect(control.id).not.toBe("")
     })

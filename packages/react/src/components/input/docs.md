@@ -134,6 +134,19 @@ With a `label`, `required` adds an accent asterisk at the end of the label. The 
 </Field>
 ```
 
+### Reusable sample and help
+
+Compose the shared form text components directly when building a custom control.
+
+```tsx
+<>
+  <Sample id="email-sample">name@example.com</Sample>
+  <Help id="email-help" status="error">
+    Use a valid email address.
+  </Help>
+</>
+```
+
 ## API Reference
 
 The Web control is a native input. `label` renders a `Label` above it, linked by `id` (generated when absent); inside a `Field`, use a `FieldLabel` and `id` instead. `sample` appears below a visible label (it may also be used without one on Web). String `help` appears below the input and is linked as a description on Web; a custom node is rendered as supplied. Native shows `sample` when `label` is present and uses string `help` as the `accessibilityHint` unless an explicit hint is provided. `addOnStart` and `addOnEnd` render around the input without replacing its accessible name. Without a visible label, set `accessibilityLabel`; Native also takes the text of `label` as the name when there is no `accessibilityLabel`. Link other descriptions and errors with `describedBy` on Web, and write errors in text. Keyboard editing and focus follow the platform input. Password visibility can be controlled by changing `type` with a separately labelled button. Native `number` selects a numeric keyboard rather than validating numeric values. `step` is applied on Web only; `name` and `describedBy` are also Web-only. Submission and formatting belong to the application.

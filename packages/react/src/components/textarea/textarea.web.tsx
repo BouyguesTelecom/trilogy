@@ -15,8 +15,9 @@ import { clsx } from "@/utils/clsx"
 
 import { useHashClass } from "@/hooks/useHashClass"
 
+import { Help } from "../help"
 import { Label } from "../label/label.web"
-import { Text } from "../text/text.web"
+import { Sample } from "../sample"
 import { TextareaStatus, type TextareaProps } from "./textarea.types"
 
 /** Textarea is a multiline text field with an optional character counter.
@@ -120,7 +121,6 @@ export const Textarea: ForwardRefExoticComponent<
     }, [value, defaultValue])
     const controlClass = useHashClass("input-control textarea-control")
     const inputClass = useHashClass(clsx("input", "textarea", className))
-    const labelClass = useHashClass("input-label")
     const requiredClass = useHashClass("input-required")
     const counterClass = useHashClass("textarea-counter")
     const descriptions = [
@@ -150,7 +150,7 @@ export const Textarea: ForwardRefExoticComponent<
     return (
       <>
         {label && (
-          <Label htmlFor={fieldId} className={labelClass}>
+          <Label htmlFor={fieldId}>
             {label}
             {required && (
               <span className={requiredClass} aria-hidden="true">
@@ -159,16 +159,7 @@ export const Textarea: ForwardRefExoticComponent<
             )}
           </Label>
         )}
-        {sample && (
-          <Text
-            id={sampleId}
-            className="input-sample"
-            size="sm"
-            color="primary"
-          >
-            {sample}
-          </Text>
-        )}
+        {sample && <Sample id={sampleId}>{sample}</Sample>}
         <div
           className={controlClass}
           data-status={status}
@@ -212,16 +203,9 @@ export const Textarea: ForwardRefExoticComponent<
           )}
         </div>
         {typeof help === "string" && help ? (
-          <Text
-            id={helpId}
-            className={clsx(
-              "input-help",
-              status && `input-help--${status}`,
-              disabled && "input-help--disabled"
-            )}
-          >
+          <Help id={helpId} status={status} disabled={disabled}>
             {help}
-          </Text>
+          </Help>
         ) : (
           help
         )}

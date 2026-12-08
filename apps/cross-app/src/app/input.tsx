@@ -4,11 +4,14 @@ import {
   Field,
   FieldError,
   FieldLabel,
+  Help,
+  HelpStatus,
   Input,
   InputProgressBar,
   InputRule,
   InputRules,
   InputSecurity,
+  Sample,
 } from "@trilogy-ds/react"
 import { Text } from "react-native"
 
@@ -54,6 +57,12 @@ export default function InputScreen() {
             help="Utilisez votre adresse professionnelle."
           />
         </Field>
+      </Wrapper>
+      <Wrapper title="Sample et Help réutilisables">
+        <Sample id="standalone-sample">nom@exemple.fr</Sample>
+        <Help id="standalone-help" status={HelpStatus.error}>
+          Vérifiez le format de votre adresse.
+        </Help>
       </Wrapper>
       <Wrapper title="Événements clavier et survol">
         <Input

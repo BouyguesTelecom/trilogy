@@ -6,12 +6,22 @@ import { LabelSize } from "./label.types"
 import { Label } from "./label.web"
 
 describe("Label web", () => {
-  it("renders a bold label of size base by default", () => {
+  it("renders a bold label with base typography and no size modifier by default", () => {
     render(<Label testId="label">Name</Label>)
     const label = screen.getByTestId("label")
     expect(label.tagName).toBe("LABEL")
-    expect(label).toHaveClass("label", "label--size-base")
+    expect(label).toHaveClass("label")
+    expect(label).not.toHaveClass("label--size-base")
     expect(label).toHaveTextContent("Name")
+  })
+
+  it("applies the base size modifier when explicitly requested", () => {
+    render(
+      <Label size={LabelSize.base} testId="label">
+        Name
+      </Label>
+    )
+    expect(screen.getByTestId("label")).toHaveClass("label--size-base")
   })
 
   it.each(Object.values(LabelSize))("applies size %s", (size) => {

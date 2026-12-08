@@ -5,14 +5,23 @@ import { Textarea } from "./textarea.web"
 
 describe("Textarea", () => {
   it("associates the label and descriptions and forwards rows and state", () => {
-    render(<Textarea label="Message" sample="Example" help="Help" status="error" required rows={3} />)
+    render(
+      <Textarea
+        label="Message"
+        sample="Example"
+        help="Help"
+        status="error"
+        required
+        rows={3}
+      />
+    )
     const field = screen.getByRole("textbox", { name: "Message" })
     expect(field).toHaveAttribute("rows", "3")
     expect(field).toHaveAttribute("aria-invalid", "true")
     expect(field).toBeRequired()
     expect(field).toHaveAccessibleDescription("Example Help")
-    expect(screen.getByText("Example")).toHaveClass("input-sample")
-    expect(screen.getByText("Help")).toHaveClass("input-help", "input-help--error")
+    expect(screen.getByText("Example")).toHaveClass("sample")
+    expect(screen.getByText("Help")).toHaveClass("help", "help--error")
     expect(screen.queryByText(/\/150/)).toBeNull()
   })
 
@@ -20,7 +29,12 @@ describe("Textarea", () => {
     const change = vi.fn()
     render(
       <form>
-        <Textarea label="Message" defaultValue="Hi" maxLength={150} onChange={change} />
+        <Textarea
+          label="Message"
+          defaultValue="Hi"
+          maxLength={150}
+          onChange={change}
+        />
         <button type="reset">Reset</button>
       </form>
     )
@@ -35,10 +49,19 @@ describe("Textarea", () => {
   })
 
   it("reflects controlled values and a zero limit", () => {
-    const { rerender } = render(<Textarea accessibilityLabel="Message" value="one" maxLength={5} readOnly />)
+    const { rerender } = render(
+      <Textarea
+        accessibilityLabel="Message"
+        value="one"
+        maxLength={5}
+        readOnly
+      />
+    )
     expect(screen.getByText("3/5")).toBeInTheDocument()
     expect(screen.getByRole("textbox")).toHaveAttribute("readonly")
-    rerender(<Textarea accessibilityLabel="Message" value="" maxLength={0} disabled />)
+    rerender(
+      <Textarea accessibilityLabel="Message" value="" maxLength={0} disabled />
+    )
     expect(screen.getByText("0/0")).toBeInTheDocument()
     expect(screen.getByRole("textbox")).toBeDisabled()
   })

@@ -3,11 +3,9 @@ import type { AccessibilityProps } from "@/interfaces/accessibilityProps"
 import type { CommonProps } from "@/interfaces/commonProps"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 
-export enum TextareaStatus {
-  success = "success",
-  warning = "warning",
-  error = "error",
-}
+import { HelpStatus as TextareaStatus } from "../help/help.types"
+
+export { HelpStatus as TextareaStatus } from "../help/help.types"
 
 export enum TextareaAutoCapitalize {
   none = "none",

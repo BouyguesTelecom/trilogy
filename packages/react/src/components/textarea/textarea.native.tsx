@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useCallback,
+  useId,
   useMemo,
   useState,
   type ComponentRef,
@@ -25,7 +26,9 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
+import { Help } from "../help"
 import { Label } from "../label/label.native"
+import { Sample } from "../sample"
 import { styles, themedStyles } from "./textarea.styles.native"
 import { TextareaStatus, type TextareaProps } from "./textarea.types"
 
@@ -100,6 +103,8 @@ export const Textarea: ForwardRefExoticComponent<
     },
     ref
   ) => {
+    const sampleId = useId()
+    const helpId = useId()
     const { mode, theme } = useTrilogyContext()
     const themeTokens = getConsumerTheme(theme)
     const { colors, fonts, spacings } = themeTokens
@@ -197,9 +202,7 @@ export const Textarea: ForwardRefExoticComponent<
             ) : null}
           </Label>
         ) : null}
-        {sample ? (
-          <Text style={themedStyles[theme][mode].sampleText}>{sample}</Text>
-        ) : null}
+        {sample ? <Sample id={sampleId}>{sample}</Sample> : null}
         <View
           style={[
             themedStyles[theme][mode].controlBase,
@@ -274,21 +277,9 @@ export const Textarea: ForwardRefExoticComponent<
           )}
         </View>
         {typeof help === "string" && help ? (
-          <Text
-            style={
-              disabled
-                ? themedStyles[theme][mode].helpDisabled
-                : status === TextareaStatus.success
-                  ? themedStyles[theme][mode].helpSuccess
-                  : status === TextareaStatus.warning
-                    ? themedStyles[theme][mode].helpWarning
-                    : status === TextareaStatus.error
-                      ? themedStyles[theme][mode].helpError
-                      : themedStyles[theme][mode].helpDefault
-            }
-          >
+          <Help id={helpId} status={status} disabled={disabled}>
             {help}
-          </Text>
+          </Help>
         ) : (
           help
         )}

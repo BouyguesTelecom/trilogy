@@ -2,6 +2,8 @@ $label-sizes: (xs, sm, base, md, lg, xl, xxl, xxxl, xxxxl);
 
 .label {
   color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
   font-weight: var(--font-weight-bold);
 }
 

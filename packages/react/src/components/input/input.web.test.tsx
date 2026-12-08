@@ -126,8 +126,8 @@ describe("Input web", () => {
       const input = screen.getByRole("textbox", { name: "Email" })
       const sample = screen.getByText("name@example.com")
       const help = screen.getByText("Use your work address.")
-      expect(sample).toHaveClass("input-sample")
-      expect(help).toHaveClass("input-help", "input-help--error")
+      expect(sample).toHaveClass("sample")
+      expect(help).toHaveClass("help", "help--error")
       expect(input).toHaveAccessibleDescription(
         "name@example.com Use your work address."
       )
@@ -151,7 +151,7 @@ describe("Input web", () => {
           testId="email"
         />
       )
-      expect(screen.getByText("name@example.com")).toHaveClass("input-sample")
+      expect(screen.getByText("name@example.com")).toHaveClass("sample")
       expect(screen.getByTestId("email")).toHaveAccessibleDescription(
         "name@example.com"
       )
