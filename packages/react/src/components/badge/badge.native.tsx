@@ -8,6 +8,7 @@ import {
   type RefAttributes,
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import {
   Pressable,
@@ -18,7 +19,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./badge.styles.native"
 import { BadgePlacement, BadgeSize, type BadgeProps } from "./badge.types"
@@ -59,7 +60,8 @@ export const Badge: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { colors, mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const colors = getConsumerTheme(theme).colors
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)
     const backgroundStyle = useMemo(
@@ -73,9 +75,9 @@ export const Badge: ForwardRefExoticComponent<
             <Text
               numberOfLines={1}
               style={[
-                themedStyles.default[mode].baseText,
-                themedStyles.default[mode][`${size}Text`],
-                themedStyles.default[mode][`${textColor}Text`],
+                themedStyles[theme][mode].baseText,
+                themedStyles[theme][mode][`${size}Text`],
+                themedStyles[theme][mode][`${textColor}Text`],
               ]}
             >
               {child}
@@ -106,9 +108,9 @@ export const Badge: ForwardRefExoticComponent<
         accessibilityLabel={accessibilityLabel}
         onPress={onClick as unknown as (event: GestureResponderEvent) => void}
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           styles.baseView,
-          themedStyles.default[mode][`${size}View`],
+          themedStyles[theme][mode][`${size}View`],
           backgroundStyle,
           children != null &&
             placement === BadgePlacement.topLeft &&
@@ -134,9 +136,9 @@ export const Badge: ForwardRefExoticComponent<
         testID={children == null ? testId : undefined}
         accessibilityLabel={accessibilityLabel}
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           styles.baseView,
-          themedStyles.default[mode][`${size}View`],
+          themedStyles[theme][mode][`${size}View`],
           backgroundStyle,
           children != null &&
             placement === BadgePlacement.topLeft &&

@@ -1,4 +1,4 @@
-import { TrilogyContextProvider } from "@/contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "@/contexts/trilogyContext"
 import { BackgroundColors } from "@/interfaces/backgroundColors"
 import { render, screen } from "@testing-library/react-native"
 

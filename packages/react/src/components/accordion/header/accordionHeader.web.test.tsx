@@ -3,7 +3,7 @@ import { resolve } from "node:path"
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { AccordionItem } from "../item/accordionItem.web"
 import { AccordionHeader } from "./accordionHeader.web"
 

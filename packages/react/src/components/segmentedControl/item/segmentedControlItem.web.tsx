@@ -8,7 +8,7 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { useSegmentedControl } from "../segmentedControlContext"
 import type { SegmentedControlItemProps } from "./segmentedControlItem.types"

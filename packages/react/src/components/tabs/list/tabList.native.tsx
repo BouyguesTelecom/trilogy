@@ -21,7 +21,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { TextColor } from "../../text/text.types"
 import { Tab } from "../tab"
@@ -77,7 +77,7 @@ export const TabList: ForwardRefExoticComponent<
     ref
   ) => {
     const tabs = useTabs()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const entries = useMemo(() => getTabEntries(children), [children])
     const content = useMemo(() => withTabsIndex(children, Tab), [children])
     const tabStop = getTabStop(entries, tabs.value)
@@ -164,13 +164,13 @@ export const TabList: ForwardRefExoticComponent<
               disabled={!view.previous}
               style={[
                 styles.arrow,
-                themedStyles.default[mode].arrow,
+                themedStyles[theme][mode].arrow,
                 !view.previous && styles.disabled,
               ]}
               onPress={scrollToPrevious}
             >
               {previousIcon ?? (
-                <Text style={themedStyles.default[mode][`arrowText_${color}`]}>
+                <Text style={themedStyles[theme][mode][`arrowText_${color}`]}>
                   {"<"}
                 </Text>
               )}
@@ -205,13 +205,13 @@ export const TabList: ForwardRefExoticComponent<
               disabled={!view.next}
               style={[
                 styles.arrow,
-                themedStyles.default[mode].arrow,
+                themedStyles[theme][mode].arrow,
                 !view.next && styles.disabled,
               ]}
               onPress={scrollToNext}
             >
               {nextIcon ?? (
-                <Text style={themedStyles.default[mode][`arrowText_${color}`]}>
+                <Text style={themedStyles[theme][mode][`arrowText_${color}`]}>
                   {">"}
                 </Text>
               )}

@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native"
 import { StyleSheet, Text, View } from "react-native"
 
 import { theme } from "../../constants/theme"
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Badge } from "./badge.native"
 import { BadgePlacement } from "./badge.types"
 

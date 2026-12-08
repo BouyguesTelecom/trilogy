@@ -2,7 +2,7 @@ import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Breadcrumb } from "./breadcrumb.web"
 import { BreadcrumbItem } from "./item/breadcrumbItem.web"
 

@@ -22,7 +22,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { Label } from "../label/label.native"
 import { styles, themedStyles } from "./switch.styles.native"
@@ -77,12 +77,12 @@ export const Switch: ForwardRefExoticComponent<
       onChange,
     })
     const { setChecked } = state
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const travel =
-      (themedStyles.default[mode].trackView.width as number) -
-      (themedStyles.default[mode].trackView.padding as number) * 2 -
-      (themedStyles.default[mode].thumbView.width as number)
+      (themedStyles[theme][mode].trackView.width as number) -
+      (themedStyles[theme][mode].trackView.padding as number) * 2 -
+      (themedStyles[theme][mode].thumbView.width as number)
 
     const progress = useSharedValue(state.checked ? 1 : 0)
     useEffect(() => {
@@ -108,7 +108,7 @@ export const Switch: ForwardRefExoticComponent<
     )
     const labelNode = label ? (
       <Label
-        style={disabled ? themedStyles.default[mode].labelDisabled : undefined}
+        style={disabled ? themedStyles[theme][mode].labelDisabled : undefined}
       >
         {label}
       </Label>
@@ -125,7 +125,7 @@ export const Switch: ForwardRefExoticComponent<
         onPress={onPress}
         style={[
           styles.root,
-          themedStyles.default[mode].rootView,
+          themedStyles[theme][mode].rootView,
           fullWidth ? styles.fullWidth : styles.fit,
           style as StyleProp<ViewStyle>,
         ]}
@@ -135,24 +135,24 @@ export const Switch: ForwardRefExoticComponent<
           testID="switch-track"
           style={[
             styles.track,
-            themedStyles.default[mode].trackView,
+            themedStyles[theme][mode].trackView,
             disabled
-              ? themedStyles.default[mode].trackDisabled
+              ? themedStyles[theme][mode].trackDisabled
               : state.checked
-                ? themedStyles.default[mode].trackChecked
-                : themedStyles.default[mode].trackUnchecked,
+                ? themedStyles[theme][mode].trackChecked
+                : themedStyles[theme][mode].trackUnchecked,
           ]}
         >
           <Animated.View
             testID="switch-thumb"
             style={
               [
-                themedStyles.default[mode].thumbView,
+                themedStyles[theme][mode].thumbView,
                 disabled
-                  ? themedStyles.default[mode].thumbDisabled
+                  ? themedStyles[theme][mode].thumbDisabled
                   : state.checked
-                    ? themedStyles.default[mode].thumbChecked
-                    : themedStyles.default[mode].thumbUnchecked,
+                    ? themedStyles[theme][mode].thumbChecked
+                    : themedStyles[theme][mode].thumbUnchecked,
                 slide,
               ] as StyleProp<ViewStyle>
             }

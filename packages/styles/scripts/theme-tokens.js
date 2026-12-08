@@ -79,5 +79,5 @@ export function renderTheme(theme) {
   const body = JSON.stringify(theme, null, 2)
     .replace(/^(\s*)"([a-zA-Z_$][\w$]*)":/gm, "$1$2:")
     .replace(/([^\n,{])(?=\n\s*})/g, "$1,")
-  return `// Generated from figma tokens. Do not edit directly.\nexport const theme = ${body} as const\n\ntype WidenThemeValues<T> = T extends string\n  ? string\n  : T extends number\n    ? number\n    : T extends boolean\n      ? boolean\n      : T extends readonly unknown[]\n        ? { [K in keyof T]: WidenThemeValues<T[K]> }\n        : T extends object\n          ? { -readonly [K in keyof T]: WidenThemeValues<T[K]> }\n          : T\n\nexport type TrilogyTheme = WidenThemeValues<typeof theme>\nexport type TrilogyThemeMode = keyof TrilogyTheme["colors"]\nexport type ActiveTrilogyTheme = Omit<TrilogyTheme, "colors"> & {\n  colors: TrilogyTheme["colors"][TrilogyThemeMode]\n}\n`
+  return `// Generated from figma tokens. Do not edit directly.\nconst defaultTheme = ${body} as const\nconst themes: { default: typeof defaultTheme } = { default: defaultTheme }\n\nexport default themes\n`
 }

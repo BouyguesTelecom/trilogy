@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useCardBackground } from "../cardBackground.native"
 import { themedStyles } from "./cardHeader.styles.native"
@@ -31,7 +31,7 @@ export const CardHeader: ForwardRefExoticComponent<
   PropsWithChildren<CardHeaderProps> & RefAttributes<CardHeaderNativeRef>
 > = forwardRef<CardHeaderNativeRef, PropsWithChildren<CardHeaderProps>>(
   ({ children, background, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const color = useCardBackground(background)
     const backgroundStyle = useMemo(
       () => (color ? { backgroundColor: color } : undefined),
@@ -41,12 +41,12 @@ export const CardHeader: ForwardRefExoticComponent<
       () =>
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text style={themedStyles.default[mode].baseText}>{child}</Text>
+            <Text style={themedStyles[theme][mode].baseText}>{child}</Text>
           ) : (
             child
           )
         ),
-      [children, mode]
+      [children, mode, theme]
     )
     return (
       <View
@@ -54,7 +54,7 @@ export const CardHeader: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}

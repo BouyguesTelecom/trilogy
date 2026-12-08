@@ -13,7 +13,7 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import type { TooltipProps } from "./tooltip.types"
 import { TooltipAnchorContext } from "./tooltipAnchorContext.web"

@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react"
 import { expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { Popover } from "../popover.web"
 import { PopoverTrigger } from "../trigger/popoverTrigger.web"
 import { PopoverContent } from "./popoverContent.web"

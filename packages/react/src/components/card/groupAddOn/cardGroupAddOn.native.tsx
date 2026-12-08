@@ -15,7 +15,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./cardGroupAddOn.styles.native"
 import {
@@ -44,7 +44,7 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
     { children, align = CardGroupAddOnAlign.center, id, testId, style },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const [height, setHeight] = useState(0)
     const overlapStyle = useMemo(
       () => ({ marginTop: -height / 2, marginBottom: -height / 2 }),
@@ -68,7 +68,7 @@ export const CardGroupAddOn: ForwardRefExoticComponent<
               ? styles.alignCenter
               : styles.alignEnd,
           overlapStyle,
-          themedStyles.default[mode].paddingHorizontal,
+          themedStyles[theme][mode].paddingHorizontal,
           style as StyleProp<ViewStyle>,
         ]}
       >

@@ -10,7 +10,7 @@ import { View } from "react-native"
 
 import { renderOverlayNative } from "../../../tests/renderOverlayNative"
 import { theme } from "../../constants/theme"
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Fab } from "./fab.native"
 
 beforeEach(() => {

@@ -9,6 +9,7 @@ import {
   type RefAttributes,
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import {
   Text,
   View,
@@ -25,7 +26,7 @@ import Animated, {
 } from "react-native-reanimated"
 import { scheduleOnRN } from "react-native-worklets"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./slider.styles.native"
 import { SliderSize, type SliderMark, type SliderProps } from "./slider.types"
@@ -57,7 +58,7 @@ function SliderMarkLabel({
   ratio: number
   disabled: boolean
 }) {
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   const [width, setWidth] = useState(0)
   const position = useMemo(
     () => ({
@@ -73,8 +74,8 @@ function SliderMarkLabel({
     >
       <Text
         style={[
-          themedStyles.default[mode].markText,
-          disabled && themedStyles.default[mode].markDisabledText,
+          themedStyles[theme][mode].markText,
+          disabled && themedStyles[theme][mode].markDisabledText,
         ]}
         numberOfLines={1}
       >
@@ -99,7 +100,7 @@ function SliderRange({
   disabled,
   small,
 }: SharedLayout & { disabled: boolean; small: boolean }) {
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   const animated = useAnimatedStyle(() => {
     const current = positions.get()
     const track = Math.max(width.get() - thumbSize, 0)
@@ -114,9 +115,9 @@ function SliderRange({
       pointerEvents="none"
       style={[
         styles.range,
-        themedStyles.default[mode].range,
-        small && themedStyles.default[mode].rangeSmall,
-        disabled && themedStyles.default[mode].rangeDisabled,
+        themedStyles[theme][mode].range,
+        small && themedStyles[theme][mode].rangeSmall,
+        disabled && themedStyles[theme][mode].rangeDisabled,
         animated,
       ]}
     />
@@ -144,7 +145,7 @@ function SliderThumb({
   accessibilityActions?: { name: string }[]
   onAccessibilityAction: (event: AccessibilityActionEvent) => void
 }) {
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   const animated = useAnimatedStyle(() => ({
     left:
       valueToRatio(positions.get()[index] ?? scale.min, scale) *
@@ -161,7 +162,7 @@ function SliderThumb({
       accessibilityValue={accessibilityValue}
       accessibilityActions={accessibilityActions}
       onAccessibilityAction={onAccessibilityAction}
-      style={[styles.thumb, themedStyles.default[mode].thumb, animated]}
+      style={[styles.thumb, themedStyles[theme][mode].thumb, animated]}
     />
   )
 }
@@ -218,7 +219,8 @@ export const Slider: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode, spacings } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const spacings = getConsumerTheme(theme).spacings
     const thumbSize = spacings.spacingLg
     const scale = useMemo(
       () => ({ min, max, step, minStepsBetweenThumbs }),
@@ -304,15 +306,15 @@ export const Slider: ForwardRefExoticComponent<
         testID={testId}
         style={[
           styles.root,
-          themedStyles.default[mode].root,
+          themedStyles[theme][mode].root,
           style as StyleProp<ViewStyle>,
         ]}
       >
         {label && (
           <Text
             style={[
-              themedStyles.default[mode].label,
-              disabled && themedStyles.default[mode].labelDisabled,
+              themedStyles[theme][mode].label,
+              disabled && themedStyles[theme][mode].labelDisabled,
             ]}
           >
             {label}
@@ -321,7 +323,7 @@ export const Slider: ForwardRefExoticComponent<
         <GestureDetector gesture={pan}>
           <View
             testID={testId ? `${testId}-control` : undefined}
-            style={[styles.control, themedStyles.default[mode].control]}
+            style={[styles.control, themedStyles[theme][mode].control]}
             onLayout={(event: LayoutChangeEvent) => {
               width.set(event.nativeEvent.layout.width)
             }}
@@ -330,8 +332,8 @@ export const Slider: ForwardRefExoticComponent<
               pointerEvents="none"
               style={[
                 styles.track,
-                themedStyles.default[mode].track,
-                small && themedStyles.default[mode].trackSmall,
+                themedStyles[theme][mode].track,
+                small && themedStyles[theme][mode].trackSmall,
               ]}
             />
             <SliderRange {...layout} disabled={disabled} small={small} />
@@ -374,7 +376,7 @@ export const Slider: ForwardRefExoticComponent<
         </GestureDetector>
         {marks && marks.length > 0 && (
           <View
-            style={themedStyles.default[mode].marks}
+            style={themedStyles[theme][mode].marks}
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
           >

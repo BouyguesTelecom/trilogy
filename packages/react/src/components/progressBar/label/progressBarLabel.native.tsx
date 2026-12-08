@@ -7,7 +7,7 @@ import {
 } from "react"
 import { Text, type StyleProp, type TextStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./progressBarLabel.styles.native"
 import type { ProgressBarLabelProps } from "./progressBarLabel.types"
@@ -29,7 +29,7 @@ export const ProgressBarLabel: ForwardRefExoticComponent<
   Props & RefAttributes<ProgressBarLabelNativeRef>
 > = forwardRef<ProgressBarLabelNativeRef, Props>(
   ({ testId, style, children }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <Text
         ref={ref}
@@ -37,7 +37,7 @@ export const ProgressBarLabel: ForwardRefExoticComponent<
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
         style={[
-          themedStyles.default[mode].text,
+          themedStyles[theme][mode].text,
           styles.text,
           style as StyleProp<TextStyle>,
         ]}

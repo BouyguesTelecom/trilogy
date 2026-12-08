@@ -7,7 +7,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useProgressBarItem } from "../progressBarContext"
 import { styles, themedStyles } from "./progressBarItem.styles.native"
@@ -32,7 +32,7 @@ export const ProgressBarItem: ForwardRefExoticComponent<
 > = forwardRef<ProgressBarItemNativeRef, ProgressBarItemProps>(
   ({ id, testId, style }, ref) => {
     const { ratio, color } = useProgressBarItem()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const ratioStyle = useMemo(() => ({ flexGrow: ratio }), [ratio])
     return (
       <View
@@ -41,7 +41,7 @@ export const ProgressBarItem: ForwardRefExoticComponent<
         testID={testId}
         style={[
           styles.base,
-          themedStyles.default[mode][color],
+          themedStyles[theme][mode][color],
           ratioStyle,
           style as StyleProp<ViewStyle>,
         ]}

@@ -8,7 +8,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./field.styles.native"
 import {
@@ -50,7 +50,7 @@ export const Field: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
 
     return (
       <View
@@ -59,8 +59,8 @@ export const Field: ForwardRefExoticComponent<
         testID={testId}
         style={[
           orientation === FieldOrientation.horizontal
-            ? [themedStyles.default[mode].rootHorizontal, styles.rootHorizontal]
-            : themedStyles.default[mode].rootVertical,
+            ? [themedStyles[theme][mode].rootHorizontal, styles.rootHorizontal]
+            : themedStyles[theme][mode].rootVertical,
           alignItems === FieldAlignItems.center && styles.alignCenter,
           alignItems === FieldAlignItems.flexStart && styles.alignFlexStart,
           alignItems === FieldAlignItems.flexEnd && styles.alignFlexEnd,

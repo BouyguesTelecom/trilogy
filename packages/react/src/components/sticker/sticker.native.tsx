@@ -8,10 +8,11 @@ import {
   type RefAttributes,
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./sticker.styles.native"
 import { StickerSize, type StickerProps } from "./sticker.types"
@@ -44,7 +45,8 @@ export const Sticker: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { colors, mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const colors = getConsumerTheme(theme).colors
     const backgroundColor = colors[mode][getBackgroundThemeKey(background)]
     const textColor = getTextColorFromBackground(backgroundColor)
     const backgroundStyle = useMemo(
@@ -58,13 +60,13 @@ export const Sticker: ForwardRefExoticComponent<
             <Text
               numberOfLines={1}
               style={[
-                themedStyles.default[mode].baseText,
+                themedStyles[theme][mode].baseText,
                 size === StickerSize.small
-                  ? themedStyles.default[mode].sizeSmallText
-                  : themedStyles.default[mode].sizeDefaultText,
+                  ? themedStyles[theme][mode].sizeSmallText
+                  : themedStyles[theme][mode].sizeDefaultText,
                 textColor === "inverse"
-                  ? themedStyles.default[mode].textColorInverse
-                  : themedStyles.default[mode].textColorPrimary,
+                  ? themedStyles[theme][mode].textColorInverse
+                  : themedStyles[theme][mode].textColorPrimary,
               ]}
             >
               {child}
@@ -82,10 +84,10 @@ export const Sticker: ForwardRefExoticComponent<
         testID={testId}
         style={[
           styles.base,
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           size === StickerSize.small
-            ? themedStyles.default[mode].sizeSmallView
-            : themedStyles.default[mode].sizeDefaultView,
+            ? themedStyles[theme][mode].sizeSmallView
+            : themedStyles[theme][mode].sizeDefaultView,
           backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}

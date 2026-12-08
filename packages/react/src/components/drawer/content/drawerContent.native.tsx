@@ -39,7 +39,7 @@ import {
 } from "react-native-safe-area-context"
 import { scheduleOnRN } from "react-native-worklets"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { DrawerPanContext, useDrawerNative } from "../drawerContext.native"
 import { styles, themedStyles } from "./drawerContent.styles.native"
@@ -63,7 +63,7 @@ export const DrawerContent: ForwardRefExoticComponent<
   PropsWithChildren<DrawerContentProps>
 >(({ children, id, testId, style }, ref) => {
   const state = useDrawerNative()
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   const { width, height } = useWindowDimensions()
   const side = state.side ?? "bottom"
   const vertical = side === "top" || side === "bottom"
@@ -284,7 +284,7 @@ export const DrawerContent: ForwardRefExoticComponent<
           onPress={(event) =>
             state.setOpen(false, event as unknown as InteractionEvent)
           }
-          style={[styles.backdropView, themedStyles.default[mode].backdropView]}
+          style={[styles.backdropView, themedStyles[theme][mode].backdropView]}
         />
         <GestureDetector gesture={pan}>
           <Animated.View
@@ -323,11 +323,11 @@ export const DrawerContent: ForwardRefExoticComponent<
             }}
             style={[
               styles.panelView,
-              themedStyles.default[mode].panelView,
+              themedStyles[theme][mode].panelView,
               side === "bottom" && styles.panelBottom,
-              side === "bottom" && themedStyles.default[mode].panelBottom,
+              side === "bottom" && themedStyles[theme][mode].panelBottom,
               side === "top" && styles.panelTop,
-              side === "top" && themedStyles.default[mode].panelTop,
+              side === "top" && themedStyles[theme][mode].panelTop,
               side === "left" && styles.panelLeft,
               side === "right" && styles.panelRight,
               animatedStyle,

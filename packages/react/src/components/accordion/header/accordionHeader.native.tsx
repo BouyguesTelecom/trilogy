@@ -18,7 +18,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useAccordionItem } from "../accordionContext"
 import { styles, themedStyles } from "./accordionHeader.styles.native"
@@ -47,7 +47,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
   PropsWithChildren<AccordionHeaderProps>
 >(({ children, expandIcon, id, testId, style, accessibilityLabel }, ref) => {
   const state = useAccordionItem()
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   const { toggle } = state
   const handlePress = useCallback(
     (event: GestureResponderEvent) => toggle(event as unknown as ClickEvent),
@@ -60,8 +60,8 @@ export const AccordionHeader: ForwardRefExoticComponent<
           <Text
             style={[
               styles.headerText,
-              themedStyles.default[mode].headerText,
-              state.disabled && themedStyles.default[mode].headerDisabledText,
+              themedStyles[theme][mode].headerText,
+              state.disabled && themedStyles[theme][mode].headerDisabledText,
             ]}
           >
             {child}
@@ -83,7 +83,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
       disabled={state.disabled}
       onPress={handlePress}
       style={[
-        themedStyles.default[mode].headerView,
+        themedStyles[theme][mode].headerView,
         styles.headerView,
         style as StyleProp<ViewStyle>,
       ]}

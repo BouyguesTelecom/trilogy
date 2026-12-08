@@ -10,7 +10,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./inputRules.styles.native"
 import type { InputRulesProps } from "./inputRules.types"
@@ -40,7 +40,7 @@ export const InputRules: ForwardRefExoticComponent<
     { children, validIcon, invalidIcon, accessibilityLabel, id, testId, style },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const icons = useMemo(
       () => ({ validIcon, invalidIcon }),
       [validIcon, invalidIcon]
@@ -68,7 +68,7 @@ export const InputRules: ForwardRefExoticComponent<
           role="list"
           accessibilityLabel={accessibilityLabel}
           style={[
-            themedStyles.default[mode].rootView,
+            themedStyles[theme][mode].rootView,
             styles.rootView,
             style as StyleProp<ViewStyle>,
           ]}

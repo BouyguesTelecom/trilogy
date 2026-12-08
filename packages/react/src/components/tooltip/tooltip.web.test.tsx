@@ -2,7 +2,7 @@ import { createRef } from "react"
 import { act, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { TooltipContent } from "./content/tooltipContent.web"
 import { Tooltip } from "./tooltip.web"
 import { TooltipTrigger } from "./trigger/tooltipTrigger.web"

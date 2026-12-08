@@ -6,9 +6,10 @@ import {
   type RefAttributes,
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./countdown.styles.native"
 import {
@@ -52,7 +53,8 @@ export const Countdown: ForwardRefExoticComponent<
     ref
   ) => {
     const parts = useCountdown(deadline, format)
-    const { colors, mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const colors = getConsumerTheme(theme).colors
     const backgroundColor = background
       ? colors[mode][getBackgroundThemeKey(background)]
       : undefined
@@ -76,11 +78,11 @@ export const Countdown: ForwardRefExoticComponent<
         accessibilityLabel={label}
         accessibilityValue={accessibilityValue}
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           styles.view,
           size === CountdownSize.small
-            ? themedStyles.default[mode].sizeViewSmall
-            : themedStyles.default[mode].sizeViewDefault,
+            ? themedStyles[theme][mode].sizeViewSmall
+            : themedStyles[theme][mode].sizeViewDefault,
           backgroundStyle,
           style as StyleProp<ViewStyle>,
         ]}
@@ -88,19 +90,19 @@ export const Countdown: ForwardRefExoticComponent<
         <Text
           numberOfLines={1}
           style={[
-            themedStyles.default[mode].baseText,
+            themedStyles[theme][mode].baseText,
             size === CountdownSize.small
-              ? themedStyles.default[mode].sizeTextSmall
-              : themedStyles.default[mode].sizeTextDefault,
+              ? themedStyles[theme][mode].sizeTextSmall
+              : themedStyles[theme][mode].sizeTextDefault,
           ]}
         >
           {parts.map(({ value, label }, i) => (
             <Text key={label}>
               {i > 0 && (
-                <Text style={themedStyles.default[mode].baseUnit}>:</Text>
+                <Text style={themedStyles[theme][mode].baseUnit}>:</Text>
               )}
               {value}
-              <Text style={themedStyles.default[mode].baseUnit}>{label}</Text>
+              <Text style={themedStyles[theme][mode].baseUnit}>{label}</Text>
             </Text>
           ))}
         </Text>

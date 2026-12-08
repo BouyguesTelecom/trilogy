@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 import {
   Pressable,
   type PressableRef,
@@ -64,7 +64,7 @@ export const Button: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
 
     const content = useMemo(
       () =>
@@ -72,9 +72,8 @@ export const Button: ForwardRefExoticComponent<
           return typeof child === "string" || typeof child === "number" ? (
             <Text
               style={[
-                themedStyles.default[mode][`${variant}Text`],
-                disabled &&
-                  themedStyles.default[mode][`${variant}DisabledText`],
+                themedStyles[theme][mode][`${variant}Text`],
+                disabled && themedStyles[theme][mode][`${variant}DisabledText`],
               ]}
             >
               {child}
@@ -97,14 +96,14 @@ export const Button: ForwardRefExoticComponent<
         disabled={disabled}
         onPress={onClick as unknown as (event: GestureResponderEvent) => void}
         style={({ pressed }) => [
-          themedStyles.default[mode].baseLayout,
+          themedStyles[theme][mode].baseLayout,
           styles.baseLayout,
-          themedStyles.default[mode].baseButton,
-          themedStyles.default[mode][`${variant}View`],
+          themedStyles[theme][mode].baseButton,
+          themedStyles[theme][mode][`${variant}View`],
           pressed &&
             !disabled &&
-            themedStyles.default[mode][`${variant}Pressed`],
-          disabled && themedStyles.default[mode][`${variant}Disabled`],
+            themedStyles[theme][mode][`${variant}Pressed`],
+          disabled && themedStyles[theme][mode][`${variant}Disabled`],
           style as StyleProp<ViewStyle>,
         ]}
       >

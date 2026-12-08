@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useTooltip } from "../tooltipContext"
 import { useTooltipNativeAnchor } from "../tooltipNativeAnchorContext.native"
@@ -31,7 +31,7 @@ export const TooltipTrigger: ForwardRefExoticComponent<
   ({ children }, ref) => {
     const { setOpen, delay } = useTooltip()
     const { triggerRef } = useTooltipNativeAnchor()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
     const cancel = useCallback(() => {
@@ -69,7 +69,7 @@ export const TooltipTrigger: ForwardRefExoticComponent<
         style={styles.view}
       >
         {isText ? (
-          <Text style={themedStyles.default[mode].text}>{children}</Text>
+          <Text style={themedStyles[theme][mode].text}>{children}</Text>
         ) : (
           children
         )}

@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { themedStyles } from "./modalBody.styles.native"
 import type { ModalBodyProps } from "./modalBody.types"
@@ -18,7 +18,7 @@ export const ModalBody: ForwardRefExoticComponent<
   PropsWithChildren<ModalBodyProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<ModalBodyProps>>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const content = useMemo(
       () =>
         Children.map(children, (child) =>
@@ -35,7 +35,7 @@ export const ModalBody: ForwardRefExoticComponent<
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={[themedStyles.default[mode].view, style as StyleProp<ViewStyle>]}
+        style={[themedStyles[theme][mode].view, style as StyleProp<ViewStyle>]}
       >
         {content}
       </View>

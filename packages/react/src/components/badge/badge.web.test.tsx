@@ -5,7 +5,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { BadgePlacement } from "./badge.types"
 import { Badge } from "./badge.web"
 

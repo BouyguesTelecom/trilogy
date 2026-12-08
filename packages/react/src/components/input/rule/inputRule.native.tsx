@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import {
   InputRulesContext,
@@ -59,7 +59,7 @@ export const InputRule: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const icons = useContext(InputRulesContext)
     const atEnd = useContext(InputRulesEndContext)
     const custom = valid
@@ -80,9 +80,9 @@ export const InputRule: ForwardRefExoticComponent<
         accessibilityLabel={accessibilityLabel}
         accessibilityValue={accessibilityValue}
         style={[
-          themedStyles.default[mode].rootView,
+          themedStyles[theme][mode].rootView,
           styles.rootView,
-          atEnd && [themedStyles.default[mode].rootEnd, styles.rootEnd],
+          atEnd && [themedStyles[theme][mode].rootEnd, styles.rootEnd],
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -97,10 +97,10 @@ export const InputRule: ForwardRefExoticComponent<
         ) : (
           <Text
             style={[
-              themedStyles.default[mode].iconView,
+              themedStyles[theme][mode].iconView,
               valid
-                ? themedStyles.default[mode].iconValid
-                : themedStyles.default[mode].iconInvalid,
+                ? themedStyles[theme][mode].iconValid
+                : themedStyles[theme][mode].iconInvalid,
             ]}
             accessibilityElementsHidden
             importantForAccessibility="no"
@@ -110,7 +110,7 @@ export const InputRule: ForwardRefExoticComponent<
         )}
         <Text
           style={[
-            themedStyles.default[mode].textView,
+            themedStyles[theme][mode].textView,
             styles.textView,
             atEnd && styles.textEnd,
           ]}

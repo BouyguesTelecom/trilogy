@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useModalNative } from "../modalContext.native"
 import { styles, themedStyles } from "./modalClose.styles.native"
@@ -35,7 +35,7 @@ export const ModalClose: ForwardRefExoticComponent<
 > = forwardRef<ComponentRef<typeof Pressable>, ModalCloseProps>(
   ({ accessibilityLabel, children, id, testId, style }, ref) => {
     const state = useModalNative()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const handlePress = (event: GestureResponderEvent) =>
       state.setOpen(false, event as unknown as InteractionEvent)
     return (
@@ -49,19 +49,19 @@ export const ModalClose: ForwardRefExoticComponent<
         }
         onPress={handlePress}
         style={[
-          themedStyles.default[mode].view,
+          themedStyles[theme][mode].view,
           styles.view,
           style as StyleProp<ViewStyle>,
         ]}
       >
         {typeof children === "string" ? (
-          <Text style={themedStyles.default[mode].text}>{children}</Text>
+          <Text style={themedStyles[theme][mode].text}>{children}</Text>
         ) : (
           children || (
             <Text
               style={[
-                themedStyles.default[mode].text,
-                themedStyles.default[mode].icon,
+                themedStyles[theme][mode].text,
+                themedStyles[theme][mode].icon,
               ]}
             >
               ×

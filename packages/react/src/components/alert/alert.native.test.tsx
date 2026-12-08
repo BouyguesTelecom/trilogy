@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react-native"
 import { Text } from "react-native"
 
 import { theme } from "../../constants/theme"
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Alert } from "./alert.native"
 import { AlertStatus } from "./alert.types"
 

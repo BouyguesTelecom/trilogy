@@ -4,7 +4,7 @@ import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { StickerSize } from "./sticker.types"
 import { Sticker } from "./sticker.web"
 

@@ -7,7 +7,7 @@ import {
 } from "react"
 import { Image, type ImageStyle, type StyleProp } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { CardOrientation } from "../card.types"
 import { useCardOrientation } from "../cardOrientation.native"
@@ -33,7 +33,7 @@ export const CardImage: ForwardRefExoticComponent<
   CardImageProps & RefAttributes<CardImageNativeRef>
 > = forwardRef<CardImageNativeRef, CardImageProps>(
   ({ src, alt, aspectRatio, inset = false, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const horizontal = useCardOrientation() === CardOrientation.horizontal
     const naturalRatio = useImageRatio(
       src,
@@ -56,7 +56,7 @@ export const CardImage: ForwardRefExoticComponent<
         style={[
           styles.baseImage,
           horizontal && styles.horizontalImage,
-          inset && themedStyles.default[mode].insetImage,
+          inset && themedStyles[theme][mode].insetImage,
           ratioStyle,
           style as StyleProp<ImageStyle>,
         ]}

@@ -11,7 +11,7 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { themedStyles } from "./label.styles.native"
 import { LabelSize, type LabelProps } from "./label.types"
@@ -39,7 +39,7 @@ export const Label: ForwardRefExoticComponent<
     { children, size = LabelSize.base, accessibilityLabel, id, testId, style },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const safeSize = Object.values(LabelSize).includes(size as LabelSize)
       ? size
       : LabelSize.base
@@ -51,8 +51,8 @@ export const Label: ForwardRefExoticComponent<
         accessibilityRole="text"
         accessibilityLabel={accessibilityLabel}
         style={[
-          themedStyles.default[mode].text,
-          themedStyles.default[mode][
+          themedStyles[theme][mode].text,
+          themedStyles[theme][mode][
             `size${safeSize.charAt(0).toUpperCase()}${safeSize.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
           ],
           style as StyleProp<TextStyle>,

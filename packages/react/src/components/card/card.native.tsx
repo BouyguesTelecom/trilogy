@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./card.styles.native"
 import { CardOrientation, type CardProps } from "./card.types"
@@ -59,7 +59,7 @@ export const Card: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const handlePress = useCallback(
       (event: GestureResponderEvent) => {
         onClick?.(event as unknown as ClickEvent)
@@ -78,7 +78,7 @@ export const Card: ForwardRefExoticComponent<
           accessibilityLabel={accessibilityLabel}
           onPress={handlePress}
           style={[
-            themedStyles.default[mode].baseView,
+            themedStyles[theme][mode].baseView,
             styles.baseView,
             orientation === CardOrientation.vertical
               ? styles.orientationVertical
@@ -86,17 +86,17 @@ export const Card: ForwardRefExoticComponent<
             variant === "shadow"
               ? styles.variantShadow
               : variant === "outlined"
-                ? themedStyles.default[mode].variantOutlined
+                ? themedStyles[theme][mode].variantOutlined
                 : variant === "accent-start"
-                  ? themedStyles.default[mode].variantAccentStart
+                  ? themedStyles[theme][mode].variantAccentStart
                   : undefined,
             borderRadius &&
-              themedStyles.default[mode][
-                `borderRadius${borderRadius.charAt(0).toUpperCase()}${borderRadius.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+              themedStyles[theme][mode][
+                `borderRadius${borderRadius.charAt(0).toUpperCase()}${borderRadius.slice(1)}` as keyof (typeof themedStyles)[string][typeof mode]
               ],
             padding &&
-              themedStyles.default[mode][
-                `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+              themedStyles[theme][mode][
+                `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles)[string][typeof mode]
               ],
             style as StyleProp<ViewStyle>,
           ]}
@@ -113,7 +113,7 @@ export const Card: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           styles.baseView,
           orientation === CardOrientation.vertical
             ? styles.orientationVertical
@@ -121,17 +121,17 @@ export const Card: ForwardRefExoticComponent<
           variant === "shadow"
             ? styles.variantShadow
             : variant === "outlined"
-              ? themedStyles.default[mode].variantOutlined
+              ? themedStyles[theme][mode].variantOutlined
               : variant === "accent-start"
-                ? themedStyles.default[mode].variantAccentStart
+                ? themedStyles[theme][mode].variantAccentStart
                 : undefined,
           borderRadius &&
-            themedStyles.default[mode][
-              `borderRadius${borderRadius.charAt(0).toUpperCase()}${borderRadius.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+            themedStyles[theme][mode][
+              `borderRadius${borderRadius.charAt(0).toUpperCase()}${borderRadius.slice(1)}` as keyof (typeof themedStyles)[string][typeof mode]
             ],
           padding &&
-            themedStyles.default[mode][
-              `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
+            themedStyles[theme][mode][
+              `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles)[string][typeof mode]
             ],
           style as StyleProp<ViewStyle>,
         ]}

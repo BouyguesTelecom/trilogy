@@ -10,7 +10,7 @@ import { clsx } from "@/utils/clsx"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { StickerSize, type StickerProps } from "./sticker.types"
 

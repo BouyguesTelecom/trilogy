@@ -4,7 +4,7 @@ import {
   type CSSProperties,
   type RefObject,
 } from "react"
-import { getPortalOrigin } from "@/utils/portalOrigin.web"
+import { getPortalOrigin } from "@/utils/portalOrigin"
 
 export interface AnchoredPositionOptions {
   /** Minimum distance from viewport edges, in pixels. Defaults to 10. */

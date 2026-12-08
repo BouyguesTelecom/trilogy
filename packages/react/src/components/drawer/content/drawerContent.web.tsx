@@ -12,7 +12,7 @@ import {
 import { clsx } from "@/utils/clsx"
 import { OverlayPortal } from "@/utils/overlayPortal.web"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { useDrawer } from "../drawerContext.web"
 import type { DrawerContentProps } from "./drawerContent.types"

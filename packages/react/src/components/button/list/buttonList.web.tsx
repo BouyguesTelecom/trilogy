@@ -8,7 +8,7 @@ import {
 import { clsx } from "@/utils/clsx"
 import { getClassName } from "@/utils/getClassName"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import {
   ButtonListAlignItems,

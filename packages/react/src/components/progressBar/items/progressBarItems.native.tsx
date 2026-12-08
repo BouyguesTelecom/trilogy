@@ -8,7 +8,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useProgressBar } from "../progressBarContext"
 import { provideItemStates } from "../progressBarItemStates"
@@ -36,7 +36,7 @@ export const ProgressBarItems: ForwardRefExoticComponent<
   ({ id, testId, style, children }, ref) => {
     const { labelText, accessibilityLabel, min, max, total, valueText, items } =
       useProgressBar()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const fillWidthStyle = useMemo(
       () => ({ width: `${getRatio(total, { min, max }) * 100}%` }),
       [total, min, max]
@@ -52,7 +52,7 @@ export const ProgressBarItems: ForwardRefExoticComponent<
         testID={testId}
         style={[
           styles.track,
-          themedStyles.default[mode].track,
+          themedStyles[theme][mode].track,
           style as StyleProp<ViewStyle>,
         ]}
         accessible

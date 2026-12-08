@@ -3,7 +3,7 @@ import { resolve } from "node:path"
 import { render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { CardContent } from "./cardContent.web"
 
 it("renders content and semantic background", () => {

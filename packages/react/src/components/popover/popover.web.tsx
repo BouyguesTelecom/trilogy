@@ -10,8 +10,8 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useClickOutside } from "@/hooks/useClickOutside.web"
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useClickOutside } from "@/hooks/useClickOutside"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import type { PopoverProps } from "./popover.types"
 import { PopoverAnchorContext } from "./popoverAnchorContext.web"

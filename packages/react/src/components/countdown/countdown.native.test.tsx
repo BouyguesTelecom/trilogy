@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react-native"
 
 import { theme } from "../../constants/theme"
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Countdown } from "./countdown.native"
 import { CountdownFormat, CountdownSize } from "./countdown.types"
 

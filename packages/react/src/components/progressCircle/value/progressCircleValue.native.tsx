@@ -7,7 +7,7 @@ import {
 } from "react"
 import { Text, type StyleProp, type TextStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useProgressCircle } from "../progressCircleContext"
 import { styles, themedStyles } from "./progressCircleValue.styles.native"
@@ -32,16 +32,16 @@ export const ProgressCircleValue: ForwardRefExoticComponent<
 > = forwardRef<ProgressCircleValueNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
     const { text, size } = useProgressCircle()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <Text
         ref={ref}
         nativeID={id}
         testID={testId}
         style={[
-          themedStyles.default[mode].value,
+          themedStyles[theme][mode].value,
           styles.value,
-          themedStyles.default[mode][size],
+          themedStyles[theme][mode][size],
           style as StyleProp<TextStyle>,
         ]}
       >

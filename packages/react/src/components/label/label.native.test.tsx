@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react-native"
 import type { TextStyle } from "react-native"
 
 import { theme } from "../../constants/theme"
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Label } from "./label.native"
 import { LabelSize } from "./label.types"
 

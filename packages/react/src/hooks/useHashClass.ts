@@ -1,4 +1,4 @@
-import { useTrilogyContext } from "./useTrilogyContext.web"
+import { useTrilogyContext } from "./useTrilogyContext"
 
 export function useHashClass(classes: string): string {
   const { mangled, hash } = useTrilogyContext()

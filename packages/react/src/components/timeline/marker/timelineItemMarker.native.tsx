@@ -8,7 +8,7 @@ import {
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useTimelineItem } from "../item/timelineItemContext"
 import { useTimeline, useTimelineItemPosition } from "../timelineContext"
@@ -37,7 +37,7 @@ export const TimelineItemMarker: ForwardRefExoticComponent<
     const { state, status } = useTimelineItem()
     const { numbered } = useTimeline()
     const position = useTimelineItemPosition()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const kind = getMarkerKind(state, children, numbered)
 
     const small = kind === "dot" && state === "upcoming"
@@ -49,27 +49,27 @@ export const TimelineItemMarker: ForwardRefExoticComponent<
         testID={testId ?? "timeline-item-marker"}
         style={[
           styles.marker,
-          themedStyles.default[mode].markerView,
-          themedStyles.default[mode][
+          themedStyles[theme][mode].markerView,
+          themedStyles[theme][mode][
             `marker${state[0].toUpperCase()}${state.slice(1)}`
           ],
           status &&
-            themedStyles.default[mode][
+            themedStyles[theme][mode][
               `status${status[0].toUpperCase()}${status.slice(1)}`
             ],
-          small && themedStyles.default[mode].markerSmall,
+          small && themedStyles[theme][mode].markerSmall,
           style as StyleProp<ViewStyle>,
         ]}
       >
         {kind === "custom" && children}
         {kind === "number" && (
-          <Text style={themedStyles.default[mode].numberText}>{position}</Text>
+          <Text style={themedStyles[theme][mode].numberText}>{position}</Text>
         )}
         {kind === "check" && (
           <Svg width={16} height={16} viewBox="0 0 12 12" fill="none">
             <Path
               d="M2.5 6.5 5 9l4.5-5"
-              stroke={themedStyles.default[mode].checkText.color as string}
+              stroke={themedStyles[theme][mode].checkText.color as string}
               strokeWidth={2}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -77,7 +77,7 @@ export const TimelineItemMarker: ForwardRefExoticComponent<
           </Svg>
         )}
         {kind === "dot" && !small && (
-          <View style={themedStyles.default[mode].dotView} />
+          <View style={themedStyles[theme][mode].dotView} />
         )}
       </View>
     )

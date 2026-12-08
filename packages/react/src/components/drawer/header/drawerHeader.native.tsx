@@ -7,7 +7,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./drawerHeader.styles.native"
 import type { DrawerHeaderProps } from "./drawerHeader.types"
@@ -17,7 +17,7 @@ export const DrawerHeader: ForwardRefExoticComponent<
     RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<DrawerHeaderProps>>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <View
         ref={ref}
@@ -25,7 +25,7 @@ export const DrawerHeader: ForwardRefExoticComponent<
         testID={testId}
         style={[
           styles.baseView,
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           style as StyleProp<ViewStyle>,
         ]}
       >

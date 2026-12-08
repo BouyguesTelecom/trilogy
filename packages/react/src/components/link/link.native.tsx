@@ -15,7 +15,7 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./link.styles.native"
 import type { LinkProps } from "./link.types"
@@ -63,7 +63,7 @@ export const Link: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const destination = href ?? to
 
     const handlePress = useCallback(
@@ -86,14 +86,14 @@ export const Link: ForwardRefExoticComponent<
           accessibilityLabel={accessibilityLabel}
           onPress={handlePress}
           style={[
-            themedStyles.default[mode].baseText,
+            themedStyles[theme][mode].baseText,
             styles.text,
             size &&
-              themedStyles.default[mode][
+              themedStyles[theme][mode][
                 `size${capitalize(size)}` as keyof (typeof themedStyles.default)[typeof mode]
               ],
             color &&
-              themedStyles.default[mode][
+              themedStyles[theme][mode][
                 `color${capitalize(color)}` as keyof (typeof themedStyles.default)[typeof mode]
               ],
             style as StyleProp<TextStyle>,
@@ -112,14 +112,14 @@ export const Link: ForwardRefExoticComponent<
         accessibilityLabel={accessibilityLabel}
         onPress={handlePress}
         style={[
-          themedStyles.default[mode].baseText,
+          themedStyles[theme][mode].baseText,
           styles.text,
           size &&
-            themedStyles.default[mode][
+            themedStyles[theme][mode][
               `size${capitalize(size)}` as keyof (typeof themedStyles.default)[typeof mode]
             ],
           color &&
-            themedStyles.default[mode][
+            themedStyles[theme][mode][
               `color${capitalize(color)}` as keyof (typeof themedStyles.default)[typeof mode]
             ],
           style as StyleProp<TextStyle>,

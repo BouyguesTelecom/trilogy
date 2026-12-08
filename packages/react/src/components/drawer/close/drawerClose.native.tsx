@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useDrawerNative } from "../drawerContext.native"
 import { styles, themedStyles } from "./drawerClose.styles.native"
@@ -24,7 +24,7 @@ export const DrawerClose: ForwardRefExoticComponent<
 > = forwardRef<ComponentRef<typeof Pressable>, DrawerCloseProps>(
   ({ accessibilityLabel, children, id, testId, style }, ref) => {
     const state = useDrawerNative()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const handlePress = (event: GestureResponderEvent) =>
       state.setOpen(false, event as unknown as InteractionEvent)
     return (
@@ -39,18 +39,18 @@ export const DrawerClose: ForwardRefExoticComponent<
         onPress={handlePress}
         style={[
           styles.baseView,
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           style as StyleProp<ViewStyle>,
         ]}
       >
         {typeof children === "string" ? (
-          <Text style={themedStyles.default[mode].baseText}>{children}</Text>
+          <Text style={themedStyles[theme][mode].baseText}>{children}</Text>
         ) : (
           children || (
             <Text
               style={[
-                themedStyles.default[mode].baseText,
-                themedStyles.default[mode].iconText,
+                themedStyles[theme][mode].baseText,
+                themedStyles[theme][mode].iconText,
               ]}
             >
               ×

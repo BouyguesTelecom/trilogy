@@ -3,7 +3,7 @@ import { resolve } from "node:path"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { Dropdown } from "../dropdown.web"
 import { DropdownMenu } from "../menu/dropdownMenu.web"
 import { DropdownItem } from "./dropdownItem.web"

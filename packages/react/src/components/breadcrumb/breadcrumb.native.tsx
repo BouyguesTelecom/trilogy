@@ -10,7 +10,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./breadcrumb.styles.native"
 import type { BreadcrumbProps } from "./breadcrumb.types"
@@ -44,7 +44,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const content = useMemo(
       () =>
         Children.toArray(children).map((child, index) => (
@@ -63,7 +63,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
               >
                 {typeof separator === "string" ||
                 typeof separator === "number" ? (
-                  <Text style={themedStyles.default[mode].separatorText}>
+                  <Text style={themedStyles[theme][mode].separatorText}>
                     {separator}
                   </Text>
                 ) : (
@@ -74,7 +74,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
             {child}
           </Fragment>
         )),
-      [children, separator, mode]
+      [children, separator, mode, theme]
     )
     return (
       <View
@@ -84,7 +84,7 @@ export const Breadcrumb: ForwardRefExoticComponent<
         role="navigation"
         accessibilityLabel={accessibilityLabel}
         style={[
-          themedStyles.default[mode].view,
+          themedStyles[theme][mode].view,
           styles.view,
           style as StyleProp<ViewStyle>,
         ]}

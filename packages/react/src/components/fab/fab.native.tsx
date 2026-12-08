@@ -10,6 +10,7 @@ import {
   type RefAttributes,
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { Portal } from "@gorhom/portal"
 import {
   Text,
@@ -27,7 +28,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 import {
   Pressable,
   type PressableRef,
@@ -97,7 +98,8 @@ export const Fab: ForwardRefExoticComponent<
       onChange,
       timeout,
     })
-    const { mode, spacings } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const spacings = getConsumerTheme(theme).spacings
     const { width: screenWidth } = useWindowDimensions()
     const reducedMotion = useReducedMotion()
     const gap = spacings.spacingSm
@@ -141,8 +143,8 @@ export const Fab: ForwardRefExoticComponent<
             <Text
               numberOfLines={1}
               style={[
-                themedStyles.default[mode].baseText,
-                disabled && themedStyles.default[mode].disabledText,
+                themedStyles[theme][mode].baseText,
+                disabled && themedStyles[theme][mode].disabledText,
               ]}
             >
               {child}
@@ -193,11 +195,11 @@ export const Fab: ForwardRefExoticComponent<
         onLongPress={handleLongPress}
         onPress={handlePress}
         style={({ pressed }) => [
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           styles.baseView,
           placementStyle,
-          pressed && !disabled && themedStyles.default[mode].pressed,
-          disabled && themedStyles.default[mode].disabled,
+          pressed && !disabled && themedStyles[theme][mode].pressed,
+          disabled && themedStyles[theme][mode].disabled,
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -205,7 +207,7 @@ export const Fab: ForwardRefExoticComponent<
           <View
             accessibilityElementsHidden
             importantForAccessibility="no-hide-descendants"
-            style={[themedStyles.default[mode].baseIcon, styles.baseIcon]}
+            style={[themedStyles[theme][mode].baseIcon, styles.baseIcon]}
           >
             {icon}
           </View>
@@ -215,7 +217,7 @@ export const Fab: ForwardRefExoticComponent<
             <Animated.View style={[styles.baseLabel, labelStyle]}>
               <View
                 style={[
-                  themedStyles.default[mode].baseLabelContent,
+                  themedStyles[theme][mode].baseLabelContent,
                   styles.baseLabelContent,
                   labelContentStyle,
                 ]}

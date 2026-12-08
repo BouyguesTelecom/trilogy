@@ -10,6 +10,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { Portal } from "@gorhom/portal"
 import {
   Platform,
@@ -21,7 +22,7 @@ import {
 } from "react-native"
 import { FullWindowOverlay } from "react-native-screens"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import type { PopoverProps } from "../popover.types"
 import { PopoverContext, usePopover } from "../popoverContext"
@@ -116,7 +117,9 @@ export const PopoverContent: ForwardRefExoticComponent<
   const state = usePopover()
   const { setContentFrame, setTriggerFrame, triggerFrame, triggerRef } =
     usePopoverNativeAnchor()
-  const { spacings, mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
+  const themeTokens = getConsumerTheme(theme)
+  const { spacings, colors } = themeTokens
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const contentRef = useRef<ComponentRef<typeof View>>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -183,7 +186,7 @@ export const PopoverContent: ForwardRefExoticComponent<
         onLayout={handleLayout}
         style={[
           styles.content,
-          themedStyles.default[mode].content,
+          themedStyles[theme][mode].content,
           panelPosition,
           style as StyleProp<ViewStyle>,
         ]}

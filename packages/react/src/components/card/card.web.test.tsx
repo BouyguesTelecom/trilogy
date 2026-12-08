@@ -5,7 +5,7 @@ import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { CardOrientation, CardVariant } from "./card.types"
 import { Card } from "./card.web"
 import { CardContent } from "./content/cardContent.web"

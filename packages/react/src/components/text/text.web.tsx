@@ -9,7 +9,7 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { TextMarkup, TextSize, type TextProps } from "./text.types"
 

@@ -7,7 +7,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { themedStyles } from "./timelineItemContent.styles.native"
 import type { TimelineItemContentProps } from "./timelineItemContent.types"
@@ -30,14 +30,14 @@ export const TimelineItemContent: ForwardRefExoticComponent<
   Props & RefAttributes<TimelineItemContentNativeRef>
 > = forwardRef<TimelineItemContentNativeRef, Props>(
   ({ id, testId, style, children }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
 
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={[themedStyles.default[mode].root, style as StyleProp<ViewStyle>]}
+        style={[themedStyles[theme][mode].root, style as StyleProp<ViewStyle>]}
       >
         {children}
       </View>

@@ -14,7 +14,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useStepper, useStepPosition } from "../stepperContext"
 import { styles, themedStyles } from "./step.styles.native"
@@ -44,7 +44,7 @@ export const Step: ForwardRefExoticComponent<
   ({ status, accessibilityLabel, id, testId, style }, ref) => {
     const { value, count, stepLabel } = useStepper()
     const position = useStepPosition()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const reached = position <= value
     const filled = reached || !!status
@@ -79,7 +79,7 @@ export const Step: ForwardRefExoticComponent<
         accessibilityState={{ selected: position === value }}
         style={[
           styles.step,
-          themedStyles.default[mode].step,
+          themedStyles[theme][mode].step,
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -88,8 +88,8 @@ export const Step: ForwardRefExoticComponent<
           style={[
             styles.fill,
             status
-              ? themedStyles.default[mode][status]
-              : themedStyles.default[mode].fill,
+              ? themedStyles[theme][mode][status]
+              : themedStyles[theme][mode].fill,
             fillAnimated,
           ]}
         />

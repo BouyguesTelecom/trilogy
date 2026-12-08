@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./stepper.styles.native"
 import type { StepperProps } from "./stepper.types"
@@ -55,7 +55,7 @@ export const Stepper: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const steps = useMemo(() => getStepElements(children), [children])
     const content = useMemo(() => withStepPosition(children), [children])
     const count = steps.length
@@ -64,12 +64,12 @@ export const Stepper: ForwardRefExoticComponent<
       () =>
         Children.map(active, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text style={themedStyles.default[mode].label}>{child}</Text>
+            <Text style={themedStyles[theme][mode].label}>{child}</Text>
           ) : (
             child
           )
         ),
-      [active, mode]
+      [active, mode, theme]
     )
     const state = useMemo<StepperState>(
       () => ({ value, count, stepLabel }),
@@ -83,21 +83,21 @@ export const Stepper: ForwardRefExoticComponent<
           testID={testId}
           style={[
             styles.root,
-            themedStyles.default[mode].root,
+            themedStyles[theme][mode].root,
             style as StyleProp<ViewStyle>,
           ]}
         >
           {count > 0 && (
-            <Text style={themedStyles.default[mode].counter}>
+            <Text style={themedStyles[theme][mode].counter}>
               {getLabelText(getDisplayedStep(value, count), count)}
             </Text>
           )}
-          <View style={themedStyles.default[mode].steps}>
+          <View style={themedStyles[theme][mode].steps}>
             {Children.count(active) > 0 && <View>{label}</View>}
             <View
               role="list"
               accessibilityLabel={accessibilityLabel}
-              style={[styles.list, themedStyles.default[mode].list]}
+              style={[styles.list, themedStyles[theme][mode].list]}
             >
               {content}
             </View>

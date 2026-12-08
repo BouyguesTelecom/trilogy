@@ -19,7 +19,7 @@ import {
   type PressableProps,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { usePopover } from "../popoverContext"
 import { usePopoverNativeAnchor } from "../popoverNativeAnchorContext.native"
@@ -46,7 +46,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
 > = forwardRef<unknown, PopoverTriggerProps>(({ children }, ref) => {
   const { open, onClick, setOpen } = usePopover()
   const { triggerRef } = usePopoverNativeAnchor()
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   const isText = typeof children === "string" || typeof children === "number"
   const validChild = isValidElement(children)
   const childProps = (validChild ? children.props : {}) as TriggerElementProps
@@ -96,7 +96,7 @@ export const PopoverTrigger: ForwardRefExoticComponent<
         onPress={handlePress}
         style={styles.view}
       >
-        <Text style={themedStyles.default[mode].text}>{children}</Text>
+        <Text style={themedStyles[theme][mode].text}>{children}</Text>
       </Pressable>
     )
 

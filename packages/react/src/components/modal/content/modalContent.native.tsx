@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useMemo,
   type ComponentRef,
   type ForwardRefExoticComponent,
   type PropsWithChildren,
@@ -15,7 +14,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useModalNative } from "../modalContext.native"
 import { styles, themedStyles } from "./modalContent.styles.native"
@@ -37,11 +36,7 @@ export const ModalContent: ForwardRefExoticComponent<
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<ModalContentProps>>(
   ({ children, id, testId, style }, ref) => {
     const state = useModalNative()
-    const { mode, colors } = useTrilogyContext()
-    const customBackdropStyle = useMemo(
-      () => ({ backgroundColor: colors[mode].backgroundOverlay }),
-      [colors, mode]
-    )
+    const { mode, theme } = useTrilogyContext()
 
     if (!state.open) return null
 
@@ -54,7 +49,7 @@ export const ModalContent: ForwardRefExoticComponent<
         statusBarTranslucent
         onRequestClose={() => state.setOpen(false)}
       >
-        <View style={[styles.overlay, themedStyles.default[mode].overlay]}>
+        <View style={[styles.overlay, themedStyles[theme][mode].overlay]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Close modal"
@@ -63,11 +58,7 @@ export const ModalContent: ForwardRefExoticComponent<
             onPress={(event) =>
               state.setOpen(false, event as unknown as InteractionEvent)
             }
-            style={[
-              styles.backdrop,
-              themedStyles.default[mode].backdrop,
-              customBackdropStyle,
-            ]}
+            style={[styles.backdrop, themedStyles[theme][mode].backdrop]}
           />
           <View
             ref={ref}
@@ -77,7 +68,7 @@ export const ModalContent: ForwardRefExoticComponent<
             accessibilityViewIsModal
             style={[
               styles.content,
-              themedStyles.default[mode].content,
+              themedStyles[theme][mode].content,
               style as StyleProp<ViewStyle>,
             ]}
           >

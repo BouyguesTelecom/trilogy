@@ -7,7 +7,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./modalHeader.styles.native"
 import type { ModalHeaderProps } from "./modalHeader.types"
@@ -26,7 +26,7 @@ export const ModalHeader: ForwardRefExoticComponent<
   PropsWithChildren<ModalHeaderProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<ModalHeaderProps>>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <View
         ref={ref}
@@ -34,7 +34,7 @@ export const ModalHeader: ForwardRefExoticComponent<
         testID={testId}
         style={[
           styles.view,
-          themedStyles.default[mode].view,
+          themedStyles[theme][mode].view,
           style as StyleProp<ViewStyle>,
         ]}
       >

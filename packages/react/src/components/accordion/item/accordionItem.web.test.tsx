@@ -7,7 +7,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { AccordionBody } from "../body/accordionBody.web"
 import { AccordionHeader } from "../header/accordionHeader.web"
 import { AccordionItem } from "./accordionItem.web"

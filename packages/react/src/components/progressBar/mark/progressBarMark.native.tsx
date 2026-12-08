@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useProgressBar } from "../progressBarContext"
 import { getRatio } from "../progressBarMath"
@@ -36,7 +36,7 @@ export const ProgressBarMark: ForwardRefExoticComponent<
 > = forwardRef<ProgressBarMarkNativeRef, Props>(
   ({ value, id, testId, style, children }, ref) => {
     const { min, max } = useProgressBar()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const [width, setWidth] = useState(0)
     const ratio = getRatio(value, { min, max })
     const positionStyle = useMemo<ViewStyle>(
@@ -54,7 +54,7 @@ export const ProgressBarMark: ForwardRefExoticComponent<
         style={[styles.mark, positionStyle, style as StyleProp<ViewStyle>]}
         onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
       >
-        <Text style={themedStyles.default[mode].text} numberOfLines={1}>
+        <Text style={themedStyles[theme][mode].text} numberOfLines={1}>
           {children ?? value}
         </Text>
       </View>

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native"
 
 import { theme } from "../../../constants/theme"
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { Modal } from "../modal.native"
 import { ModalContent } from "./modalContent.native"
 
@@ -28,16 +28,9 @@ it.each(["light", "dark"] as const)(
   }
 )
 
-it("honors a custom theme overlay", async () => {
-  const customTheme = {
-    ...theme,
-    colors: {
-      ...theme.colors,
-      light: { ...theme.colors.light, backgroundOverlay: "rgba(1, 2, 3, 0.4)" },
-    },
-  }
+it("uses the selected named theme overlay", async () => {
   await render(
-    <TrilogyContextProvider theme={customTheme}>
+    <TrilogyContextProvider theme="default">
       <Modal defaultOpen>
         <ModalContent />
       </Modal>
@@ -48,5 +41,5 @@ it("honors a custom theme overlay", async () => {
       name: "Close modal",
       includeHiddenElements: true,
     })
-  ).toHaveStyle({ backgroundColor: "rgba(1, 2, 3, 0.4)" })
+  ).toHaveStyle({ backgroundColor: theme.colors.light.backgroundOverlay })
 })

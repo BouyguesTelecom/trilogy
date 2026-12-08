@@ -16,7 +16,7 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./breadcrumbItem.styles.native"
 import type { BreadcrumbItemProps } from "./breadcrumbItem.types"
@@ -57,7 +57,7 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
 
     const accessibilityState = useMemo(
       () => (active ? { selected: true } : undefined),
@@ -85,7 +85,7 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
           accessibilityState={accessibilityState}
           onPress={onClick ? handlePress : undefined}
           style={[
-            themedStyles.default[mode].text,
+            themedStyles[theme][mode].text,
             styles.linkText,
             active && styles.activeText,
             style as StyleProp<TextStyle>,
@@ -105,7 +105,7 @@ export const BreadcrumbItem: ForwardRefExoticComponent<
         accessibilityState={accessibilityState}
         onPress={href || onClick ? handlePress : undefined}
         style={[
-          themedStyles.default[mode].text,
+          themedStyles[theme][mode].text,
           styles.linkText,
           active && styles.activeText,
           style as StyleProp<TextStyle>,

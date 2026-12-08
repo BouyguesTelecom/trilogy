@@ -16,7 +16,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./pagination.styles.native"
 import type { PaginationProps } from "./pagination.types"
@@ -45,7 +45,7 @@ const PaginationControl = ({
   onPress,
   children,
 }: PaginationControlProps) => {
-  const { mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
   return (
     <Pressable
       testID={testId}
@@ -56,12 +56,12 @@ const PaginationControl = ({
       onPress={onPress}
       style={({ pressed }) => [
         styles.control,
-        themedStyles.default[mode].controlView,
-        arrow && [styles.arrow, themedStyles.default[mode].controlArrow],
-        current && themedStyles.default[mode].controlCurrent,
-        disabled && themedStyles.default[mode].controlDisabled,
+        themedStyles[theme][mode].controlView,
+        arrow && [styles.arrow, themedStyles[theme][mode].controlArrow],
+        current && themedStyles[theme][mode].controlCurrent,
+        disabled && themedStyles[theme][mode].controlDisabled,
         pressed && !current && !disabled
-          ? themedStyles.default[mode].controlPressed
+          ? themedStyles[theme][mode].controlPressed
           : undefined,
       ]}
     >
@@ -123,7 +123,7 @@ export const Pagination: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const {
       count,
       page: current,
@@ -145,8 +145,8 @@ export const Pagination: ForwardRefExoticComponent<
         typeof value === "string" || typeof value === "number" ? (
           <Text
             style={[
-              themedStyles.default[mode].controlText,
-              disabled && themedStyles.default[mode].controlDisabledText,
+              themedStyles[theme][mode].controlText,
+              disabled && themedStyles[theme][mode].controlDisabledText,
             ]}
           >
             {value}
@@ -178,9 +178,9 @@ export const Pagination: ForwardRefExoticComponent<
             >
               <Text
                 style={[
-                  themedStyles.default[mode].controlText,
+                  themedStyles[theme][mode].controlText,
                   entry === current &&
-                    themedStyles.default[mode].controlCurrentText,
+                    themedStyles[theme][mode].controlCurrentText,
                 ]}
               >
                 {entry}
@@ -191,9 +191,9 @@ export const Pagination: ForwardRefExoticComponent<
               key={entry}
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
-              style={[styles.ellipsis, themedStyles.default[mode].ellipsisView]}
+              style={[styles.ellipsis, themedStyles[theme][mode].ellipsisView]}
             >
-              <Text style={themedStyles.default[mode].ellipsisText}>…</Text>
+              <Text style={themedStyles[theme][mode].ellipsisText}>…</Text>
             </View>
           )
         ),
@@ -221,6 +221,7 @@ export const Pagination: ForwardRefExoticComponent<
       previousLabel,
       select,
       mode,
+      theme,
     ])
 
     if (count < 1) return null
@@ -233,7 +234,7 @@ export const Pagination: ForwardRefExoticComponent<
         accessibilityLabel={label}
         style={[
           styles.root,
-          themedStyles.default[mode].rootView,
+          themedStyles[theme][mode].rootView,
           style as StyleProp<ViewStyle>,
         ]}
       >

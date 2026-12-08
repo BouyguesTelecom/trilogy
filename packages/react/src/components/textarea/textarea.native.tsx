@@ -8,6 +8,7 @@ import {
   type RefAttributes,
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import {
   Text,
   TextInput,
@@ -22,7 +23,7 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { Label } from "../label/label.native"
 import { styles, themedStyles } from "./textarea.styles.native"
@@ -99,7 +100,9 @@ export const Textarea: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { colors, mode, fonts, spacings } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const themeTokens = getConsumerTheme(theme)
+    const { colors, fonts, spacings } = themeTokens
     const { fontScale } = useWindowDimensions()
     const [focused, setFocused] = useState(false)
     const [internalValue, setInternalValue] = useState(defaultValue ?? "")
@@ -179,13 +182,13 @@ export const Textarea: ForwardRefExoticComponent<
         .join(" ") ||
         undefined)
     return (
-      <View style={[styles.container, themedStyles.default[mode].container]}>
+      <View style={[styles.container, themedStyles[theme][mode].container]}>
         {label ? (
           <Label>
             {label}
             {required ? (
               <Text
-                style={themedStyles.default[mode].requiredText}
+                style={themedStyles[theme][mode].requiredText}
                 accessibilityElementsHidden
                 importantForAccessibility="no"
               >
@@ -195,20 +198,20 @@ export const Textarea: ForwardRefExoticComponent<
           </Label>
         ) : null}
         {sample ? (
-          <Text style={themedStyles.default[mode].sampleText}>{sample}</Text>
+          <Text style={themedStyles[theme][mode].sampleText}>{sample}</Text>
         ) : null}
         <View
           style={[
-            themedStyles.default[mode].controlBase,
+            themedStyles[theme][mode].controlBase,
             focused && styles.controlFocused,
-            focused && themedStyles.default[mode].controlFocused,
+            focused && themedStyles[theme][mode].controlFocused,
             status === TextareaStatus.success &&
-              themedStyles.default[mode].controlSuccess,
+              themedStyles[theme][mode].controlSuccess,
             status === TextareaStatus.warning &&
-              themedStyles.default[mode].controlWarning,
+              themedStyles[theme][mode].controlWarning,
             status === TextareaStatus.error &&
-              themedStyles.default[mode].controlError,
-            disabled && themedStyles.default[mode].controlDisabled,
+              themedStyles[theme][mode].controlError,
+            disabled && themedStyles[theme][mode].controlDisabled,
           ]}
         >
           <TextInput
@@ -249,8 +252,8 @@ export const Textarea: ForwardRefExoticComponent<
             aria-required={required}
             style={[
               styles.input,
-              themedStyles.default[mode].inputText,
-              disabled && themedStyles.default[mode].inputDisabled,
+              themedStyles[theme][mode].inputText,
+              disabled && themedStyles[theme][mode].inputDisabled,
               sizing,
               style as StyleProp<TextStyle>,
             ]}
@@ -262,8 +265,8 @@ export const Textarea: ForwardRefExoticComponent<
               pointerEvents="none"
               style={[
                 styles.counter,
-                themedStyles.default[mode].counterText,
-                disabled && themedStyles.default[mode].counterDisabled,
+                themedStyles[theme][mode].counterText,
+                disabled && themedStyles[theme][mode].counterDisabled,
               ]}
             >
               {(value ?? internalValue).length}/{maxLength}
@@ -274,14 +277,14 @@ export const Textarea: ForwardRefExoticComponent<
           <Text
             style={
               disabled
-                ? themedStyles.default[mode].helpDisabled
+                ? themedStyles[theme][mode].helpDisabled
                 : status === TextareaStatus.success
-                  ? themedStyles.default[mode].helpSuccess
+                  ? themedStyles[theme][mode].helpSuccess
                   : status === TextareaStatus.warning
-                    ? themedStyles.default[mode].helpWarning
+                    ? themedStyles[theme][mode].helpWarning
                     : status === TextareaStatus.error
-                      ? themedStyles.default[mode].helpError
-                      : themedStyles.default[mode].helpDefault
+                      ? themedStyles[theme][mode].helpError
+                      : themedStyles[theme][mode].helpDefault
             }
           >
             {help}

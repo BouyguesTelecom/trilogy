@@ -25,7 +25,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useTabList } from "../list/tabListContext"
 import { useTabs } from "../tabsContext"
@@ -61,7 +61,7 @@ export const Tab: ForwardRefExoticComponent<
     const tabs = useTabs()
     const list = useTabList()
     const index = useTabsIndex()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const tabValue = value ?? index
     const selected = tabs.value === tabValue
@@ -94,9 +94,9 @@ export const Tab: ForwardRefExoticComponent<
                 <Text
                   numberOfLines={1}
                   style={[
-                    themedStyles.default[mode].labelSizer,
+                    themedStyles[theme][mode].labelSizer,
                     styles.labelSizer,
-                    themedStyles.default[mode][`textColor_${color}`],
+                    themedStyles[theme][mode][`textColor_${color}`],
                   ]}
                 >
                   {child}
@@ -105,11 +105,11 @@ export const Tab: ForwardRefExoticComponent<
               <Text
                 numberOfLines={1}
                 style={[
-                  themedStyles.default[mode].labelText,
+                  themedStyles[theme][mode].labelText,
                   styles.labelOverlay,
-                  themedStyles.default[mode][`textColor_${color}`],
-                  selected && themedStyles.default[mode].weightSelected,
-                  disabled && themedStyles.default[mode].disabledText,
+                  themedStyles[theme][mode][`textColor_${color}`],
+                  selected && themedStyles[theme][mode].weightSelected,
+                  disabled && themedStyles[theme][mode].disabledText,
                 ]}
               >
                 {child}
@@ -134,7 +134,7 @@ export const Tab: ForwardRefExoticComponent<
         testID={testId}
         style={({ pressed }) => [
           styles.tabRoot,
-          themedStyles.default[mode].tabView,
+          themedStyles[theme][mode].tabView,
           list.fullWidth && styles.tabFullWidth,
           pressed && !disabled && styles.tabPressed,
           style as StyleProp<ViewStyle>,
@@ -151,17 +151,17 @@ export const Tab: ForwardRefExoticComponent<
         <View
           style={[
             styles.lineTrack,
-            themedStyles.default[mode].lineTrack,
-            color === "inverse" && themedStyles.default[mode].lineTrackInverse,
-            disabled && themedStyles.default[mode].disabledLine,
+            themedStyles[theme][mode].lineTrack,
+            color === "inverse" && themedStyles[theme][mode].lineTrackInverse,
+            disabled && themedStyles[theme][mode].disabledLine,
           ]}
           pointerEvents="none"
         />
         <Animated.View
           style={[
             styles.lineIndicator,
-            themedStyles.default[mode].lineIndicator,
-            themedStyles.default[mode][`lineColor_${color}`],
+            themedStyles[theme][mode].lineIndicator,
+            themedStyles[theme][mode][`lineColor_${color}`],
             indicatorAnimated,
           ]}
           pointerEvents="none"

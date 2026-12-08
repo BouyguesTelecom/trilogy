@@ -8,7 +8,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./inputSecurity.styles.native"
 import type { InputSecurityProps } from "./inputSecurity.types"
@@ -33,7 +33,7 @@ export const InputSecurity: ForwardRefExoticComponent<
   Props & RefAttributes<InputSecurityNativeRef>
 > = forwardRef<InputSecurityNativeRef, Props>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const progress = useMemo(
       () => getInputSecurityProgress(children),
       [children]
@@ -45,7 +45,7 @@ export const InputSecurity: ForwardRefExoticComponent<
           nativeID={id}
           testID={testId}
           style={[
-            themedStyles.default[mode].rootView,
+            themedStyles[theme][mode].rootView,
             styles.rootView,
             style as StyleProp<ViewStyle>,
           ]}

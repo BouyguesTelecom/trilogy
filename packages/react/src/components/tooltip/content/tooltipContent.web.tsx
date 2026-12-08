@@ -12,8 +12,8 @@ import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import { OverlayPortal } from "@/utils/overlayPortal.web"
 
-import { useAnchorPoint } from "@/hooks/useAnchorPoint.web"
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useAnchorPoint } from "@/hooks/useAnchorPoint"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { useTooltipAnchor } from "../tooltipAnchorContext.web"
 import { useTooltip } from "../tooltipContext"

@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties, type RefObject } from "react"
-import { getPortalOrigin } from "@/utils/portalOrigin.web"
+import { getPortalOrigin } from "@/utils/portalOrigin"
 
 export interface AnchorPointOptions {
   /** Distance between the anchor and the floating element, in pixels. Defaults to 4. */

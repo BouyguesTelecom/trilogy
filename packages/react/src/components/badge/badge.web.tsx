@@ -10,7 +10,7 @@ import { clsx } from "@/utils/clsx"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { BadgePlacement, BadgeSize, type BadgeProps } from "./badge.types"
 

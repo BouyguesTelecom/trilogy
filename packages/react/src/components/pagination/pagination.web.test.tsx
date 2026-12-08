@@ -2,7 +2,7 @@ import { createRef } from "react"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Pagination } from "./pagination.web"
 
 describe("Pagination web", () => {

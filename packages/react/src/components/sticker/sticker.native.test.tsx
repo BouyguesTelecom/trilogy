@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react-native"
 import { StyleSheet, View } from "react-native"
 
 import { theme } from "../../constants/theme"
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Sticker } from "./sticker.native"
 import { StickerSize } from "./sticker.types"
 

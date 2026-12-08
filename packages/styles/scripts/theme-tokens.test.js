@@ -30,7 +30,7 @@ test("generates every semantic theme group and preserves alpha and public names"
   assert.equal(theme.sizes.sizeMd, dimensions.size.md.$value)
   assert.equal(
     await readFile(
-      new URL("../../react/src/constants/theme.ts", import.meta.url),
+      new URL("../../react/src/constants/theme/theme.ts", import.meta.url),
       "utf8"
     ),
     renderTheme(theme)

@@ -7,7 +7,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./accordion.styles.native"
 import type { AccordionProps } from "./accordion.types"
@@ -29,14 +29,14 @@ export const Accordion: ForwardRefExoticComponent<
   PropsWithChildren<AccordionProps> & RefAttributes<AccordionNativeRef>
 > = forwardRef<AccordionNativeRef, PropsWithChildren<AccordionProps>>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
         style={[
-          themedStyles.default[mode].groupView,
+          themedStyles[theme][mode].groupView,
           styles.groupView,
           style as StyleProp<ViewStyle>,
         ]}

@@ -19,7 +19,7 @@ import {
 } from "react-native"
 import { ScrollView } from "react-native-gesture-handler"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { DrawerNativeContext, DrawerPanContext } from "../drawerContext.native"
 import { styles, themedStyles } from "./drawerBody.styles.native"
@@ -39,13 +39,13 @@ export const DrawerBody: ForwardRefExoticComponent<
   PropsWithChildren<DrawerBodyProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<DrawerBodyProps>>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const panState = useContext(DrawerPanContext)
     const pan = panState?.pan
     const state = useContext(DrawerNativeContext)
     const horizontal = state?.side === "left" || state?.side === "right"
     const [compact, setCompact] = useState(true)
-    const padding = Number(themedStyles.default[mode].contentView.padding) || 0
+    const padding = Number(themedStyles[theme][mode].contentView.padding) || 0
     const setBodyAtTop = panState?.setBodyAtTop
     useEffect(() => {
       setBodyAtTop?.(true)
@@ -71,7 +71,7 @@ export const DrawerBody: ForwardRefExoticComponent<
         onLayout={handleLayout}
         style={[
           styles.baseView,
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           style as StyleProp<ViewStyle>,
         ]}
       >
@@ -84,7 +84,7 @@ export const DrawerBody: ForwardRefExoticComponent<
           scrollEventThrottle={16}
           style={styles.scrollView}
           contentContainerStyle={[
-            themedStyles.default[mode].contentView,
+            themedStyles[theme][mode].contentView,
             compact ? styles.compactView : undefined,
           ]}
         >

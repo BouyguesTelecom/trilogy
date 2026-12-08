@@ -11,8 +11,8 @@ import {
 import { clsx } from "@/utils/clsx"
 import { OverlayPortal } from "@/utils/overlayPortal.web"
 
-import { useAnchoredPosition } from "@/hooks/useAnchoredPosition.web"
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useAnchoredPosition } from "@/hooks/useAnchoredPosition"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { useDropdown } from "../dropdownContext"
 import type { DropdownMenuProps } from "./dropdownMenu.types"

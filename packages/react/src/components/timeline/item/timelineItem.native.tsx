@@ -8,7 +8,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { TimelineItemMarker } from "../marker"
 import { TimelineOrientation } from "../timeline.types"
@@ -43,7 +43,7 @@ export const TimelineItem: ForwardRefExoticComponent<
   ({ state = "upcoming", status, id, testId, style, children }, ref) => {
     const { orientation, count, getStateText } = useTimeline()
     const position = useTimelineItemPosition()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const { marker, content } = useMemo(() => splitMarker(children), [children])
     const caption = getStateText(state, status)
     const value = useMemo<TimelineItemValue>(
@@ -63,7 +63,7 @@ export const TimelineItem: ForwardRefExoticComponent<
             orientation === TimelineOrientation.vertical
               ? styles.itemVertical
               : styles.itemHorizontal,
-            themedStyles.default[mode][
+            themedStyles[theme][mode][
               orientation === TimelineOrientation.vertical
                 ? "itemVertical"
                 : "itemHorizontal"
@@ -78,7 +78,7 @@ export const TimelineItem: ForwardRefExoticComponent<
               orientation === TimelineOrientation.vertical
                 ? styles.railVertical
                 : styles.railHorizontal,
-              themedStyles.default[mode][
+              themedStyles[theme][mode][
                 orientation === TimelineOrientation.vertical
                   ? "railVertical"
                   : "railHorizontal"
@@ -91,12 +91,12 @@ export const TimelineItem: ForwardRefExoticComponent<
                 testID="timeline-item-connector"
                 style={[
                   styles.connector,
-                  themedStyles.default[mode][
+                  themedStyles[theme][mode][
                     orientation === TimelineOrientation.vertical
                       ? "connectorVertical"
                       : "connectorHorizontal"
                   ],
-                  themedStyles.default[mode][
+                  themedStyles[theme][mode][
                     `connector${state[0].toUpperCase()}${state.slice(1)}`
                   ],
                 ]}
@@ -107,7 +107,7 @@ export const TimelineItem: ForwardRefExoticComponent<
             style={[
               orientation === TimelineOrientation.vertical &&
                 styles.bodyVertical,
-              themedStyles.default[mode][
+              themedStyles[theme][mode][
                 orientation === TimelineOrientation.vertical
                   ? "bodyVertical"
                   : "bodyHorizontal"
@@ -115,7 +115,7 @@ export const TimelineItem: ForwardRefExoticComponent<
             ]}
           >
             {caption && (
-              <Text style={themedStyles.default[mode].captionText}>
+              <Text style={themedStyles[theme][mode].captionText}>
                 {caption}
               </Text>
             )}

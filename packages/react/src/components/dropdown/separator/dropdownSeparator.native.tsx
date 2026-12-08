@@ -6,7 +6,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { themedStyles } from "./dropdownSeparator.styles.native"
 import type { DropdownSeparatorProps } from "./dropdownSeparator.types"
@@ -24,7 +24,7 @@ export const DropdownSeparator: ForwardRefExoticComponent<
   DropdownSeparatorProps & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, DropdownSeparatorProps>(
   ({ id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <View
         ref={ref}
@@ -32,7 +32,7 @@ export const DropdownSeparator: ForwardRefExoticComponent<
         testID={testId}
         accessibilityRole="none"
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           style as StyleProp<ViewStyle>,
         ]}
       />

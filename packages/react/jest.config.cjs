@@ -15,7 +15,7 @@ module.exports = {
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
     "^@version$": "<rootDir>/version.json",
-    "^@trilogy-react/theme$": "<rootDir>/src/constants/theme.ts",
+    "^@trilogy-react/theme$": "<rootDir>/src/constants/theme/index.ts",
     "^@trilogy-react/constants/theme/theme$":
       "<rootDir>/../../apps/cross-app/theme.ts",
   },

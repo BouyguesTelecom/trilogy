@@ -11,9 +11,9 @@ import {
 import { clsx } from "@/utils/clsx"
 import { OverlayPortal } from "@/utils/overlayPortal.web"
 
-import { useAnchoredPosition } from "@/hooks/useAnchoredPosition.web"
-import { useAnchorPoint } from "@/hooks/useAnchorPoint.web"
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useAnchoredPosition } from "@/hooks/useAnchoredPosition"
+import { useAnchorPoint } from "@/hooks/useAnchorPoint"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { usePopoverAnchor } from "../popoverAnchorContext.web"
 import { usePopover } from "../popoverContext"

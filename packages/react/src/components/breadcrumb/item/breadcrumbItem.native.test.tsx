@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native"
 import { Linking, Text } from "react-native"
 
 import { theme } from "../../../constants/theme"
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { BreadcrumbItem } from "./breadcrumbItem.native"
 
 it("names an icon-only action", async () => {

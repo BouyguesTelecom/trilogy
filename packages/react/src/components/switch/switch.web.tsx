@@ -7,7 +7,7 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { Label } from "../label/label.web"
 import { SwitchLabelPlacement, type SwitchProps } from "./switch.types"

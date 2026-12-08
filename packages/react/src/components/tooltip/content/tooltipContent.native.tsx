@@ -12,6 +12,7 @@ import {
   type RefAttributes,
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import { Portal } from "@gorhom/portal"
 import {
@@ -25,7 +26,7 @@ import {
 } from "react-native"
 import { FullWindowOverlay } from "react-native-screens"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import type { TooltipProps } from "../tooltip.types"
 import { TooltipContext, useTooltip } from "../tooltipContext"
@@ -132,7 +133,9 @@ export const TooltipContent: ForwardRefExoticComponent<
   const { placement } = state
   const { setContentFrame, setTriggerFrame, triggerFrame, triggerRef } =
     useTooltipNativeAnchor()
-  const { spacings, colors, mode } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
+  const themeTokens = getConsumerTheme(theme)
+  const { spacings, colors } = themeTokens
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const contentRef = useRef<ComponentRef<typeof View>>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -177,10 +180,10 @@ export const TooltipContent: ForwardRefExoticComponent<
         typeof child === "string" || typeof child === "number" ? (
           <Text
             style={[
-              themedStyles.default[mode].contentText,
+              themedStyles[theme][mode].contentText,
               textColor === "inverse"
-                ? themedStyles.default[mode].textColorInverse
-                : themedStyles.default[mode].textColorPrimary,
+                ? themedStyles[theme][mode].textColorInverse
+                : themedStyles[theme][mode].textColorPrimary,
             ]}
           >
             {child}
@@ -189,7 +192,7 @@ export const TooltipContent: ForwardRefExoticComponent<
           child
         )
       ),
-    [children, mode, textColor]
+    [children, mode, textColor, theme]
   )
 
   useEffect(() => {
@@ -235,7 +238,7 @@ export const TooltipContent: ForwardRefExoticComponent<
         onLayout={handleLayout}
         style={[
           styles.content,
-          themedStyles.default[mode].contentView,
+          themedStyles[theme][mode].contentView,
           contentPosition,
           style as StyleProp<ViewStyle>,
         ]}

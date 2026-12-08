@@ -2,7 +2,7 @@ import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { ModalTitleMarkup } from "./modalTitle.types"
 import { ModalTitle } from "./modalTitle.web"
 

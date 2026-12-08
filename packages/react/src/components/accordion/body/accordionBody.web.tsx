@@ -8,7 +8,7 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { useAccordionItem } from "../accordionContext"
 import type { AccordionBodyProps } from "./accordionBody.types"

@@ -9,7 +9,7 @@ import {
 import { View, type StyleProp, type ViewStyle } from "react-native"
 import Svg, { Circle, G } from "react-native-svg"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useProgressCircle } from "../progressCircleContext"
 import { provideItemStates } from "../progressCircleItemStates"
@@ -45,7 +45,7 @@ export const ProgressCircleItems: ForwardRefExoticComponent<
       valueText,
       items,
     } = useProgressCircle()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const center = diameter / 2
     const dimensions = useMemo(
       () => ({ width: diameter, height: diameter }),
@@ -75,7 +75,7 @@ export const ProgressCircleItems: ForwardRefExoticComponent<
             cx={center}
             cy={center}
             r={radius}
-            stroke={themedStyles.default[mode].track.color as string}
+            stroke={themedStyles[theme][mode].track.color as string}
             strokeWidth={stroke}
             fill="none"
           />

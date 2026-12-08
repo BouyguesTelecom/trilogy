@@ -18,7 +18,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useDropdown } from "../dropdownContext"
 import { styles, themedStyles } from "./dropdownItem.styles.native"
@@ -50,7 +50,7 @@ export const DropdownItem: ForwardRefExoticComponent<
   ) => {
     const state = useDropdown()
     const { setOpen } = state
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const content = useMemo(
       () =>
         Children.map(children, (child) =>
@@ -58,9 +58,9 @@ export const DropdownItem: ForwardRefExoticComponent<
             <Text
               style={[
                 styles.baseText,
-                themedStyles.default[mode].baseText,
-                active && themedStyles.default[mode].activeText,
-                disabled && themedStyles.default[mode].disabledText,
+                themedStyles[theme][mode].baseText,
+                active && themedStyles[theme][mode].activeText,
+                disabled && themedStyles[theme][mode].disabledText,
               ]}
             >
               {child}
@@ -69,7 +69,7 @@ export const DropdownItem: ForwardRefExoticComponent<
             child
           )
         ),
-      [active, children, disabled, mode]
+      [active, children, disabled, mode, theme]
     )
     const handlePress = useCallback(
       (event: GestureResponderEvent) => {
@@ -91,8 +91,8 @@ export const DropdownItem: ForwardRefExoticComponent<
         onPress={handlePress}
         style={[
           styles.baseView,
-          themedStyles.default[mode].baseView,
-          active && themedStyles.default[mode].activeView,
+          themedStyles[theme][mode].baseView,
+          active && themedStyles[theme][mode].activeView,
           style as StyleProp<ViewStyle>,
         ]}
       >

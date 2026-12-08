@@ -13,7 +13,7 @@
     "paths": {
       "@/*": ["./src/*"],
       "@version": ["./version.json"],
-      "@trilogy-react/theme": ["./src/constants/theme.ts"],
+      "@trilogy-react/theme": ["./src/constants/theme/index.ts"],
       "@trilogy-react/constants/theme/theme": ["../../apps/cross-app/theme.ts"]
     },
     "types": [

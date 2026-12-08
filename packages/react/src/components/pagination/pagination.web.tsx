@@ -8,7 +8,7 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import type { PaginationProps } from "./pagination.types"
 import { usePagination } from "./usePagination"

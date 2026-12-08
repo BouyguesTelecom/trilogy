@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react-native"
 import { View } from "react-native"
 
 import { theme } from "../../../constants/theme"
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { AccordionItem } from "../item/accordionItem.native"
 import { AccordionHeader } from "./accordionHeader.native"
 

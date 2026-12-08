@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react-native"
 import { StyleSheet } from "react-native"
 
 import { theme } from "../../../constants/theme"
-import { TrilogyContextProvider } from "../../../contexts/trilogyContext.native"
+import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { CardContent } from "./cardContent.native"
 
 it("updates memoized content when children and theme change", async () => {

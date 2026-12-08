@@ -6,7 +6,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { Text as TrilogyText } from "../text/text.native"
 import { Title } from "../title/title.native"
@@ -47,7 +47,7 @@ export const Alert: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
 
     return (
       <View
@@ -57,27 +57,21 @@ export const Alert: ForwardRefExoticComponent<
         nativeID={testId}
         accessibilityRole="alert"
         style={[
-          themedStyles.default[mode].baseContainer,
+          themedStyles[theme][mode].baseContainer,
           styles.container,
-          themedStyles.default[mode][`${status}View`],
+          themedStyles[theme][mode][`${status}View`],
           style as StyleProp<ViewStyle>,
         ]}
       >
         {typeof icon === "string" || typeof icon === "number" ? (
-          <Text style={themedStyles.default[mode][`${status}Text`]}>
-            {icon}
-          </Text>
+          <Text style={themedStyles[theme][mode][`${status}Text`]}>{icon}</Text>
         ) : (
           icon
         )}
         {(title != null || description != null) && (
-          <View
-            style={[themedStyles.default[mode].baseContent, styles.content]}
-          >
+          <View style={[themedStyles[theme][mode].baseContent, styles.content]}>
             {typeof title === "string" || typeof title === "number" ? (
-              <Title style={themedStyles.default[mode].baseTitle}>
-                {title}
-              </Title>
+              <Title style={themedStyles[theme][mode].baseTitle}>{title}</Title>
             ) : (
               title
             )}
@@ -85,7 +79,7 @@ export const Alert: ForwardRefExoticComponent<
             typeof description === "number" ? (
               <TrilogyText
                 size="sm"
-                style={themedStyles.default[mode].baseDescription}
+                style={themedStyles[theme][mode].baseDescription}
               >
                 {description}
               </TrilogyText>

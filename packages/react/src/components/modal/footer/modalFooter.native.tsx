@@ -7,7 +7,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { themedStyles } from "./modalFooter.styles.native"
 import type { ModalFooterProps } from "./modalFooter.types"
@@ -26,13 +26,13 @@ export const ModalFooter: ForwardRefExoticComponent<
   PropsWithChildren<ModalFooterProps> & RefAttributes<ComponentRef<typeof View>>
 > = forwardRef<ComponentRef<typeof View>, PropsWithChildren<ModalFooterProps>>(
   ({ children, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     return (
       <View
         ref={ref}
         nativeID={id}
         testID={testId}
-        style={[themedStyles.default[mode].view, style as StyleProp<ViewStyle>]}
+        style={[themedStyles[theme][mode].view, style as StyleProp<ViewStyle>]}
       >
         {children}
       </View>

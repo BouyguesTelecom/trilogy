@@ -9,7 +9,7 @@ import {
 } from "react"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useCardBackground } from "../cardBackground.native"
 import { themedStyles } from "./cardFooter.styles.native"
@@ -32,7 +32,7 @@ export const CardFooter: ForwardRefExoticComponent<
   PropsWithChildren<CardFooterProps> & RefAttributes<CardFooterNativeRef>
 > = forwardRef<CardFooterNativeRef, PropsWithChildren<CardFooterProps>>(
   ({ children, background, padding, id, testId, style }, ref) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const color = useCardBackground(background)
     const backgroundStyle = useMemo(
       () =>
@@ -43,12 +43,12 @@ export const CardFooter: ForwardRefExoticComponent<
       () =>
         Children.map(children, (child) =>
           typeof child === "string" || typeof child === "number" ? (
-            <Text style={themedStyles.default[mode].baseText}>{child}</Text>
+            <Text style={themedStyles[theme][mode].baseText}>{child}</Text>
           ) : (
             child
           )
         ),
-      [children, mode]
+      [children, mode, theme]
     )
     return (
       <View
@@ -56,9 +56,9 @@ export const CardFooter: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         style={[
-          themedStyles.default[mode].baseView,
+          themedStyles[theme][mode].baseView,
           padding &&
-            themedStyles.default[mode][
+            themedStyles[theme][mode][
               `padding${padding.charAt(0).toUpperCase()}${padding.slice(1)}` as keyof (typeof themedStyles.default)[typeof mode]
             ],
           backgroundStyle,

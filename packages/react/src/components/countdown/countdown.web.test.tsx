@@ -4,7 +4,7 @@ import { createRef } from "react"
 import { act, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { CountdownFormat, CountdownSize } from "./countdown.types"
 import { Countdown } from "./countdown.web"
 

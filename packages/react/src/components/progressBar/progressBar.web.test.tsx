@@ -4,7 +4,7 @@ import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { ProgressBarItem } from "./item/progressBarItem.web"
 import { ProgressBarItems } from "./items/progressBarItems.web"
 import { ProgressBarLabel } from "./label/progressBarLabel.web"

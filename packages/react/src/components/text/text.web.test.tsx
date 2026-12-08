@@ -1,5 +1,5 @@
 import { createRef } from "react"
-import { TrilogyContextProvider } from "@/contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "@/contexts/trilogyContext"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 

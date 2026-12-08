@@ -13,7 +13,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { themedStyles } from "./price.styles.native"
 import {
@@ -73,7 +73,7 @@ export const Price: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const inline = variant === PriceVariant.inline
     const sizeKey = size as PriceSize
     const sizeSuffix = capitalize(sizeKey)
@@ -109,18 +109,18 @@ export const Price: ForwardRefExoticComponent<
     )
 
     const renderInline = () => (
-      <View style={themedStyles.default[mode].inlineRow}>
+      <View style={themedStyles[theme][mode].inlineRow}>
         {old && (
           <PriceStrike
             lineStyle={
-              themedStyles.default[mode][`strike${colorSuffix}`] as ViewStyle
+              themedStyles[theme][mode][`strike${colorSuffix}`] as ViewStyle
             }
           >
             <Text>
               <Text
                 style={[
-                  themedStyles.default[mode][`old${sizeSuffix}`],
-                  themedStyles.default[mode][`muted${colorSuffix}`],
+                  themedStyles[theme][mode][`old${sizeSuffix}`],
+                  themedStyles[theme][mode][`muted${colorSuffix}`],
                 ]}
               >
                 {old.sign}
@@ -128,8 +128,8 @@ export const Price: ForwardRefExoticComponent<
               </Text>
               <Text
                 style={[
-                  themedStyles.default[mode][`old${sizeSuffix}`],
-                  themedStyles.default[mode][`muted${colorSuffix}`],
+                  themedStyles[theme][mode][`old${sizeSuffix}`],
+                  themedStyles[theme][mode][`muted${colorSuffix}`],
                 ]}
               >
                 {currency}
@@ -138,8 +138,8 @@ export const Price: ForwardRefExoticComponent<
               {period && (
                 <Text
                   style={[
-                    themedStyles.default[mode][`inlineOldPeriod${sizeSuffix}`],
-                    themedStyles.default[mode][`muted${colorSuffix}`],
+                    themedStyles[theme][mode][`inlineOldPeriod${sizeSuffix}`],
+                    themedStyles[theme][mode][`muted${colorSuffix}`],
                   ]}
                 >
                   /{period}
@@ -151,8 +151,8 @@ export const Price: ForwardRefExoticComponent<
         <Text>
           <Text
             style={[
-              themedStyles.default[mode][`amount${sizeSuffix}`],
-              themedStyles.default[mode][`colors${colorSuffix}`],
+              themedStyles[theme][mode][`amount${sizeSuffix}`],
+              themedStyles[theme][mode][`colors${colorSuffix}`],
             ]}
           >
             {current.sign}
@@ -160,8 +160,8 @@ export const Price: ForwardRefExoticComponent<
           </Text>
           <Text
             style={[
-              themedStyles.default[mode][`amount${sizeSuffix}`],
-              themedStyles.default[mode][`colors${colorSuffix}`],
+              themedStyles[theme][mode][`amount${sizeSuffix}`],
+              themedStyles[theme][mode][`colors${colorSuffix}`],
             ]}
           >
             {currency}
@@ -170,8 +170,8 @@ export const Price: ForwardRefExoticComponent<
           {period && (
             <Text
               style={[
-                themedStyles.default[mode][`inlinePeriod${sizeSuffix}`],
-                themedStyles.default[mode][`colors${colorSuffix}`],
+                themedStyles[theme][mode][`inlinePeriod${sizeSuffix}`],
+                themedStyles[theme][mode][`colors${colorSuffix}`],
               ]}
             >
               /{period}
@@ -180,8 +180,8 @@ export const Price: ForwardRefExoticComponent<
           {mention && (
             <Text
               style={[
-                themedStyles.default[mode][`amount${sizeSuffix}`],
-                themedStyles.default[mode][`colors${colorSuffix}`],
+                themedStyles[theme][mode][`amount${sizeSuffix}`],
+                themedStyles[theme][mode][`colors${colorSuffix}`],
               ]}
             >
               {mention}
@@ -192,28 +192,28 @@ export const Price: ForwardRefExoticComponent<
     )
 
     const renderStacked = () => (
-      <View style={themedStyles.default[mode].row}>
+      <View style={themedStyles[theme][mode].row}>
         {old && (
           <PriceStrike
-            style={themedStyles.default[mode].group}
+            style={themedStyles[theme][mode].group}
             lineStyle={
-              themedStyles.default[mode][`strike${colorSuffix}`] as ViewStyle
+              themedStyles[theme][mode][`strike${colorSuffix}`] as ViewStyle
             }
           >
             <Text
               style={[
-                themedStyles.default[mode][`old${sizeSuffix}`],
-                themedStyles.default[mode][`muted${colorSuffix}`],
+                themedStyles[theme][mode][`old${sizeSuffix}`],
+                themedStyles[theme][mode][`muted${colorSuffix}`],
               ]}
             >
               {old.sign}
               {old.integer}
             </Text>
-            <View style={themedStyles.default[mode].side}>
+            <View style={themedStyles[theme][mode].side}>
               <Text
                 style={[
-                  themedStyles.default[mode][`oldSuffix${sizeSuffix}`],
-                  themedStyles.default[mode][`muted${colorSuffix}`],
+                  themedStyles[theme][mode][`oldSuffix${sizeSuffix}`],
+                  themedStyles[theme][mode][`muted${colorSuffix}`],
                 ]}
               >
                 {currency}
@@ -222,8 +222,8 @@ export const Price: ForwardRefExoticComponent<
               {period && (
                 <Text
                   style={[
-                    themedStyles.default[mode][`oldPeriod${sizeSuffix}`],
-                    themedStyles.default[mode][`muted${colorSuffix}`],
+                    themedStyles[theme][mode][`oldPeriod${sizeSuffix}`],
+                    themedStyles[theme][mode][`muted${colorSuffix}`],
                   ]}
                 >
                   /{period}
@@ -232,22 +232,22 @@ export const Price: ForwardRefExoticComponent<
             </View>
           </PriceStrike>
         )}
-        <View style={themedStyles.default[mode].group}>
+        <View style={themedStyles[theme][mode].group}>
           <Text
             style={[
-              themedStyles.default[mode][`amount${sizeSuffix}`],
-              themedStyles.default[mode][`colors${colorSuffix}`],
+              themedStyles[theme][mode][`amount${sizeSuffix}`],
+              themedStyles[theme][mode][`colors${colorSuffix}`],
             ]}
           >
             {current.sign}
             {current.integer}
           </Text>
-          <View style={themedStyles.default[mode].side}>
-            <View style={themedStyles.default[mode].top}>
+          <View style={themedStyles[theme][mode].side}>
+            <View style={themedStyles[theme][mode].top}>
               <Text
                 style={[
-                  themedStyles.default[mode][`suffix${sizeSuffix}`],
-                  themedStyles.default[mode][`colors${colorSuffix}`],
+                  themedStyles[theme][mode][`suffix${sizeSuffix}`],
+                  themedStyles[theme][mode][`colors${colorSuffix}`],
                 ]}
               >
                 {currency}
@@ -256,8 +256,8 @@ export const Price: ForwardRefExoticComponent<
               {mention && (
                 <Text
                   style={[
-                    themedStyles.default[mode][`suffix${sizeSuffix}`],
-                    themedStyles.default[mode][`colors${colorSuffix}`],
+                    themedStyles[theme][mode][`suffix${sizeSuffix}`],
+                    themedStyles[theme][mode][`colors${colorSuffix}`],
                   ]}
                 >
                   {mention}
@@ -267,8 +267,8 @@ export const Price: ForwardRefExoticComponent<
             {period && (
               <Text
                 style={[
-                  themedStyles.default[mode][`period${sizeSuffix}`],
-                  themedStyles.default[mode][`colors${colorSuffix}`],
+                  themedStyles[theme][mode][`period${sizeSuffix}`],
+                  themedStyles[theme][mode][`colors${colorSuffix}`],
                 ]}
               >
                 /{period}
@@ -288,15 +288,15 @@ export const Price: ForwardRefExoticComponent<
         nativeID={id}
         testID={testId}
         style={[
-          themedStyles.default[mode].container,
+          themedStyles[theme][mode].container,
           style as StyleProp<ViewStyle>,
         ]}
       >
         {label && (
           <Text
             style={[
-              themedStyles.default[mode][`label${sizeSuffix}`],
-              themedStyles.default[mode][`muted${colorSuffix}`],
+              themedStyles[theme][mode][`label${sizeSuffix}`],
+              themedStyles[theme][mode][`muted${colorSuffix}`],
             ]}
           >
             {label}

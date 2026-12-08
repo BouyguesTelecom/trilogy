@@ -9,7 +9,7 @@ import {
 } from "react"
 import { View, type StyleProp, type ViewStyle } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import {
   AccordionItemContext,
@@ -48,7 +48,7 @@ export const AccordionItem: ForwardRefExoticComponent<
       onClick,
       disabled,
     })
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const [hovered, setHovered] = useState(false)
     const handlePointerEnter = useCallback(
       (event: { nativeEvent: { pointerType?: string } }) => {
@@ -66,10 +66,10 @@ export const AccordionItem: ForwardRefExoticComponent<
           onPointerEnter={handlePointerEnter}
           onPointerLeave={handlePointerLeave}
           style={[
-            themedStyles.default[mode].itemView,
+            themedStyles[theme][mode].itemView,
             styles.itemView,
-            hovered && !state.disabled && themedStyles.default[mode].itemHover,
-            state.disabled && themedStyles.default[mode].itemDisabled,
+            hovered && !state.disabled && themedStyles[theme][mode].itemHover,
+            state.disabled && themedStyles[theme][mode].itemDisabled,
             style as StyleProp<ViewStyle>,
           ]}
         >

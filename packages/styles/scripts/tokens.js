@@ -11,7 +11,10 @@ const repoRoot = path.resolve(scriptDir, "../../..")
 const figmaDir = path.join(repoRoot, "packages/figma/src")
 const outputDir = path.join(repoRoot, "packages/styles/src/variables")
 const interfacesDir = path.join(repoRoot, "packages/react/src/interfaces")
-const themeFile = path.join(repoRoot, "packages/react/src/constants/theme.ts")
+const themeFile = path.join(
+  repoRoot,
+  "packages/react/src/constants/theme/theme.ts"
+)
 
 const tokenSources = {
   primitives: {

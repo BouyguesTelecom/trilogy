@@ -2,7 +2,7 @@ import { createRef } from "react"
 import { fireEvent, render, screen } from "@testing-library/react"
 import { beforeAll, describe, expect, it, vi } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { Slider } from "./slider.web"
 
 beforeAll(() => {

@@ -26,7 +26,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useSegmentedControl } from "../segmentedControlContext"
 import { styles, themedStyles } from "./segmentedControlItem.styles.native"
@@ -70,7 +70,7 @@ export const SegmentedControlItem: ForwardRefExoticComponent<
     ref
   ) => {
     const control = useSegmentedControl()
-    const { mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
     const reducedMotion = useReducedMotion()
     const checked = control.value === value
     const off = control.disabled || !!disabled
@@ -95,14 +95,14 @@ export const SegmentedControlItem: ForwardRefExoticComponent<
         withText(
           children,
           off
-            ? themedStyles.default[mode].textDisabled
-            : themedStyles.default[mode].textNormal
+            ? themedStyles[theme][mode].textDisabled
+            : themedStyles[theme][mode].textNormal
         ),
-      [children, mode, off]
+      [children, mode, off, theme]
     )
     const checkedChildren = useMemo(
-      () => withText(children, themedStyles.default[mode].textChecked),
-      [children, mode]
+      () => withText(children, themedStyles[theme][mode].textChecked),
+      [children, mode, theme]
     )
     return (
       <Pressable
@@ -111,9 +111,9 @@ export const SegmentedControlItem: ForwardRefExoticComponent<
         testID={testId}
         style={({ pressed }) => [
           styles.item,
-          themedStyles.default[mode].item,
-          off && !checked && themedStyles.default[mode].itemDisabled,
-          pressed && !checked && !off && themedStyles.default[mode].itemPressed,
+          themedStyles[theme][mode].item,
+          off && !checked && themedStyles[theme][mode].itemDisabled,
+          pressed && !checked && !off && themedStyles[theme][mode].itemPressed,
           style as StyleProp<ViewStyle>,
         ]}
         disabled={off}

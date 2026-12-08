@@ -4,7 +4,7 @@ import { createRef } from "react"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
 
-import { TrilogyContextProvider } from "../../contexts/trilogyContext.web"
+import { TrilogyContextProvider } from "../../contexts/trilogyContext"
 import { TextColor } from "../text/text.types"
 import { ProgressCircleContent } from "./content/progressCircleContent.web"
 import { ProgressCircleItem } from "./item/progressCircleItem.web"

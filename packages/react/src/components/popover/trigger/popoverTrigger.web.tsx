@@ -5,7 +5,7 @@ import {
   type RefAttributes,
 } from "react"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { usePopoverAnchor } from "../popoverAnchorContext.web"
 import { usePopover } from "../popoverContext"

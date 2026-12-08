@@ -11,6 +11,7 @@ import {
   type RefAttributes,
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { Portal } from "@gorhom/portal"
 import {
   Platform,
@@ -24,7 +25,7 @@ import {
 } from "react-native"
 import { FullWindowOverlay } from "react-native-screens"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { DropdownContext, useDropdown } from "../dropdownContext"
 import { useDropdownNativeAnchor } from "../dropdownNativeAnchorContext.native"
@@ -51,7 +52,8 @@ export const DropdownMenu: ForwardRefExoticComponent<
   const state = useDropdown()
   const anchor = useDropdownNativeAnchor()
   const { setMenuFrame, setTriggerFrame, triggerFrame, triggerRef } = anchor
-  const { mode, spacings } = useTrilogyContext()
+  const { mode, theme } = useTrilogyContext()
+  const spacings = getConsumerTheme(theme).spacings
   const { width: screenWidth, height: screenHeight } = useWindowDimensions()
   const menuRef = useRef<ComponentRef<typeof ScrollView>>(null)
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 })
@@ -164,7 +166,7 @@ export const DropdownMenu: ForwardRefExoticComponent<
         onContentSizeChange={handleContentSizeChange}
         style={[
           styles.menuView,
-          themedStyles.default[mode].menuView,
+          themedStyles[theme][mode].menuView,
           panelPosition,
           style as StyleProp<ViewStyle>,
         ]}

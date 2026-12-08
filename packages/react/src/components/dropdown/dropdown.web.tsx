@@ -9,9 +9,9 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useClickOutside } from "@/hooks/useClickOutside.web"
-import { useHashClass } from "@/hooks/useHashClass.web"
-import { useScrollLock } from "@/hooks/useScrollLock.web"
+import { useClickOutside } from "@/hooks/useClickOutside"
+import { useHashClass } from "@/hooks/useHashClass"
+import { useScrollLock } from "@/hooks/useScrollLock"
 
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"

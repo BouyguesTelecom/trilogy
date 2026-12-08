@@ -4,7 +4,7 @@ import {
   type RefAttributes,
 } from "react"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { useTooltip } from "../tooltipContext"
 import type { TooltipTriggerProps } from "./tooltipTrigger.types"

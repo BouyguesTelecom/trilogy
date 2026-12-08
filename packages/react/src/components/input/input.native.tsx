@@ -9,6 +9,7 @@ import {
   type RefAttributes,
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import {
   Text,
   TextInput,
@@ -24,7 +25,7 @@ import {
   type TextStyle,
 } from "react-native"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { Label } from "../label/label.native"
 import { styles, themedStyles } from "./input.styles.native"
@@ -127,7 +128,8 @@ export const Input: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { colors, mode } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const colors = getConsumerTheme(theme).colors
     const sampleId = useId()
     const helpId = useId()
     const hasAddOn = addOnStart !== undefined || addOnEnd !== undefined
@@ -267,44 +269,42 @@ export const Input: ForwardRefExoticComponent<
         aria-invalid={status === InputStatus.error || undefined}
         aria-required={required}
         style={[
-          themedStyles.default[mode].inputBase,
+          themedStyles[theme][mode].inputBase,
           styles.inputBase,
-          hasAddOn && themedStyles.default[mode].inputAddOn,
+          hasAddOn && themedStyles[theme][mode].inputAddOn,
           hasAddOn && styles.inputAddOn,
-          !hasAddOn && focused && themedStyles.default[mode].inputFocused,
+          !hasAddOn && focused && themedStyles[theme][mode].inputFocused,
           !hasAddOn && focused && styles.inputFocused,
           !hasAddOn &&
             status === InputStatus.success &&
-            themedStyles.default[mode].inputSuccess,
+            themedStyles[theme][mode].inputSuccess,
           !hasAddOn &&
             status === InputStatus.warning &&
-            themedStyles.default[mode].inputWarning,
+            themedStyles[theme][mode].inputWarning,
           !hasAddOn &&
             status === InputStatus.error &&
-            themedStyles.default[mode].inputError,
-          disabled && themedStyles.default[mode].inputDisabled,
+            themedStyles[theme][mode].inputError,
+          disabled && themedStyles[theme][mode].inputDisabled,
           style as StyleProp<TextStyle>,
         ]}
       />
     )
     return (
       <View
-        style={[themedStyles.default[mode].containerView, styles.containerView]}
+        style={[themedStyles[theme][mode].containerView, styles.containerView]}
       >
         {label ? (
           <Label>
             {label}
             {required ? (
-              <Text style={themedStyles.default[mode].requiredText}>
-                {" *"}
-              </Text>
+              <Text style={themedStyles[theme][mode].requiredText}>{" *"}</Text>
             ) : null}
           </Label>
         ) : null}
         {label && sample ? (
           <Text
             nativeID={sampleId}
-            style={themedStyles.default[mode].sampleText}
+            style={themedStyles[theme][mode].sampleText}
           >
             {sample}
           </Text>
@@ -312,26 +312,26 @@ export const Input: ForwardRefExoticComponent<
         {hasAddOn ? (
           <View
             style={[
-              themedStyles.default[mode].controlBase,
+              themedStyles[theme][mode].controlBase,
               styles.controlBase,
-              focused && themedStyles.default[mode].controlFocused,
+              focused && themedStyles[theme][mode].controlFocused,
               focused && styles.controlFocused,
               status === InputStatus.success &&
-                themedStyles.default[mode].controlSuccess,
+                themedStyles[theme][mode].controlSuccess,
               status === InputStatus.warning &&
-                themedStyles.default[mode].controlWarning,
+                themedStyles[theme][mode].controlWarning,
               status === InputStatus.error &&
-                themedStyles.default[mode].controlError,
-              disabled && themedStyles.default[mode].controlDisabled,
+                themedStyles[theme][mode].controlError,
+              disabled && themedStyles[theme][mode].controlDisabled,
             ]}
           >
             {addOnStart !== undefined && (
               <View
-                style={[themedStyles.default[mode].addOnView, styles.addOnView]}
+                style={[themedStyles[theme][mode].addOnView, styles.addOnView]}
               >
                 {typeof addOnStart === "string" ||
                 typeof addOnStart === "number" ? (
-                  <Text style={themedStyles.default[mode].addOnText}>
+                  <Text style={themedStyles[theme][mode].addOnText}>
                     {addOnStart}
                   </Text>
                 ) : (
@@ -342,11 +342,11 @@ export const Input: ForwardRefExoticComponent<
             {inputField}
             {addOnEnd !== undefined && (
               <View
-                style={[themedStyles.default[mode].addOnView, styles.addOnView]}
+                style={[themedStyles[theme][mode].addOnView, styles.addOnView]}
               >
                 {typeof addOnEnd === "string" ||
                 typeof addOnEnd === "number" ? (
-                  <Text style={themedStyles.default[mode].addOnText}>
+                  <Text style={themedStyles[theme][mode].addOnText}>
                     {addOnEnd}
                   </Text>
                 ) : (
@@ -364,14 +364,14 @@ export const Input: ForwardRefExoticComponent<
             testID="input-help"
             style={
               disabled
-                ? themedStyles.default[mode].helpDisabled
+                ? themedStyles[theme][mode].helpDisabled
                 : status === InputStatus.success
-                  ? themedStyles.default[mode].helpSuccess
+                  ? themedStyles[theme][mode].helpSuccess
                   : status === InputStatus.warning
-                    ? themedStyles.default[mode].helpWarning
+                    ? themedStyles[theme][mode].helpWarning
                     : status === InputStatus.error
-                      ? themedStyles.default[mode].helpError
-                      : themedStyles.default[mode].helpDefault
+                      ? themedStyles[theme][mode].helpError
+                      : themedStyles[theme][mode].helpDefault
             }
           >
             {help}

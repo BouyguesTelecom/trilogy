@@ -14,7 +14,7 @@ import {
 } from "react"
 import { clsx } from "@/utils/clsx"
 
-import { useHashClass } from "@/hooks/useHashClass.web"
+import { useHashClass } from "@/hooks/useHashClass"
 
 import { TextColor } from "../../text/text.types"
 import { Tab } from "../tab"

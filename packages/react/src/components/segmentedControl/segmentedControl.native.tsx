@@ -9,6 +9,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import {
   View,
   type LayoutChangeEvent,
@@ -22,7 +23,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated"
 
-import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
+import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { styles, themedStyles } from "./segmentedControl.styles.native"
 import type { SegmentedControlProps } from "./segmentedControl.types"
@@ -72,7 +73,8 @@ export const SegmentedControl: ForwardRefExoticComponent<
     },
     ref
   ) => {
-    const { mode, spacings } = useTrilogyContext()
+    const { mode, theme } = useTrilogyContext()
+    const spacings = getConsumerTheme(theme).spacings
     const gap = spacings.spacingXxs
     const reducedMotion = useReducedMotion()
     const { value: current, select } = useSegmentedControlValue({
@@ -130,7 +132,7 @@ export const SegmentedControl: ForwardRefExoticComponent<
           testID={testId}
           style={[
             styles.root,
-            themedStyles.default[mode].root,
+            themedStyles[theme][mode].root,
             style as StyleProp<ViewStyle>,
           ]}
           accessibilityRole="radiogroup"
@@ -139,7 +141,7 @@ export const SegmentedControl: ForwardRefExoticComponent<
         >
           <View
             testID="segmented-control-track"
-            style={[styles.track, themedStyles.default[mode].track]}
+            style={[styles.track, themedStyles[theme][mode].track]}
             onLayout={onLayout}
           >
             <Animated.View
@@ -147,7 +149,7 @@ export const SegmentedControl: ForwardRefExoticComponent<
               pointerEvents="none"
               style={[
                 styles.indicator,
-                themedStyles.default[mode].indicator,
+                themedStyles[theme][mode].indicator,
                 indicatorAnimated,
               ]}
             />
