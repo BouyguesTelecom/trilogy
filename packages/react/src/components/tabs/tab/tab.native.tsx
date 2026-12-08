@@ -12,7 +12,6 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -31,31 +30,13 @@ import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 import { useTabList } from "../list/tabListContext"
 import { useTabs } from "../tabsContext"
 import { useTabsIndex } from "../tabsIndex"
-import { themedStyles } from "./tab.styles.native"
+import { styles, themedStyles } from "./tab.styles.native"
 import type { TabProps } from "./tab.types"
 
 export type TabNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TabProps>
 
 const SLIDE_DURATION = 250
-
-const styles = StyleSheet.create({
-  tabRoot: { alignItems: "center", justifyContent: "flex-end", flexShrink: 0 },
-  tabFullWidth: { flexGrow: 1 },
-  tabPressed: { opacity: 0.7 },
-  labelView: { alignItems: "center", justifyContent: "center" },
-  labelSizer: { textAlign: "center", opacity: 0 },
-  labelOverlay: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
-    textAlign: "center",
-  },
-  lineTrack: { position: "absolute", left: 0, right: 0, bottom: 0 },
-  lineIndicator: { position: "absolute", left: 0, right: 0, bottom: 0 },
-})
 
 const isText = (child: ReactNode): child is string | number =>
   typeof child === "string" || typeof child === "number"

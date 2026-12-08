@@ -27,3 +27,14 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, CardImageStyles>>
+
+type ComponentStaticStyles = {
+  baseImage: ImageStyle
+  horizontalImage: ImageStyle
+}
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    baseImage: { alignSelf: "stretch" },
+    horizontalImage: { flex: 1, minWidth: 0 },
+  })

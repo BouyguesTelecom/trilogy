@@ -6,21 +6,17 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./inputSecurity.styles.native"
+import { styles, themedStyles } from "./inputSecurity.styles.native"
 import type { InputSecurityProps } from "./inputSecurity.types"
 import { InputSecurityContext } from "./inputSecurityContext"
 import { getInputSecurityProgress } from "./inputSecurityProgress"
 
 export type InputSecurityNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<InputSecurityProps>
-
-const styles = StyleSheet.create({
-  rootView: { alignSelf: "stretch", width: "100%" },
-})
 
 /**
  * InputSecurity wraps the requirements of an input. The `InputProgressBar` inside it follows the `valid` rules of the `InputRules` inside it, with no value to compute.

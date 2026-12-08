@@ -7,25 +7,17 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressBar } from "../progressBarContext"
 import { getRatio } from "../progressBarMath"
-import { themedStyles } from "./progressBarMark.styles.native"
+import { styles, themedStyles } from "./progressBarMark.styles.native"
 import type { ProgressBarMarkProps } from "./progressBarMark.types"
 
 export type ProgressBarMarkNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<ProgressBarMarkProps>
-
-const styles = StyleSheet.create({ mark: { position: "absolute", top: 0 } })
 
 /**
  * ProgressBarMark is one mark below the track of a progress bar, placed at a value of the scale.

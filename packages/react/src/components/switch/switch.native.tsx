@@ -10,7 +10,6 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
-  StyleSheet,
   View,
   type GestureResponderEvent,
   type StyleProp,
@@ -26,20 +25,13 @@ import Animated, {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Label } from "../label/label.native"
-import { themedStyles } from "./switch.styles.native"
+import { styles, themedStyles } from "./switch.styles.native"
 import { SwitchLabelPlacement, type SwitchProps } from "./switch.types"
 import { useSwitchState } from "./switchState"
 
 export type SwitchNativeRef = ComponentRef<typeof Pressable>
 
 const SLIDE_DURATION = 150
-
-const styles = StyleSheet.create({
-  root: { flexDirection: "row", alignItems: "center" },
-  fit: { alignSelf: "auto" },
-  fullWidth: { alignSelf: "stretch", justifyContent: "space-between" },
-  track: { justifyContent: "center" },
-})
 
 /**
  * Switch turns a setting on or off. It is a pressable element with the `switch` role, drawn as a track with a thumb that slides, and an optional label before or after it.

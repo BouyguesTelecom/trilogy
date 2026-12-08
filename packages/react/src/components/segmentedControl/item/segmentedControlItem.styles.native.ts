@@ -2,6 +2,8 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type SegmentedControlItemFixedStyles = { item: ViewStyle; layer: ViewStyle }
+
 type SegmentedControlItemStyles = {
   item: ViewStyle
   itemPressed: ViewStyle
@@ -10,6 +12,19 @@ type SegmentedControlItemStyles = {
   textChecked: TextStyle
   textDisabled: TextStyle
 }
+
+export const styles: SegmentedControlItemFixedStyles = StyleSheet.create({
+  item: { flex: 1, alignItems: "center", justifyContent: "center" },
+  layer: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+})
 
 export const themedStyles: Record<
   string,

@@ -2,6 +2,22 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type ModalContentFixedStyles = {
+  overlay: ViewStyle
+  backdrop: ViewStyle
+  content: ViewStyle
+}
+
+export const styles: ModalContentFixedStyles = StyleSheet.create({
+  overlay: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  backdrop: StyleSheet.absoluteFill,
+  content: { width: "90%", maxHeight: "90%", overflow: "hidden" },
+})
+
 type ModalContentThemeStyles = {
   overlay: ViewStyle
   backdrop: ViewStyle

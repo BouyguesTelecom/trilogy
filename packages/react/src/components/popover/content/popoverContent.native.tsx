@@ -13,7 +13,6 @@ import {
 import { Portal } from "@gorhom/portal"
 import {
   Platform,
-  StyleSheet,
   useWindowDimensions,
   View,
   type LayoutChangeEvent,
@@ -30,7 +29,7 @@ import {
   usePopoverNativeAnchor,
   type PopoverNativeFrame,
 } from "../popoverNativeAnchorContext.native"
-import { themedStyles } from "./popoverContent.styles.native"
+import { styles, themedStyles } from "./popoverContent.styles.native"
 import type { PopoverContentProps } from "./popoverContent.types"
 
 interface PositionInput {
@@ -42,18 +41,6 @@ interface PositionInput {
   gap: number
   placement: PopoverProps["placement"]
 }
-
-const styles = StyleSheet.create({
-  overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
-  content: {
-    position: "absolute",
-    alignSelf: "flex-start",
-    boxShadow: "0px 4px 12px rgba(0,0,0,0.14)",
-    elevation: 8,
-    flexGrow: 0,
-    flexShrink: 1,
-  },
-})
 
 // Sans placement : sous le trigger, retournée au-dessus s'il manque de la place.
 function getPosition({

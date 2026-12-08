@@ -2,6 +2,12 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type FieldContentFixedStyles = { root: ViewStyle }
+
+export const styles: FieldContentFixedStyles = StyleSheet.create({
+  root: { flexShrink: 1 },
+})
+
 type FieldContentStyles = { root: ViewStyle }
 
 export const themedStyles: Record<

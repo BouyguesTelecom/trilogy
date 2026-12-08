@@ -2,6 +2,12 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type InputSecurityFixedStyles = { rootView: ViewStyle }
+
+export const styles: InputSecurityFixedStyles = StyleSheet.create({
+  rootView: { alignSelf: "stretch", width: "100%" },
+})
+
 type InputSecurityStyles = { rootView: ViewStyle }
 
 export const themedStyles: Record<

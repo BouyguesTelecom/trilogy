@@ -4,10 +4,17 @@ import { StyleSheet, type ViewStyle } from "react-native"
 
 import { StepStatus } from "./step.types"
 
+type StepFixedStyles = { step: ViewStyle; fill: ViewStyle }
+
 type StepStyles = {
   step: ViewStyle
   fill: ViewStyle
 } & Record<StepStatus, ViewStyle>
+
+export const styles: StepFixedStyles = StyleSheet.create({
+  step: { flex: 1, overflow: "hidden" },
+  fill: { position: "absolute", top: 0, bottom: 0, left: 0 },
+})
 
 export const themedStyles: Record<
   string,

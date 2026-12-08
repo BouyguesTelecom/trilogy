@@ -5,6 +5,11 @@ import { StyleSheet, type ViewStyle } from "react-native"
 import { TextColor } from "../../text/text.types"
 
 type ProgressBarItemStyles = Record<TextColor, ViewStyle>
+type ProgressBarItemFixedStyles = { base: ViewStyle }
+
+export const styles: ProgressBarItemFixedStyles = StyleSheet.create({
+  base: { flexBasis: 0, flexShrink: 0, minWidth: 0 },
+})
 
 export const themedStyles: Record<
   string,

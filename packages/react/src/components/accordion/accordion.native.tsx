@@ -5,18 +5,14 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./accordion.styles.native"
+import { styles, themedStyles } from "./accordion.styles.native"
 import type { AccordionProps } from "./accordion.types"
 
 export type AccordionNativeRef = ComponentRef<typeof View>
-
-const styles = StyleSheet.create({
-  groupView: { flexDirection: "column" },
-})
 
 /**
  * Accordion Component

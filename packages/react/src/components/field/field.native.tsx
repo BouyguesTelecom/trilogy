@@ -6,11 +6,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./field.styles.native"
+import { styles, themedStyles } from "./field.styles.native"
 import {
   FieldAlignItems,
   FieldJustifyContent,
@@ -20,19 +20,6 @@ import {
 
 export type FieldNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<FieldProps>
-
-const styles = StyleSheet.create({
-  rootHorizontal: { flexDirection: "row" },
-  alignCenter: { alignItems: "center" },
-  alignFlexStart: { alignItems: "flex-start" },
-  alignFlexEnd: { alignItems: "flex-end" },
-  alignStretch: { alignItems: "stretch" },
-  justifyCenter: { justifyContent: "center" },
-  justifyFlexStart: { justifyContent: "flex-start" },
-  justifyFlexEnd: { justifyContent: "flex-end" },
-  justifySpaceBetween: { justifyContent: "space-between" },
-  justifySpaceAround: { justifyContent: "space-around" },
-})
 
 /**
  * Field arranges a control with its label, description and error. Vertically, the parts are stacked; horizontally, they sit in a row, the control next to the content. `alignItems` and `justifyContent` place them, and are unset by default.

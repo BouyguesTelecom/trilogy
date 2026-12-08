@@ -10,7 +10,6 @@ import type { InteractionEvent } from "@/interfaces/interactionEvent/interaction
 import {
   Pressable,
   Modal as RNModal,
-  StyleSheet,
   View,
   type StyleProp,
   type ViewStyle,
@@ -19,18 +18,8 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useModalNative } from "../modalContext.native"
-import { themedStyles } from "./modalContent.styles.native"
+import { styles, themedStyles } from "./modalContent.styles.native"
 import type { ModalContentProps } from "./modalContent.types"
-
-const styles = StyleSheet.create({
-  overlay: {
-    flex: 1,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  backdrop: StyleSheet.absoluteFill,
-  content: { width: "90%", maxHeight: "90%", overflow: "hidden" },
-})
 
 /** ModalContent renders the native dialog above a backdrop.
  * @param children {ReactNode} Header, body and footer

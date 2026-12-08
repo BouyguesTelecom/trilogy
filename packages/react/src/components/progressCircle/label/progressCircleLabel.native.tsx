@@ -5,18 +5,16 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
+import { Text, type StyleProp, type TextStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressCircle } from "../progressCircleContext"
-import { themedStyles } from "./progressCircleLabel.styles.native"
+import { styles, themedStyles } from "./progressCircleLabel.styles.native"
 import type { ProgressCircleLabelProps } from "./progressCircleLabel.types"
 
 export type ProgressCircleLabelNativeRef = ComponentRef<typeof Text>
 type Props = PropsWithChildren<ProgressCircleLabelProps>
-
-const styles = StyleSheet.create({ label: { textAlign: "center" } })
 
 /**
  * ProgressCircleLabel shows a secondary text under the value in the center of a progress circle.

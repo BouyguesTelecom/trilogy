@@ -2,6 +2,26 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type SliderFixedStyles = Record<string, ViewStyle>
+
+export const styles: SliderFixedStyles = StyleSheet.create({
+  root: { alignSelf: "stretch" },
+  control: { justifyContent: "center" },
+  track: { position: "absolute", left: 0, right: 0 },
+  range: { position: "absolute" },
+  thumb: {
+    position: "absolute",
+    top: 0,
+    borderWidth: 1,
+    elevation: 2,
+    shadowColor: "#000000",
+    shadowOpacity: 0.16,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 1 },
+  },
+  mark: { position: "absolute", top: 0 },
+})
+
 type SliderStyles = {
   root: ViewStyle
   label: TextStyle

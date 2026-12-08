@@ -25,3 +25,23 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, CardGroupAddOnStyles>>
+
+type ComponentStaticStyles = {
+  baseView: ViewStyle
+  alignStart: ViewStyle
+  alignCenter: ViewStyle
+  alignEnd: ViewStyle
+}
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    baseView: {
+      zIndex: 1,
+      flexDirection: "row",
+      alignItems: "center",
+      overflow: "visible",
+    },
+    alignStart: { justifyContent: "flex-start" },
+    alignCenter: { justifyContent: "center" },
+    alignEnd: { justifyContent: "flex-end" },
+  })

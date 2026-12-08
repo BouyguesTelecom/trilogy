@@ -39,3 +39,22 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>
+
+type ComponentStaticStyles = {
+  headerText: TextStyle
+  headerView: ViewStyle
+  iconView: ViewStyle
+  iconOpen: ViewStyle
+}
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    headerText: { flexShrink: 1 },
+    headerView: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-between",
+    },
+    iconView: { marginLeft: "auto", flexShrink: 0 },
+    iconOpen: { transform: [{ rotate: "180deg" }] },
+  })

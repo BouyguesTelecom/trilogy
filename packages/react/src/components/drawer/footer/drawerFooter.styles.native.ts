@@ -2,6 +2,12 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type DrawerFooterFixedStyles = { baseView: ViewStyle }
+
+export const styles: DrawerFooterFixedStyles = StyleSheet.create({
+  baseView: { marginTop: "auto", flexShrink: 0 },
+})
+
 type DrawerFooterStyles = { baseView: ViewStyle }
 
 export const themedStyles: Record<

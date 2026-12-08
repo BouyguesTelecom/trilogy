@@ -2,6 +2,8 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type StickerFixedStyles = { base: ViewStyle }
+
 type StickerStyles = {
   baseView: ViewStyle
   baseText: TextStyle
@@ -12,6 +14,16 @@ type StickerStyles = {
   textColorPrimary: TextStyle
   textColorInverse: TextStyle
 }
+
+export const styles: StickerFixedStyles = StyleSheet.create({
+  base: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+})
 
 export const themedStyles: Record<
   string,

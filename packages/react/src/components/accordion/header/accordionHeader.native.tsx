@@ -11,7 +11,6 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -22,21 +21,10 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useAccordionItem } from "../accordionContext"
-import { themedStyles } from "./accordionHeader.styles.native"
+import { styles, themedStyles } from "./accordionHeader.styles.native"
 import type { AccordionHeaderProps } from "./accordionHeader.types"
 
 export type AccordionHeaderNativeRef = ComponentRef<typeof Pressable>
-
-const styles = StyleSheet.create({
-  headerText: { flexShrink: 1 },
-  headerView: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-  iconView: { marginLeft: "auto", flexShrink: 0 },
-  iconOpen: { transform: [{ rotate: "180deg" }] },
-})
 
 /**
  * AccordionHeader Component

@@ -13,7 +13,6 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -24,7 +23,7 @@ import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { usePopover } from "../popoverContext"
 import { usePopoverNativeAnchor } from "../popoverNativeAnchorContext.native"
-import { themedStyles } from "./popoverTrigger.styles.native"
+import { styles, themedStyles } from "./popoverTrigger.styles.native"
 import type { PopoverTriggerProps } from "./popoverTrigger.types"
 
 interface TriggerElementProps {
@@ -34,10 +33,6 @@ interface TriggerElementProps {
   accessibilityRole?: PressableProps["accessibilityRole"]
   accessibilityState?: PressableProps["accessibilityState"]
 }
-
-const styles = StyleSheet.create({
-  view: { alignSelf: "flex-start" },
-})
 
 /** PopoverTrigger toggles its popover content and exposes its child as the native anchor.
  * @param children {ReactNode} Text rendered in a pressable, or a single element used as the trigger

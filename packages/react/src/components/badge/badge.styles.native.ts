@@ -60,3 +60,48 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>
+
+type ComponentStaticStyles = {
+  baseContainer: ViewStyle
+  baseView: ViewStyle
+  anchorTopLeft: ViewStyle
+  anchorTopRight: ViewStyle
+  anchorBottomLeft: ViewStyle
+  anchorBottomRight: ViewStyle
+}
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    baseContainer: { alignSelf: "flex-start" },
+    baseView: {
+      alignSelf: "flex-start",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      flexShrink: 0,
+    },
+    anchorTopLeft: {
+      position: "absolute",
+      top: 0,
+      left: 0,
+      transform: [{ translateX: "-25%" }, { translateY: "-25%" }],
+    },
+    anchorTopRight: {
+      position: "absolute",
+      top: 0,
+      right: 0,
+      transform: [{ translateX: "25%" }, { translateY: "-25%" }],
+    },
+    anchorBottomLeft: {
+      position: "absolute",
+      bottom: 0,
+      left: 0,
+      transform: [{ translateX: "-25%" }, { translateY: "25%" }],
+    },
+    anchorBottomRight: {
+      position: "absolute",
+      bottom: 0,
+      right: 0,
+      transform: [{ translateX: "25%" }, { translateY: "25%" }],
+    },
+  })

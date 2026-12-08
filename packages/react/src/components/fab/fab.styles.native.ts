@@ -2,6 +2,42 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type FabFixedStyles = {
+  baseView: ViewStyle
+  baseIcon: ViewStyle
+  baseLabel: ViewStyle
+  baseLabelContent: ViewStyle
+  baseMeasure: ViewStyle
+  baseFixedLayer: ViewStyle
+}
+
+export const styles: FabFixedStyles = StyleSheet.create({
+  baseView: {
+    alignSelf: "flex-start",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    boxShadow: "0px 4px 12px rgba(0,0,0,0.14)",
+  },
+  baseIcon: { alignItems: "center", justifyContent: "center" },
+  baseLabel: { alignSelf: "stretch", overflow: "hidden" },
+  baseLabelContent: {
+    position: "absolute",
+    top: 0,
+    bottom: 0,
+    left: 0,
+    justifyContent: "center",
+  },
+  baseMeasure: { position: "absolute", flexDirection: "row", opacity: 0 },
+  baseFixedLayer: {
+    position: "absolute",
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
+  },
+})
+
 type FabStyles = {
   baseView: ViewStyle
   baseIcon: ViewStyle

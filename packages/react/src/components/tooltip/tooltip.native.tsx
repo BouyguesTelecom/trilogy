@@ -11,18 +11,13 @@ import {
   type RefAttributes,
   type SetStateAction,
 } from "react"
-import {
-  BackHandler,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
 import {
   useOverlayPortalRegistry,
   type OverlayOutsideTouch,
 } from "../overlayPortalProvider/overlayPortalProviderContext.native"
+import { styles } from "./tooltip.styles.native"
 import type { TooltipProps } from "./tooltip.types"
 import { TooltipContext, useTooltipState } from "./tooltipContext"
 import {
@@ -30,10 +25,6 @@ import {
   TooltipNativeAnchorContext,
   type TooltipNativeFrame,
 } from "./tooltipNativeAnchorContext.native"
-
-const styles = StyleSheet.create({
-  root: { alignSelf: "flex-start", position: "relative", zIndex: 1 },
-})
 
 /** Tooltip container: opens its content when the trigger is long-pressed. Requires `OverlayPortalProvider` at the application root.
  * @param children {ReactNode} Trigger and content

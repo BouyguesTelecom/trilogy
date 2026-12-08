@@ -37,3 +37,14 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>
+
+type ComponentStaticStyles = {
+  bodyView: ViewStyle
+  bodyHidden: ViewStyle
+}
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    bodyView: { flexDirection: "column" },
+    bodyHidden: { display: "none" },
+  })

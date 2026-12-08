@@ -3,6 +3,14 @@ import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 type SwitchStyles = Record<string, ViewStyle | TextStyle>
+type SwitchFixedStyles = Record<string, ViewStyle>
+
+export const styles: SwitchFixedStyles = StyleSheet.create({
+  root: { flexDirection: "row", alignItems: "center" },
+  fit: { alignSelf: "auto" },
+  fullWidth: { alignSelf: "stretch", justifyContent: "space-between" },
+  track: { justifyContent: "center" },
+})
 
 export const themedStyles: Record<
   string,

@@ -2,6 +2,13 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type DropdownItemFixedStyles = { baseView: ViewStyle; baseText: TextStyle }
+
+export const styles: DropdownItemFixedStyles = StyleSheet.create({
+  baseView: { flexDirection: "row", alignItems: "center" },
+  baseText: { flexShrink: 1, flexWrap: "wrap" },
+})
+
 type DropdownItemStyles = {
   baseView: ViewStyle
   baseText: TextStyle

@@ -86,3 +86,14 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>
+
+type ComponentStaticStyles = { baseLayout: ViewStyle }
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    baseLayout: {
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+    },
+  })

@@ -2,6 +2,20 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type InputRuleFixedStyles = {
+  rootView: ViewStyle
+  rootEnd: ViewStyle
+  textView: TextStyle
+  textEnd: TextStyle
+}
+
+export const styles: InputRuleFixedStyles = StyleSheet.create({
+  rootView: { width: "50%", flexDirection: "row", alignItems: "flex-start" },
+  rootEnd: { flexDirection: "row-reverse", paddingRight: 0 },
+  textView: { flexShrink: 1 },
+  textEnd: { textAlign: "right" },
+})
+
 type InputRuleStyles = {
   rootView: ViewStyle
   rootEnd: ViewStyle

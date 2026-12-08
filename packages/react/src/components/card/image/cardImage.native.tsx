@@ -5,26 +5,17 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import {
-  Image,
-  StyleSheet,
-  type ImageStyle,
-  type StyleProp,
-} from "react-native"
+import { Image, type ImageStyle, type StyleProp } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { CardOrientation } from "../card.types"
 import { useCardOrientation } from "../cardOrientation.native"
-import { themedStyles } from "./cardImage.styles.native"
+import { styles, themedStyles } from "./cardImage.styles.native"
 import type { CardImageProps } from "./cardImage.types"
 import { useImageRatio } from "./cardImageRatio.native"
 
 export type CardImageNativeRef = ComponentRef<typeof Image>
-const styles = StyleSheet.create({
-  baseImage: { alignSelf: "stretch" },
-  horizontalImage: { flex: 1, minWidth: 0 },
-})
 /** CardImage Component.
  * @param src {string} Image URI
  * @param alt {string} Accessible description

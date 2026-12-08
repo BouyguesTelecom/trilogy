@@ -7,24 +7,17 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { CardOrientation } from "../card.types"
 import { useCardBackground } from "../cardBackground.native"
 import { useCardOrientation } from "../cardOrientation.native"
-import { themedStyles } from "./cardContent.styles.native"
+import { styles, themedStyles } from "./cardContent.styles.native"
 import type { CardContentProps } from "./cardContent.types"
 
 export type CardContentNativeRef = ComponentRef<typeof View>
-const styles = StyleSheet.create({ horizontalView: { flex: 1, minWidth: 0 } })
 /** CardContent Component.
  * @param children {ReactNode} Card content
  * @param background {BackgroundColors} Optional semantic background

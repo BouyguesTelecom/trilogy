@@ -12,7 +12,6 @@ import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
@@ -22,13 +21,8 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useDropdown } from "../dropdownContext"
-import { themedStyles } from "./dropdownItem.styles.native"
+import { styles, themedStyles } from "./dropdownItem.styles.native"
 import type { DropdownItemProps } from "./dropdownItem.types"
-
-const styles = StyleSheet.create({
-  baseView: { flexDirection: "row", alignItems: "center" },
-  baseText: { flexShrink: 1, flexWrap: "wrap" },
-})
 
 /** DropdownItem selects an action and closes the menu.
  * @param children {ReactNode} Item content

@@ -5,18 +5,16 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
+import { Text, type StyleProp, type TextStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressBar } from "../progressBarContext"
-import { themedStyles } from "./progressBarValue.styles.native"
+import { styles, themedStyles } from "./progressBarValue.styles.native"
 import type { ProgressBarValueProps } from "./progressBarValue.types"
 
 export type ProgressBarValueNativeRef = ComponentRef<typeof Text>
 type Props = PropsWithChildren<ProgressBarValueProps>
-
-const styles = StyleSheet.create({ text: { marginLeft: "auto" } })
 
 /**
  * ProgressBarValue shows the current value of a progress bar at the top right; the progress bar already announces it, so it is hidden from assistive technologies.

@@ -10,7 +10,6 @@ import {
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
-  StyleSheet,
   Text,
   TextInput,
   View,
@@ -28,7 +27,7 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Label } from "../label/label.native"
-import { themedStyles } from "./input.styles.native"
+import { styles, themedStyles } from "./input.styles.native"
 import { InputStatus, InputType, type InputProps } from "./input.types"
 import { InputProgressBar } from "./progressBar/inputProgressBar.native"
 import { InputRule } from "./rule/inputRule.native"
@@ -36,16 +35,6 @@ import { InputRules } from "./rules/inputRules.native"
 import { InputSecurity } from "./security/inputSecurity.native"
 
 export type InputNativeRef = ComponentRef<typeof TextInput>
-
-const styles = StyleSheet.create({
-  containerView: { alignSelf: "stretch" },
-  controlBase: { flexDirection: "row", alignItems: "center" },
-  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
-  addOnView: { justifyContent: "center", alignItems: "center" },
-  inputBase: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
-  inputAddOn: { flexGrow: 1, flexShrink: 1, minWidth: 0, borderWidth: 0 },
-  inputFocused: { outlineStyle: "solid", outlineOffset: 0 },
-})
 
 const KEYBOARDS: Partial<Record<InputType, KeyboardTypeOptions>> = {
   [InputType.email]: "email-address",

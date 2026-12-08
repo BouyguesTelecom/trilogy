@@ -7,7 +7,6 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
@@ -17,16 +16,8 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useDrawerNative } from "../drawerContext.native"
-import { themedStyles } from "./drawerClose.styles.native"
+import { styles, themedStyles } from "./drawerClose.styles.native"
 import type { DrawerCloseProps } from "./drawerClose.types"
-
-const styles = StyleSheet.create({
-  baseView: {
-    alignItems: "flex-end",
-    justifyContent: "center",
-    flexShrink: 0,
-  },
-})
 
 export const DrawerClose: ForwardRefExoticComponent<
   DrawerCloseProps & RefAttributes<ComponentRef<typeof Pressable>>

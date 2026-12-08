@@ -3,6 +3,11 @@ import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
 type ProgressBarMarksThemeStyles = { view: ViewStyle }
+type ProgressBarMarksFixedStyles = { view: ViewStyle }
+
+export const styles: ProgressBarMarksFixedStyles = StyleSheet.create({
+  view: { width: "100%" },
+})
 
 export const themedStyles: Record<
   string,

@@ -2,6 +2,26 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type InputFixedStyles = {
+  containerView: ViewStyle
+  controlBase: ViewStyle
+  controlFocused: ViewStyle
+  addOnView: ViewStyle
+  inputBase: TextStyle
+  inputAddOn: TextStyle
+  inputFocused: TextStyle
+}
+
+export const styles: InputFixedStyles = StyleSheet.create({
+  containerView: { alignSelf: "stretch" },
+  controlBase: { flexDirection: "row", alignItems: "center" },
+  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
+  addOnView: { justifyContent: "center", alignItems: "center" },
+  inputBase: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
+  inputAddOn: { flexGrow: 1, flexShrink: 1, minWidth: 0, borderWidth: 0 },
+  inputFocused: { outlineStyle: "solid", outlineOffset: 0 },
+})
+
 type InputStyles = {
   containerView: ViewStyle
   controlBase: ViewStyle

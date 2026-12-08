@@ -6,17 +6,11 @@ import {
   type RefAttributes,
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./countdown.styles.native"
+import { styles, themedStyles } from "./countdown.styles.native"
 import {
   CountdownFormat,
   CountdownSize,
@@ -26,13 +20,6 @@ import { useCountdown } from "./countdownTimer"
 
 export type CountdownNativeRef = ComponentRef<typeof View>
 
-const styles = StyleSheet.create({
-  view: {
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-  },
-})
 /**
  * Countdown displays the remaining time until a deadline.
  * @param deadline {Date} Date and time at which the countdown reaches zero

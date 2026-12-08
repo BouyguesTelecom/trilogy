@@ -2,6 +2,18 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type DrawerHeaderFixedStyles = { baseView: ViewStyle }
+
+export const styles: DrawerHeaderFixedStyles = StyleSheet.create({
+  baseView: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    flexShrink: 0,
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+})
+
 type DrawerHeaderStyles = { baseView: ViewStyle }
 
 export const themedStyles: Record<

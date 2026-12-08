@@ -32,3 +32,14 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>
+
+type ComponentStaticStyles = {
+  linkText: TextStyle
+  activeText: TextStyle
+}
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    linkText: { textDecorationLine: "underline" },
+    activeText: { textDecorationLine: "none" },
+  })

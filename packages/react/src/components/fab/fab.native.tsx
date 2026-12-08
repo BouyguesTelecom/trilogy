@@ -12,7 +12,6 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import { Portal } from "@gorhom/portal"
 import {
-  StyleSheet,
   Text,
   useWindowDimensions,
   View,
@@ -34,38 +33,11 @@ import {
   type PressableRef,
 } from "@/components/pressable/pressable.native"
 
-import { themedStyles } from "./fab.styles.native"
+import { styles, themedStyles } from "./fab.styles.native"
 import type { FabProps } from "./fab.types"
 import { useFab } from "./useFab"
 
 export type FabNativeRef = PressableRef
-
-const styles = StyleSheet.create({
-  baseView: {
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    boxShadow: "0px 4px 12px rgba(0,0,0,0.14)",
-  },
-  baseIcon: { alignItems: "center", justifyContent: "center" },
-  baseLabel: { alignSelf: "stretch", overflow: "hidden" },
-  baseLabelContent: {
-    position: "absolute",
-    top: 0,
-    bottom: 0,
-    left: 0,
-    justifyContent: "center",
-  },
-  baseMeasure: { position: "absolute", flexDirection: "row", opacity: 0 },
-  baseFixedLayer: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-  },
-})
 
 const DEFAULT_LONG_PRESS_DELAY = 500
 const EXPAND_DURATION = 200

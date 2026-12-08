@@ -2,6 +2,18 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type DrawerBodyFixedStyles = {
+  baseView: ViewStyle
+  scrollView: ViewStyle
+  compactView: ViewStyle
+}
+
+export const styles: DrawerBodyFixedStyles = StyleSheet.create({
+  baseView: { flexShrink: 1, minHeight: 0 },
+  scrollView: { flexGrow: 0, flexShrink: 1 },
+  compactView: { paddingVertical: 0 },
+})
+
 type DrawerBodyStyles = {
   baseView: ViewStyle
   contentView: ViewStyle

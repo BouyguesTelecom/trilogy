@@ -11,7 +11,6 @@ import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -21,45 +20,11 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./badge.styles.native"
+import { styles, themedStyles } from "./badge.styles.native"
 import { BadgePlacement, BadgeSize, type BadgeProps } from "./badge.types"
 
 export type BadgeNativeRef = ComponentRef<typeof View>
 
-const styles = StyleSheet.create({
-  baseContainer: { alignSelf: "flex-start" },
-  baseView: {
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-  },
-  anchorTopLeft: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    transform: [{ translateX: "-25%" }, { translateY: "-25%" }],
-  },
-  anchorTopRight: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    transform: [{ translateX: "25%" }, { translateY: "-25%" }],
-  },
-  anchorBottomLeft: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    transform: [{ translateX: "-25%" }, { translateY: "25%" }],
-  },
-  anchorBottomRight: {
-    position: "absolute",
-    bottom: 0,
-    right: 0,
-    transform: [{ translateX: "25%" }, { translateY: "25%" }],
-  },
-})
 /** Badge Component.
  * @param children {ReactNode} Optional element to wrap and decorate with the badge
  * @param label {ReactNode} Content displayed inside the badge

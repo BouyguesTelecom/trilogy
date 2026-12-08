@@ -1,5 +1,12 @@
 import type { TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
+import { StyleSheet, type ViewStyle } from "react-native"
+
+type ProgressCircleFixedStyles = { root: ViewStyle }
+
+export const styles: ProgressCircleFixedStyles = StyleSheet.create({
+  root: { alignSelf: "flex-start", flexShrink: 0 },
+})
 
 export const themedStyles: Record<
   string,

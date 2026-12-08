@@ -5,14 +5,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
+import { Text, type StyleProp, type TextStyle } from "react-native"
 
 import { Title } from "../../title/title.native"
+import { styles } from "./modalTitle.styles.native"
 import { ModalTitleMarkup, type ModalTitleProps } from "./modalTitle.types"
-
-const styles = StyleSheet.create({
-  text: { flexShrink: 1 },
-})
 
 /** ModalTitle renders Trilogy Title typography at size `xxl`.
  * @param children {ReactNode} Title content

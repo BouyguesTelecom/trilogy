@@ -8,25 +8,16 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./inputRules.styles.native"
+import { styles, themedStyles } from "./inputRules.styles.native"
 import type { InputRulesProps } from "./inputRules.types"
 import { InputRulesContext, InputRulesEndContext } from "./inputRulesContext"
 
 export type InputRulesNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<InputRulesProps>
-
-const styles = StyleSheet.create({
-  rootView: {
-    alignSelf: "stretch",
-    width: "100%",
-    flexDirection: "row",
-    flexWrap: "wrap",
-  },
-})
 
 /**
  * InputRules lists the requirements of an input, one `InputRule` each.

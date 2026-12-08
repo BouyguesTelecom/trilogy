@@ -9,7 +9,6 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Linking,
-  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
@@ -18,12 +17,11 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./link.styles.native"
+import { styles, themedStyles } from "./link.styles.native"
 import type { LinkProps } from "./link.types"
 
 export type LinkNativeRef = ComponentRef<typeof Text>
 
-const styles = StyleSheet.create({ text: { textDecorationLine: "underline" } })
 const capitalize = (value: string): string =>
   value.charAt(0).toUpperCase() + value.slice(1)
 

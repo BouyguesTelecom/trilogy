@@ -5,16 +5,12 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./drawerFooter.styles.native"
+import { styles, themedStyles } from "./drawerFooter.styles.native"
 import type { DrawerFooterProps } from "./drawerFooter.types"
-
-const styles = StyleSheet.create({
-  baseView: { marginTop: "auto", flexShrink: 0 },
-})
 
 /** DrawerFooter contains actions at the bottom of the drawer.
  * @param children {ReactNode} Footer content

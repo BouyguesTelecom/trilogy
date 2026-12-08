@@ -5,6 +5,17 @@ import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 import { TextColor } from "../../text/text.types"
 
 type TabListStyles = { arrow: ViewStyle } & Record<string, TextStyle>
+type TabListFixedStyles = Record<string, ViewStyle>
+
+export const styles: TabListFixedStyles = StyleSheet.create({
+  root: { flexDirection: "row", alignItems: "stretch", alignSelf: "stretch" },
+  scroll: { flexShrink: 1, flexGrow: 1 },
+  contentStart: { flexGrow: 1, justifyContent: "flex-start" },
+  contentCenter: { flexGrow: 1, justifyContent: "center" },
+  contentEnd: { flexGrow: 1, justifyContent: "flex-end" },
+  arrow: { alignItems: "center", justifyContent: "center" },
+  disabled: { opacity: 0.3 },
+})
 
 export const themedStyles: Record<
   string,

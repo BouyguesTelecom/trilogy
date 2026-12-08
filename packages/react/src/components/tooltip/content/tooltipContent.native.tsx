@@ -16,7 +16,6 @@ import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
 import { Portal } from "@gorhom/portal"
 import {
   Platform,
-  StyleSheet,
   Text,
   useWindowDimensions,
   View,
@@ -34,59 +33,16 @@ import {
   useTooltipNativeAnchor,
   type TooltipNativeFrame,
 } from "../tooltipNativeAnchorContext.native"
-import { themedStyles } from "./tooltipContent.styles.native"
+import {
+  ARROW_SIZE,
+  styles,
+  themedStyles,
+} from "./tooltipContent.styles.native"
 import type { TooltipContentProps } from "./tooltipContent.types"
 
 const MAX_CONTENT_WIDTH = 320
-const ARROW_SIZE = 6
 // Keeps the arrow clear of the rounded corners.
 const ARROW_MARGIN = ARROW_SIZE * 2
-
-const styles = StyleSheet.create({
-  overlay: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
-  content: {
-    position: "absolute",
-    alignSelf: "flex-start",
-    flexGrow: 0,
-    flexShrink: 1,
-  },
-  arrowBottom: {
-    position: "absolute",
-    top: -ARROW_SIZE,
-    borderLeftWidth: ARROW_SIZE,
-    borderRightWidth: ARROW_SIZE,
-    borderBottomWidth: ARROW_SIZE,
-    borderLeftColor: "transparent",
-    borderRightColor: "transparent",
-  },
-  arrowTop: {
-    position: "absolute",
-    bottom: -ARROW_SIZE,
-    borderLeftWidth: ARROW_SIZE,
-    borderRightWidth: ARROW_SIZE,
-    borderTopWidth: ARROW_SIZE,
-    borderLeftColor: "transparent",
-    borderRightColor: "transparent",
-  },
-  arrowRight: {
-    position: "absolute",
-    left: -ARROW_SIZE,
-    borderTopWidth: ARROW_SIZE,
-    borderBottomWidth: ARROW_SIZE,
-    borderRightWidth: ARROW_SIZE,
-    borderTopColor: "transparent",
-    borderBottomColor: "transparent",
-  },
-  arrowLeft: {
-    position: "absolute",
-    right: -ARROW_SIZE,
-    borderTopWidth: ARROW_SIZE,
-    borderBottomWidth: ARROW_SIZE,
-    borderLeftWidth: ARROW_SIZE,
-    borderTopColor: "transparent",
-    borderBottomColor: "transparent",
-  },
-})
 
 interface PositionInput {
   anchor: TooltipNativeFrame

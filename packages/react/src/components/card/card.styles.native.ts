@@ -71,3 +71,17 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, ComponentThemeStyles>>
+
+type CardStaticStyles = {
+  baseView: ViewStyle
+  orientationVertical: ViewStyle
+  orientationHorizontal: ViewStyle
+  variantShadow: ViewStyle
+}
+
+export const styles: CardStaticStyles = StyleSheet.create<CardStaticStyles>({
+  baseView: { overflow: "hidden" },
+  orientationVertical: { flexDirection: "column" },
+  orientationHorizontal: { flexDirection: "row" },
+  variantShadow: { boxShadow: "0px 4px 12px rgba(0,0,0,0.14)" },
+})

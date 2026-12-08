@@ -6,13 +6,14 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import {
   getSegmentColor,
   getSegments,
   getTotal,
 } from "../progressBar/progressBarMath"
+import { styles } from "./progressCircle.styles.native"
 import {
   ProgressCircleSize,
   type ProgressCircleProps,
@@ -26,10 +27,6 @@ import { getGeometry } from "./progressCircleSizes"
 
 export type ProgressCircleNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<ProgressCircleProps>
-
-const styles = StyleSheet.create({
-  root: { alignSelf: "flex-start", flexShrink: 0 },
-})
 
 /**
  * ProgressCircle shows how far a task has progressed as a ring, or a distribution with several stacked arcs. Compose it with `ProgressCircleItems`, `ProgressCircleContent`, `ProgressCircleValue` and `ProgressCircleLabel` placed directly inside it.

@@ -2,9 +2,27 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type TimelineItemFixedStyles = {
+  itemVertical: ViewStyle
+  itemHorizontal: ViewStyle
+  railVertical: ViewStyle
+  railHorizontal: ViewStyle
+  bodyVertical: ViewStyle
+  connector: ViewStyle
+}
+
 type TimelineItemStyles = Record<string, ViewStyle> & {
   captionText: TextStyle
 }
+
+export const styles: TimelineItemFixedStyles = StyleSheet.create({
+  itemVertical: { flexDirection: "row" },
+  itemHorizontal: { flex: 1, flexDirection: "column" },
+  railVertical: { alignItems: "center" },
+  railHorizontal: { flexDirection: "row", alignItems: "center" },
+  bodyVertical: { flex: 1 },
+  connector: { flex: 1 },
+})
 
 export const themedStyles: Record<
   string,

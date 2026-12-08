@@ -1,8 +1,13 @@
 import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
-import { StyleSheet, type TextStyle } from "react-native"
+import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
 type TooltipTriggerThemeStyles = { text: TextStyle }
+type TooltipTriggerFixedStyles = { view: ViewStyle }
+
+export const styles: TooltipTriggerFixedStyles = StyleSheet.create({
+  view: { alignSelf: "flex-start" },
+})
 
 export const themedStyles: Record<
   string,

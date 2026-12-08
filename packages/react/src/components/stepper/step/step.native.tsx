@@ -6,7 +6,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -17,18 +17,13 @@ import Animated, {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useStepper, useStepPosition } from "../stepperContext"
-import { themedStyles } from "./step.styles.native"
+import { styles, themedStyles } from "./step.styles.native"
 import type { StepProps, StepStatus } from "./step.types"
 
 export type StepNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<StepProps>
 
 const FILL_DURATION = 400
-
-const styles = StyleSheet.create({
-  step: { flex: 1, overflow: "hidden" },
-  fill: { position: "absolute", top: 0, bottom: 0, left: 0 },
-})
 
 /**
  * Step is one bar of a stepper. It fills with dark blue when it is the active step or comes before it, or with the color of its `status`. Its children are shown by `Stepper` above the bars while it is the active step, as the label of the step.

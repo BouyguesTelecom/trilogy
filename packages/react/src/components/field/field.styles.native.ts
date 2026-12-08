@@ -8,6 +8,32 @@ import {
   FieldOrientation,
 } from "./field.types"
 
+type FieldFixedStyles = {
+  rootHorizontal: ViewStyle
+  alignCenter: ViewStyle
+  alignFlexStart: ViewStyle
+  alignFlexEnd: ViewStyle
+  alignStretch: ViewStyle
+  justifyCenter: ViewStyle
+  justifyFlexStart: ViewStyle
+  justifyFlexEnd: ViewStyle
+  justifySpaceBetween: ViewStyle
+  justifySpaceAround: ViewStyle
+}
+
+export const styles: FieldFixedStyles = StyleSheet.create({
+  rootHorizontal: { flexDirection: "row" },
+  alignCenter: { alignItems: "center" },
+  alignFlexStart: { alignItems: "flex-start" },
+  alignFlexEnd: { alignItems: "flex-end" },
+  alignStretch: { alignItems: "stretch" },
+  justifyCenter: { justifyContent: "center" },
+  justifyFlexStart: { justifyContent: "flex-start" },
+  justifyFlexEnd: { justifyContent: "flex-end" },
+  justifySpaceBetween: { justifyContent: "space-between" },
+  justifySpaceAround: { justifyContent: "space-around" },
+})
+
 type FieldStyles = {
   rootVertical: ViewStyle
   rootHorizontal: ViewStyle

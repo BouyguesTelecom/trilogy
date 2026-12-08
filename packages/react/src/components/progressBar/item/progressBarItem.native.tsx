@@ -5,19 +5,15 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressBarItem } from "../progressBarContext"
-import { themedStyles } from "./progressBarItem.styles.native"
+import { styles, themedStyles } from "./progressBarItem.styles.native"
 import type { ProgressBarItemProps } from "./progressBarItem.types"
 
 export type ProgressBarItemNativeRef = ComponentRef<typeof View>
-
-const styles = StyleSheet.create({
-  base: { flexBasis: 0, flexShrink: 0, minWidth: 0 },
-})
 
 /**
  * ProgressBarItem is one segment of a progress bar; several items stack in the order they are written.

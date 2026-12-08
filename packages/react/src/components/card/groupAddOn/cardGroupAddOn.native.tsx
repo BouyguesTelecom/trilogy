@@ -9,7 +9,6 @@ import {
   type RefAttributes,
 } from "react"
 import {
-  StyleSheet,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -18,7 +17,7 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./cardGroupAddOn.styles.native"
+import { styles, themedStyles } from "./cardGroupAddOn.styles.native"
 import {
   CardGroupAddOnAlign,
   type CardGroupAddOnProps,
@@ -26,17 +25,6 @@ import {
 
 export type CardGroupAddOnNativeRef = ComponentRef<typeof View>
 // A zero-height box collapses its text on iOS, so the component offsets half its measured height instead.
-const styles = StyleSheet.create({
-  baseView: {
-    zIndex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    overflow: "visible",
-  },
-  alignStart: { justifyContent: "flex-start" },
-  alignCenter: { justifyContent: "center" },
-  alignEnd: { justifyContent: "flex-end" },
-})
 /** CardGroupAddOn Component.
  * @param children {ReactNode} Content straddling the edge of the adjacent Card
  * @param align {CardGroupAddOnAlign} Logical alignment: `start`, `center` or `end`; defaults to `center`

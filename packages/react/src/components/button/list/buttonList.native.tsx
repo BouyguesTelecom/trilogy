@@ -4,30 +4,13 @@ import {
   PropsWithChildren,
   RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
+import { styles } from "./buttonList.styles.native"
 import { ButtonListProps } from "./buttonList.types"
 
 export type ButtonListRef = React.ComponentRef<typeof View>
 type Props = PropsWithChildren<ButtonListProps>
-type ButtonListNativeStyles = Record<string, ViewStyle>
-
-const styles = StyleSheet.create<ButtonListNativeStyles>({
-  aligncenter: { alignItems: "center" },
-  "alignflex-start": { alignItems: "flex-start" },
-  "alignflex-end": { alignItems: "flex-end" },
-  alignstretch: { alignItems: "stretch" },
-  justifycenter: { justifyContent: "center" },
-  "justifyflex-start": { justifyContent: "flex-start" },
-  "justifyflex-end": { justifyContent: "flex-end" },
-  "justifyspace-between": { justifyContent: "space-between" },
-  "justifyspace-around": { justifyContent: "space-around" },
-  orientationhorizontal: { flexDirection: "row" },
-  orientationvertical: { flexDirection: "column" },
-  wrapwrap: { flexWrap: "wrap" },
-  wrapnowrap: { flexWrap: "nowrap" },
-})
-
 /**
  * ButtonList Component
  * @param children {ReactNode} Actions arranged in the list

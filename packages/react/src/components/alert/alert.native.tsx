@@ -4,37 +4,17 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Text as TrilogyText } from "../text/text.native"
 import { Title } from "../title/title.native"
-import { themedStyles } from "./alert.styles.native"
+import { styles, themedStyles } from "./alert.styles.native"
 import { AlertStatus } from "./alert.types"
 import type { AlertProps } from "./alert.types"
 
 export type AlertNativeRef = ComponentRef<typeof View>
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: "row",
-    justifyContent: "flex-start",
-    alignItems: "flex-start",
-  },
-  content: {
-    flexShrink: 1,
-    flexDirection: "column",
-    justifyContent: "flex-start",
-    alignItems: "flex-start",
-  },
-})
 
 /**
  * Alert Component

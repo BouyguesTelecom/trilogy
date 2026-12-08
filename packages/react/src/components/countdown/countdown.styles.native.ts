@@ -54,3 +54,14 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, CountdownStyles>>
+
+type ComponentStaticStyles = { view: ViewStyle }
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    view: {
+      alignSelf: "flex-start",
+      flexDirection: "row",
+      alignItems: "center",
+    },
+  })

@@ -5,17 +5,15 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
+import { Text, type StyleProp, type TextStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./progressBarLabel.styles.native"
+import { styles, themedStyles } from "./progressBarLabel.styles.native"
 import type { ProgressBarLabelProps } from "./progressBarLabel.types"
 
 export type ProgressBarLabelNativeRef = ComponentRef<typeof Text>
 type Props = PropsWithChildren<ProgressBarLabelProps>
-
-const styles = StyleSheet.create({ text: { flexShrink: 1 } })
 
 /**
  * ProgressBarLabel is the visible label at the top left of a progress bar; it names the progress bar.

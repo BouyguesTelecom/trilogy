@@ -2,11 +2,23 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
+type SegmentedControlFixedStyles = {
+  root: ViewStyle
+  track: ViewStyle
+  indicator: ViewStyle
+}
+
 type SegmentedControlStyles = {
   root: ViewStyle
   track: ViewStyle
   indicator: ViewStyle
 }
+
+export const styles: SegmentedControlFixedStyles = StyleSheet.create({
+  root: { alignSelf: "stretch", borderWidth: 1 },
+  track: { flexDirection: "row" },
+  indicator: { position: "absolute", top: 0, bottom: 0, left: 0 },
+})
 
 export const themedStyles: Record<
   string,

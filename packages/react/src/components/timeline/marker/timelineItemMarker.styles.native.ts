@@ -2,10 +2,16 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type TimelineItemMarkerFixedStyles = { marker: ViewStyle }
+
 type TimelineItemMarkerStyles = Record<string, ViewStyle> & {
   numberText: TextStyle
   checkText: TextStyle
 }
+
+export const styles: TimelineItemMarkerFixedStyles = StyleSheet.create({
+  marker: { alignItems: "center", justifyContent: "center" },
+})
 
 export const themedStyles: Record<
   string,

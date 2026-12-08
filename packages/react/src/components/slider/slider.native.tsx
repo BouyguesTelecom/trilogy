@@ -10,7 +10,6 @@ import {
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
-  StyleSheet,
   Text,
   View,
   type AccessibilityActionEvent,
@@ -28,7 +27,7 @@ import { scheduleOnRN } from "react-native-worklets"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./slider.styles.native"
+import { styles, themedStyles } from "./slider.styles.native"
 import { SliderSize, type SliderMark, type SliderProps } from "./slider.types"
 import {
   getClosestThumb,
@@ -42,24 +41,6 @@ import {
 import { useSlider } from "./useSlider"
 
 export type SliderNativeRef = ComponentRef<typeof View>
-
-const styles = StyleSheet.create({
-  root: { alignSelf: "stretch" },
-  control: { justifyContent: "center" },
-  track: { position: "absolute", left: 0, right: 0 },
-  range: { position: "absolute" },
-  thumb: {
-    position: "absolute",
-    top: 0,
-    borderWidth: 1,
-    elevation: 2,
-    shadowColor: "#000000",
-    shadowOpacity: 0.16,
-    shadowRadius: 4,
-    shadowOffset: { width: 0, height: 1 },
-  },
-  mark: { position: "absolute", top: 0 },
-})
 
 const ACTION_KEYS: Record<string, string> = {
   increment: "ArrowRight",

@@ -4,6 +4,12 @@ import { StyleSheet, type TextStyle } from "react-native"
 
 import { TextColor, TextSize } from "../text/text.types"
 
+type LinkFixedStyles = { text: TextStyle }
+
+export const styles: LinkFixedStyles = StyleSheet.create({
+  text: { textDecorationLine: "underline" },
+})
+
 type LinkStyles = {
   baseText: TextStyle
 } & Record<`size${Capitalize<TextSize>}`, TextStyle> &

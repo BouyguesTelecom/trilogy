@@ -7,13 +7,7 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
@@ -21,19 +15,12 @@ import {
   InputRulesContext,
   InputRulesEndContext,
 } from "../rules/inputRulesContext"
-import { themedStyles } from "./inputRule.styles.native"
+import { styles, themedStyles } from "./inputRule.styles.native"
 import type { InputRuleProps } from "./inputRule.types"
 import { resolveInputRuleIcon } from "./inputRuleIcon"
 
 export type InputRuleNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<InputRuleProps>
-
-const styles = StyleSheet.create({
-  rootView: { width: "50%", flexDirection: "row", alignItems: "flex-start" },
-  rootEnd: { flexDirection: "row-reverse", paddingRight: 0 },
-  textView: { flexShrink: 1 },
-  textEnd: { textAlign: "right" },
-})
 
 /**
  * InputRule is one requirement of an input, with its state: a check mark when satisfied, a cross otherwise. The state is also exposed as the accessibility value.

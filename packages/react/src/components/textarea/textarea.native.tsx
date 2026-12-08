@@ -9,7 +9,6 @@ import {
 } from "react"
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
-  StyleSheet,
   Text,
   TextInput,
   useWindowDimensions,
@@ -26,15 +25,8 @@ import {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { Label } from "../label/label.native"
-import { themedStyles } from "./textarea.styles.native"
+import { styles, themedStyles } from "./textarea.styles.native"
 import { TextareaStatus, type TextareaProps } from "./textarea.types"
-
-const styles = StyleSheet.create({
-  container: { alignSelf: "stretch" },
-  input: { textAlignVertical: "top" },
-  counter: { position: "absolute", right: 0, bottom: 0 },
-  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
-})
 
 /** Textarea is a multiline text field with an optional character counter.
  * @param label {ReactNode} Visible label; text labels name the field

@@ -11,18 +11,13 @@ import {
   type RefAttributes,
   type SetStateAction,
 } from "react"
-import {
-  BackHandler,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { BackHandler, View, type StyleProp, type ViewStyle } from "react-native"
 
 import {
   useOverlayPortalRegistry,
   type OverlayOutsideTouch,
 } from "../overlayPortalProvider/overlayPortalProviderContext.native"
+import { styles } from "./dropdown.styles.native"
 import type { DropdownProps } from "./dropdown.types"
 import { DropdownContext, useDropdownState } from "./dropdownContext"
 import {
@@ -30,10 +25,6 @@ import {
   DropdownNativeAnchorContext,
   type DropdownNativeFrame,
 } from "./dropdownNativeAnchorContext.native"
-
-const styles = StyleSheet.create({
-  root: { alignSelf: "flex-start", position: "relative", zIndex: 1 },
-})
 
 /** Dropdown container.
  * @param children {ReactNode} Trigger and menu

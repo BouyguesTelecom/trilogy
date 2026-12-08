@@ -9,7 +9,6 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -19,18 +18,11 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./pagination.styles.native"
+import { styles, themedStyles } from "./pagination.styles.native"
 import type { PaginationProps } from "./pagination.types"
 import { usePagination } from "./usePagination"
 
 export type PaginationNativeRef = ComponentRef<typeof View>
-
-const styles = StyleSheet.create({
-  root: { flexDirection: "row", alignItems: "center", flexWrap: "wrap" },
-  control: { alignItems: "center", justifyContent: "center" },
-  arrow: { flexDirection: "row" },
-  ellipsis: { alignItems: "center", justifyContent: "center" },
-})
 
 const defaultPageLabel = (value: number): string => `Page ${value}`
 

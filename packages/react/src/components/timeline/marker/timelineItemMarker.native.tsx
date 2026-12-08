@@ -5,29 +5,19 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useTimelineItem } from "../item/timelineItemContext"
 import { useTimeline, useTimelineItemPosition } from "../timelineContext"
-import { themedStyles } from "./timelineItemMarker.styles.native"
+import { styles, themedStyles } from "./timelineItemMarker.styles.native"
 import type { TimelineItemMarkerProps } from "./timelineItemMarker.types"
 import { getMarkerKind } from "./timelineItemMarkerKind"
 
 export type TimelineItemMarkerNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TimelineItemMarkerProps>
-
-const styles = StyleSheet.create({
-  marker: { alignItems: "center", justifyContent: "center" },
-})
 
 /**
  * TimelineItemMarker is the marker of a timeline item, a circle on its rail. Without children it shows a check when the item is completed, its position when the timeline is `numbered`, and a dot otherwise; with children, it shows them instead, for example an icon.

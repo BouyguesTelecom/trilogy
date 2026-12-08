@@ -7,17 +7,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./stepper.styles.native"
+import { styles, themedStyles } from "./stepper.styles.native"
 import type { StepperProps } from "./stepper.types"
 import {
   defaultStepLabel,
@@ -29,11 +23,6 @@ import { getStepElements, withStepPosition } from "./stepperSteps"
 
 export type StepperNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<StepperProps>
-
-const styles = StyleSheet.create({
-  root: { alignSelf: "stretch" },
-  list: { flexDirection: "row" },
-})
 
 /**
  * Stepper shows the progress through a sequence of steps.

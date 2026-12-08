@@ -2,6 +2,12 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type ModalCloseFixedStyles = { view: ViewStyle }
+
+export const styles: ModalCloseFixedStyles = StyleSheet.create({
+  view: { alignItems: "flex-end", justifyContent: "center", flexShrink: 0 },
+})
+
 type ModalCloseThemeStyles = {
   view: ViewStyle
   text: TextStyle

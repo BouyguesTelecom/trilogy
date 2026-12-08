@@ -10,7 +10,6 @@ import {
   type RefAttributes,
 } from "react"
 import {
-  StyleSheet,
   View,
   type LayoutChangeEvent,
   type NativeScrollEvent,
@@ -23,14 +22,8 @@ import { ScrollView } from "react-native-gesture-handler"
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { DrawerNativeContext, DrawerPanContext } from "../drawerContext.native"
-import { themedStyles } from "./drawerBody.styles.native"
+import { styles, themedStyles } from "./drawerBody.styles.native"
 import type { DrawerBodyProps } from "./drawerBody.types"
-
-const styles = StyleSheet.create({
-  baseView: { flexShrink: 1, minHeight: 0 },
-  scrollView: { flexGrow: 0, flexShrink: 1 },
-  compactView: { paddingVertical: 0 },
-})
 
 /** DrawerBody contains the drawer's scrollable body.
  * @param children {ReactNode} Body content

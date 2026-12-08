@@ -6,8 +6,9 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
+import { styles } from "./timeline.styles.native"
 import { TimelineOrientation, type TimelineProps } from "./timeline.types"
 import {
   defaultStateText,
@@ -21,11 +22,6 @@ import {
 
 export type TimelineNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TimelineProps>
-
-const styles = StyleSheet.create({
-  vertical: { flexDirection: "column" },
-  horizontal: { flexDirection: "row" },
-})
 
 /**
  * Timeline lists the steps of a process with a marker and a connector for each item, vertically or horizontally, and tells which ones are completed, current or upcoming. Its direct children are `TimelineItem`.

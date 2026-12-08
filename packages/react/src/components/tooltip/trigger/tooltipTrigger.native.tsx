@@ -7,18 +7,16 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
-import { StyleSheet, Text, View } from "react-native"
+import { Text, View } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useTooltip } from "../tooltipContext"
 import { useTooltipNativeAnchor } from "../tooltipNativeAnchorContext.native"
-import { themedStyles } from "./tooltipTrigger.styles.native"
+import { styles, themedStyles } from "./tooltipTrigger.styles.native"
 import type { TooltipTriggerProps } from "./tooltipTrigger.types"
 
 const LONG_PRESS_DELAY = 500
-
-const styles = StyleSheet.create({ view: { alignSelf: "flex-start" } })
 
 /** TooltipTrigger wraps the element the tooltip describes; a long press on it opens the content.
  * @param children {ReactNode} Text, or a single element the tooltip describes

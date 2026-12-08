@@ -10,7 +10,6 @@ import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Linking,
   Pressable,
-  StyleSheet,
   View,
   type GestureResponderEvent,
   type StyleProp,
@@ -19,7 +18,7 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./card.styles.native"
+import { styles, themedStyles } from "./card.styles.native"
 import { CardOrientation, type CardProps } from "./card.types"
 import { CardOrientationProvider } from "./cardOrientation.native"
 
@@ -145,10 +144,3 @@ export const Card: ForwardRefExoticComponent<
   }
 )
 Card.displayName = "Card"
-
-const styles = StyleSheet.create({
-  baseView: { overflow: "hidden" },
-  orientationVertical: { flexDirection: "column" },
-  orientationHorizontal: { flexDirection: "row" },
-  variantShadow: { boxShadow: "0px 4px 12px rgba(0,0,0,0.14)" },
-})

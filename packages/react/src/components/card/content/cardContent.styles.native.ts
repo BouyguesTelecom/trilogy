@@ -48,3 +48,10 @@ export const themedStyles: Record<
     ),
   ])
 ) as Record<string, Record<TrilogyThemeMode, CardContentStyles>>
+
+type ComponentStaticStyles = { horizontalView: ViewStyle }
+
+export const styles: ComponentStaticStyles =
+  StyleSheet.create<ComponentStaticStyles>({
+    horizontalView: { flex: 1, minWidth: 0 },
+  })

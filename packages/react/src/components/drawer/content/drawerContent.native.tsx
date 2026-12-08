@@ -16,7 +16,6 @@ import type { InteractionEvent } from "@/interfaces/interactionEvent/interaction
 import {
   Pressable,
   Modal as RNModal,
-  StyleSheet,
   useWindowDimensions,
   View,
   type StyleProp,
@@ -43,18 +42,8 @@ import { scheduleOnRN } from "react-native-worklets"
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { DrawerPanContext, useDrawerNative } from "../drawerContext.native"
-import { themedStyles } from "./drawerContent.styles.native"
+import { styles, themedStyles } from "./drawerContent.styles.native"
 import type { DrawerContentProps } from "./drawerContent.types"
-
-const styles = StyleSheet.create({
-  overlayView: { flex: 1 },
-  backdropView: StyleSheet.absoluteFill,
-  panelView: { position: "absolute", overflow: "hidden" },
-  panelBottom: { bottom: 0, left: 0, right: 0, maxHeight: "90%" },
-  panelTop: { top: 0, left: 0, right: 0, maxHeight: "90%" },
-  panelLeft: { top: 0, bottom: 0, left: 0, width: "90%", maxWidth: 480 },
-  panelRight: { top: 0, bottom: 0, right: 0, width: "90%", maxWidth: 480 },
-})
 
 /** DrawerContent renders the drawer panel and backdrop.
  * @param children {ReactNode} Drawer content

@@ -3,6 +3,11 @@ import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle } from "react-native"
 
 type ProgressBarValueThemeStyles = { text: TextStyle }
+type ProgressBarValueFixedStyles = { text: TextStyle }
+
+export const styles: ProgressBarValueFixedStyles = StyleSheet.create({
+  text: { marginLeft: "auto" },
+})
 
 export const themedStyles: Record<
   string,

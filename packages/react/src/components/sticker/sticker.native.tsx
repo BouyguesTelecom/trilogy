@@ -9,30 +9,15 @@ import {
 } from "react"
 import { getBackgroundThemeKey } from "@/utils/getBackgroundThemeKey"
 import { getTextColorFromBackground } from "@/utils/getTextColorFromBackground"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./sticker.styles.native"
+import { styles, themedStyles } from "./sticker.styles.native"
 import { StickerSize, type StickerProps } from "./sticker.types"
 
 export type StickerNativeRef = ComponentRef<typeof View>
 
-const styles = StyleSheet.create({
-  base: {
-    alignSelf: "flex-start",
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-    flexShrink: 0,
-  },
-})
 /** Sticker Component.
  * @param children {ReactNode} Short content: text, optionally with an icon; never wraps
  * @param size {StickerSize} Fixed size: `default` (32px high) or `small` (24px high); defaults to `default`

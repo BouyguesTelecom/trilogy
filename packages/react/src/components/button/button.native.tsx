@@ -7,7 +7,6 @@ import {
   type RefAttributes,
 } from "react"
 import {
-  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
@@ -20,18 +19,10 @@ import {
   type PressableRef,
 } from "@/components/pressable/pressable.native"
 
-import { themedStyles } from "./button.styles.native"
+import { styles, themedStyles } from "./button.styles.native"
 import { ButtonVariant, type ButtonProps } from "./button.types"
 
 export type ButtonNativeRef = PressableRef
-
-const styles = StyleSheet.create({
-  baseLayout: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-})
 
 /**
  * Button Component

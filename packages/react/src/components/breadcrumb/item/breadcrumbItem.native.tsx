@@ -10,7 +10,6 @@ import {
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
 import {
   Linking,
-  StyleSheet,
   Text,
   type GestureResponderEvent,
   type StyleProp,
@@ -19,15 +18,11 @@ import {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./breadcrumbItem.styles.native"
+import { styles, themedStyles } from "./breadcrumbItem.styles.native"
 import type { BreadcrumbItemProps } from "./breadcrumbItem.types"
 
 export type BreadcrumbItemNativeRef = ComponentRef<typeof Text>
 
-const styles = StyleSheet.create({
-  linkText: { textDecorationLine: "underline" },
-  activeText: { textDecorationLine: "none" },
-})
 /**
  * BreadcrumbItem navigation link or current page.
  * @param children {ReactNode} Item label

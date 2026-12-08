@@ -6,23 +6,18 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useProgressBar } from "../progressBarContext"
 import { provideItemStates } from "../progressBarItemStates"
 import { getRatio } from "../progressBarMath"
-import { themedStyles } from "./progressBarItems.styles.native"
+import { styles, themedStyles } from "./progressBarItems.styles.native"
 import type { ProgressBarItemsProps } from "./progressBarItems.types"
 
 export type ProgressBarItemsNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<ProgressBarItemsProps>
-
-const styles = StyleSheet.create({
-  track: { width: "100%", overflow: "hidden" },
-  fill: { flexDirection: "row", height: "100%" },
-})
 
 /**
  * ProgressBarItems is the track of a progress bar: it stacks its `ProgressBarItem` children and exposes the bar to assistive technologies as a progress bar.

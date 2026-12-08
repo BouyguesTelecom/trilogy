@@ -16,7 +16,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   useWindowDimensions,
   View,
   type GestureResponderEvent,
@@ -29,22 +28,8 @@ import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { DropdownContext, useDropdown } from "../dropdownContext"
 import { useDropdownNativeAnchor } from "../dropdownNativeAnchorContext.native"
-import { themedStyles } from "./dropdownMenu.styles.native"
+import { styles, themedStyles } from "./dropdownMenu.styles.native"
 import type { DropdownMenuProps } from "./dropdownMenu.types"
-
-const styles = StyleSheet.create({
-  overlayView: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
-  backdropView: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0 },
-  menuView: {
-    position: "absolute",
-    alignSelf: "flex-start",
-    minWidth: 200,
-    boxShadow: "0px 4px 12px rgba(0,0,0,0.14)",
-    elevation: 8,
-    flexGrow: 0,
-    flexShrink: 1,
-  },
-})
 
 /** DropdownMenu portals its contents above Native parents while preserving background scrolling by default.
  * @param children {ReactNode} Menu items and separators

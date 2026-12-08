@@ -5,22 +5,12 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./drawerHeader.styles.native"
+import { styles, themedStyles } from "./drawerHeader.styles.native"
 import type { DrawerHeaderProps } from "./drawerHeader.types"
-
-const styles = StyleSheet.create({
-  baseView: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    flexShrink: 0,
-    alignItems: "center",
-    justifyContent: "space-between",
-  },
-})
 
 export const DrawerHeader: ForwardRefExoticComponent<
   PropsWithChildren<DrawerHeaderProps> &

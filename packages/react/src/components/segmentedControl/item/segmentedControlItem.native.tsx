@@ -12,7 +12,6 @@ import {
 import type { InteractionEvent } from "@/interfaces/interactionEvent/interactionEvent"
 import {
   Pressable,
-  StyleSheet,
   Text,
   View,
   type GestureResponderEvent,
@@ -30,26 +29,13 @@ import Animated, {
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { useSegmentedControl } from "../segmentedControlContext"
-import { themedStyles } from "./segmentedControlItem.styles.native"
+import { styles, themedStyles } from "./segmentedControlItem.styles.native"
 import type { SegmentedControlItemProps } from "./segmentedControlItem.types"
 
 export type SegmentedControlItemNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<SegmentedControlItemProps>
 
 const FADE_DURATION = 250
-
-const styles = StyleSheet.create({
-  item: { flex: 1, alignItems: "center", justifyContent: "center" },
-  layer: {
-    position: "absolute",
-    top: 0,
-    right: 0,
-    bottom: 0,
-    left: 0,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-})
 
 const withText = (children: ReactNode, style: StyleProp<TextStyle>) =>
   Children.map(children, (child) =>

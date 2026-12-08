@@ -3,6 +3,11 @@ import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle } from "react-native"
 
 type ProgressBarLabelThemeStyles = { text: TextStyle }
+type ProgressBarLabelFixedStyles = { text: TextStyle }
+
+export const styles: ProgressBarLabelFixedStyles = StyleSheet.create({
+  text: { flexShrink: 1 },
+})
 
 export const themedStyles: Record<
   string,

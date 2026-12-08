@@ -5,14 +5,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, Text, type StyleProp, type TextStyle } from "react-native"
+import { Text, type StyleProp, type TextStyle } from "react-native"
 
 import { Title } from "../../title/title.native"
+import { styles } from "./drawerTitle.styles.native"
 import { DrawerTitleMarkup, type DrawerTitleProps } from "./drawerTitle.types"
-
-const styles = StyleSheet.create({
-  text: { flexGrow: 1, maxWidth: "100%" },
-})
 
 export const DrawerTitle: ForwardRefExoticComponent<
   PropsWithChildren<DrawerTitleProps> & RefAttributes<ComponentRef<typeof Text>>

@@ -7,6 +7,11 @@ import { ProgressCircleSize } from "../progressCircle.types"
 type ProgressCircleValueThemeStyles = {
   value: TextStyle
 } & Record<ProgressCircleSize, TextStyle>
+type ProgressCircleValueFixedStyles = { value: TextStyle }
+
+export const styles: ProgressCircleValueFixedStyles = StyleSheet.create({
+  value: { textAlign: "center" },
+})
 
 export const themedStyles: Record<
   string,

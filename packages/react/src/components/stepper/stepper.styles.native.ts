@@ -2,6 +2,8 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type StepperFixedStyles = { root: ViewStyle; list: ViewStyle }
+
 type StepperStyles = {
   root: ViewStyle
   steps: ViewStyle
@@ -9,6 +11,11 @@ type StepperStyles = {
   label: TextStyle
   counter: TextStyle
 }
+
+export const styles: StepperFixedStyles = StyleSheet.create({
+  root: { alignSelf: "stretch" },
+  list: { flexDirection: "row" },
+})
 
 export const themedStyles: Record<
   string,

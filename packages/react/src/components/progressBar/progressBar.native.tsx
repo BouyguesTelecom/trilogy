@@ -6,11 +6,11 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./progressBar.styles.native"
+import { styles, themedStyles } from "./progressBar.styles.native"
 import type { ProgressBarProps } from "./progressBar.types"
 import {
   getChildrenText,
@@ -21,15 +21,6 @@ import { getSegmentColor, getSegments, getTotal } from "./progressBarMath"
 
 export type ProgressBarNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<ProgressBarProps>
-
-const styles = StyleSheet.create({
-  root: {
-    alignSelf: "stretch",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    alignItems: "center",
-  },
-})
 
 /**
  * ProgressBar shows how far a task has progressed, or a distribution with several stacked segments. Compose it with `ProgressBarLabel`, `ProgressBarValue`, `ProgressBarItems` and `ProgressBarMarks` placed directly inside it.

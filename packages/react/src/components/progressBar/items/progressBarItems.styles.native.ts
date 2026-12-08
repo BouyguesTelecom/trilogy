@@ -3,6 +3,12 @@ import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
 type ProgressBarItemsThemeStyles = { track: ViewStyle }
+type ProgressBarItemsFixedStyles = { track: ViewStyle; fill: ViewStyle }
+
+export const styles: ProgressBarItemsFixedStyles = StyleSheet.create({
+  track: { width: "100%", overflow: "hidden" },
+  fill: { flexDirection: "row", height: "100%" },
+})
 
 export const themedStyles: Record<
   string,

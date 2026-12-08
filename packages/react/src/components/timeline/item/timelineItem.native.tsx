@@ -6,20 +6,14 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
 import { TimelineItemMarker } from "../marker"
 import { TimelineOrientation } from "../timeline.types"
 import { useTimeline, useTimelineItemPosition } from "../timelineContext"
-import { themedStyles } from "./timelineItem.styles.native"
+import { styles, themedStyles } from "./timelineItem.styles.native"
 import type { TimelineItemProps } from "./timelineItem.types"
 import { splitMarker } from "./timelineItemChildren"
 import {
@@ -29,15 +23,6 @@ import {
 
 export type TimelineItemNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<TimelineItemProps>
-
-const styles = StyleSheet.create({
-  itemVertical: { flexDirection: "row" },
-  itemHorizontal: { flex: 1, flexDirection: "column" },
-  railVertical: { alignItems: "center" },
-  railHorizontal: { flexDirection: "row", alignItems: "center" },
-  bodyVertical: { flex: 1 },
-  connector: { flex: 1 },
-})
 
 /**
  * TimelineItem is one step of a timeline. It shows its marker, a connector to the next item, the text of its state, for example "Completed", and its content. Compose it with a `TimelineItemMarker`, which replaces the default marker, and a `TimelineItemContent`. The state text is built by the `getStateText` of the timeline.

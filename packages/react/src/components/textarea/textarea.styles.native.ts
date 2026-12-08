@@ -22,6 +22,19 @@ type Styles = {
   counterText: TextStyle
   counterDisabled: TextStyle
 }
+type TextareaFixedStyles = {
+  container: ViewStyle
+  input: TextStyle
+  counter: TextStyle
+  controlFocused: ViewStyle
+}
+
+export const styles: TextareaFixedStyles = StyleSheet.create({
+  container: { alignSelf: "stretch" },
+  input: { textAlignVertical: "top" },
+  counter: { position: "absolute", right: 0, bottom: 0 },
+  controlFocused: { outlineStyle: "solid", outlineOffset: 0 },
+})
 
 export const themedStyles: Record<
   string,

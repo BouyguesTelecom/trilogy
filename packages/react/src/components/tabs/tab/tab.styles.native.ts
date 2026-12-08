@@ -6,6 +6,24 @@ import { TextColor } from "../../text/text.types"
 
 type TabStyles = Record<string, ViewStyle | TextStyle>
 
+export const styles: TabStyles = StyleSheet.create({
+  tabRoot: { alignItems: "center", justifyContent: "flex-end", flexShrink: 0 },
+  tabFullWidth: { flexGrow: 1 },
+  tabPressed: { opacity: 0.7 },
+  labelView: { alignItems: "center", justifyContent: "center" },
+  labelSizer: { textAlign: "center", opacity: 0 },
+  labelOverlay: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+    textAlign: "center",
+  },
+  lineTrack: { position: "absolute", left: 0, right: 0, bottom: 0 },
+  lineIndicator: { position: "absolute", left: 0, right: 0, bottom: 0 },
+})
+
 export const themedStyles: Record<
   string,
   Record<TrilogyThemeMode, TabStyles>

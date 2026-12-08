@@ -8,29 +8,15 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import {
-  StyleSheet,
-  Text,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from "react-native"
+import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./breadcrumb.styles.native"
+import { styles, themedStyles } from "./breadcrumb.styles.native"
 import type { BreadcrumbProps } from "./breadcrumb.types"
 
 export type BreadcrumbNativeRef = ComponentRef<typeof View>
 
-const styles = StyleSheet.create({
-  view: {
-    flexDirection: "row",
-    alignItems: "center",
-    flexWrap: "wrap",
-  },
-  separatorView: { flexShrink: 0 },
-})
 /**
  * Breadcrumb navigation.
  * @param children {ReactNode} Ordered breadcrumb items

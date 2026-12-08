@@ -2,6 +2,20 @@ import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
 import themes from "@trilogy-react/constants/theme/theme"
 import { StyleSheet, type TextStyle, type ViewStyle } from "react-native"
 
+type PaginationFixedStyles = {
+  root: ViewStyle
+  control: ViewStyle
+  arrow: ViewStyle
+  ellipsis: ViewStyle
+}
+
+export const styles: PaginationFixedStyles = StyleSheet.create({
+  root: { flexDirection: "row", alignItems: "center", flexWrap: "wrap" },
+  control: { alignItems: "center", justifyContent: "center" },
+  arrow: { flexDirection: "row" },
+  ellipsis: { alignItems: "center", justifyContent: "center" },
+})
+
 type PaginationStyles = {
   rootView: ViewStyle
   controlView: ViewStyle

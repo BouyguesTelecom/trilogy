@@ -5,14 +5,12 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { StyleSheet, View, type StyleProp, type ViewStyle } from "react-native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./fieldContent.styles.native"
+import { styles, themedStyles } from "./fieldContent.styles.native"
 import type { FieldContentProps } from "./fieldContent.types"
-
-const styles = StyleSheet.create({ root: { flexShrink: 1 } })
 
 export type FieldContentNativeRef = ComponentRef<typeof View>
 type Props = PropsWithChildren<FieldContentProps>

@@ -10,7 +10,6 @@ import {
   type RefAttributes,
 } from "react"
 import {
-  StyleSheet,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -25,7 +24,7 @@ import Animated, {
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext.native"
 
-import { themedStyles } from "./segmentedControl.styles.native"
+import { styles, themedStyles } from "./segmentedControl.styles.native"
 import type { SegmentedControlProps } from "./segmentedControl.types"
 import {
   SegmentedControlContext,
@@ -39,12 +38,6 @@ type Props = PropsWithChildren<SegmentedControlProps>
 
 const SLIDE_DURATION = 250
 const DISABLED_OPACITY = 0.6
-
-const styles = StyleSheet.create({
-  root: { alignSelf: "stretch", borderWidth: 1 },
-  track: { flexDirection: "row" },
-  indicator: { position: "absolute", top: 0, bottom: 0, left: 0 },
-})
 
 /**
  * SegmentedControl is a group of exclusive options. The selected item is highlighted by a marker that slides to it. Compose it with `SegmentedControlItem` placed directly inside it.

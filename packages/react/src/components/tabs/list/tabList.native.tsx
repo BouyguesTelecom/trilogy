@@ -12,7 +12,6 @@ import {
 import {
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   View,
   type LayoutChangeEvent,
@@ -28,7 +27,7 @@ import { TextColor } from "../../text/text.types"
 import { Tab } from "../tab"
 import { useTabs } from "../tabsContext"
 import { withTabsIndex } from "../tabsIndex"
-import { themedStyles } from "./tabList.styles.native"
+import { styles, themedStyles } from "./tabList.styles.native"
 import { TabListAlign, type TabListProps } from "./tabList.types"
 import { TabListContext, type TabListState } from "./tabListContext"
 import { getTabEntries, getTabStop } from "./tabListEntries"
@@ -41,16 +40,6 @@ type ScrollReach = { overflow: boolean; previous: boolean; next: boolean }
 const NO_SCROLL: ScrollReach = { overflow: false, previous: false, next: false }
 /** Share of the visible width that an arrow scrolls by. */
 const SCROLL_STEP = 0.75
-
-const styles = StyleSheet.create({
-  root: { flexDirection: "row", alignItems: "stretch", alignSelf: "stretch" },
-  scroll: { flexShrink: 1, flexGrow: 1 },
-  contentStart: { flexGrow: 1, justifyContent: "flex-start" },
-  contentCenter: { flexGrow: 1, justifyContent: "center" },
-  contentEnd: { flexGrow: 1, justifyContent: "flex-end" },
-  arrow: { alignItems: "center", justifyContent: "center" },
-  disabled: { opacity: 0.3 },
-})
 
 /**
  * TabList is the strip of `Tab`. Arrows appear on each side when the tabs do not fit, and the tabs are cut before them. Each tab is read by the screen reader in turn, so the arrows are hidden from it.
