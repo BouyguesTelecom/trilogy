@@ -1,4 +1,4 @@
-import { IconChevronDown } from "@/components"
+import { ScrollView } from "@/components"
 import {
   Accordion,
   AccordionBody,
@@ -15,22 +15,18 @@ const handleClick = (event: ClickEvent) => {
 
 export default function AccordionScreen() {
   return (
-    <>
+    <ScrollView>
       <Wrapper title="Accordion">
         <Accordion>
           <AccordionItem onClick={handleClick}>
-            <AccordionHeader expandIcon={<IconChevronDown />}>
-              Details
-            </AccordionHeader>
+            <AccordionHeader>Details</AccordionHeader>
             <AccordionBody>More information about this item.</AccordionBody>
           </AccordionItem>
           <AccordionItem disabled>
-            <AccordionHeader expandIcon={<IconChevronDown />}>
-              Details
-            </AccordionHeader>
+            <AccordionHeader>Details</AccordionHeader>
           </AccordionItem>
         </Accordion>
       </Wrapper>
-    </>
+    </ScrollView>
   )
 }

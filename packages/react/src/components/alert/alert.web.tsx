@@ -7,7 +7,6 @@ import {
   type RefAttributes,
 } from "react"
 import { clsx } from "@/utils/clsx"
-import { renderIcon } from "@/utils/icon.web"
 
 import { useHashClass } from "@/hooks/useHashClass"
 
@@ -19,7 +18,7 @@ export type AlertRef = HTMLElement
  * Alert Component
  * @param title {ReactNode} Optional title above the description
  * @param description {ReactNode} Optional supporting message
- * @param status {AlertStatus | `${AlertStatus}`} Status variant: `information`, `warning`, `success`, or `error`; defaults to `information` on Web
+ * @param status {AlertStatus | `${AlertStatus}`} Status variant: `information`, `warning`, `success`, or `error`; defaults to `information`
  * @param testId {string} Test identifier
  * @param id {string} Custom element identifier
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
@@ -47,14 +46,16 @@ export const Alert: ForwardRefExoticComponent<
     },
     ref
   ) => {
+    const contentClass = useHashClass("alert-content")
+    const titleClass = useHashClass(clsx("alert-title"))
+    const descriptionClass = useHashClass(clsx("alert-description"))
+    const iconClass = useHashClass(clsx("icon"))
+    const iconStatusClass = useHashClass(
+      clsx(status ? `alert-${status}-icon` : "alert-information-icon")
+    )
     const classes = useHashClass(
       clsx("alert", status && `alert--${status}`, className)
     )
-    const contentClass = useHashClass("alert-content")
-    const iconClass = useHashClass(clsx("alert-icon"))
-    const iconNameClass = useHashClass(clsx(status && `alert-${status}`))
-    const titleClass = useHashClass(clsx("alert-title"))
-    const descriptionClass = useHashClass(clsx("alert-description"))
 
     const TitleElement: ElementType = Object.values(AlertMarkup).includes(
       markupTitle as AlertMarkup
@@ -76,7 +77,10 @@ export const Alert: ForwardRefExoticComponent<
         className={classes}
         style={style as CSSProperties}
       >
-        {status && renderIcon(iconClass, iconNameClass)}
+        <span aria-hidden="true" className={iconClass}>
+          <i aria-hidden="true" className={iconStatusClass} />
+        </span>
+
         {(title != null || description != null) && (
           <div className={contentClass}>
             {typeof title === "string" || typeof title === "number" ? (

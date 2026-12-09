@@ -27,6 +27,8 @@ export type AlertNativeRef = ComponentRef<typeof View>
  * @param style {CSSProperties | StyleProp<ViewStyle | TextStyle>} Inline CSS style on Web or React Native style on Native
  * - -------------------------- WEB PROPERTIES -------------------------------
  * @param className {string} Additional CSS classes
+ * @param markupTitle {AlertMarkup | `${AlertMarkup}`} HTML element for a text or numeric title: `p` or `h2`–`h6`; defaults to `p`
+ * @param markupDescription {AlertMarkup | `${AlertMarkup}`} HTML element for a text or numeric description: `p` or `h2`–`h6`; defaults to `p`
  * - ------------------------- NATIVE PROPERTIES -----------------------------
  * None.
  */
@@ -38,16 +40,16 @@ export const Alert: ForwardRefExoticComponent<
     ref
   ) => {
     const { mode, theme } = useTrilogyContext()
+    const { icons, iconSizes, colors } = getConsumerTheme(theme)
 
-    const consumerTheme = getConsumerTheme(theme)
     const AlertIcon =
       status === AlertStatus.success
-        ? consumerTheme.icons.alertSuccess
+        ? icons.alertSuccess
         : status === AlertStatus.warning
-          ? consumerTheme.icons.alertWarning
+          ? icons.alertWarning
           : status === AlertStatus.error
-            ? consumerTheme.icons.alertError
-            : consumerTheme.icons.alertInformation
+            ? icons.alertError
+            : icons.alertInformation
 
     return (
       <View
@@ -68,16 +70,16 @@ export const Alert: ForwardRefExoticComponent<
           importantForAccessibility="no-hide-descendants"
         >
           <AlertIcon
-            size={consumerTheme.iconSizes.iconSizeSm}
+            size={iconSizes.iconSizeSm}
             strokeWidth={2}
             color={
               status === AlertStatus.success
-                ? consumerTheme.colors[mode].borderSuccess
+                ? colors[mode].colorSuccess
                 : status === AlertStatus.warning
-                  ? consumerTheme.colors[mode].borderWarning
+                  ? colors[mode].colorWarning
                   : status === AlertStatus.error
-                    ? consumerTheme.colors[mode].borderError
-                    : consumerTheme.colors[mode].borderInformation
+                    ? colors[mode].colorError
+                    : colors[mode].colorInformation
             }
           />
         </View>

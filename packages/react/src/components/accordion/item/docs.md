@@ -20,7 +20,7 @@ On Web, each item renders a native `details` element and its header renders a
 ```tsx
 <Accordion>
   <AccordionItem defaultOpen>
-    <AccordionHeader expandIcon={<span>⌄</span>}>Details</AccordionHeader>
+    <AccordionHeader>Details</AccordionHeader>
     <AccordionBody>Expanded content.</AccordionBody>
   </AccordionItem>
 </Accordion>
@@ -33,7 +33,7 @@ Disabled items do not change state when activated.
 ```tsx
 <Accordion>
   <AccordionItem disabled>
-    <AccordionHeader expandIcon={<span>⌄</span>}>Unavailable</AccordionHeader>
+    <AccordionHeader>Unavailable</AccordionHeader>
     <AccordionBody>Content.</AccordionBody>
   </AccordionItem>
 </Accordion>

@@ -44,7 +44,7 @@ describe("Alert web", () => {
     expect(alert).toHaveAttribute("id", "alert-id")
     expect(alert).toHaveClass("alert", "extra")
     expect(alert).not.toHaveClass("alert--information")
-    expect(alert.querySelector(".alert-icon i")?.className).toContain(
+    expect(alert.querySelector(".icon i")?.className).toContain(
       "alert-success"
     )
     expect(alert).toHaveTextContent("TitreDescription")
@@ -83,7 +83,7 @@ describe("Alert web", () => {
     render(<Alert testId="alert" description="Message" />)
     const alert = screen.getByTestId("alert")
     expect(alert).toHaveClass("alert", "alert--information")
-    expect(alert.querySelector(".alert-icon i")?.className).toContain(
+    expect(alert.querySelector(".icon i")?.className).toContain(
       "alert-information"
     )
   })

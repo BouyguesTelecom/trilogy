@@ -1,5 +1,6 @@
 // Generated from figma tokens. Do not edit directly.
 import {
+  ChevronDown,
   CircleCheck,
   Info,
   OctagonExclamationPoint,
@@ -207,6 +208,7 @@ const defaultTheme = {
     alertSuccess: CircleCheck as ThemeIcon,
     alertWarning: TriangleExclamationPoint as ThemeIcon,
     alertInformation: Info as ThemeIcon,
+    expandIconAccordion: ChevronDown as ThemeIcon,
   },
   sizes: {
     sizeXs: 16,

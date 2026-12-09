@@ -60,12 +60,12 @@ Choose the HTML element for text titles and descriptions on Web.
 
 Alerts use `role="alert"` on Web and `accessibilityRole="alert"` on Native. Heading tags retain their semantics inside the alert; Native text titles use the header role. Hide decorative icons from assistive technologies.
 
-| Prop                    | Type          | Default                               | Support      | Description                            |
-| ----------------------- | ------------- | ------------------------------------- | ------------ | -------------------------------------- |
-| `title`                 | `ReactNode`   | —                                     | Web · Native | Optional title before the description. |
-| `description`           | `ReactNode`   | —                                     | Web · Native | Optional supporting message.           |
-| `status`                | `AlertStatus` | unset on Web; `information` on Native | Web · Native | Visual status.                         |
-| `id`, `testId`, `style` | `CommonProps` | —                                     | Web · Native | Identifiers and style override.        |
-| `className`             | `string`      | —                                     | Web          | Additional CSS classes.                |
-| `markupTitle`           | `AlertMarkup` | `p`                                   | Web          | Title element: `p` or `h2`–`h6`.       |
-| `markupDescription`     | `AlertMarkup` | `p`                                   | Web          | Description element: `p` or `h2`–`h6`. |
+| Prop                    | Type          | Default       | Support      | Description                            |
+| ----------------------- | ------------- | ------------- | ------------ | -------------------------------------- |
+| `title`                 | `ReactNode`   | —             | Web · Native | Optional title before the description. |
+| `description`           | `ReactNode`   | —             | Web · Native | Optional supporting message.           |
+| `status`                | `AlertStatus` | `information` | Web · Native | Visual status.                         |
+| `id`, `testId`, `style` | `CommonProps` | —             | Web · Native | Identifiers and style override.        |
+| `className`             | `string`      | —             | Web          | Additional CSS classes.                |
+| `markupTitle`           | `AlertMarkup` | `p`           | Web          | Title element: `p` or `h2`–`h6`.       |
+| `markupDescription`     | `AlertMarkup` | `p`           | Web          | Description element: `p` or `h2`–`h6`. |

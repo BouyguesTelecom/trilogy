@@ -40,15 +40,10 @@ $alert-variants: (
       background-color: map.get($properties, background);
       border-color: map.get($properties, border);
 
-      & .alert-icon > i[data-role="icon"] {
+      & .icon > i {
         background-color: map.get($properties, icon-color);
       }
     }
-  }
-
-  > svg,
-  > .icon {
-    flex-shrink: 0;
   }
 }
 
@@ -58,29 +53,6 @@ $alert-variants: (
   justify-content: flex-start;
   align-items: flex-start;
   gap: var(--spacing-xs);
-}
-
-.alert-icon {
-  display: inline-flex;
-  width: var(--icon-size-sm);
-  height: var(--icon-size-sm);
-  flex-shrink: 0;
-
-  i.alert-error {
-    mask-image: var(--icon-alert-error);
-  }
-
-  i.alert-success {
-    mask-image: var(--icon-alert-success);
-  }
-
-  i.alert-warning {
-    mask-image: var(--icon-alert-warning);
-  }
-
-  i.alert-information {
-    mask-image: var(--icon-alert-information);
-  }
 }
 
 .alert-title {

@@ -44,7 +44,6 @@ type ComponentStaticStyles = {
   headerText: TextStyle
   headerView: ViewStyle
   iconView: ViewStyle
-  iconOpen: ViewStyle
 }
 
 export const styles: ComponentStaticStyles =
@@ -56,5 +55,4 @@ export const styles: ComponentStaticStyles =
       justifyContent: "space-between",
     },
     iconView: { marginLeft: "auto", flexShrink: 0 },
-    iconOpen: { transform: [{ rotate: "180deg" }] },
   })

@@ -1,0 +1,44 @@
+.icon {
+  display: inline-flex;
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  flex-shrink: 0;
+}
+
+.icon > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-color: currentcolor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.icon > i.alert-error-icon {
+  -webkit-mask-image: var(--icon-alert-error);
+  mask-image: var(--icon-alert-error);
+}
+
+.icon > i.alert-success-icon {
+  -webkit-mask-image: var(--icon-alert-success);
+  mask-image: var(--icon-alert-success);
+}
+
+.icon > i.alert-warning-icon {
+  -webkit-mask-image: var(--icon-alert-warning);
+  mask-image: var(--icon-alert-warning);
+}
+
+.icon > i.alert-information-icon {
+  -webkit-mask-image: var(--icon-alert-information);
+  mask-image: var(--icon-alert-information);
+}
+
+.icon > i.accordion-expand-icon {
+  -webkit-mask-image: var(--icon-expand-accordion);
+  mask-image: var(--icon-expand-accordion);
+}

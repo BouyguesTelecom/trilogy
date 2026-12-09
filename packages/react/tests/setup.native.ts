@@ -8,3 +8,6 @@ jest.mock("react-native-reanimated", () =>
 jest.mock("react-native-worklets", () =>
   jest.requireActual("./mocks/reactNativeWorklets")
 )
+jest.mock("@react-native-vector-icons/fontawesome-free-solid/static", () =>
+  jest.requireActual("./mocks/fontAwesomeFreeSolid")
+)

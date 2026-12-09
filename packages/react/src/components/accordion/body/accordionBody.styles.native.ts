@@ -40,11 +40,17 @@ export const themedStyles: Record<
 
 type ComponentStaticStyles = {
   bodyView: ViewStyle
-  bodyHidden: ViewStyle
+  bodyCollapse: ViewStyle
 }
 
 export const styles: ComponentStaticStyles =
   StyleSheet.create<ComponentStaticStyles>({
-    bodyView: { flexDirection: "column" },
-    bodyHidden: { display: "none" },
+    // The content is positioned out of flow so its natural height can be measured while the wrapper is collapsed.
+    bodyView: {
+      position: "absolute",
+      left: 0,
+      right: 0,
+      flexDirection: "column",
+    },
+    bodyCollapse: { overflow: "hidden" },
   })

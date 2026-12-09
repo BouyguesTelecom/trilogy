@@ -12,7 +12,7 @@ description: Contains the content revealed by an accordion item.
 
 ### Basic
 
-The body is hidden while its item is closed.
+The body expands and collapses with a height animation (200 ms) and stays hidden from assistive technology while its item is closed. The animation is skipped when the user prefers reduced motion.
 
 ```tsx
 <Accordion>

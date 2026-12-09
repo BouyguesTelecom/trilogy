@@ -11,27 +11,12 @@ description: Organizes independently expandable sections of content.
 
 ### Basic
 
-Compose an item with a header, an optional expand icon and a body.
+Compose an item with a header and a body. The header renders its own expand icon.
 
 ```tsx
 <Accordion>
   <AccordionItem>
-    <AccordionHeader
-      expandIcon={
-        <svg
-          width="16"
-          height="16"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      }
-    >
-      Details
-    </AccordionHeader>
+    <AccordionHeader>Details</AccordionHeader>
     <AccordionBody>More information about this item.</AccordionBody>
   </AccordionItem>
 </Accordion>
@@ -44,13 +29,11 @@ Items open independently; multiple bodies may remain visible.
 ```tsx
 <Accordion>
   <AccordionItem defaultOpen>
-    <AccordionHeader expandIcon={<span>⌄</span>}>First section</AccordionHeader>
+    <AccordionHeader>First section</AccordionHeader>
     <AccordionBody>First content.</AccordionBody>
   </AccordionItem>
   <AccordionItem>
-    <AccordionHeader expandIcon={<span>⌄</span>}>
-      Second section
-    </AccordionHeader>
+    <AccordionHeader>Second section</AccordionHeader>
     <AccordionBody>Second content.</AccordionBody>
   </AccordionItem>
 </Accordion>

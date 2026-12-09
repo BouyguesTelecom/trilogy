@@ -9,18 +9,20 @@ import {
   type RefAttributes,
 } from "react"
 import type { ClickEvent } from "@/interfaces/clickEvent/clickEvent"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import {
   Pressable,
   Text,
-  View,
   type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
+import Animated, { useAnimatedStyle } from "react-native-reanimated"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
 import { useAccordionItem } from "../accordionContext"
+import { useAccordionProgress } from "../useAccordionProgress.native"
 import { styles, themedStyles } from "./accordionHeader.styles.native"
 import type { AccordionHeaderProps } from "./accordionHeader.types"
 
@@ -29,7 +31,6 @@ export type AccordionHeaderNativeRef = ComponentRef<typeof Pressable>
 /**
  * AccordionHeader Component
  * @param children {ReactNode} Header content
- * @param expandIcon {ReactNode} Optional decorative icon rotated when open
  * @param accessibilityLabel {string} Accessible toggle name
  * @param testId {string} Test identifier
  * @param id {string} Toggle identifier
@@ -45,10 +46,25 @@ export const AccordionHeader: ForwardRefExoticComponent<
 > = forwardRef<
   AccordionHeaderNativeRef,
   PropsWithChildren<AccordionHeaderProps>
->(({ children, expandIcon, id, testId, style, accessibilityLabel }, ref) => {
+>(({ children, id, testId, style, accessibilityLabel }, ref) => {
   const state = useAccordionItem()
   const { mode, theme } = useTrilogyContext()
+  const { icons, iconSizes } = getConsumerTheme(theme)
+  const ExpandIcon = icons.expandIconAccordion
+  const progress = useAccordionProgress(state.open)
+  const iconRotation = useAnimatedStyle(() => ({
+    transform: [{ rotate: `${progress.get() * 180}deg` }],
+  }))
+
   const { toggle } = state
+
+  const iconColor = useMemo(
+    () =>
+      getConsumerTheme(theme).colors[mode][
+        state.disabled ? "colorDisabled" : "colorPrimary"
+      ],
+    [theme, mode, state.disabled]
+  )
   const handlePress = useCallback(
     (event: GestureResponderEvent) => toggle(event as unknown as ClickEvent),
     [toggle]
@@ -70,8 +86,9 @@ export const AccordionHeader: ForwardRefExoticComponent<
           child
         )
       ),
-    [children, mode, state.disabled]
+    [children, mode, state.disabled, theme]
   )
+
   return (
     <Pressable
       ref={ref}
@@ -89,15 +106,17 @@ export const AccordionHeader: ForwardRefExoticComponent<
       ]}
     >
       {content}
-      {expandIcon != null && (
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={[styles.iconView, state.open && styles.iconOpen]}
-        >
-          {expandIcon}
-        </View>
-      )}
+      <Animated.View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={[styles.iconView, iconRotation]}
+      >
+        <ExpandIcon
+          size={iconSizes.iconSizeSm}
+          strokeWidth={2}
+          color={iconColor}
+        />
+      </Animated.View>
     </Pressable>
   )
 })

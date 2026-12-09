@@ -18,7 +18,6 @@ import type { AccordionHeaderProps } from "./accordionHeader.types"
 /**
  * AccordionHeader Component, rendered as a `summary` element on Web.
  * @param children {ReactNode} Header content
- * @param expandIcon {ReactNode} Optional decorative icon rotated when open
  * @param accessibilityLabel {string} Accessible toggle name
  * @param testId {string} Test identifier
  * @param id {string} Toggle identifier; generated when omitted
@@ -32,13 +31,12 @@ import type { AccordionHeaderProps } from "./accordionHeader.types"
 export const AccordionHeader: ForwardRefExoticComponent<
   PropsWithChildren<AccordionHeaderProps> & RefAttributes<HTMLElement>
 > = forwardRef<HTMLElement, PropsWithChildren<AccordionHeaderProps>>(
-  (
-    { children, expandIcon, id, testId, className, style, accessibilityLabel },
-    ref
-  ) => {
+  ({ children, id, testId, className, style, accessibilityLabel }, ref) => {
     const state = useAccordionItem()
     const classes = useHashClass(clsx("accordion-header", className))
-    const iconClasses = useHashClass("accordion-header-icon")
+    const iconExpandClass = useHashClass(clsx("accordion-expand-icon"))
+    const iconClass = useHashClass(clsx("icon"))
+
     const handleClick = useCallback(
       (event: MouseEvent<HTMLElement>) => {
         if (state.disabled) event.preventDefault()
@@ -71,15 +69,13 @@ export const AccordionHeader: ForwardRefExoticComponent<
         onClick={handleClick}
       >
         {children}
-        {expandIcon != null && (
-          <span
-            className={iconClasses}
+        <span aria-hidden="true" className={iconClass}>
+          <i
             aria-hidden="true"
+            className={iconExpandClass}
             data-open={state.open || undefined}
-          >
-            {expandIcon}
-          </span>
-        )}
+          />
+        </span>
       </summary>
     )
   }

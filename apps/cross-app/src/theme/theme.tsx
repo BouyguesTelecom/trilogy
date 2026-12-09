@@ -3,17 +3,20 @@ import type { JSX } from "react"
 import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid/static"
 import type { ThemeIcon } from "@trilogy-ds/react/constants/theme"
 
-const AlertErrorIcon = (): JSX.Element => (
-  <FontAwesomeFreeSolid name="exclamation-circle" />
+const AlertErrorIcon = (props: ThemeIcon): JSX.Element => (
+  <FontAwesomeFreeSolid {...props} name="exclamation-circle" />
 )
-const AlertSuccessIcon = (): JSX.Element => (
-  <FontAwesomeFreeSolid name="check-circle" />
+const AlertSuccessIcon = (props: ThemeIcon): JSX.Element => (
+  <FontAwesomeFreeSolid {...props} name="check-circle" />
 )
-const AlertWarningIcon = (): JSX.Element => (
-  <FontAwesomeFreeSolid name="exclamation-triangle" />
+const AlertWarningIcon = (props: ThemeIcon): JSX.Element => (
+  <FontAwesomeFreeSolid {...props} name="exclamation-triangle" />
 )
-const AlertInformationIcon = (): JSX.Element => (
-  <FontAwesomeFreeSolid name="info-circle" />
+const AlertInformationIcon = (props: ThemeIcon): JSX.Element => (
+  <FontAwesomeFreeSolid {...props} name="info-circle" />
+)
+const AccordionExpandIcon = (props: ThemeIcon): JSX.Element => (
+  <FontAwesomeFreeSolid {...props} name="chevron-down" />
 )
 
 export default {
@@ -223,6 +226,7 @@ export default {
       alertSuccess: AlertSuccessIcon as ThemeIcon,
       alertWarning: AlertWarningIcon as ThemeIcon,
       alertInformation: AlertInformationIcon as ThemeIcon,
+      expandIconAccordion: AccordionExpandIcon as ThemeIcon,
     },
   } as const,
 }

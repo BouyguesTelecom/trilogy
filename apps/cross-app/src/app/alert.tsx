@@ -1,16 +1,13 @@
 import { Alert } from "@trilogy-ds/react"
 
+import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 export default function AlertScreen() {
   return (
-    <>
+    <ScrollView>
       <Wrapper title="Statuts">
-        <Alert
-          status="information"
-          title="Information"
-          description="Une mise à jour est disponible."
-        />
+        <Alert title="Default" description="Une mise à jour est disponible." />
         <Alert
           status="success"
           title="Succès"
@@ -30,6 +27,6 @@ export default function AlertScreen() {
       <Wrapper title="Description seule">
         <Alert status="information" description="Un message complémentaire." />
       </Wrapper>
-    </>
+    </ScrollView>
   )
 }

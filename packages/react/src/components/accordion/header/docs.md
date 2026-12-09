@@ -12,12 +12,12 @@ description: Provides an accessible toggle for an accordion item.
 
 ### Basic
 
-Pass the label as children and the optional decorative icon through `expandIcon`.
+Pass the label as children. The decorative expand icon is rendered by the header.
 
 ```tsx
 <Accordion>
   <AccordionItem>
-    <AccordionHeader expandIcon={<span>⌄</span>}>Details</AccordionHeader>
+    <AccordionHeader>Details</AccordionHeader>
     <AccordionBody>Details content.</AccordionBody>
   </AccordionItem>
 </Accordion>
@@ -28,6 +28,5 @@ Pass the label as children and the optional decorative icon through `expandIcon`
 | Prop                                 | Type          | Default | Support      | Description                                                  |
 | ------------------------------------ | ------------- | ------- | ------------ | ------------------------------------------------------------ |
 | `children`                           | `ReactNode`   | —       | Web · Mobile | Toggle label and header content.                             |
-| `expandIcon`                         | `ReactNode`   | —       | Web · Mobile | Optional decorative icon, rotated when the item opens.       |
 | `accessibilityLabel`                 | `string`      | —       | Web · Mobile | Accessible toggle name.                                      |
 | `id`, `testId`, `className`, `style` | `CommonProps` | —       | Web · Mobile | Identifiers and style overrides; `className` applies on Web. |

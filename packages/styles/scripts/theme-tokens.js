@@ -76,6 +76,7 @@ export function buildTheme({ light, dark, dimensions, fonts }) {
 
 // Icon components are not Figma tokens; the consumer theme can swap the library here.
 const ICONS_IMPORT = `import {
+  ChevronDown,
   CircleCheck,
   Info,
   OctagonExclamationPoint,
@@ -89,6 +90,7 @@ const ICONS_BLOCK = `  icons: {
     alertSuccess: CircleCheck as ThemeIcon,
     alertWarning: TriangleExclamationPoint as ThemeIcon,
     alertInformation: Info as ThemeIcon,
+    expandIconAccordion: ChevronDown as ThemeIcon,
   },
 `
 
@@ -101,6 +103,7 @@ const WEB_ICONS_BLOCK = `  icons: {
     alertSuccess: noIcon as ThemeIcon,
     alertWarning: noIcon as ThemeIcon,
     alertInformation: noIcon as ThemeIcon,
+    expandIconAccordion: noIcon as ThemeIcon,
   },
 `
 

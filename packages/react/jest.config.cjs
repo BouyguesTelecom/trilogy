@@ -14,7 +14,8 @@ module.exports = {
   ],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
-    "^@trilogy-react/theme$": "<rootDir>/../../apps/cross-app/theme.tsx",
+    "^@trilogy-react/theme$":
+      "<rootDir>/../../apps/cross-app/src/theme/theme.tsx",
     "^lucide-react-native$":
       "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js",
   },

@@ -18,7 +18,7 @@ export enum AlertMarkup {
 }
 
 export interface AlertUiProps {
-  /** Selects the alert status. Values: `information`, `warning`, `success`, `error`. Default: unset on Web; `information` on Native. */
+  /** Selects the alert status. Values: `information`, `warning`, `success`, `error`. Default: `information`. */
   status?: AlertStatus | `${AlertStatus}`
 }
 

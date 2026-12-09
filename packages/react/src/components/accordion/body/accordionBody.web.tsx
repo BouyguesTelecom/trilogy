@@ -30,21 +30,23 @@ export const AccordionBody: ForwardRefExoticComponent<
   ({ children, id, testId, className, style }, ref) => {
     const state = useAccordionItem()
     const classes = useHashClass(clsx("accordion-body", className))
+    const collapseClass = useHashClass("accordion-body-collapse")
     const { defaultBodyId, setBodyId } = state
     useEffect(() => {
       setBodyId(id ?? defaultBodyId)
       return () => setBodyId(defaultBodyId)
     }, [id, defaultBodyId, setBodyId])
     return (
-      <div
-        ref={ref}
-        id={id ?? state.bodyId}
-        data-testid={testId}
-        className={classes}
-        style={style as CSSProperties}
-        hidden={!state.open}
-      >
-        {children}
+      <div className={collapseClass}>
+        <div
+          ref={ref}
+          id={id ?? state.bodyId}
+          data-testid={testId}
+          className={classes}
+          style={style as CSSProperties}
+        >
+          {children}
+        </div>
       </div>
     )
   }

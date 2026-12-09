@@ -202,6 +202,7 @@ const defaultTheme = {
     alertSuccess: noIcon as ThemeIcon,
     alertWarning: noIcon as ThemeIcon,
     alertInformation: noIcon as ThemeIcon,
+    expandIconAccordion: noIcon as ThemeIcon,
   },
   sizes: {
     sizeXs: 16,

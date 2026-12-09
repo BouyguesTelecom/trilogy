@@ -1,41 +1,49 @@
 import { fireEvent, render, screen } from "@testing-library/react-native"
-import { View } from "react-native"
+import type { TestInstance } from "test-renderer"
 
 import { theme } from "../../../constants/theme"
 import { TrilogyContextProvider } from "../../../contexts/trilogyContext"
 import { AccordionItem } from "../item/accordionItem.native"
 import { AccordionHeader } from "./accordionHeader.native"
 
+jest.mock("react-native-reanimated", () => {
+  const mock = jest.requireActual(
+    "../../../../tests/mocks/reactNativeReanimated"
+  )
+  return {
+    ...mock,
+    __esModule: true,
+    useSharedValue: mock.useReactiveSharedValue,
+  }
+})
+
 it("hides the decorative icon from accessibility and rotates it on open and close", async () => {
   await render(
     <AccordionItem>
-      <AccordionHeader expandIcon={<View testID="icon" />}>
-        Details
-      </AccordionHeader>
+      <AccordionHeader testId="header">Details</AccordionHeader>
     </AccordionItem>
   )
-  const icon = screen.getByTestId("icon", { includeHiddenElements: true })
-  const wrapper = icon.parent!
+  const header = screen.getByTestId("header")
+  const wrapper = header.children.at(-1) as TestInstance
   expect(wrapper.props.accessibilityElementsHidden).toBe(true)
   expect(wrapper.props.importantForAccessibility).toBe("no-hide-descendants")
-  const button = screen.getByRole("button", { name: "Details" })
-  await fireEvent.press(button)
+  await fireEvent.press(header)
   expect(wrapper).toHaveStyle({ transform: [{ rotate: "180deg" }] })
-  await fireEvent.press(button)
+  await fireEvent.press(header)
   expect(wrapper).not.toHaveStyle({ transform: [{ rotate: "180deg" }] })
 })
 
-it("does not rotate an icon when the item is disabled", async () => {
+it("does not rotate the icon when the item is disabled", async () => {
   await render(
     <AccordionItem disabled>
-      <AccordionHeader expandIcon={<View testID="icon" />}>
-        Details
-      </AccordionHeader>
+      <AccordionHeader testId="header">Details</AccordionHeader>
     </AccordionItem>
   )
-  await fireEvent.press(screen.getByRole("button", { name: "Details" }))
-  const icon = screen.getByTestId("icon", { includeHiddenElements: true })
-  expect(icon.parent!).not.toHaveStyle({ transform: [{ rotate: "180deg" }] })
+  const header = screen.getByTestId("header")
+  await fireEvent.press(header)
+  expect(header.children.at(-1) as TestInstance).not.toHaveStyle({
+    transform: [{ rotate: "180deg" }],
+  })
 })
 
 it("exposes and toggles the expanded accessibility state", async () => {
