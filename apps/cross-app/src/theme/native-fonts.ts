@@ -1,13 +1,13 @@
+import themes from "@/theme/theme"
 import {
   Roboto_400Regular,
   Roboto_500Medium,
   Roboto_600SemiBold,
   Roboto_700Bold,
 } from "@expo-google-fonts/roboto"
-import { theme } from "@trilogy-react/theme"
 import type { FontFamilyDefinition } from "expo-font"
 
-const { fontFamilyPrimary, fontFamilySecondary } = theme.fonts
+const { fontFamilyPrimary, fontFamilySecondary } = themes.default.fonts
 
 // Every weight must be loaded together under the same theme family name.
 export const nativeThemeFonts: FontFamilyDefinition[] = [

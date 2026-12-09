@@ -1,4 +1,7 @@
 // Generated from figma tokens. Do not edit directly.
+import type { ThemeIcon } from "./themeIcon"
+
+const noIcon: ThemeIcon = () => null
 
 const defaultTheme = {
   colors: {
@@ -193,6 +196,12 @@ const defaultTheme = {
     iconSizeSm: 20,
     iconSizeMd: 32,
     iconSizeLg: 66,
+  },
+  icons: {
+    alertError: noIcon as ThemeIcon,
+    alertSuccess: noIcon as ThemeIcon,
+    alertWarning: noIcon as ThemeIcon,
+    alertInformation: noIcon as ThemeIcon,
   },
   sizes: {
     sizeXs: 16,

@@ -1,4 +1,4 @@
-import { theme } from "@trilogy-react/theme"
+import themes from "@trilogy-react/theme"
 import {
   StyleSheet,
   type ImageStyle,
@@ -7,7 +7,7 @@ import {
 } from "react-native"
 
 type ThemeMode = "light" | "dark"
-type ThemeColors = (typeof theme.colors)[ThemeMode]
+type ThemeColors = (typeof themes.default.colors)[ThemeMode]
 type NativeStyle = ViewStyle | TextStyle | ImageStyle
 type NativeNamedStyles = Record<string, NativeStyle>
 type NativeStyleDefinition =
@@ -35,7 +35,7 @@ export function buildNativeStyles<
       Object.entries(definitions).map(([name, definition]) => {
         const styles =
           typeof definition === "function"
-            ? definition(theme.colors[mode])
+            ? definition(themes.default.colors[mode])
             : definition
 
         return [name, StyleSheet.create(styles)]

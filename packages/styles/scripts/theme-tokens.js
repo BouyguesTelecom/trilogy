@@ -92,12 +92,27 @@ const ICONS_BLOCK = `  icons: {
   },
 `
 
-// Web must not load the native icon library, so theme.web.ts omits icons.
+const WEB_ICONS_IMPORT = `import type { ThemeIcon } from "./themeIcon"
+
+const noIcon: ThemeIcon = () => null
+`
+const WEB_ICONS_BLOCK = `  icons: {
+    alertError: noIcon as ThemeIcon,
+    alertSuccess: noIcon as ThemeIcon,
+    alertWarning: noIcon as ThemeIcon,
+    alertInformation: noIcon as ThemeIcon,
+  },
+`
+
+// Web must not load the native icon library: theme.web.ts keeps the same shape with empty icons.
 export function renderTheme(theme, { icons = true } = {}) {
   // JSON object literals are valid TypeScript; unquote identifier keys for readability.
   const body = JSON.stringify(theme, null, 2)
     .replace(/^(\s*)"([a-zA-Z_$][\w$]*)":/gm, "$1$2:")
     .replace(/([^\n,{])(?=\n\s*})/g, "$1,")
-    .replace(/^ {2}sizes: \{/m, `${icons ? ICONS_BLOCK : ""}  sizes: {`)
-  return `// Generated from figma tokens. Do not edit directly.\n${icons ? ICONS_IMPORT : ""}\nconst defaultTheme = ${body} as const\nconst themes: { default: typeof defaultTheme } = { default: defaultTheme }\n\nexport default themes\n`
+    .replace(
+      /^ {2}sizes: \{/m,
+      `${icons ? ICONS_BLOCK : WEB_ICONS_BLOCK}  sizes: {`
+    )
+  return `// Generated from figma tokens. Do not edit directly.\n${icons ? ICONS_IMPORT : WEB_ICONS_IMPORT}\nconst defaultTheme = ${body} as const\nconst themes: { default: typeof defaultTheme } = { default: defaultTheme }\n\nexport default themes\n`
 }

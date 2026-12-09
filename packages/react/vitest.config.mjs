@@ -7,7 +7,7 @@ export default defineConfig({
   resolve: {
     alias: {
       "@/": `${local("./src/")}`,
-      "@trilogy-react/theme": local("./src/constants/theme/index.ts"),
+      "@trilogy-react/theme": local("./src/constants/theme/theme.web.ts"),
       "react-native": "react-native-web",
     },
     extensions: [".web.tsx", ".web.ts", ".tsx", ".ts", ".jsx", ".js", ".json"],

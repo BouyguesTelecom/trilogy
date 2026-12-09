@@ -1,7 +1,7 @@
 // Generated from figma tokens. Do not edit directly.
 import type { JSX } from "react"
 import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid/static"
-import type { ThemeIcon } from "@trilogy-react/theme"
+import type { ThemeIcon } from "@trilogy-ds/react/constants/theme"
 
 const AlertErrorIcon = (): JSX.Element => (
   <FontAwesomeFreeSolid name="exclamation-circle" />

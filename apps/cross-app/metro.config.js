@@ -24,15 +24,7 @@ config.resolver.resolveRequest = (context, moduleName, platform) => {
   if (moduleName === "@trilogy-react/theme") {
     return context.resolveRequest(
       context,
-      path.join(trilogySrc, "constants/theme/index.ts"),
-      platform
-    )
-  }
-
-  if (moduleName === "@trilogy-react/theme") {
-    return context.resolveRequest(
-      context,
-      path.join(projectRoot, "theme.tsx"),
+      path.join(projectRoot, "src/theme/theme.tsx"),
       platform
     )
   }
