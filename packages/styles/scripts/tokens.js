@@ -15,6 +15,10 @@ const themeFile = path.join(
   repoRoot,
   "packages/react/src/constants/theme/theme.ts"
 )
+const webThemeFile = path.join(
+  repoRoot,
+  "packages/react/src/constants/theme/theme.web.ts"
+)
 
 const tokenSources = {
   primitives: {
@@ -136,10 +140,9 @@ async function generateReactTheme() {
       JSON.parse(await readFile(tokenSources[name].source, "utf8")),
     ])
   )
-  await writeFile(
-    themeFile,
-    renderTheme(buildTheme(Object.fromEntries(sources)))
-  )
+  const theme = buildTheme(Object.fromEntries(sources))
+  await writeFile(themeFile, renderTheme(theme))
+  await writeFile(webThemeFile, renderTheme(theme, { icons: false }))
 }
 
 function tokenNameFromPath(parts) {

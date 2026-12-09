@@ -1,5 +1,5 @@
 import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
-import themes from "@trilogy-react/constants/theme/theme"
+import themes from "@trilogy-react/theme"
 import { StyleSheet, type ViewStyle } from "react-native"
 
 type DrawerHeaderFixedStyles = { baseView: ViewStyle }

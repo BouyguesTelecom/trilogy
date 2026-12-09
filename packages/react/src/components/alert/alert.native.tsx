@@ -4,6 +4,7 @@ import {
   type ForwardRefExoticComponent,
   type RefAttributes,
 } from "react"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
 import { Text, View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
@@ -38,6 +39,16 @@ export const Alert: ForwardRefExoticComponent<
   ) => {
     const { mode, theme } = useTrilogyContext()
 
+    const consumerTheme = getConsumerTheme(theme)
+    const AlertIcon =
+      status === AlertStatus.success
+        ? consumerTheme.icons.alertSuccess
+        : status === AlertStatus.warning
+          ? consumerTheme.icons.alertWarning
+          : status === AlertStatus.error
+            ? consumerTheme.icons.alertError
+            : consumerTheme.icons.alertInformation
+
     return (
       <View
         ref={ref}
@@ -52,6 +63,24 @@ export const Alert: ForwardRefExoticComponent<
           style as StyleProp<ViewStyle>,
         ]}
       >
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <AlertIcon
+            size={consumerTheme.iconSizes.iconSizeSm}
+            strokeWidth={2}
+            color={
+              status === AlertStatus.success
+                ? consumerTheme.colors[mode].borderSuccess
+                : status === AlertStatus.warning
+                  ? consumerTheme.colors[mode].borderWarning
+                  : status === AlertStatus.error
+                    ? consumerTheme.colors[mode].borderError
+                    : consumerTheme.colors[mode].borderInformation
+            }
+          />
+        </View>
         {(title != null || description != null) && (
           <View style={[themedStyles[theme][mode].baseContent, styles.content]}>
             {typeof title === "string" || typeof title === "number" ? (

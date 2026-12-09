@@ -35,6 +35,13 @@ test("generates every semantic theme group and preserves alpha and public names"
     ),
     renderTheme(theme)
   )
+  assert.equal(
+    await readFile(
+      new URL("../../react/src/constants/theme/theme.web.ts", import.meta.url),
+      "utf8"
+    ),
+    renderTheme(theme, { icons: false })
+  )
 })
 
 test("detects mismatched modes and preserves arbitrary fractional alpha", async () => {

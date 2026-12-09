@@ -14,10 +14,10 @@ module.exports = {
   ],
   moduleNameMapper: {
     "^@/(.*)$": "<rootDir>/src/$1",
-    "^@version$": "<rootDir>/version.json",
     "^@trilogy-react/theme$": "<rootDir>/src/constants/theme/index.ts",
-    "^@trilogy-react/constants/theme/theme$":
-      "<rootDir>/../../apps/cross-app/theme.ts",
+    "^@trilogy-react/theme$": "<rootDir>/../../apps/cross-app/theme.tsx",
+    "^lucide-react-native$":
+      "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js",
   },
   collectCoverageFrom: ["src/components/**/*.native.tsx"],
   coverageDirectory: "<rootDir>/coverage/native",

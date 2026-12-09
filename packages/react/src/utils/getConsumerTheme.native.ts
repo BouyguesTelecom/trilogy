@@ -1,4 +1,4 @@
-import themes from "@trilogy-react/constants/theme/theme"
+import themes from "@trilogy-react/theme"
 
 type ConsumerTheme = (typeof themes)["default"]
 const consumerThemes = themes as Record<string, ConsumerTheme>

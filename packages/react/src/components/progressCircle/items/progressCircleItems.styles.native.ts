@@ -1,5 +1,5 @@
 import type { ActiveTrilogyTheme, TrilogyThemeMode } from "@/constants/theme"
-import themes from "@trilogy-react/constants/theme/theme"
+import themes from "@trilogy-react/theme"
 import { StyleSheet, type TextStyle } from "react-native"
 
 // The track color is read from `color` because Svg takes colors as props.

@@ -1,4 +1,13 @@
 // Generated from figma tokens. Do not edit directly.
+import {
+  CircleCheck,
+  Info,
+  OctagonExclamationPoint,
+  TriangleExclamationPoint,
+} from "lucide-react-native"
+
+import type { ThemeIcon } from "./themeIcon"
+
 const defaultTheme = {
   colors: {
     light: {
@@ -192,6 +201,12 @@ const defaultTheme = {
     iconSizeSm: 20,
     iconSizeMd: 32,
     iconSizeLg: 66,
+  },
+  icons: {
+    alertError: OctagonExclamationPoint as ThemeIcon,
+    alertSuccess: CircleCheck as ThemeIcon,
+    alertWarning: TriangleExclamationPoint as ThemeIcon,
+    alertInformation: Info as ThemeIcon,
   },
   sizes: {
     sizeXs: 16,

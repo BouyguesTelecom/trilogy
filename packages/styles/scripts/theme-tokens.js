@@ -74,10 +74,30 @@ export function buildTheme({ light, dark, dimensions, fonts }) {
   }
 }
 
-export function renderTheme(theme) {
+// Icon components are not Figma tokens; the consumer theme can swap the library here.
+const ICONS_IMPORT = `import {
+  CircleCheck,
+  Info,
+  OctagonExclamationPoint,
+  TriangleExclamationPoint,
+} from "lucide-react-native"
+
+import type { ThemeIcon } from "./themeIcon"
+`
+const ICONS_BLOCK = `  icons: {
+    alertError: OctagonExclamationPoint as ThemeIcon,
+    alertSuccess: CircleCheck as ThemeIcon,
+    alertWarning: TriangleExclamationPoint as ThemeIcon,
+    alertInformation: Info as ThemeIcon,
+  },
+`
+
+// Web must not load the native icon library, so theme.web.ts omits icons.
+export function renderTheme(theme, { icons = true } = {}) {
   // JSON object literals are valid TypeScript; unquote identifier keys for readability.
   const body = JSON.stringify(theme, null, 2)
     .replace(/^(\s*)"([a-zA-Z_$][\w$]*)":/gm, "$1$2:")
     .replace(/([^\n,{])(?=\n\s*})/g, "$1,")
-  return `// Generated from figma tokens. Do not edit directly.\nconst defaultTheme = ${body} as const\nconst themes: { default: typeof defaultTheme } = { default: defaultTheme }\n\nexport default themes\n`
+    .replace(/^ {2}sizes: \{/m, `${icons ? ICONS_BLOCK : ""}  sizes: {`)
+  return `// Generated from figma tokens. Do not edit directly.\n${icons ? ICONS_IMPORT : ""}\nconst defaultTheme = ${body} as const\nconst themes: { default: typeof defaultTheme } = { default: defaultTheme }\n\nexport default themes\n`
 }

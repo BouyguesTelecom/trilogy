@@ -26,10 +26,6 @@ const config: StorybookConfig = {
         find: /^@\//,
         replacement: `${reactSource}/`,
       },
-      {
-        find: /^@version$/,
-        replacement: path.join(monorepoRoot, "packages/react/version.json"),
-      },
     ]
     viteConfig.resolve.extensions = [
       ".web.tsx",

@@ -10,7 +10,7 @@
       "@trilogy-react/theme": [
         "../../packages/react/src/constants/theme/index.ts"
       ],
-      "@trilogy-react/constants/theme/theme": ["./theme.ts"]
+      "@trilogy-react/constants/theme/theme": ["theme.tsx"]
     }
   },
   "include": [

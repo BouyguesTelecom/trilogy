@@ -5,7 +5,6 @@ import { collectEntries } from "./scripts/entries.js"
 
 const aliases = {
   "@": fileURLToPath(new URL("./src", import.meta.url)),
-  "@version": fileURLToPath(new URL("./version.json", import.meta.url)),
 }
 
 const ext = (platform: "web" | "native") => [

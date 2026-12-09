@@ -12,9 +12,7 @@
     "noEmit": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@version": ["./version.json"],
-      "@trilogy-react/theme": ["./src/constants/theme/index.ts"],
-      "@trilogy-react/constants/theme/theme": ["../../apps/cross-app/theme.ts"]
+      "@trilogy-react/theme": ["./src/constants/theme/theme.ts"]
     },
     "types": [
       "@figma/code-connect/figma-types",

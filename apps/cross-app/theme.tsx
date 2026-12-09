@@ -1,4 +1,21 @@
 // Generated from figma tokens. Do not edit directly.
+import type { JSX } from "react"
+import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid/static"
+import type { ThemeIcon } from "@trilogy-react/theme"
+
+const AlertErrorIcon = (): JSX.Element => (
+  <FontAwesomeFreeSolid name="exclamation-circle" />
+)
+const AlertSuccessIcon = (): JSX.Element => (
+  <FontAwesomeFreeSolid name="check-circle" />
+)
+const AlertWarningIcon = (): JSX.Element => (
+  <FontAwesomeFreeSolid name="exclamation-triangle" />
+)
+const AlertInformationIcon = (): JSX.Element => (
+  <FontAwesomeFreeSolid name="info-circle" />
+)
+
 export default {
   default: {
     colors: {
@@ -200,6 +217,12 @@ export default {
       sizeXs: 16,
       sizeSm: 32,
       sizeMd: 48,
+    },
+    icons: {
+      alertError: AlertErrorIcon as ThemeIcon,
+      alertSuccess: AlertSuccessIcon as ThemeIcon,
+      alertWarning: AlertWarningIcon as ThemeIcon,
+      alertInformation: AlertInformationIcon as ThemeIcon,
     },
   } as const,
 }
