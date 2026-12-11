@@ -203,6 +203,7 @@ const defaultTheme = {
     alertWarning: noIcon as ThemeIcon,
     alertInformation: noIcon as ThemeIcon,
     expandIconAccordion: noIcon as ThemeIcon,
+    breadcrumbSeparator: noIcon as ThemeIcon,
   },
   sizes: {
     sizeXs: 16,

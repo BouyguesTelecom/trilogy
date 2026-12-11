@@ -23,15 +23,6 @@ export const Basic: { render: () => React.JSX.Element } = {
   ),
 }
 
-export const CustomSeparator: { render: () => React.JSX.Element } = {
-  render: () => (
-    <Breadcrumb separator={<span>/</span>}>
-      <BreadcrumbItem href="/">Home</BreadcrumbItem>
-      <BreadcrumbItem active>Catalog</BreadcrumbItem>
-    </Breadcrumb>
-  ),
-}
-
 const handleClick = (event: unknown) => console.log(event)
 export const Action: { render: () => React.JSX.Element } = {
   render: () => (

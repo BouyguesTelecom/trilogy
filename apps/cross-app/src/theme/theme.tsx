@@ -19,6 +19,10 @@ const AccordionExpandIcon = (props: ThemeIcon): JSX.Element => (
   <FontAwesomeFreeSolid {...props} name="chevron-down" />
 )
 
+const ChevronRightIcon = (props: ThemeIcon): JSX.Element => (
+  <FontAwesomeFreeSolid {...props} name="chevron-right" />
+)
+
 export default {
   default: {
     colors: {
@@ -227,6 +231,7 @@ export default {
       alertWarning: AlertWarningIcon as ThemeIcon,
       alertInformation: AlertInformationIcon as ThemeIcon,
       expandIconAccordion: AccordionExpandIcon as ThemeIcon,
+      breadcrumbSeparator: ChevronRightIcon as ThemeIcon,
     },
   } as const,
 }

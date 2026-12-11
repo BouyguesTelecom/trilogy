@@ -42,3 +42,8 @@
   -webkit-mask-image: var(--icon-expand-accordion);
   mask-image: var(--icon-expand-accordion);
 }
+
+.icon > i.breadcrumb-separator-icon {
+  -webkit-mask-image: var(--icon-breadcrumb-separator);
+  mask-image: var(--icon-breadcrumb-separator);
+}

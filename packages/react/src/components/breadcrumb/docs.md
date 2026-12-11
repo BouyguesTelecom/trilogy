@@ -11,7 +11,7 @@ description: Displays the path to the current page.
 
 ### Basic
 
-Compose the path with items and mark the current page active.
+Compose the path with items and mark the current page active. A chevron separator is rendered between items.
 
 ```tsx
 <Breadcrumb>
@@ -21,14 +21,14 @@ Compose the path with items and mark the current page active.
 </Breadcrumb>
 ```
 
-### Custom separator
+### Action without destination
 
-Replace the default separator with text or an icon, or pass `null` to hide it.
+An item with `onClick` and no `href` is a button.
 
 ```tsx
-<Breadcrumb separator={<span>/</span>}>
-  <BreadcrumbItem href="/">Home</BreadcrumbItem>
-  <BreadcrumbItem active>Catalog</BreadcrumbItem>
+<Breadcrumb accessibilityLabel="Category navigation">
+  <BreadcrumbItem onClick={() => {}}>Categories</BreadcrumbItem>
+  <BreadcrumbItem active>Current page</BreadcrumbItem>
 </Breadcrumb>
 ```
 
@@ -39,6 +39,5 @@ On Web, the navigation landmark is named by `accessibilityLabel`; the default is
 | Prop                                 | Type          | Default      | Support      | Description                                                  |
 | ------------------------------------ | ------------- | ------------ | ------------ | ------------------------------------------------------------ |
 | `children`                           | `ReactNode`   | —            | Web · Mobile | Ordered breadcrumb items.                                    |
-| `separator`                          | `ReactNode`   | `›`          | Web · Mobile | Decorative separator; pass `null` to hide it.                |
 | `accessibilityLabel`                 | `string`      | `Breadcrumb` | Web · Mobile | Localizable name of the navigation container.                |
 | `id`, `testId`, `className`, `style` | `CommonProps` | —            | Web · Mobile | Identifiers and style overrides; `className` applies on Web. |

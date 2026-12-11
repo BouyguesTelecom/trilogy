@@ -49,7 +49,7 @@ export const AccordionHeader: ForwardRefExoticComponent<
 >(({ children, id, testId, style, accessibilityLabel }, ref) => {
   const state = useAccordionItem()
   const { mode, theme } = useTrilogyContext()
-  const { icons, iconSizes } = getConsumerTheme(theme)
+  const { icons, iconSizes, colors } = getConsumerTheme(theme)
   const ExpandIcon = icons.expandIconAccordion
   const progress = useAccordionProgress(state.open)
   const iconRotation = useAnimatedStyle(() => ({
@@ -59,11 +59,8 @@ export const AccordionHeader: ForwardRefExoticComponent<
   const { toggle } = state
 
   const iconColor = useMemo(
-    () =>
-      getConsumerTheme(theme).colors[mode][
-        state.disabled ? "colorDisabled" : "colorPrimary"
-      ],
-    [theme, mode, state.disabled]
+    () => colors[mode][state.disabled ? "colorDisabled" : "colorPrimary"],
+    [mode, state.disabled, colors]
   )
   const handlePress = useCallback(
     (event: GestureResponderEvent) => toggle(event as unknown as ClickEvent),

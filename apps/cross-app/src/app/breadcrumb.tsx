@@ -1,6 +1,6 @@
 import { Breadcrumb, BreadcrumbItem } from "@trilogy-ds/react"
 
-import { IconChevronForward, ScrollView } from "../components"
+import { ScrollView } from "../components"
 import { Wrapper } from "../components/wrapper"
 
 const handleBreadcrumbClick = (event: unknown) =>
@@ -10,10 +10,7 @@ export default function BreadcrumbScreen() {
   return (
     <ScrollView>
       <Wrapper title="Breadcrumb">
-        <Breadcrumb
-          accessibilityLabel="Fil d’Ariane"
-          separator={<IconChevronForward />}
-        >
+        <Breadcrumb accessibilityLabel="Fil d’Ariane">
           <BreadcrumbItem href="https://example.com">Home</BreadcrumbItem>
           <BreadcrumbItem href="https://example.com/catalog">
             Catalog

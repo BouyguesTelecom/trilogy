@@ -12,12 +12,8 @@
   align-items: center;
   gap: var(--spacing-xs);
 }
-.breadcrumb-separator {
-  flex: none;
+.breadcrumb-list .icon {
   color: var(--color-primary);
-  font-family: var(--font-family-primary);
-  font-size: var(--font-size-base);
-  font-weight: var(--font-weight-regular);
 }
 .breadcrumb-item {
   color: var(--color-primary);

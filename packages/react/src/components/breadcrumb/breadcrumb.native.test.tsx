@@ -1,5 +1,4 @@
 import { render, screen } from "@testing-library/react-native"
-import { View } from "react-native"
 
 import { Breadcrumb } from "./breadcrumb.native"
 import { BreadcrumbItem } from "./item/breadcrumbItem.native"
@@ -21,7 +20,9 @@ it("renders items in order with a decorative separator and forwards common props
     "props.importantForAccessibility",
     "no-hide-descendants"
   )
-  expect(screen.getByText("›", { includeHiddenElements: true })).toBeTruthy()
+  expect(
+    screen.getByTestId("icon-chevron-right", { includeHiddenElements: true })
+  ).toBeTruthy()
 })
 
 it("keeps items accessible with a named navigation container", async () => {
@@ -47,41 +48,43 @@ it("does not render a separator for a single item", async () => {
   expect(screen.getByTestId("path").children).toHaveLength(1)
 })
 
-it("renders custom nodes and can hide the separator", async () => {
+it("renders one chevron between each pair of items, hidden from assistive technology", async () => {
+  await render(
+    <Breadcrumb testId="path">
+      <BreadcrumbItem>One</BreadcrumbItem>
+      <BreadcrumbItem>Two</BreadcrumbItem>
+      <BreadcrumbItem>Three</BreadcrumbItem>
+    </Breadcrumb>
+  )
+  const icons = screen.getAllByTestId("icon-chevron-right", {
+    includeHiddenElements: true,
+  })
+  expect(icons).toHaveLength(2)
+  expect(icons[0].parent?.props.importantForAccessibility).toBe(
+    "no-hide-descendants"
+  )
+})
+
+it("updates memoized items and separators when children change", async () => {
   const { rerender } = await render(
-    <Breadcrumb testId="path" separator={<View testID="icon" />}>
+    <Breadcrumb testId="path">
       <BreadcrumbItem>One</BreadcrumbItem>
       <BreadcrumbItem>Two</BreadcrumbItem>
     </Breadcrumb>
   )
   expect(
-    screen.getByTestId("icon", { includeHiddenElements: true }).parent?.props
-      .importantForAccessibility
-  ).toBe("no-hide-descendants")
+    screen.getAllByTestId("icon-chevron-right", { includeHiddenElements: true })
+  ).toHaveLength(1)
   await rerender(
-    <Breadcrumb testId="path" separator={null}>
-      <BreadcrumbItem>One</BreadcrumbItem>
-      <BreadcrumbItem>Two</BreadcrumbItem>
-    </Breadcrumb>
-  )
-  expect(screen.getByTestId("path").children).toHaveLength(2)
-})
-
-it("updates memoized items and separator when props change", async () => {
-  const { rerender } = await render(
-    <Breadcrumb separator="/">
-      <BreadcrumbItem>One</BreadcrumbItem>
-      <BreadcrumbItem>Two</BreadcrumbItem>
-    </Breadcrumb>
-  )
-  expect(screen.getByText("/", { includeHiddenElements: true })).toBeTruthy()
-  await rerender(
-    <Breadcrumb separator="-">
+    <Breadcrumb testId="path">
       <BreadcrumbItem>First</BreadcrumbItem>
+      <BreadcrumbItem>Second</BreadcrumbItem>
       <BreadcrumbItem>Last</BreadcrumbItem>
     </Breadcrumb>
   )
   expect(screen.getByText("First")).toBeTruthy()
-  expect(screen.getByText("-", { includeHiddenElements: true })).toBeTruthy()
-  expect(screen.queryByText("/", { includeHiddenElements: true })).toBeNull()
+  expect(screen.queryByText("One")).toBeNull()
+  expect(
+    screen.getAllByTestId("icon-chevron-right", { includeHiddenElements: true })
+  ).toHaveLength(2)
 })

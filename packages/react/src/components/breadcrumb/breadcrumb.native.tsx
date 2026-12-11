@@ -8,7 +8,8 @@ import {
   type PropsWithChildren,
   type RefAttributes,
 } from "react"
-import { Text, View, type StyleProp, type ViewStyle } from "react-native"
+import { getConsumerTheme } from "@/utils/getConsumerTheme.native"
+import { View, type StyleProp, type ViewStyle } from "react-native"
 
 import { useTrilogyContext } from "@/hooks/useTrilogyContext"
 
@@ -20,7 +21,6 @@ export type BreadcrumbNativeRef = ComponentRef<typeof View>
 /**
  * Breadcrumb navigation.
  * @param children {ReactNode} Ordered breadcrumb items
- * @param separator {ReactNode} Decorative separator between items; defaults to `›`, or null to hide it
  * @param accessibilityLabel {string} Navigation landmark name; defaults to `Breadcrumb`
  * @param id {string} Navigation identifier
  * @param testId {string} Test identifier
@@ -33,18 +33,15 @@ export type BreadcrumbNativeRef = ComponentRef<typeof View>
 export const Breadcrumb: ForwardRefExoticComponent<
   PropsWithChildren<BreadcrumbProps> & RefAttributes<BreadcrumbNativeRef>
 > = forwardRef<BreadcrumbNativeRef, PropsWithChildren<BreadcrumbProps>>(
-  (
-    {
-      children,
-      separator = "›",
-      accessibilityLabel = "Breadcrumb",
-      id,
-      testId,
-      style,
-    },
-    ref
-  ) => {
+  ({ children, accessibilityLabel = "Breadcrumb", id, testId, style }, ref) => {
     const { mode, theme } = useTrilogyContext()
+    const { icons, iconSizes, colors } = getConsumerTheme(theme)
+    const SeparatorIcon = icons.breadcrumbSeparator
+    const iconColor = useMemo(
+      () => colors[mode]["colorPrimary"],
+      [mode, colors]
+    )
+
     const content = useMemo(
       () =>
         Children.toArray(children).map((child, index) => (
@@ -55,26 +52,23 @@ export const Breadcrumb: ForwardRefExoticComponent<
                 : index
             }
           >
-            {index > 0 && separator != null && separator !== false && (
+            {index > 0 && (
               <View
                 accessibilityElementsHidden
                 importantForAccessibility="no-hide-descendants"
                 style={styles.separatorView}
               >
-                {typeof separator === "string" ||
-                typeof separator === "number" ? (
-                  <Text style={themedStyles[theme][mode].separatorText}>
-                    {separator}
-                  </Text>
-                ) : (
-                  separator
-                )}
+                <SeparatorIcon
+                  size={iconSizes.iconSizeSm}
+                  strokeWidth={2}
+                  color={iconColor}
+                />
               </View>
             )}
             {child}
           </Fragment>
         )),
-      [children, separator, mode, theme]
+      [children, iconSizes, iconColor, SeparatorIcon]
     )
     return (
       <View

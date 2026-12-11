@@ -16,7 +16,6 @@ import type { BreadcrumbProps } from "./breadcrumb.types"
 /**
  * Breadcrumb navigation.
  * @param children {ReactNode} Ordered breadcrumb items
- * @param separator {ReactNode} Decorative separator between items; defaults to `›`, or null to hide it
  * @param accessibilityLabel {string} Navigation landmark name; defaults to `Breadcrumb`
  * @param id {string} Navigation identifier
  * @param testId {string} Test identifier
@@ -32,7 +31,6 @@ export const Breadcrumb: ForwardRefExoticComponent<
   (
     {
       children,
-      separator = "›",
       accessibilityLabel = "Breadcrumb",
       id,
       testId,
@@ -43,7 +41,8 @@ export const Breadcrumb: ForwardRefExoticComponent<
   ) => {
     const classes = useHashClass(clsx("breadcrumb", className))
     const listClass = useHashClass("breadcrumb-list")
-    const separatorClass = useHashClass("breadcrumb-separator")
+    const iconClass = useHashClass(clsx("icon"))
+    const separatorIconClass = useHashClass(clsx("breadcrumb-separator-icon"))
     const items = useMemo(() => Children.toArray(children), [children])
     return (
       <nav
@@ -63,9 +62,9 @@ export const Breadcrumb: ForwardRefExoticComponent<
                   : index
               }
             >
-              {index > 0 && separator != null && separator !== false && (
-                <span className={separatorClass} aria-hidden="true">
-                  {separator}
+              {index > 0 && (
+                <span aria-hidden="true" className={iconClass}>
+                  <i aria-hidden="true" className={separatorIconClass} />
                 </span>
               )}
               {child}

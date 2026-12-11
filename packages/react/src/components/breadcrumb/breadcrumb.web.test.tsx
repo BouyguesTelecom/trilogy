@@ -37,52 +37,36 @@ describe("Breadcrumb web", () => {
     expect(nav).toHaveClass("breadcrumb", "extra")
     expect(nav).toHaveStyle({ opacity: "0.5" })
     expect(screen.getAllByRole("listitem")).toHaveLength(2)
+    const separators = container.querySelectorAll(".icon[aria-hidden=true]")
+    expect(separators).toHaveLength(1)
     expect(
-      container.querySelectorAll(".breadcrumb-separator[aria-hidden=true]")
-    ).toHaveLength(1)
-    expect(nav).toHaveTextContent("Home›Here")
+      separators[0].querySelector("i.breadcrumb-separator-icon")
+    ).toHaveAttribute("aria-hidden", "true")
+    expect(nav).toHaveTextContent("HomeHere")
   })
   it("omits separators for empty or single content", () => {
     const { container, rerender } = render(<Breadcrumb />)
-    expect(container.querySelector(".breadcrumb-separator")).toBeNull()
+    expect(container.querySelector(".icon")).toBeNull()
     rerender(
       <Breadcrumb>
         <BreadcrumbItem>Only</BreadcrumbItem>
       </Breadcrumb>
     )
-    expect(container.querySelector(".breadcrumb-separator")).toBeNull()
+    expect(container.querySelector(".icon")).toBeNull()
   })
-  it("renders the default separator between each pair of items", () => {
-    render(
+  it("renders a chevron separator between each pair of items", () => {
+    const { container } = render(
       <Breadcrumb>
         <BreadcrumbItem>One</BreadcrumbItem>
         <BreadcrumbItem>Two</BreadcrumbItem>
         <BreadcrumbItem>Three</BreadcrumbItem>
       </Breadcrumb>
     )
-    expect(screen.getAllByText("›")).toHaveLength(2)
-  })
-  it("accepts a custom icon or no separator", () => {
-    const { container, rerender } = render(
-      <Breadcrumb separator={<svg data-testid="custom" />}>
-        <BreadcrumbItem>One</BreadcrumbItem>
-        <BreadcrumbItem>Two</BreadcrumbItem>
-      </Breadcrumb>
-    )
-    expect(screen.getByTestId("custom").parentElement).toHaveAttribute(
-      "aria-hidden",
-      "true"
-    )
-    rerender(
-      <Breadcrumb separator={null}>
-        <BreadcrumbItem>One</BreadcrumbItem>
-        <BreadcrumbItem>Two</BreadcrumbItem>
-      </Breadcrumb>
-    )
-    expect(container.querySelector(".breadcrumb-separator")).toBeNull()
+    expect(container.querySelectorAll("li > .icon")).toHaveLength(2)
+    expect(container.querySelectorAll("li:first-child > .icon")).toHaveLength(0)
   })
   it("hashes structural classes", () => {
-    render(
+    const { container } = render(
       <TrilogyContextProvider mangled hash="test">
         <Breadcrumb testId="nav">
           <BreadcrumbItem>One</BreadcrumbItem>
@@ -92,6 +76,9 @@ describe("Breadcrumb web", () => {
     )
     expect(screen.getByTestId("nav")).toHaveClass("breadcrumb_test")
     expect(screen.getByRole("list")).toHaveClass("breadcrumb-list_test")
-    expect(screen.getByText("›")).toHaveClass("breadcrumb-separator_test")
+    expect(container.querySelector(".icon_test")).not.toBeNull()
+    expect(
+      container.querySelector(".icon_test > .breadcrumb-separator-icon_test")
+    ).not.toBeNull()
   })
 })
