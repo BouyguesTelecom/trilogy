@@ -24,12 +24,29 @@ else
     exit 1
 fi
 
+# Copy commit message validation hook
+if [ -f "scripts/commit-msg-hook.sh" ]; then
+    cp scripts/commit-msg-hook.sh .git/hooks/commit-msg
+    chmod +x .git/hooks/commit-msg
+    echo -e "${GREEN}✅ Commit-msg hook installed successfully${NC}"
+else
+    echo -e "${RED}❌ Error: scripts/commit-msg-hook.sh not found${NC}"
+    exit 1
+fi
+
 # Test the hook
 echo "🧪 Testing hook installation..."
 if [ -x ".git/hooks/pre-push" ]; then
     echo -e "${GREEN}✅ Hook is executable and ready${NC}"
 else
     echo -e "${RED}❌ Hook installation failed${NC}"
+    exit 1
+fi
+
+if [ -x ".git/hooks/commit-msg" ]; then
+    echo -e "${GREEN}✅ Commit-msg hook is executable and ready${NC}"
+else
+    echo -e "${RED}❌ Commit-msg hook installation failed${NC}"
     exit 1
 fi
 
