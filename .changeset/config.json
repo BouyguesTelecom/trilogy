@@ -1,0 +1,20 @@
+{
+  "baseBranch": "main",
+  "changelog": false,
+  "commit": false,
+  "fixed": [
+    [
+      "@trilogy-ds/react",
+      "@trilogy-ds/assets",
+      "@trilogy-ds/styles",
+      "@trilogy-ds/vanilla"
+    ]
+  ],
+  "access": "public",
+  "updateInternalDependencies": "patch",
+  "ignore": [],
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  }
+}

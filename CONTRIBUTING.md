@@ -168,7 +168,7 @@ If you add, update, or delete a prop, be sure to run tests on both the Web and N
   npm run storybook
   ```
 
-- Be sure to add your changes to the [CHANGELOG.md](CHANGELOG.md) file at the end of each contribution.
+- For changes to published packages, add a Changeset with `npm run changeset`. Select the affected package(s) and the appropriate `patch`, `minor`, or `major` release type, then commit the generated file with your changes. When preparing a release, `npm run version-packages` updates package versions and the root changelog for core package releases.
 
 ## Code Formatting
 
@@ -184,16 +184,16 @@ settings to ensure uniformity in our code structure.
 
 ### Naming Conventions
 
-When creating Commits and Merge requests it is important to follow certain guidelines:
+When creating commits and Merge requests it is important to follow certain guidelines:
 
 - [A Simplified Convention for Naming Branches and Commits in Git](https://dev.to/varbsan/a-simplified-convention-for-naming-branches-and-commits-in-git-il4)
 - [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
 
 ### Gitmoji
 
-You may have also noticed that we use [Gitmoji](https://gitmoji.dev/) for our commit messages. Make sure to take the
-time to get accustomed
-to these so that you use them properly.
+Commit messages are validated with Commitlint and must follow Conventional Commits (`type(scope): subject`). Gitmoji can be included in the subject, for example `feat: ✨ add a component`.
+
+You may also use [Gitmoji](https://gitmoji.dev/) in the subject of your commit message. Make sure to take the time to get accustomed to these so that you use them properly.
 
 <details><summary>A look at some useful Gitmojis</summary>
 
