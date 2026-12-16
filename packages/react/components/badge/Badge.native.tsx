@@ -11,15 +11,20 @@ import { Theme } from '@/constants/theme'
 
 /**
  * Badge Component
- * @param children {ReactNode} Content inside the badge (e.g. Icon)
- * @param label {string|number} Badge content text
- * @param inverted {boolean} Inverted style for Badge
- * @param status {StatusState} Badge status variant (INFO|SUCCESS|WARNING|ERROR)
- * @param variant {BadgeVariant} Badge color variant (SUCCESS|INFO|WARNING|ERROR|MAIN|ACCENT)
- * @param position {BadgePositionEnum} Badge position relative to parent element
- * @param onClick {Function} onClick Event for Badge
- * @param testId {string} Test Id for Test Integration
+ * Small counter, label, or status marker, optionally attached to another element.
+ * @param children {ReactNode} Content the badge is attached to (e.g. Icon). Native: rendered only with `status`, or without `label` and `onClick`
+ * @param label {string | number} Text shown in the badge. Not shown when `status` is set
+ * @param inverted {boolean} Inverted style (Web: `is-inverted` class; Native: background color and text color swapped)
+ * @param status {StatusState | StatusStateValues} Shows a status icon instead of the label badge (INFO|SUCCESS|WARNING|ERROR)
+ * @param variant {BadgeVariant | BadgeVariantValues} Color variant (SUCCESS|INFO|WARNING|ERROR|MAIN|ACCENT). Default (Native): MAIN
+ * @param position {BadgePositionEnum | BadgePositionValues} Position relative to the parent element (top-left|top-right|bottom-left|bottom-right). Native: only used with `status`, default top-left
+ * @param onClick {(e?: OnClickEvent) => void} Called when the badge is clicked or pressed. Not called when `status` is set. Web: also stops event propagation
+ * @param testId {string} Test id (Web: `data-testid` on the badge, or on its container when `children` is set; Native: `testID`, only applied when `onClick` is set)
  * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label
  */
 const Badge = forwardRef<BadgeNativeRef, BadgeProps>(
   ({ children, label, onClick, testId, variant, inverted, position, status, ...others }, ref): JSX.Element => {

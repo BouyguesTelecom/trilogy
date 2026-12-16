@@ -9,14 +9,15 @@ import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
  * Divider Component
- * @param content {string} Text content for Divider
- * @param unboxed {boolean} Full-width separator in another component
- * @param marginless {boolean} Remove margin
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
+ * Horizontal separator, optionally with a text or an icon in its middle.
+ * @param content {string} Text displayed in the middle of the divider; takes precedence over `iconName`
+ * @param iconName {IconNameValues | IconName} Icon displayed in the middle of the divider when there is no `content`
+ * @param unboxed {boolean} Full-width separator inside another component
+ * @param marginless {boolean} Web: removes the divider margin; Native: stretches the divider like `unboxed` (margin kept)
+ * @param testId {string} Test id (`data-testid` on Web, default `separator`; `testID` on Native)
+ * @param id {string} Custom id attribute. Native: applied as `nativeID` on the separator line(s), not on the root view when `content` or `iconName` is set
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param iconName {IconName} Custom icon for Divider
+ * @param className {string} Additional CSS classes
  * @param inverted {boolean} Inverted divider color
  */
 const Divider = forwardRef<DividerRef, DividerProps>(

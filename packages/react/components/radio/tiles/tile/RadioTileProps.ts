@@ -6,11 +6,17 @@ import { RadioNativeProps, RadioProps } from '@/components/radio/RadioProps'
 import { ReactNode } from 'react'
 
 interface RadioTilePropsCommon extends Dev {
+  /** Lays out the tile content horizontally */
   horizontal?: boolean
+  /** Icon displayed in the tile */
   icon?: IconName | IconNameValues
+  /** Description displayed under the title */
   description?: string | ReactNode
+  /** Label of the sticker displayed on the tile */
   sticker?: string
+  /** Sticker variant (MAIN|ACCENT|INFO). Default: ACCENT */
   stickerVariant?: VariantProps['variant']
+  /** Title of the tile */
   label?: string | ReactNode
 }
 

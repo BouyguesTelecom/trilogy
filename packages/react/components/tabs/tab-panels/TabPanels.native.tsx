@@ -8,10 +8,13 @@ import { View } from 'react-native'
 import { memoStyles } from '@/helpers/memoStyles'
 
 /**
- * Tabs Nav Component
- * @param children {ReactChild} React Child Element
- * @param className
- * @param id {string} Custom id attribute
+ * TabPanels Component
+ * Container of the TabPanel elements, one per tab.
+ * @param children {ReactNode} TabPanel elements; other children are not rendered.
+ * @param id {string} Id of the container.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id set as `data-testid` on the container.
+ * @param className {string} Additional CSS classes on the container.
  */
 const TabPanels = forwardRef<TabPanelsNativeRef, TabPanelsProps>(({ children, ...others }, ref) => {
   const { inverted } = useContext(TabsContext)

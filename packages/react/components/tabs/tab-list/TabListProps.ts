@@ -8,7 +8,9 @@ import { ReactNode } from 'react'
  * Tabs Item Interface
  */
 export interface TabListProps extends Dev, CommonProps {
+  /** Tab elements of the list */
   children: ReactNode
+  /** Alignment of the tabs (Web only) */
   align?: AlignableProps['align']
 }
 

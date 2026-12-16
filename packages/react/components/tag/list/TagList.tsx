@@ -8,14 +8,15 @@ import { getJustifiedClassName } from '@/objects/facets/Justifiable'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Tag List Component
- * @param children {ReactNode} Children Tag List
- * @param id {string} Custom id attribute
- *  - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param marginless {boolean} delete margin
- * @param align {string} Alignment of the tags
- * @param testId {string} Test Id for Test Integration
+ * TagList Component
+ * Container that lays out several Tag elements.
+ * @param children {ReactNode} Tag elements of the list.
+ * @param id {string} Id of the list element.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Horizontal alignment of the tags (START|CENTER|END).
+ * @param marginless {boolean} Removes the margin of the list.
+ * @param testId {string} Test id set as `data-testid` on the list.
+ * @param className {string} Additional CSS classes on the list.
  */
 const TagList = forwardRef<TagListRef, TagListProps>(({ className, id, align, marginless, testId, ...others }, ref) => {
   const { styled } = useTrilogyContext()

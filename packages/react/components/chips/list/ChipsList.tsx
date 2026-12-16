@@ -7,15 +7,16 @@ import { forwardRef } from 'react'
 import { ChipsListProps, ChipsListRef } from '@/components/chips/list/ChipsListProps'
 
 /**
- * ChipsList Component - Container for Chips
- * @param id {string} Custom id attribute
- * @param children {ReactNode}
- * @param multiple {boolean} Selection Multiple With checked icon
- * @param scrollable {boolean} If multiple Chips make scrollable List
- * @param testId {string} Test Id for Test Integration
+ * ChipsList Component
+ * Container that groups Chips.
+ * @param children {ReactNode | ReactElement} Chips of the list
+ * @param multiple {boolean} Multiple selection mode: Native shows a check icon on active chips, Web adds the `is-multiple` class
+ * @param scrollable {boolean} Makes the list scrollable horizontally. Default: `true` on Native, not scrollable on Web
+ * @param accessibilityLabelledBy {string} Id of the element that labels the list (`aria-labelledby` on Web, `accessibilityLabelledBy` on Android)
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute. Native: applied as `nativeID` only when `scrollable` is `false`
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param accessibilityLabelledBy {string} Accessibility label id for ChipsList
+ * @param className {string} Additional CSS classes
  */
 const ChipsList = forwardRef<ChipsListRef, ChipsListProps>(
   ({ className, id, children, multiple, scrollable, accessibilityLabelledBy, testId, ...others }, ref) => {

@@ -7,8 +7,16 @@ import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
  * Table Component
- * @param children {ReactNode}
- * @param bordered {boolean} bordered table
+ * Container that displays data in rows and columns.
+ * @param children {ReactNode} Table content (`TableHead`, `TableBody`).
+ * @param border {TableBorderEnum} Border style (ALL|INNER|LINES). Web: default LINES. Native: only ALL draws a border, other values and no value draw none.
+ * @param id {string} Id of the table element.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param striped {boolean} Alternates the background of the rows.
+ * @param compact {boolean} Reduces the cell spacing.
+ * @param fullwidth {boolean} Makes the table take the full width.
+ * @param testId {string} Test id set as `data-testid` on the table.
+ * @param className {string} Additional CSS classes on the table.
  */
 const Table = forwardRef<TableNativeRef, TableProps>(({ children, border, ...others }, ref): JSX.Element => {
   const borderColor = getColorStyle(TrilogyColor.STROKE_FADE)

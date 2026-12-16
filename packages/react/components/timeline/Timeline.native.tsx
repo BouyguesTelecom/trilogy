@@ -15,9 +15,14 @@ export const TimelineHeightContext = createContext<IContext>({
 })
 
 /**
- * Timeline Native Component
- * @param children {ReactNode} Text child
-
+ * Timeline Component
+ * Vertical or horizontal sequence of timeline items.
+ * @param children {ReactNode} Timeline items
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param horizontal {boolean} Lays the timeline out horizontally
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const Timeline = forwardRef<TimelineNativeRef, TimelineProps>(({ children }, ref): JSX.Element => {
   const styles = memoStyles({

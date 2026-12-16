@@ -7,10 +7,11 @@ import { ComponentName } from "@/components/enumsComponentsName"
 
 /**
  * ListItemDescription Component
- * @param children {ReactNode}
+ * Description content of a list item (`dd` element on Web).
+ * @param children {ReactNode} Description content. Native: a string or a number is rendered as text.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param testId {string} Test Id for Test Integration
+ * @param testId {string} Test id (`data-testid`)
+ * @param className {string} Additional CSS classes
  */
 const ListItemDescription = forwardRef<ListItemDescriptionRef, ListItemDescriptionProps>(({
   children,

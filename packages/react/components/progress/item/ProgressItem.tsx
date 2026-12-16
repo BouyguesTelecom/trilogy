@@ -8,17 +8,19 @@ import { is } from '@/services/classify'
 import { ProgressItemProps, ProgressItemWebRef } from '@/components/progress/item/ProgressItemProps'
 
 /**
- * Progress Item component - Only if stacked
- * @param percent {number} Progress percent
- * @param testId {string} Test Id for Test Integration
+ * ProgressItem Component
+ * Segment of a stacked `Progress`.
+ * @param children {ReactNode} Content of the segment
+ * @param percent {number} Width of the segment in percent (Web: also `aria-valuenow`; Native: animated over one second)
+ * @param status {StatusState | StatusStateValues} Status color of the segment (SUCCESS|INFO|WARNING|ERROR). Web: default is the primary color; Native: read by the parent stacked `Progress`, which colors the segment.
+ * @param style {Styles} Custom styles. Web: spread on the root element, replacing the computed width style; Native: array of styles applied after the animated width, set by the parent stacked `Progress`.
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label`)
+ * @param id {string} Custom id attribute
  * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param minPercent {number} Minimum value of the progress bar (`aria-valuemin`). Default: 0.
+ * @param maxPercent {number} Maximum value of the progress bar (`aria-valuemax`). Default: 100.
+ * @param testId {string} Test id set as `data-testid`
  * @param className {string} Additional CSS classes
- * @param minPercent {number} Default min percent is 100
- * @param maxPercent {number} Default max percent is 100
- * @param status {StatusProps} Progress alert variant (SUCCESS|INFO|WARNING|ERROR)
- * @param accessibilityLabel {string} Accessibility label
- * - -------------------------- NATIVE PROPERTIES -------------------------------
- * @param style {ViewStyle} Custom styles for the progress item
  */
 const ProgressItem = forwardRef<ProgressItemWebRef, ProgressItemProps>(
   (

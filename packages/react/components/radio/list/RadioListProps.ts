@@ -12,7 +12,9 @@ type RadioListChildrenTypes = ReactElement<RadioProps | DividerProps> | undefine
  * Radio List Interface
  */
 export interface RadioListProps {
+  /** Radios (and dividers) of the list */
   children?: RadioListChildrenTypes | RadioListChildrenTypes[]
+  /** Group label shown above the radios */
   label?: string
 }
 
@@ -20,10 +22,15 @@ export interface RadioListProps {
  * Radio List Web Interface
  */
 export interface RadioListWebProps extends RadioListProps, CommonProps, Dev {
+  /** Aligns the radios (CENTER|START|END, or the deprecated ALIGNED_ values) */
   align?: AlignableProps['align']
+  /** Additional CSS classes applied on the radio group element */
   className?: string
+  /** Displays the radios horizontally on mobile */
   horizontalMobile?: boolean
+  /** Displays the radios vertically on desktop */
   verticalDesktop?: boolean
+  /** Id of the element labelling the group, set as `aria-labelledby` */
   accessibilityLabelledBy?: string
 }
 

@@ -21,10 +21,12 @@ Always follow this exact order:
 Example:
 
 ```text
-fix(button): corrige l’alignement de l’icône
+fix(button): fix the icon alignment
 
-Aligne l’icône avec le libellé dans les variantes principale et secondaire.
+Aligns the icon with the label in the primary and secondary variants.
 ```
+
+Always write the title and the description in English, whatever language the user writes in.
 
 The first line is the commit title; the body is its description. Never put the description before the title, or combine a long description into the title.
 

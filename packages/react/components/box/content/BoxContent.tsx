@@ -8,14 +8,18 @@ import { forwardRef } from 'react'
 import { BoxContentProps, BoxContentRef } from '@/components/box/content/BoxContentProps'
 
 /**
- * Box Content
- * @param children {ReactNode} Box Content Children
- * @param backgroundColor {TrilogyColor} Box Content Background Color
- * @param backgroundSrc {string} Source of background Image
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * BoxContent Component
+ * Main content area of a Box.
+ * @param children {ReactNode} Content of the box. Native wraps a plain string in a Text.
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color of the content area.
+ * @param backgroundSrc {string} Source of the background image.
+ * @param inverted {boolean} Has no effect: it is not read by the component on either platform.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
+ * @param id {string} Custom id attribute.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label read by screen readers.
  */
 const BoxContent = forwardRef<BoxContentRef, BoxContentProps>(
   ({ children, className, id, backgroundColor, backgroundSrc, testId, ...others }, ref): JSX.Element => {

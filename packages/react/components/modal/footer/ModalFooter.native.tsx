@@ -10,10 +10,13 @@ import { ModalContext } from '@/components/modal/context'
 import { ModalFooterProps, ModalFooterNativeRef } from '@/components/modal/footer/ModalFooterProps'
 
 /**
- * Modal Footer Component
- * @param children {ReactNode}
+ * ModalFooter Component
+ * Footer of a Modal, usually holding the actions. Native: a string child is rendered as a centered title.
+ * @param children {ReactNode} Footer content
  * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
  */
 const ModalFooter = forwardRef<ModalFooterNativeRef, ModalFooterProps>(({ children, testId, ...others }, ref): JSX.Element => {
   const { setIsFooter } = useContext(ModalContext)

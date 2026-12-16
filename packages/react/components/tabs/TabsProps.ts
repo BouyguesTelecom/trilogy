@@ -10,10 +10,15 @@ import { ReactNode } from 'react'
  * Tabs Interface
  */
 export interface TabsProps extends AlignableProps, Clickable, Accessibility, Dev, CommonProps {
+  /** Content of the tabs (TabList and TabPanels) */
   children: ReactNode | string
+  /** Index of the active tab, updated whenever the prop changes */
   activeIndex?: number
+  /** Tabs take the full width */
   fullwidth?: boolean
+  /** Applies the inverted color scheme to the tabs */
   inverted?: boolean
+  /** Small tabs (Web only) */
   small?: boolean
 }
 

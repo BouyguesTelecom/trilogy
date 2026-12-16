@@ -10,18 +10,27 @@ import { getColorStyle } from '@/objects/facets/Color'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Progress Radial component
- * @param label {string} Custom label
- * @param description {string} Custom description
- * @param children {ReactNode}
- * @param skeleton {boolean} Skeleton Progress Radial
- * @param secondValue {number} Second progress percent (for dual progress)
- * @param small {boolean} Display small progress radial
- * @param id {string} Custom id attribute
- * @param value {number} Progress percent
- * - --------------- WEB PROPERTIES -------------------------------------
- * @param className {string} Additional CSS Classes
- * @param testId {string} Test Id for Test Integration
+ * ProgressRadial Component
+ * Circular progress indicator with a label and a description at its center.
+ * @param label {string | ReactNode} Main text at the center of the indicator
+ * @param description {string | ReactNode} Secondary text at the center of the indicator
+ * @param children {ReactNode} Custom center content. Web: only when neither `label` nor `description` is set; Native: only when `description` is not set, and not with `disk`.
+ * @param value {number} Progress percent (0-100). Web: default 0, animated.
+ * @param secondValue {number} Second progress percent drawn after `value` (dual progress). Web: default 0.
+ * @param skeleton {boolean} Displays a loading placeholder instead of the progress
+ * @param small {boolean} Displays a smaller progress radial
+ * @param id {string} Custom id attribute (Native: not applied with `skeleton`)
+ * @param valueColor {TrilogyColor | TrilogyColorValues} No effect: not read by the component
+ * @param verticalAlign {Alignable | AlignableValues | Align | AlignValues} No effect: not read by the component
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param status {StatusState | StatusStateValues} Color of the progress (SUCCESS|INFO|WARNING|ERROR). Default: the main color.
+ * @param secondValueColor {TrilogyColor | TrilogyColorValues} Color of the second progress. Default: the main color.
+ * @param full {boolean} Draws the progress at 100%, whatever `value`
+ * @param disk {boolean} Displays a filled disk with the label and description instead of a ring (`value` is not drawn)
+ * @param align {Alignable | AlignableValues | Align | AlignValues} Horizontal alignment (ALIGNED_START|START|ALIGNED_CENTER|CENTER|ALIGNED_END|END). Default: start.
  */
 const ProgressRadial = forwardRef<ProgressRadialRef, ProgressRadialProps>(({
   children,

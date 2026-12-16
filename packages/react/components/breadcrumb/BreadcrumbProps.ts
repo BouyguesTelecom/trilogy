@@ -8,6 +8,7 @@ import { ReactNode } from 'react'
  * Breadcrumb Interface
  */
 export interface BreadcrumbProps extends Accessibility, Dev {
+  /** Breadcrumb items (BreadcrumbItem components). Native: an arrow icon is inserted between items when `children` is an array */
   children?: ReactNode
 }
 

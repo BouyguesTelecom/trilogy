@@ -7,7 +7,9 @@ import { ReactNode } from 'react'
  * Box Table Container Interface
  */
 export interface BoxTableContainerProps extends Accessibility, Dev {
+  /** Table content */
   children?: string | ReactNode
+  /** Additional CSS classes */
   className?: string
 }
 

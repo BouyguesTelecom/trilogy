@@ -8,15 +8,17 @@ import { AutoCompleteItemProps } from '@/components/autocomplete/item/AutoComple
 
 /**
  * AutoCompleteItem Component
- * @param item {string | Item} item value
- * @param testId {string} Test Id for Test Integration
- * - ------------------ WEB PROPERTIES -----------------------
- * @param suggestionSelected {Function} select item
- * @param active {boolean} isActive
- * @param children {ReactNode} Children
+ * Single suggestion of an AutoCompleteMenu.
+ * @param item {string | Item} Item value, a string or a `{ label, data }` item
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param className {string} No effect: not read by the component
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param children {string | ReactNode} Content of the item
+ * @param active {boolean} Highlights the item as the active suggestion
+ * @param suggestionSelected {(value: T) => void} Called with `item` when the item is clicked
  * @param id {string} Custom id attribute
- * - -------------------------- NATIVE PROPERTIES -------------------------------
- * @param onSelect {Function} Callback when selecting an item
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param onSelect {() => void} Called without arguments when the item is pressed
  */
 const AutoCompleteItem = <T extends string | Item<unknown>>({
   children,

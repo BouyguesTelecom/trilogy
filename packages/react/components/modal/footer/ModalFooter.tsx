@@ -6,12 +6,13 @@ import { ModalFooterProps, ModalFooterRef } from '@/components/modal/footer/Moda
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Modal Footer Component
- * @param children {ReactNode}
+ * ModalFooter Component
+ * Footer of a Modal, usually holding the actions. Native: a string child is rendered as a centered title.
+ * @param children {ReactNode} Footer content
  * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional css classes
+ * @param className {string} Additional CSS classes
  */
 const ModalFooter = forwardRef<ModalFooterRef, ModalFooterProps>(({ children, className, id, testId }, ref): JSX.Element => {
   const { styled } = useTrilogyContext()

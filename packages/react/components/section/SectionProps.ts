@@ -10,7 +10,9 @@ type Styles = { [key: string]: any }
  * Section Interface
  */
 export interface SectionProps extends BackgroundProps, ChildrenWithNoText, CommonProps, Dev {
+  /** Displays the loading skeleton state (Web) */
   skeleton?: boolean
+  /** Inline style merged on the root element */
   style?: Styles
 }
 

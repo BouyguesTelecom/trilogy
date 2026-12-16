@@ -6,25 +6,30 @@ import { SelectDynamic, SelectNative } from '@/components/select/web'
 
 /**
  * Select Component
- * @param id {string} Select id
- * @param name {string} Select name
- * @param selected {string} Selected value
- * @param children {ReactNode} Children for Select
- * @param label {string} label for select
- * @param iconName {IconName} icon for left of selector
- * @param onChange {Function} onChange Event
- * @param disabled {boolean} disable Select
- * @param multiple {boolean} select multiple options
- * @param nullable {boolean} Unselect Select Option Item
- * @param status {InputStatus} Select with status - (SUCCESS|WARNING|ERROR|DEFAULT)
- * @param help {string} Help for select
- * @param sample {string} Sample for select (below label)
+ * Field to pick one or several options among a list of SelectOption children.
+ * @param children {ReactNode} SelectOption elements of the list
+ * @param label {string} Label displayed above the field
+ * @param sample {string} Sample text displayed below the label
+ * @param help {string} Help text displayed below the field
+ * @param placeholder {string} Placeholder text. Web: only with `custom` or `multiple`
+ * @param iconName {IconName | IconNameValues} Icon displayed on the left of the field
+ * @param status {SelectStatus | SelectStatusValues} Status style (SUCCESS|ERROR)
+ * @param selected {SelectedValue} Selected value(s): a string, a number or an array of values
+ * @param disabled {boolean} Disables the select
+ * @param multiple {boolean} Allows selecting several options (uses the custom dropdown on Web)
+ * @param required {boolean} Marks the field as required (asterisk after the label)
+ * @param onChange {SelectChangeEventHandler | SelectNativeChangeEventHandler} Called when an option is picked with `{ selectValue, selectName, selectId, name, selectedOptions }` (Web events also carry `target`); the picked option fields are `undefined` when it is unselected on Native
+ * @param onFocus {(event: ParamEventSelectFocus) => void} Called when the field gets focus
+ * @param onBlur {FocusEventHandler<HTMLSelectElement> | ((event: unknown) => void)} Called when the field loses focus
+ * @param accessibilityLabel {string} Accessibility label. Web: set as `aria-label` on the native `<select>` only (not with `custom` or `multiple`)
+ * @param id {string} Id of the select field
+ * @param testId {string} Test id. Web: `data-testid` on the field. Native: `testID` of the input
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param accessibilityLabel {string} Accessibility label
- * @param onFocus {Function} OnFocus Select Event
- * @param onBlur {Function} onBlur Select Event
- * @param custom {boolean} Display native-old select web
+ * @param custom {boolean} Displays the custom dropdown list instead of the native `<select>`
+ * @param name {string} Name of the select field, sent as `selectName` in the native `<select>` event
+ * @param className {string} Additional CSS classes applied on the root element
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param readOnly {boolean} Prevents opening the options modal
  */
 const Select = forwardRef<SelectRef, SelectProps>(({ selected, ...props }, ref): JSX.Element => {
   const [isVisibleOptions, setIsVisibleOptions] = useState<boolean>(false)

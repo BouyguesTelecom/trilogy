@@ -16,11 +16,16 @@ const HOUR_DOT_SIZE = 8
 const HOUR_DOTS_COUNT = 24
 
 /**
- * TimepickerCircular Web Component
- * @param value {string} Current time value in "HH:MM" format (e.g., "14:30", "23:59")
- * @param onChange {Function} Callback called when time changes, receives new "HH:MM" value
- * @param disabled {boolean} Disabled state of the component (default: false)
- * @param step {number} Step for minutes (e.g., 5 for 5-minute increments, default: 5)
+ * TimepickerCircular Component
+ * Circular clock to pick a time in "HH:MM" format by dragging a cursor or pressing an hour dot.
+ * @param value {string} Current time in "HH:MM" format, for example "14:30". Default: "00:00".
+ * @param disabled {boolean} Disables the clock. Default: false.
+ * @param step {number} Minute increment. Default: 5.
+ * @param onChange {(time: string) => void} Called with the new "HH:MM" time when it changes; it receives no event.
+ * @param id {string} Custom id attribute of the root element
+ * @param testId {string} Test id for test integration
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
  */
 const TimepickerCircular = forwardRef<TimepickerCircularRef, TimepickerCircularProps>(
   ({ value = '00:00', onChange, disabled = false, step = 5, testId, className, id, ...others }, ref): JSX.Element => {

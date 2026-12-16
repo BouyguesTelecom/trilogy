@@ -9,9 +9,13 @@ import { View } from 'react-native'
  */
 
 export interface DividerProps extends Marginless, CommonProps, Dev {
+  /** Text displayed in the middle of the divider; takes precedence over `iconName` */
   content?: string
+  /** Full-width separator inside another component */
   unboxed?: boolean
+  /** Icon displayed in the middle of the divider when there is no `content` */
   iconName?: IconNameValues | IconName
+  /** Inverted divider color */
   inverted?: boolean
 }
 

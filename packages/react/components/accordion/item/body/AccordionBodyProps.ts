@@ -7,6 +7,7 @@ import { ReactNode } from 'react'
  * Accordion Body Interface
  */
 export interface AccordionBodyProps extends Dev, CommonProps {
+  /** Body content */
   children?: ReactNode
 }
 

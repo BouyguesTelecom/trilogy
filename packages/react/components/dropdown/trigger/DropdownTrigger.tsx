@@ -8,12 +8,13 @@ import { DropdownTriggerProps, DropdownTriggerRef } from '@/components/dropdown/
 
 /**
  * DropdownTrigger Component
- * Wrapper component that makes its children clickable to trigger dropdown toggle
- * Automatically manages the dropdown state when used within a DropdownProvider
- * @param children {ReactNode} Children - The trigger element (Button, etc.)
- * @param onClick {Function} Optional additional click handler
+ * Wrapper that toggles the parent Dropdown when it or its children are clicked.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param children {ReactNode} The trigger element (Button, etc.)
+ * @param onClick {(e?: OnClickEvent) => void} Called after the dropdown is toggled; `e` is the React click event
+ * @param testId {string} Test id (`data-testid`)
+ * @param id {string} Custom id attribute
  * @param className {string} Additional CSS classes
- * @param testId {string} Test ID
  */
 const DropdownTrigger = forwardRef<DropdownTriggerRef, DropdownTriggerProps>(
   (

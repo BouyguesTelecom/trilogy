@@ -7,10 +7,12 @@ import { Theme } from '@/constants/theme'
 
 /**
  * Accordion Component
+ * Container that groups AccordionItem components.
  * @param children {ReactNode} Accordion items (AccordionItem components)
- * @param testId {string} Test Id for Test Integration
- * @param accessibilityLabel {string} Accessibility label
- * @param id {string} Custom id attribute
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute (`id` of the root `<div>` on Web, `id` of the root `View` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
  */
 const Accordion = forwardRef<AccordionNativeRef, AccordionProps>(({ testId, ...others }, ref): JSX.Element => {
   const styles = memoStyles({

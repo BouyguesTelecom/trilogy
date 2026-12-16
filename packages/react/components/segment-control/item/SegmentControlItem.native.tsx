@@ -7,12 +7,16 @@ import { memoStyles } from '@/helpers/memoStyles'
 import { SegmentControlItemNativeRef, SegmentControlItemProps } from '@/components/segment-control/item/SegmentControlItemProps'
 
 /**
- * SegmentControlItem Item Component
- * @param active {boolean} active Segment Control item
- * @param children {ReactChild} React Child Element
- * @param onClick onClick Event
- * @param disabled {boolean} disable onClick on item
- * @param id {string} Custom id attribute
+ * SegmentControlItem Component
+ * Single segment of a SegmentControl.
+ * @param children {ReactNode} Segment content; Native renders it only when it is a string
+ * @param active {boolean} Marks the segment as active
+ * @param disabled {boolean} Disables the segment
+ * @param onClick {ClickEvent} Called with the click event when the segment is clicked; not called when disabled on Native
+ * @param id {string} Id set on the root element
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const SegmentControlItem = forwardRef<SegmentControlItemNativeRef, SegmentControlItemProps>(
   ({ active, children, onClick, disabled, ...others }, ref): JSX.Element => {

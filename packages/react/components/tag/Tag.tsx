@@ -10,15 +10,18 @@ import { TagProps, TagRef } from '@/components/tag/TagProps'
 
 /**
  * Tag Component
- * @param label {string} Tag text content
- * @param variant {TagVariant} Tag color variant
- * @param inverted {boolean} Inverted tag color
- * @param small {boolean} Small tag
- * @param iconName {IconName} Icon displayed in tag
- * @param testId {string} Test Id for Test Integration
+ * Small pill that labels or categorizes an item, with an optional icon.
+ * @param label {string} Text of the tag.
+ * @param variant {TagVariant | TagVariantValues} Color variant (SUCCESS|INFO|ERROR|WARNING). Native: without variant, a neutral background is used.
+ * @param inverted {boolean} Inverted colors. Native: light background with the variant color on the text.
+ * @param small {boolean} Smaller tag.
+ * @param iconName {IconName} Icon displayed before the label.
+ * @param testId {string} Test id. Web: `data-testid` on the root. Native: `<testId>-icon` on the icon only, the root has none.
+ * @param id {string} Id of the root element.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes on the root element.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the root view.
  **/
 const Tag = forwardRef<TagRef, TagProps>(
   ({ label, className, id, variant, inverted, small, iconName, testId, ...others }, ref): JSX.Element => {

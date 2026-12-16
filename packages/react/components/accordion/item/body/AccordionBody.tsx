@@ -6,12 +6,12 @@ import { JSX, forwardRef } from 'react'
 import { AccordionBodyProps, AccordionBodyRef } from '@/components/accordion/item/body/AccordionBodyProps'
 
 /**
- * Accordion Body Component
- * @param children {ReactNode} Children for Accordion body
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
- * - ------------------ WEB PROPERTIES -----------------------
- * @param className {string} Additional CSS Classes
+ * AccordionBody Component
+ * Collapsible content of an AccordionItem.
+ * @param children {ReactNode} Body content
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute. Native: forwarded to the View
+ * @param className {string} Web: additional CSS classes. Native: no effect
  */
 const AccordionBody = forwardRef<AccordionBodyRef, AccordionBodyProps>(
   ({ children, className, id, testId, ...others }, ref): JSX.Element => {

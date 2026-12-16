@@ -16,6 +16,14 @@ interface SelectProps {
   visibleItems?: number
 }
 
+/**
+ * TimepickerSelector Component
+ * Scrollable list of selectable items that centers on the selected one.
+ * @param items {SelectItem[]} Items to display, each with a label and a value
+ * @param value {string | number} Value of the selected item
+ * @param onValueChange {(value: string | number) => void} Called with the value of the picked item; it receives no event.
+ * @param visibleItems {number} Number of items visible at once. Default: 5.
+ */
 export const TimepickerSelector = ({ items, value, onValueChange, visibleItems = 5 }: SelectProps) => {
   const containerRef = useRef<HTMLDivElement>(null)
   const { styled } = useTrilogyContext()

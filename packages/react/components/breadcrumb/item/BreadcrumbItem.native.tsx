@@ -7,13 +7,19 @@ import { Linking, StyleSheet, TouchableOpacity } from 'react-native'
 import { BreadcrumbItemNativeRef, BreadcrumbItemProps } from '@/components/breadcrumb/item/BreadcrumbItemProps'
 
 /**
- * Breadcrumb Item Component
- * @param children {string} Breadcrumb Item Text
- * @param active {boolean} Active link
+ * BreadcrumbItem Component
+ * Single step of a Breadcrumb, rendered as a link or as plain text when active.
+ * @param children {string} Item text
+ * @param active {boolean} Marks the current page (Web: `aria-current="page"` and plain text instead of a link, except with `routerLink`; Native: no underline)
+ * @param to {string} Url (Web: passed to `routerLink`, only used together with it; Native: opened with `Linking.openURL` on press)
+ * @param onClick {(e?: OnClickEvent) => void} Called when the item is clicked or pressed. On Native it is called after `to` is opened
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label` of the link, not applied when `active` or with `routerLink`)
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param href {string} Url rendered as a native `<a>` link, used when `routerLink` and `to` are not both set
+ * @param routerLink {ElementType} Custom router link component, used together with `to`
  * @param id {string} Custom id attribute
- * @param to {string} Url. Use React Router Link instead of a native-old <a> tag.
- * @param onClick {Function} Click Event
- * @param testId {string} Test Id for Test Integration
+ * @param className {string} Additional CSS classes (applied to the link)
  */
 const BreadcrumbItem = forwardRef<BreadcrumbItemNativeRef, BreadcrumbItemProps>(
   ({ children, active, to, testId, onClick, ...others }, ref): JSX.Element => {

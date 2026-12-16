@@ -5,9 +5,14 @@ import { memoStyles } from '@/helpers/memoStyles'
 import { BoxTableContainerNativeRef, BoxTableContainerProps } from '@/components/box/table-container/BoxTableContainerProps'
 
 /**
- * Box Table Component
- * @param children {ReactNode} Children
- * @param testId {string} Test Id for Test Integration
+ * BoxTableContainer Component
+ * Box-styled wrapper for a table.
+ * @param children {string | ReactNode} Table content.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label read by screen readers.
  */
 const boxTableContainer = forwardRef<BoxTableContainerNativeRef, BoxTableContainerProps>(
   ({ children, testId, ...others }, ref): JSX.Element => {

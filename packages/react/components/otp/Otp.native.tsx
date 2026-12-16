@@ -10,18 +10,24 @@ import { OtpNativeRef, OtpProps } from '@/components/otp/OtpProps'
 import { Theme } from '@/constants/theme'
 
 /**
- * OTP Code Component
- * @param value {string} Code Text Input
- * @param length {number} Code Size Number
- * @param disabled {boolean} Disabled OTP Code Input
- * @param error {boolean} OTP Code Input has error | Display error icon
- * @param onCompleted {Function} Return code input string
- * @param onChange {Function} onChange Input return current code
- * @param onFocus {Function} onFocus return if focused opt
- * @param label {string} Label for OTP
- * @param testId {string} Test Id for Test Integration
+ * Otp Component
+ * One-time code input made of one box per digit.
+ * @param label {string} Label displayed above the code
+ * @param value {string} Initial code. Native: also re-synchronized when it changes.
+ * @param length {number} Number of digits. Default: 6.
+ * @param error {boolean} Displays the error state (error style on Web, error colors and icon on Native)
+ * @param disabled {boolean} Disables the input. `onCompleted` is not called while disabled.
+ * @param onCompleted {(code?: string) => void} Called with the complete code once every digit is filled
+ * @param onChange {(code?: string) => void} Called with the current code on change. Web: unfilled digits are `_` and the call happens only once a digit is filled. Native: only digits are accepted.
+ * @param onFocus {(focused: boolean) => void} Called with the focus state. Web: called with `true` when the code area is clicked (not disabled), never with `false`. Native: called with `true` on focus and `false` on blur.
+ * @param testId {string} Test id. Web: `data-testid` on the code area, `<testId>-item` on each digit input. Native: `testID` on the root view.
  * @param id {string} Custom id attribute
- * @param activated {boolean} Activated OTP
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param help {string} Help or error message displayed below the code
+ * @param autoFocus {boolean} Focuses the first digit on mount
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param activated {boolean} Highlights the border of the remaining empty digit boxes with the main color
  */
 const Otp = forwardRef<OtpNativeRef, OtpProps>(
   (

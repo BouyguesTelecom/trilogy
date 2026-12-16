@@ -6,10 +6,15 @@ import { forwardRef } from 'react'
 import { PromptToolbarProps, PromptToolbarRef } from '@/components/prompt/toolbar/PromptToolbarProps'
 
 /**
- * PromptToolbar component - Container for prompt action buttons and tools
- * @param children {ReactNode} Toolbar content (buttons, tools, etc.)
- * @param className {string} Additional CSS classes (ONLY FOR WEB)
- * @param testId {string} Test Id for Test Integration
+ * PromptToolbar Component
+ * Toolbar of a prompt, grouping its tools and actions. Native: pressing it focuses the textarea.
+ * @param children {ReactNode} Toolbar content (PromptTools, PromptMicrophone, PromptSubmit)
+ * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label set on the toolbar
  */
 const PromptToolbar = forwardRef<PromptToolbarRef, PromptToolbarProps>(({ className, testId, ...others }, ref) => {
   const { styled } = useTrilogyContext()

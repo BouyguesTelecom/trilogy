@@ -5,9 +5,13 @@ import { forwardRef, useContext, useEffect, useRef } from 'react'
 import { Animated, StyleSheet } from 'react-native'
 
 /**
- * Tab Panel Component
- * @param children {ReactChild} React Child Element
- * @param testId {string} Test Id for Test Integration
+ * TabPanel Component
+ * Content shown when its tab is active; the other panels are hidden.
+ * @param children {ReactNode} Content of the panel.
+ * @param id {string} Id of the panel element.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes on the panel.
  */
 const TabPanel = forwardRef<TabPanelNativeRef, TabPanelProps>(({ children, testId, ...others }, ref) => {
   const { index, ...props } = others as any

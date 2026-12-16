@@ -10,19 +10,20 @@ import { ProgressProps, ProgressRef } from '@/components/progress/ProgressProps'
 
 /**
  * Progress Component
- * @param children {ReactNode} Children for stacked progress
- * @param value {number} Progress value (0-100)
- * @param max {number} Maximum value (default: 100)
- * @param status {StatusState} Progress status variant (SUCCESS|INFO|WARNING|ERROR)
- * @param legendStart {string} Legend at the start of the progress bar
- * @param legendCenter {string} Legend at the center of the progress bar
- * @param legendEnd {string} Legend at the end of the progress bar
- * @param stacked {boolean} Stacked progress bar (use children)
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
+ * Progress bar with optional legends, or a stack of `ProgressItem` segments.
+ * @param children {ReactNode} `ProgressItem` segments, rendered when `stacked` is set. Native: only an array of children is rendered.
+ * @param value {number} Current value, from 0 to `max`. Native: the bar is animated over one second.
+ * @param max {number} Maximum value. Default: 100.
+ * @param status {StatusState | StatusStateValues} Status color of the bar (SUCCESS|INFO|WARNING|ERROR). Default: the primary color.
+ * @param legendStart {string} Legend at the start of the bar. Web: displayed under the bar; Native: displayed with `legendEnd`, and not when `legendCenter` is set.
+ * @param legendCenter {string} Legend at the center of the bar, displayed under it
+ * @param legendEnd {string} Legend at the end of the bar. Web: displayed under the bar; Native: displayed with `legendStart`, and not when `legendCenter` is set.
+ * @param stacked {boolean} Renders `children` as stacked segments instead of a single bar, without legends
+ * @param id {string} Custom id attribute (Web: on the `<progress>` element, not applied when `stacked` is set; Native: on the root view)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
  * @param small {boolean} Small progress bar
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
  */
 const Progress = forwardRef<ProgressRef, ProgressProps>(
   (

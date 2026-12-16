@@ -8,10 +8,13 @@ import { ModalContext } from '@/components/modal/context/ModalContext'
 import { ModalBodyNativeRef, ModalBodyProps } from '@/components/modal/body/ModalBodyProps'
 
 /**
- * Modal Body Component
- * @param children {ReactNode}
+ * ModalBody Component
+ * Main content area of a Modal. Native: scrollable.
+ * @param children {ReactNode} Body content
  * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
  */
 const ModalBody = forwardRef<ModalBodyNativeRef, ModalBodyProps>(({ children, testId, ...others }, ref): JSX.Element => {
   const { handleOnScroll, scrollViewRef, isFooter } = useContext(ModalContext)

@@ -9,9 +9,17 @@ import { Theme } from '@/constants/theme'
 
 /**
  * Popover Component
+ * Bubble with an arrow, shown around its content when active.
  * @param children {ReactNode} Popover content
- * @param direction {PopoverDirection} Popover direction (DOWN|LEFT|RIGHT)
- * @param active {boolean} Is the popover active
+ * @param direction {PopoverDirection | PopoverDirectionValues} Side of the popover (BOTTOM|LEFT|RIGHT). Web: `is-<direction>` class; Native: side of the content where the arrow is drawn, above the content when not set.
+ * @param active {boolean} Shows the popover. Web: `is-active` class; Native: draws the arrow, default: false.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param trigger {ReactNode} Element rendered before the popover content
+ * @param arrowPosition {PopoverArrowPosition | PopoverArrowPositionValues} Position of the arrow along the popover (START|END)
+ * @param accessibilityLabel {string} No effect: forwarded to the `<span>` root, which does not use it
+ * @param testId {string} Test id set as `data-testid`
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const Popover = forwardRef<PopoverNativeRef, PopoverProps>(
   ({ children, active = false, direction }, ref): JSX.Element => {

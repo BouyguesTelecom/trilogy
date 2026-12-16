@@ -13,12 +13,19 @@ export enum RadiusValues {
 export type ImageCache = 'immutable' | 'web' | 'cacheOnly'
 
 export interface ImageProps extends AlignableProps, Clickable, CommonProps, Dev {
+  /** Image source: a url, or a `require` number (Native only) */
   src: string | number
+  /** Alternative text. Default: empty string */
   alt?: string
+  /** Displays the image as a circle */
   circled?: boolean
+  /** Image width (number for px, string for %) */
   width?: DimensionValue | number | undefined
+  /** Image height (number for px, string for %) */
   height?: DimensionValue | number | undefined
+  /** Image border radius size (SMALL|MEDIUM|LARGE), Web only */
   radius?: RadiusValues
+  /** Caching strategy for remote images: `immutable`, `web` or `cacheOnly` (Native only) */
   cache?: ImageCache
 }
 

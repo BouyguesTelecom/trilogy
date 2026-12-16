@@ -9,11 +9,18 @@ import { getPaddingStyle } from '@/objects/facets/Padding'
 import { BoxContext } from '@/components/box/context/boxContext'
 
 /**
- * Box Header Component
- * @param children {ReactNode} Children
- * @param variant {TrilogyColor} Box Header backgroundColor
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * BoxHeader Component
+ * Header area of a Box.
+ * @param children {ReactNode} Header content. A plain string is wrapped in a `p` on Web and a Text on Native.
+ * @param variant {TrilogyColor | TrilogyColorValues} Background color of the header. Web: no background class when unset. Native: default `MAIN`.
+ * @param verticalAlign {Align | AlignValues | Alignable | AlignableValues} Has no effect: it is not read by the component on either platform.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
+ * @param id {string} Custom id attribute.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Horizontal alignment of the header content (START|CENTER|END); STRETCH adds no class.
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label read by screen readers.
  */
 const BoxHeader = forwardRef<BoxHeaderNativeRef, BoxHeaderProps>(
   ({ children, variant, testId, ...others }, ref): JSX.Element => {

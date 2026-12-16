@@ -11,11 +11,16 @@ import { memoStyles } from '@/helpers/memoStyles'
 
 /**
  * Timeline Content Component
- * @param children {ReactNode} Use it if you want custom children for content
+ * Heading, text and optional link of a timeline item.
+ * @param children {ReactNode} Custom content that replaces heading, content and link
+ * @param heading {string} Heading text
  * @param content {string} Text content
- * @param heading {string} Text heading
- * @param linkLabel {string} Text for content link
- * @param linkTo {string} href of link
+ * @param linkLabel {string} Label of the link, shown only with linkTo
+ * @param linkTo {string} Link target, shown only with linkLabel
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const TimelineContent = forwardRef<TimelineContentNativeRef, TimelineContentProps>(
   ({ content, heading, linkLabel, linkTo, children }, ref): JSX.Element => {

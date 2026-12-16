@@ -9,11 +9,17 @@ import PromptButton from '@/components/prompt/toolbar/tools/button/PromptButton.
 import { PromptMicrophoneNativeRef, PromptMicrophoneProps } from '@/components/prompt/toolbar/microphone/PromptMicrophoneProps'
 
 /**
- * PromptMicrophone component - Voice recording button for prompt input
- * @param onClick {Function} Click event handler for microphone button
- * @param disabled {boolean} Whether the microphone button is disabled
- * @param readOnly {boolean} Whether the microphone button is read-only
- * @param isListening {boolean} Whether the microphone is currently listening/recording
+ * PromptMicrophone Component
+ * Voice recording button of a prompt toolbar, hidden while the user is typing.
+ * @param onClick {(e?: OnClickEvent) => void} Called when the button is clicked, not when it is disabled or read-only. Web: receives the click event; Native: called without event (`e` is `undefined`).
+ * @param disabled {boolean} Disables the button, also disabled when the prompt is disabled. Default: false.
+ * @param readOnly {boolean} Prevents `onClick` from being called, also read-only when the prompt is read-only
+ * @param isListening {boolean} Marks the microphone as recording (Web: primary variant instead of ghost; Native: highlighted button)
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label`)
+ * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
  */
 const PromptMicrophone = forwardRef<PromptMicrophoneNativeRef, PromptMicrophoneProps>(
   ({ isListening, onClick, disabled = false, readOnly, ...others }, ref) => {

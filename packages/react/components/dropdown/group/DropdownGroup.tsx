@@ -8,12 +8,14 @@ import { DropdownGroupProps, DropdownGroupRef } from '@/components/dropdown/grou
 
 /**
  * DropdownGroup Component
- * @param children {ReactNode} Children
- * @param hideSeparator {boolean} Hide separator at the top of the group
- * @param id {string} Custom id attribute
+ * Groups DropdownItem components inside a Dropdown, with an optional top separator.
+ * @param accessibilityLabel {string} Not read by the component, so it has no effect
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param testId {string} Test id
+ * @param children {ReactNode} Items of the group
+ * @param hideSeparator {boolean} Hides the separator at the top of the group
+ * @param testId {string} Test id (`data-testid`)
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const DropdownGroup = forwardRef<DropdownGroupRef, DropdownGroupProps>(
   ({ className, id, children, hideSeparator, testId, ...others }, ref): JSX.Element => {

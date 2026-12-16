@@ -6,19 +6,20 @@ import { TimepickerProps, TimepickerRef } from '@/components/timepicker/Timepick
 
 /**
  * Timepicker Component
- * @param value {string} Current time value in "HH:MM" format (e.g., "14:30", "23:59")
- * @param onChange {Function} Callback when time changes, receives the new "HH:MM" string
- * @param disabled {boolean} Disabled state (default: false)
- * @param step {number} Minute step increment (e.g., 5 for 5-minute steps, default: 5)
- * @param circular {boolean} Use circular clock picker instead of default scroll picker
- * @param label {string} Label text (non-circular mode only)
- * @param sample {string} Example text shown below the label (non-circular mode only)
- * @param help {string} Help text shown below the field (non-circular mode only)
- * @param required {boolean} Required field (non-circular mode only)
- * @param testId {string} Test Id for Test Integration
+ * Time input in "HH:MM" format, either a field with scroll selectors or a circular clock.
+ * @param circular {boolean} Uses the circular clock instead of the field with scroll selectors. Default: false.
+ * @param label {string} Label text (field picker only)
+ * @param sample {string} Example text shown below the label (field picker only)
+ * @param help {string} Help text shown below the field (field picker only)
+ * @param required {boolean} Marks the field as required (field picker only)
+ * @param value {string} Current time in "HH:MM" format, for example "14:30". Default: "00:00".
+ * @param disabled {boolean} Disables the picker. Default: false.
+ * @param step {number} Minute increment. Default: 1 for the field picker, 5 for the circular clock.
+ * @param onChange {(time: string) => void} Called with the new "HH:MM" time when it changes; it receives no event.
+ * @param id {string} Custom id attribute (field picker: the input; circular clock: the root element)
+ * @param testId {string} Test id for test integration
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes (field picker: the field wrapper; circular clock: the root element)
  */
 const Timepicker = forwardRef<TimepickerRef, TimepickerProps>(({ circular, ...props }, ref): JSX.Element => {
   if (circular) return <TimepickerCircular ref={ref} {...props} />

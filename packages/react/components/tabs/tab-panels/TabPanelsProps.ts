@@ -7,6 +7,7 @@ import { ReactNode } from 'react'
  * Tabs Item Interface
  */
 export interface TabPanelsProps extends Dev, CommonProps {
+  /** TabPanel elements, one per tab */
   children: ReactNode
 }
 

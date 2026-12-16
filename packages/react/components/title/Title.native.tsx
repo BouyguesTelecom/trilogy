@@ -12,18 +12,24 @@ import { TitleLevels } from '@/components/title/TitleEnum'
 import { TitleNativeRef, TitleProps } from '@/components/title/TitleProps'
 
 /**
- * Title component
- * @param children {ReactNode} Title child
- * @param level {TitleLevels | TitleLevel | number} Title size : 1-3
- * @param inverted {Boolean} Title white color
- * @param typo {TypographyColor | TypographyTransform | TypographyBold | TypographyAlign} Typos
- * @param onClick {Function} onClick Event
- * @param skeleton {Boolean} Title Skeleton
- * @param accessibilityLabel {string} Accessibility label
- * @param testId {string} Test Id for Test Integration
- * @param style {object} Additional styles
- * @param subtitle {boolean} Subtitle below title
- * @param overline {boolean} Overline above title
+ * Title Component
+ * Heading text with a size level, optional subtitle or overline style, and optional click handling.
+ * @param children {ReactNode} Title content
+ * @param level {TitleLevels} Title size (ONE|TWO|THREE|FOUR|FIVE|SIX, 1 to 6). Default: Web ONE; Native none (16px, semibold).
+ * @param inverted {boolean} Displays the title in white
+ * @param typo {TypographyColor|TypographyTransform|TypographyBold|TypographyAlign|string[]|string} Typography variant(s); Native applies only color and alignment
+ * @param skeleton {boolean} Displays the title as a loading skeleton
+ * @param subtitle {boolean} Renders the title as a subtitle (Native: colored, only when no level is set)
+ * @param overline {boolean} Renders the title as an overline (Native: colored and uppercase, only when no level is set)
+ * @param style {Object} Additional inline styles
+ * @param onClick {(event?: OnClickEvent) => void} Called on click (Native: on press); the event may be undefined.
+ * @param accessibilityLabel {string} Accessibility label (Web: aria-label; Native: defaults to the children when they are a string)
+ * @param testId {string} Test id for test integration (Web: data-testid; Native: testID and nativeID)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param markup {TitleMarkup} HTML tag (H1|H2|H3|H4|H5|H6|P|SPAN|DIV). Default: p.
+ * @param marginless {boolean} Removes the margin
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const Title = forwardRef<TitleNativeRef, TitleProps>(({
   children,

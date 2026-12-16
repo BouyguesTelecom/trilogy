@@ -8,11 +8,13 @@ import { TimelineProps, TimelineRef } from '@/components/timeline/TimelineProps'
 
 /**
  * Timeline Component
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * Vertical or horizontal sequence of timeline items.
+ * @param children {ReactNode} Timeline items
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param horizontal {boolean} Timeline horizontal
- * @param className {string} Additional CSS Classes
+ * @param horizontal {boolean} Lays the timeline out horizontally
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const Timeline = forwardRef<TimelineRef, TimelineProps>(
   ({ className, id, horizontal, testId, ...others }, ref) => {

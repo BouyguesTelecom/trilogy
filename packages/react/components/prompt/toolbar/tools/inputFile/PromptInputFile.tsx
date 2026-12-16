@@ -9,13 +9,17 @@ import { MouseEvent, useContext, forwardRef } from 'react'
 import { PromptInputFileProps, PromptInputFileRef } from '@/components/prompt/toolbar/tools/inputFile/PromptInputFileProps'
 
 /**
- * PromptInputFile component - File upload button for prompt attachments
- * @param onChange {Function} Change event handler when files are selected
- * @param disabled {boolean} Whether the file input is disabled
- * @param readOnly {boolean} Whether the file input is read-only
- * @param className {string} Additional CSS classes (ONLY FOR WEB)
- * @param testId {string} Test Id for Test Integration
- * @param accessibilityLabel {string} Accessibility label
+ * PromptInputFile Component
+ * File picker button (paperclip icon) of a prompt toolbar.
+ * @param disabled {boolean} Disables the button, also disabled when the prompt is disabled
+ * @param readOnly {boolean} Prevents file selection (Web: the file picker does not open; Native: `onChange` is not called), also read-only when the prompt is read-only
+ * @param onChange {(e?: ChangeEvent<HTMLInputElement>) => void} Called when files are selected. Web: receives the change event of the hidden file input; Native: called without event (`e` is `undefined`) when the button is pressed, opening a picker is up to the caller.
+ * @param id {string} Custom id attribute (Web: set on the hidden file `<input>` in place of the default `promptUpload`; Native: set on the button)
+ * @param testId {string} Has no effect: it is not mapped to `data-testid` (Web) nor `testID` (Native).
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the button
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the button
  */
 const PromptInputFile = forwardRef<PromptInputFileRef, PromptInputFileProps>(
   ({ className, onChange, disabled, readOnly, ...others }, ref) => {

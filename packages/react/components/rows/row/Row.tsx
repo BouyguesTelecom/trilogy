@@ -7,13 +7,14 @@ import { useTrilogyContext } from '@/context/TrilogyContext'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Rows Item Component
- * @param narrow {boolean} Align same elements horizontaly
- * @param children {ReactNode}
- * - -------------------------- WEB PROPERTIES -------------------
- *  @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * Row Component
+ * Item of a Rows container, grows to fill the available space unless narrow.
+ * @param children {ReactNode} Row content
+ * @param narrow {boolean} Keeps the row at its content size instead of growing
+ * @param id {string} Id set on the root element
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Row = forwardRef<RowRef, RowProps>(({ className, id, narrow, testId, ...others }, ref) => {
   const { styled } = useTrilogyContext()

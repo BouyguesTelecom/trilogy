@@ -10,16 +10,17 @@ import { StickerProps, StickerRef } from '@/components/sticker/StickerProps'
 
 /**
  * Sticker Component
- * @param label {string} Sticker label text
- * @param variant {VariantState} Sticker color variant
- * @param small {boolean} Small sticker
- * @param outlined {boolean} Outlined sticker style
- * @param iconName {IconName} Icon displayed in sticker
- * @param accessibilityLabel {string} Accessibility label
- * @param testId {string} Test Id for Test Integration
+ * Small rounded label used to highlight a piece of information, with an optional icon.
+ * @param label {string} Text displayed in the sticker
+ * @param iconName {IconName | IconNameValues} Icon displayed before the label
+ * @param variant {VariantState | VariantStateValues} Color variant (MAIN|ACCENT|INFO). Native default: MAIN
+ * @param small {boolean} Displays a smaller sticker
+ * @param outlined {boolean} Displays the sticker with an outline instead of a filled background
+ * @param accessibilityLabel {string} Accessibility label of the sticker (`aria-label` on Web)
+ * @param id {string} Id set on the root element
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Sticker = forwardRef<StickerRef, StickerProps>(
   (

@@ -8,6 +8,7 @@ import { CommonProps } from '@/objects/facets/CommonProps'
  * Timeline Marker Interface
  */
 export interface TimelineMarkerProps extends Accessibility, Dev {
+  /** Icon name, for example IconName.CHECK */
   iconName: IconName | IconNameValues
 }
 
@@ -15,6 +16,7 @@ export interface TimelineMarkerProps extends Accessibility, Dev {
  * Timeline Marker Web Interface
  */
 export interface TimelineMarkerWebProps extends TimelineMarkerProps, Accessibility, CommonProps {
+  /** Additional CSS classes for the icon */
   iconClassname?: string
 }
 

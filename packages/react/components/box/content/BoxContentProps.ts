@@ -9,6 +9,7 @@ import { ReactNode } from 'react'
  * Box Content Interface
  */
 export interface BoxContentProps extends BackgroundProps, Accessibility, Dev, CommonProps {
+  /** Content of the box */
   children?: ReactNode
 }
 

@@ -30,15 +30,17 @@ const PromptElm = forwardRef<PromptRef, PromptProps>(({ className, testId, ...ot
 })
 
 /**
- * Prompt Component - Form wrapper for chat-like or AI prompt interfaces
- * @param readOnly {boolean} Read-only state (disables editing)
- * @param disabled {boolean} Disabled state
- * @param children {ReactNode} Child components (Input, Textarea, toolbar buttons, etc.)
- * @param testId {string} Test Id for Test Integration
- * @param accessibilityLabel {string} Accessibility label
- * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * Prompt Component
+ * Form wrapper for chat-like or AI prompt interfaces, sharing its disabled and read-only state with its sub-components.
+ * @param children {ReactNode} Prompt content (PromptFiles, PromptTextarea, PromptToolbar)
+ * @param disabled {boolean} Disables the prompt and its sub-components. Default: false.
+ * @param readOnly {boolean} Makes the prompt and its sub-components read-only. Default: false.
  * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label set on the root view
  */
 const Prompt = forwardRef<PromptRef, PromptProps>(
   ({ readOnly = false, disabled = false, className, ...others }, ref) => {

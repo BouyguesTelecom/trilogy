@@ -11,9 +11,13 @@ export enum TableBorderEnum {
 }
 
 export interface TableProps extends Fullwidth, CommonProps, Dev {
+  /** Table content (`TableHead`, `TableBody`) */
   children: ReactNode
+  /** Border style (ALL|INNER|LINES) */
   border?: TableBorderEnum
+  /** Alternates the background of the rows (Web only) */
   striped?: boolean
+  /** Reduces the cell spacing (Web only) */
   compact?: boolean
 }
 

@@ -9,13 +9,19 @@ import { getColorStyle, TrilogyColor } from '@/objects/facets/Color'
 
 /**
  * Hero Component
- * @param children {ReactNode} Hero Children
- * @param backgroundColor {TrilogyColor} Hero background color
- * @param backgroundSrc {string} If source, it will display background option
- * @param onClick {Function} onClick Event
- * @param inverted {boolean} Inverted
- * @param overlap {ReactNode[]|boolean} Hero overlap components (need to add key for each element)
- * @param testId {string} Test Id for Test Integration
+ * Banner section with a background color or image, optionally overlapped by other components.
+ * @param children {ReactNode} Hero content
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color. Native: takes precedence over `backgroundSrc`.
+ * @param backgroundSrc {string} Background image source (url on Web; uri on Native, a `require` number is also accepted)
+ * @param inverted {boolean} Inverted style (`is-inverted` class on Web; inverted state for the children on Native, only with `backgroundColor`)
+ * @param overlap {ReactNode[] | boolean} Overlapping components (Native: up to two elements rendered over the bottom edge, give each a key). Web: only adds the `is-overlapped` class, the elements are not rendered.
+ * @param onClick {(e?: OnClickEvent) => void} Called on click (press on Native)
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param backgroundHeight {BackgroundHeight} Hero height (SMALL=100|MEDIUM=150|LARGE=200|HUGE=300), also used to position the overlap. Default: `auto`, from 150 to 350 high.
  */
 const Hero = forwardRef<HeroNativeRef, HeroProps>(
   (

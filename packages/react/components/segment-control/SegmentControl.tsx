@@ -9,14 +9,15 @@ import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
  * SegmentControl Component
- * @param children {ReactNode} Children for SegmentControl
- * @param onClick {Function} onClick event
- * @param activeIndex {number} Default active SegmentControl index
- * @param align {AlignableProps['align']} Alignment of the segment control
- * @param testId {string} Test Id for Test Integration
+ * Group of mutually exclusive segments, one of them being active.
+ * @param children {ReactNode} SegmentControlItem elements (or strings); Native renders only the first 5
+ * @param activeIndex {number} Index of the initially active segment. Default: 0
+ * @param onClick {ClickEvent} Called with the click event when a segment is clicked
+ * @param id {string} Id set on the root element (on the inner container on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param align {AlignableProps['align']} Horizontal alignment of the segments (START|CENTER|END, or the deprecated ALIGNED_ values)
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const SegmentControl = forwardRef<SegmentControlRef, SegmentControlProps>(({ className, id, onClick, children, activeIndex, align, testId, ...others }, ref): JSX.Element => {
   const { styled } = useTrilogyContext()

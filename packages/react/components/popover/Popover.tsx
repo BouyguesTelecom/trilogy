@@ -8,15 +8,17 @@ import { PopoverRef, PopoverWebProps } from '@/components/popover/PopoverProps'
 
 /**
  * Popover Component
+ * Bubble with an arrow, shown around its content when active.
  * @param children {ReactNode} Popover content
- * @param direction {PopoverDirection} Popover direction (DOWN|LEFT|RIGHT)
- * @param active {boolean} Is the popover active
+ * @param direction {PopoverDirection | PopoverDirectionValues} Side of the popover (BOTTOM|LEFT|RIGHT). Web: `is-<direction>` class; Native: side of the content where the arrow is drawn, above the content when not set.
+ * @param active {boolean} Shows the popover. Web: `is-active` class; Native: draws the arrow, default: false.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional css classes
- * @param arrowPosition {PopoverArrowPosition} Position of the popover arrow
- * @param trigger {ReactNode} Trigger element
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Id for popover
+ * @param trigger {ReactNode} Element rendered before the popover content
+ * @param arrowPosition {PopoverArrowPosition | PopoverArrowPositionValues} Position of the arrow along the popover (START|END)
+ * @param accessibilityLabel {string} No effect: forwarded to the `<span>` root, which does not use it
+ * @param testId {string} Test id set as `data-testid`
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const Popover = forwardRef<PopoverRef, PopoverWebProps>(
   ({ className, id, direction, children, active, arrowPosition, trigger, testId, ...others }, ref): JSX.Element => {

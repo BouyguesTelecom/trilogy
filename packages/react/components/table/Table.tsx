@@ -8,15 +8,16 @@ import { TableBorderEnum, TableProps, TableRef } from '@/components/table/TableP
 
 /**
  * Table Component
- * @param children {ReactNode} Table content (rows, columns)
- * @param border {TableBorderEnum} Border style (ALL|INNER|LINES, default: LINES)
- * @param striped {boolean} Striped rows
- * @param compact {boolean} Compact table
- * @param testId {string} Test Id for Test Integration
+ * Container that displays data in rows and columns.
+ * @param children {ReactNode} Table content (`TableHead`, `TableBody`).
+ * @param border {TableBorderEnum} Border style (ALL|INNER|LINES). Web: default LINES. Native: only ALL draws a border, other values and no value draw none.
+ * @param id {string} Id of the table element.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
- * @param fullwidth {boolean} Fullwidth table
+ * @param striped {boolean} Alternates the background of the rows.
+ * @param compact {boolean} Reduces the cell spacing.
+ * @param fullwidth {boolean} Makes the table take the full width.
+ * @param testId {string} Test id set as `data-testid` on the table.
+ * @param className {string} Additional CSS classes on the table.
  */
 const Table = forwardRef<TableRef, TableProps>(
   (

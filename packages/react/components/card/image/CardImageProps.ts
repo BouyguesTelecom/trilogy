@@ -8,9 +8,13 @@ import { CardImageSize, CardImageSizeValues } from '@/components/card/image/Card
  * Card Image Interface
  */
 export interface CardImageProps extends Clickable, CommonProps, Dev {
+  /** Image source: URL string, or `require` asset number on Native */
   src: string | number
+  /** Image width in a horizontal card: `1`, `2`, `3` or `4` */
   size?: CardImageSize | CardImageSizeValues
+  /** Alternative text of the image */
   alt?: string
+  /** Resizes the image with `contain` mode instead of `cover` (Native) */
   contain?: boolean
 }
 

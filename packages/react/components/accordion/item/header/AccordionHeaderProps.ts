@@ -7,6 +7,7 @@ import { ReactNode } from 'react'
  * AccordionHeader Interface
  */
 export interface AccordionHeaderProps extends CommonProps, Dev {
+  /** Header content */
   children?: ReactNode
 }
 

@@ -10,7 +10,9 @@ import { Dev } from '@/objects/facets/Dev'
 import { ReactNode } from 'react'
 
 export interface BoxHeaderProps extends AlignableProps, Accessibility, CommonProps, Dev {
+  /** Header content */
   children?: ReactNode
+  /** Background color of the header */
   variant?: TrilogyColor | TrilogyColorValues
 }
 

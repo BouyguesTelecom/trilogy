@@ -9,15 +9,17 @@ import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
  * Product Tour Component
- * @param children {ReactNode} Title child
+ * Callout bubble that guides users through a feature, with an optional arrow, avatar and close icon.
+ * @param children {ReactNode} Content of the tour step
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional css classes
- * @param active {boolean} Display component
- * @param arrowDirection {ArrowDirection} UP|BOTTOM||LEFT|RIGHT - Display arrow
- * @param arrowAlign {ArrowAlign} ONE_FIFTH|ONE_QUARTER|ONE_THRID|TWO_FIFTHS|THREE_FIFTHS|TWO_THIRDS|THREE_QUARTERS|FOUR_FIFTHS
- * @param closeable {boolean} Display close icon
- * @param avatarSrc {string} Display avatar if source
- * @param avatarDirection {AvatarDirection} LEFT|RIGHT
+ * @param active {boolean} Displays the component. Default: false.
+ * @param arrowDirection {ArrowDirection | ArrowDirectionValues} Side of the arrow (UP|BOTTOM|LEFT|RIGHT), no arrow when not set
+ * @param arrowAlign {ArrowAlign | ArrowAlignValues} Position of the arrow along its side (ONE_FIFTH|ONE_QUARTER|ONE_THRID|TWO_FIFTHS|THREE_FIFTHS|TWO_THIRDS|THREE_QUARTERS|FOUR_FIFTHS)
+ * @param closeable {boolean} Displays a close icon that hides the component on click
+ * @param avatarSrc {string} Source of the avatar image, no avatar when not set
+ * @param avatarDirection {AvatarDirection | AvatarDirectionValues} Side of the avatar (LEFT|RIGHT)
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const ProductTour = forwardRef<ProductTourRef, ProductTourWebProps>(({
   children,

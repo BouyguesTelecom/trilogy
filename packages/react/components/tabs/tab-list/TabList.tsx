@@ -11,13 +11,14 @@ import { useMemo, Children, UIEvent as ReactUIEvent, forwardRef, isValidElement,
 import { TabsContext } from '@/components/tabs/context'
 
 /**
- * Tabs Nav Component
- * @param children {ReactChild} React Child Element
- * @param id {string} Custom id attribute
+ * TabList Component
+ * Scrollable list of Tab items with scroll arrows when the tabs overflow.
+ * @param children {ReactNode} Tab elements; other children are not rendered.
+ * @param id {string} Id of the list element.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param testId {string} Test Id for Test Integration
- * @param align {string} Alignment of the tabs
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Alignment of the tabs (START|CENTER|END|STRETCH). Default: START.
+ * @param testId {string} Test id set as `data-testid` on the list.
+ * @param className {string} Additional CSS classes on the list.
  */
 const TabList = forwardRef<TabListRef, TabListProps>(
   ({ children, className, id, testId, align, ...others }, ref) => {

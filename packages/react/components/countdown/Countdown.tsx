@@ -18,15 +18,16 @@ const calculateTimer = (timeDifference: number) => {
 
 /**
  * Countdown Component
- * @param deadline {Date} Date to reach before the end of the countdown
- * @param format {CountdownFormat} Format of countdown
- * @param inverted {boolean} White countdown on dark background
- * @param testId {string} Test Id for Test Integration
- * @param event {string} Event label displayed alongside countdown
- * @param id {string} Custom id attribute
- * @param small {boolean} Small countdown
+ * Displays the time left until a deadline, refreshed every second.
+ * @param deadline {Date} Date to reach before the end of the countdown. Web: only read on first render; Native: follows changes of the prop
+ * @param format {CountdownFormat} Units displayed (dd-hh-mm-ss|hh-mm-ss|mm-ss|ss|dd|dd-hh|dd-hh-mm). Default: all units; units with a non-zero value are always displayed
+ * @param small {boolean} Smaller countdown
+ * @param inverted {boolean} Not read by the component, so it has no effect
+ * @param event {(e?: OnClickEvent) => void} Called with `null` as event when the countdown reaches zero
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute (`nativeID` on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param className {string} Additional CSS classes
  */
 const Countdown = forwardRef<CountdownRef, CountdownProps>(
   ({ deadline, className, id, format, event, small, inverted, testId, ...others }, ref): JSX.Element => {

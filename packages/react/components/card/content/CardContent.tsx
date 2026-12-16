@@ -6,12 +6,15 @@ import { forwardRef } from 'react'
 import { CardContentProps, CardContentRef } from '@/components/card/content/CardContentProps'
 
 /**
- * Card Content Component
- * @param children {ReactNode} Custom Card Content Children
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * CardContent Component
+ * Content area of a Card.
+ * @param children {ReactNode} Card content.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
+ * @param id {string} Custom id attribute.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label read by screen readers.
  */
 const CardContent = forwardRef<CardContentRef, CardContentProps>(
   ({ children, className, id, testId, ...others }, ref): JSX.Element => {

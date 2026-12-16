@@ -16,7 +16,12 @@ interface ICurrentStep {
 
 /**
  * Stepper Component
- * @param children {ReactNode}
+ * Progress indicator showing the current step, its label and icon above a row of Step elements.
+ * @param children {ReactNode} Step elements; the one marked `current` (the first by default) drives the displayed step count, label and icon
+ * @param id {string} Id set on the root element on Web, on the steps row on Native
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Stepper = forwardRef<StepperNativeRef, StepperProps>(({ children, ...others }, ref): JSX.Element => {
   const [currentStep, setCurrentStep] = useState<ICurrentStep>({

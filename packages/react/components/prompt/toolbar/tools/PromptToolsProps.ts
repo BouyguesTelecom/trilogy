@@ -5,6 +5,7 @@ import { View } from 'react-native'
 import { ReactNode } from 'react'
 
 export interface PromptToolsProps extends Accessibility, Dev, CommonProps {
+  /** Tool components (PromptButton, PromptSelect, PromptInputFile) */
   children?: ReactNode
 }
 

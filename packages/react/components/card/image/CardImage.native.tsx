@@ -6,14 +6,18 @@ import { memoStyles } from '@/helpers/memoStyles'
 import { CardImageNativeRef, CardImageProps } from '@/components/card/image/CardImageProps'
 
 /**
- * Card Image Component
- * @param src Image source
- * @param alt Alt attribute
- * @param size Image Card size on horizontal align
- * @param onClick {Function} onClick Event
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
- * @param contain {boolean} Resize mode contain
+ * CardImage Component
+ * Image of a Card.
+ * @param src {string | number} Image source. Web: only strings are used (a number renders an empty source). Native: URL string or `require` asset number.
+ * @param alt {string} Alternative text of the image. Web: default empty string. Native: used as the accessibility label.
+ * @param size {CardImageSize | CardImageSizeValues} Image width in a horizontal card (1|2|3|4). Web: applies the `is-<size>` class. Native: width of `size` x 10% of the card.
+ * @param onClick {(event?: OnClickEvent) => void} Called on click or press of the image. Web: also stops the event propagation.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id applied as `data-testid`.
+ * @param id {string} Custom id attribute.
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param contain {boolean} Resizes the image with `contain` mode instead of `cover` and aligns it to the end.
  */
 const CardImage = forwardRef<CardImageNativeRef, CardImageProps>(
   ({ src, size, alt, onClick, contain, ...others }, ref): JSX.Element => {

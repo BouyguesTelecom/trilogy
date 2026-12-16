@@ -6,6 +6,15 @@ import { memoStyles } from '@/helpers/memoStyles'
 import { PromptContext } from '@/components/prompt/context'
 import { PromptFilesNativeRef, PromptFilesProps } from '@/components/prompt/files/PromptFilesProps'
 
+/**
+ * PromptFiles Component
+ * Container displaying the files attached to a prompt, in a horizontal scrollable row.
+ * @param children {ReactNode} `PromptFile` elements, their count is shared with the prompt (Web: nothing is rendered when empty)
+ * @param accessibilityLabel {string} No effect: not forwarded to the rendered container
+ * @param testId {string} No effect: not forwarded to the rendered container
+ * @param id {string} No effect: not forwarded to the rendered container
+ * @param className {string} No effect: not forwarded to the rendered container
+ */
 const PromptFiles = forwardRef<PromptFilesNativeRef, PromptFilesProps>(({ children }, ref) => {
   const { setFiles } = useContext(PromptContext)
   const childrenLength = useMemo(() => Children.count(children), [children])

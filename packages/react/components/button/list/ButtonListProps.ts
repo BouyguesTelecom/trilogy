@@ -13,6 +13,7 @@ type ButtonListChildrenTypes = ReactElement<ButtonProps | DividerProps> | undefi
  * Button List Interface
  */
 export interface ButtonListProps extends Dev {
+  /** Buttons or dividers of the list */
   children?: ButtonListChildrenTypes | ButtonListChildrenTypes[]
 }
 
@@ -20,7 +21,9 @@ export interface ButtonListProps extends Dev {
  * Button List Web Interface
  */
 export interface ButtonListWebProps extends ButtonListProps, CommonProps {
+  /** Layout direction (row|column). `column` stacks the buttons vertically */
   direction?: ButtonListDirectionEnum | ButtonListDirectionEnumValues
+  /** Horizontal justification of the buttons (START|CENTER|END, or the deprecated ALIGNED_START|ALIGNED_CENTER|ALIGNED_END). Any other value justifies to the start */
   align?: AlignableProps['align']
 }
 

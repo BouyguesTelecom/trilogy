@@ -4,9 +4,10 @@ import AutoLayout from '@/components/autolayout/AutoLayout'
 import type { SpacingMatrix } from '@/components/autolayout/SpacingMatrix'
 
 /**
- * Wrap children in an AutoLayout component.
- *
- * @param {autolayout} {boolean}  Activate/deactivate the autolayouting mechanism.
+ * AutoLayoutWrapper Component
+ * Wraps its children in an AutoLayout, or renders them as is when disabled.
+ * @param children {ReactNode} Child components to lay out
+ * @param autolayout {boolean | SpacingMatrix} Enables the automatic layout (`false` renders children as is), or passes a spacing matrix to AutoLayout, which uses it on Native only. Default: true
  */
 const AutoLayoutWrapper: FC<{
   autolayout: boolean | SpacingMatrix

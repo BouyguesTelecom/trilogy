@@ -9,18 +9,24 @@ import { FlexBoxNativeRef, FlexBoxProps } from '@/components/flex-box/FlexBoxPro
 import { FlexBoxContext } from '@/components/flex-box/context'
 
 /**
+ * FlexBox Component
+ * Flexible box layout container with responsive direction, alignment, justification and gap.
  * @beta
- * FlexBox Component - Flexible box layout container
  * @param children {ReactNode} FlexBox child elements
- * @param gap {number | { mobile?: number; tablet?: number; desktop?: number }} Gap between children (supports responsive values)
- * @param direction { 'row' | 'column' | 'row-reverse' | 'column-reverse' | { mobile?: ...; tablet?: ...; desktop?: ... } } Flex direction (supports responsive values)
- * @param align { 'start' | 'end' | 'center' | 'stretch' | 'baseline' | { mobile?: ...; tablet?: ...; desktop?: ... } } Align items (supports responsive values)
- * @param justify { 'start' | 'end' | 'center' | 'between' | 'around' | 'evenly' | { mobile?: ...; tablet?: ...; desktop?: ... } } Justify content (supports responsive values)
- * @param scrollable {boolean} Enable horizontal scrolling (overflow-x: auto)
- * @param fullheight {boolean} Full height (height: 100%)
- * @param testId {string} Test Id for Test Integration
+ * @param gap {GapSize | FlexBoxSize} Gap between children (GapSize 0-10) or a responsive object. Web: no gap class when undefined. Native: only `mobile` is read, default 8px when undefined.
+ * @param direction {Direction | DirectionEnum | DirectionEnumValues} Flex direction (ROW|COLUMN|ROW_REVERSE|COLUMN_REVERSE values `row|column|row-reverse|column-reverse`) or a responsive object. Web: no direction class when undefined. Native: only `mobile` is read, default `row`.
+ * @param align {AlignProps | Align} Cross-axis alignment (Align: CENTER|START|END|STRETCH) or a responsive object. Web: supports all values. Native: only `mobile` is read; STRETCH falls back to START.
+ * @param justify {JustifyProps | Justify} Main-axis justification (Justify: CENTER|START|END|SPACE_BETWEEN|SPACE_AROUND|SPACE_EVENLY) or a responsive object. Native: only `mobile` is read; SPACE_EVENLY falls back to START.
+ * @param scrollable {boolean} Lets the children scroll horizontally (`is-scrollable` class on Web, horizontal `ScrollView` on Native).
+ * @param fullheight {boolean} Makes the container take the full height of its parent.
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
  * @param id {string} Custom id attribute
- * @param fullBleed {boolean} Extend to full screen width (ignores container padding)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param wrap {WrapProps | boolean} Wraps the children on several lines, or a responsive object (`mobile|tablet|desktop|widescreen|fullhd`)
+ * @param mobile {boolean} Applies the mobile layout class (`is-mobile`)
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param fullBleed {boolean} Extends the container to the full screen width, ignoring the parent horizontal padding
  */
 const FlexBox = forwardRef<FlexBoxNativeRef, FlexBoxProps>(
   ({ id, gap, direction = 'row', align, justify, scrollable, fullBleed, children, fullheight, testId, ...others }, ref) => {

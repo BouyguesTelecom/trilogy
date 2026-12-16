@@ -12,16 +12,17 @@ import { RadioListRef, RadioListWebProps } from '@/components/radio/list/RadioLi
 
 /**
  * RadioList Component
- * @param children {ReactNode} RadioList children
- * @param id {string} Custom id attribute
- * @param label {string} Group label
- * @param testId {string} Test Id for Test Integration
+ * Groups Radio components (and Dividers) under an optional label.
+ * @param children {ReactElement<RadioProps | DividerProps> | ReactElement<RadioProps | DividerProps>[]} Radios (and dividers) of the list; a required marker is added to the label when a child is required
+ * @param label {string} Group label shown above the radios
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param align {boolean} Align radios
- * @param verticalDesktop {boolean} Vertical radios
- * @param horizontalMobile {boolean} Expect mobile screen
- * @param accessibilityLabelledBy {string} aria-labelledby attribute
+ * @param align {Alignable | AlignableValues | Align | AlignValues} Aligns the radios (CENTER|START|END, or the deprecated ALIGNED_ values)
+ * @param verticalDesktop {boolean} Displays the radios vertically on desktop
+ * @param horizontalMobile {boolean} Displays the radios horizontally on mobile
+ * @param accessibilityLabelledBy {string} Id of the element labelling the group, set as `aria-labelledby`
+ * @param id {string} Id set on the radio group element
+ * @param className {string} Additional CSS classes applied on the radio group element
+ * @param testId {string} Test id set as `data-testid` on the radio group element
  */
 const RadioList = forwardRef<RadioListRef, RadioListWebProps>(
   (

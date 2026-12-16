@@ -10,12 +10,18 @@ import { TagNativeRef, TagProps } from '@/components/tag/TagProps'
 
 /**
  * Tag Component
- * @param children {ReactNode} Add childrens for tag
- * @param variant {TagVariant} Available tag variants
- * @param inverted {boolean} Inverted tag
- * @param small {boolean} display small tag
- * @param iconName {IconName} display icon
- * @param testId {string} Test Id for Test Integration
+ * Small pill that labels or categorizes an item, with an optional icon.
+ * @param label {string} Text of the tag.
+ * @param variant {TagVariant | TagVariantValues} Color variant (SUCCESS|INFO|ERROR|WARNING). Native: without variant, a neutral background is used.
+ * @param inverted {boolean} Inverted colors. Native: light background with the variant color on the text.
+ * @param small {boolean} Smaller tag.
+ * @param iconName {IconName} Icon displayed before the label.
+ * @param testId {string} Test id. Web: `data-testid` on the root. Native: `<testId>-icon` on the icon only, the root has none.
+ * @param id {string} Id of the root element.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes on the root element.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the root view.
  **/
 const Tag = forwardRef<TagNativeRef, TagProps>(
   ({ label, variant, inverted, iconName, small, testId, ...others }, ref): JSX.Element => {

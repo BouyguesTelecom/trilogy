@@ -9,7 +9,9 @@ import { ReactNode } from 'react'
  * Box Footer Interface
  */
 export interface BoxFooterProps extends Accessibility, Dev, CommonProps {
+  /** Footer content */
   children?: ReactNode
+  /** Background color of the footer */
   backgroundColor?: TrilogyColor | TrilogyColorValues
 }
 

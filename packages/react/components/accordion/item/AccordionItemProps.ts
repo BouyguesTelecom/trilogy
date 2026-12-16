@@ -21,9 +21,13 @@ export interface OnClickCallback {
  * AccordionItem Interface
  */
 export interface AccordionItemProps extends CommonProps, Dev {
+  /** Item content (AccordionHeader and AccordionBody components) */
   children: ReactNode | Array<ReactNode>
+  /** Open state of the item (Web: `open` attribute of the `<details>`; Native: initial state, kept in sync when it changes) */
   open?: boolean
+  /** Called when the item is clicked or pressed, never when `disabled` */
   onClick?: OnClickCallback
+  /** Prevents opening and click handling, and applies the disabled style */
   disabled?: boolean
 }
 

@@ -12,22 +12,24 @@ import { ModalProps, ModalRef } from '@/components/modal/ModalProps'
 
 /**
  * Modal Component
- * @param active {boolean} Activated Modal
+ * Dialog displayed over the page (centered or side panel on Web, bottom sheet on Native), opened through `active`.
  * @param title {string} Modal title
  * @param children {ReactNode} Modal content
- * @param trigger {ReactNode} Element that triggers the modal opening
- * @param onClose {Function} Callback when modal closes
- * @param unClosable {boolean} Prevent modal from being closed by the user
- * @param hideCloseButton {boolean} Hide the close button
- * @param testId {string} Test Id for Test Integration
+ * @param active {boolean} Opens or closes the modal. Default: false.
+ * @param trigger {ReactNode} Element rendered before the modal. It does not open the modal by itself, control `active` from its handler. Web: receives a ref (focus is given back to it on close) and `aria-haspopup="dialog"`.
+ * @param unClosable {boolean} Prevents the user from closing the modal (hides the close button, disables the backdrop, Escape key, back button and swipe down)
+ * @param hideCloseButton {boolean} Hides the close button. Default: false.
+ * @param onClose {(e?: OnClickEvent) => void} Called when the user closes the modal (close button, backdrop, Escape key on Web with `e` undefined, back button and swipe down on Native with an empty object as `e`)
+ * @param onOpen {(e?: OnClickEvent) => void} Declared by `ModalProps` but not read by Modal: never called.
+ * @param testId {string} Test id (`data-testid` on the dialog on Web, `testID` on the modal on Native)
+ * @param id {string} Custom id attribute (dialog on Web, modal body on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
- * @param panel {boolean} Panel Side Modal
- * @param size {ModalSize} Modal size
- * @param accessibilityLabel {string} Accessibility label
- * - -------------------------- NATIVE PROPERTIES -------------------------------
- * @param onModalHide {Function} Callback after modal is fully hidden
+ * @param size {ModalSize} Modal size (SMALL|MEDIUM|LARGE values `small|medium|large`)
+ * @param panel {boolean} Displays the modal as a side panel
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param onModalHide {() => void} Called once the modal is fully hidden, after the closing animation
+ * @param accessibilityLabel {string} Accessibility label of the modal body view
  */
 const Modal = forwardRef<ModalRef, ModalProps>(
   (

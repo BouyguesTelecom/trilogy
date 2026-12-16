@@ -11,10 +11,20 @@ import { memoStyles } from '@/helpers/memoStyles'
 import { SelectOptionNativeRef, SelectOptionProps } from '@/components/select/option/SelectOptionProps'
 
 /**
- * Select Option Component
- * @param value {string} Select option value
- * @param label {string} Label value
- * @param children {ReactNode}
+ * SelectOption Component
+ * Option of a Select, identified by its value.
+ * @param children {string} Option text, takes precedence over `label`
+ * @param label {string} Option text when `children` is not set; on Web also `aria-label` of the native `<option>`
+ * @param value {string | number} Value of the option, read by the parent Select. Default on Web: empty string
+ * @param disabled {boolean} Disables the option
+ * @param iconName {IconName | IconNameValues} Icon displayed in the option; on Web only with the custom or multiple dropdown
+ * @param onClick {ClickEvent} Called when the option is clicked; on Web only called by the native `<option>`, not by the custom or multiple dropdown
+ * @param id {string} Id of the option, sent as `selectId` in the Select event
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes, applied only with the custom or multiple dropdown
+ * @param testId {string} Test id set as `data-testid` on the option
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the option
  */
 const SelectOption = forwardRef<SelectOptionNativeRef, SelectOptionProps>(({ disabled, children, onClick, label, iconName, ...others }, ref): JSX.Element => {
   const { checked } = others as { checked: string }

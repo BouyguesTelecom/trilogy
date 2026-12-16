@@ -8,12 +8,13 @@ import { RowsProps, RowsRef } from '@/components/rows/RowsProps'
 
 /**
  * Rows Component
- * @param children {ReactNode} Rows children
- * @param gap {GapSize} Gap size between rows
- * @param testId {string} Test Id for Test Integration
+ * Vertical container stacking Row elements with a configurable gap.
+ * @param children {ReactNode} Rows content
+ * @param gap {GapSize} Gap size between rows (0 to 10). Native default: 16px; Web default: the stylesheet gap
+ * @param id {string} Id set on the root element
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Rows = forwardRef<RowsRef, RowsProps>(({ className, id, gap, testId, ...others }, ref) => {
   const { styled } = useTrilogyContext()

@@ -5,9 +5,14 @@ import { RowNativeRef, RowProps } from '@/components/rows/row/RowProps'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Rows Item Component
- * @param narrow {boolean} Align same elements horizontaly
- * @param children {ReactNode}
+ * Row Component
+ * Item of a Rows container, grows to fill the available space unless narrow.
+ * @param children {ReactNode} Row content
+ * @param narrow {boolean} Keeps the row at its content size instead of growing
+ * @param id {string} Id set on the root element
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Row = forwardRef<RowNativeRef, RowProps>(({ children, narrow, ...others }, ref): JSX.Element => {
   const styles = memoStyles({

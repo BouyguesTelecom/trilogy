@@ -7,6 +7,7 @@ import { Dev } from '@/objects/facets/Dev'
 import { ReactNode } from 'react'
 
 export interface AccordionProps extends CommonProps, Dev {
+  /** Accordion items (AccordionItem components) */
   children: ReactNode
 }
 

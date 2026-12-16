@@ -18,8 +18,11 @@ type Styles = { [key: string]: unknown }
  * Title Interface
  */
 export interface TitleProps extends Invertable, Accessibility, Clickable, Marginless, Dev, CommonProps {
+  /** Title content */
   children?: ReactNode
+  /** Title size (ONE|TWO|THREE|FOUR|FIVE|SIX, 1 to 6). Default: Web ONE; Native none (16px, semibold). */
   level?: TitleLevelValues | TitleLevels
+  /** Typography variant(s); Native applies only color and alignment */
   typo?:
     | TypographyColor
     | TypographyColorValues
@@ -31,10 +34,15 @@ export interface TitleProps extends Invertable, Accessibility, Clickable, Margin
     | TypographyAlignValues
     | Array<string>
     | string
+  /** Displays the title as a loading skeleton */
   skeleton?: boolean
+  /** HTML tag (H1|H2|H3|H4|H5|H6|P|SPAN|DIV). Default: p. */
   markup?: TitleMarkup | TitleMarkupValues
+  /** Additional inline styles */
   style?: Styles
+  /** Renders the title as a subtitle (Native: colored, only when no level is set) */
   subtitle?: boolean
+  /** Renders the title as an overline (Native: colored and uppercase, only when no level is set) */
   overline?: boolean
 }
 

@@ -6,8 +6,11 @@ import { GridItemSize, GridSize } from '@/objects/facets/Grid'
 import { ReactNode } from 'react'
 
 export interface RadioTilesProps extends AlignableProps, CommonProps, Dev {
+  /** RadioTile elements of the group */
   children: ReactNode;
+  /** Id of the element labelling the group, set as `aria-labelledby` */
   accessibilityLabelledBy?: string;
+  /** Number of grid columns, as a number (1-12) or per breakpoint */
   numberCols?: GridSize | GridItemSize
 }
 

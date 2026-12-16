@@ -7,15 +7,20 @@ import { PromptContext } from '@/components/prompt/context'
 import { PromptTextareaProps, PromptTextareaRef } from '@/components/prompt/textarea/PromptTextareaProps'
 
 /**
- * PromptTextarea component - Auto-resizing textarea for prompt input
+ * PromptTextarea Component
+ * Text input of a prompt, bound to the prompt state. Web: grows with its content.
  * @param value {string} Current value of the textarea
- * @param onChange {Function} Change event handler
+ * @param onChange {(e: TextareaChangeEvent) => void} Called with `{ textareaName, textareaValue }` when the text changes
  * @param placeholder {string} Placeholder text
- * @param disabled {boolean} Whether the textarea is disabled
- * @param readOnly {boolean} Whether the textarea is read-only
+ * @param disabled {boolean} Disables the textarea, also disabled when the prompt is disabled
+ * @param readOnly {boolean} Makes the textarea read-only, also read-only when the prompt is read-only
+ * @param children {ReactNode} No effect: the textarea does not render children
+ * @param id {string} Custom id attribute (Web: on the wrapper element; Native: on the text input)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param testId {string} Test id set as `data-testid` on the `<textarea>`
+ * @param className {string} Additional CSS classes, applied on the wrapper element
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label set on the text input
  */
 const PromptTextarea = forwardRef<PromptTextareaRef, PromptTextareaProps>(
   ({ className, value, onChange, disabled, readOnly, ...others }, ref) => {

@@ -11,10 +11,15 @@ import { memoStyles } from '@/helpers/memoStyles'
 
 /**
  * ListItem Component
- * @param children {ReactNode}
- * @param iconName {IconName} Icon name
- * @param status {ListIconStatus} Status success|error
- * @param testId {string} Test Id for Test Integration
+ * Item of a List, with an optional status icon.
+ * @param children {ReactNode} Item content. Native: only a string, a number or an element is rendered.
+ * @param iconName {IconName | IconNameValues} Icon displayed before the content. Native: replaces the bullet or number.
+ * @param status {ListIconStatus | ListIconStatusValues} Status color (SUCCESS|INFO|WARNING|ERROR), applied to the icon. Web: also adds the status class on the item.
+ * @param accessibilityLabel {string} Declared by `Accessibility` but not read by ListItem: no effect.
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const ListItem = forwardRef<ListItemNativeRef, ListItemProps>(
   ({ children, status, iconName, testId }, ref): JSX.Element => {

@@ -7,10 +7,15 @@ import { Dev } from '@/objects/facets/Dev'
 import { ReactNode } from 'react'
 
 export interface TimelineContentProps extends Dev {
+  /** Custom content that replaces heading, content and link */
   children?: ReactNode
+  /** Heading text */
   heading?: string
+  /** Text content */
   content?: string
+  /** Link target, shown only with linkLabel */
   linkTo?: string
+  /** Label of the link, shown only with linkTo */
   linkLabel?: string
 }
 

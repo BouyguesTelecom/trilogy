@@ -7,15 +7,18 @@ import { ComponentName } from '@/components/enumsComponentsName'
 import { ChipsProps, ChipsRef } from '@/components/chips/ChipsProps'
 
 /**
- * Chips Component - has to be in a ChipsList component
- * @param children {string} Chips content
- * @param id {string} Chips id
- * @param onClick {Function} onClick Event for all Chips
- * @param active {boolean} Render Chips Active
- * @param disabled {boolean} Disabled chips
- * @param testId {string} Test Id for Test Integration
+ * Chips Component
+ * Selectable chip that has to be rendered inside a ChipsList component.
+ * @param children {string | ReactNode} Chips content
+ * @param active {boolean} Renders the chips as selected (`aria-pressed` on Web). Native: also shows a check icon when the parent ChipsList is `multiple`
+ * @param disabled {boolean} Disables the chips
+ * @param onClick {(e?: OnClickEvent) => void} Called when the chips is pressed; `e` is the click event on Web and the press event on Native
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute (`nativeID` on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the chips
  */
 const Chips = forwardRef<ChipsRef, ChipsProps>(
   ({ className, onClick, children, active, disabled, id, testId, ...others }, ref): JSX.Element => {

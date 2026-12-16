@@ -7,6 +7,7 @@ import { ReactNode } from 'react'
  * Modal Footer Interface
  */
 export interface ModalFooterProps extends CommonProps, Dev {
+  /** Footer content */
   children: ReactNode
 }
 

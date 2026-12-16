@@ -6,12 +6,12 @@ import { JSX, forwardRef } from 'react'
 import { AccordionHeaderProps, AccordionHeaderRef } from '@/components/accordion/item/header/AccordionHeaderProps'
 
 /**
- * Accordion Header
+ * AccordionHeader Component
+ * Always visible title of an AccordionItem.
  * @param children {ReactNode} Header content
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
- * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param testId {string} Web: test id set as `data-testid`. Native: not applied
+ * @param id {string} Web: custom id attribute. Native: not applied
+ * @param className {string} Web: additional CSS classes. Native: not applied
  */
 const AccordionHeader = forwardRef<AccordionHeaderRef, AccordionHeaderProps>(
   ({ children, className, id, testId, ...others }, ref): JSX.Element => {

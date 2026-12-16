@@ -11,9 +11,15 @@ import { SegmentControlNativeRef, SegmentControlProps } from '@/components/segme
 
 /**
  * SegmentControl Component
- * @param children {ReactNode} Children for SegmentControl
- * @param onClick {Function} onClick Event
- * @param activeIndex {number} Default active SegmentControl index
+ * Group of mutually exclusive segments, one of them being active.
+ * @param children {ReactNode} SegmentControlItem elements (or strings); Native renders only the first 5
+ * @param activeIndex {number} Index of the initially active segment. Default: 0
+ * @param onClick {ClickEvent} Called with the click event when a segment is clicked
+ * @param id {string} Id set on the root element (on the inner container on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param align {AlignableProps['align']} Horizontal alignment of the segments (START|CENTER|END, or the deprecated ALIGNED_ values)
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const SegmentControl = forwardRef<SegmentControlNativeRef, SegmentControlProps>(
   ({ children, onClick, activeIndex, ...others }, ref): JSX.Element => {

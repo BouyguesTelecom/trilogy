@@ -9,12 +9,14 @@ import { TimelineMarkerRef, TimelineMarkerWebProps } from '@/components/timeline
 
 /**
  * Timeline Marker Component
- * @param iconName {IconName} Icon Name - sample : IconName.CHECK
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * Circular icon marker of a timeline item, whose color follows the item state on Native.
+ * @param iconName {IconName} Icon name, for example IconName.CHECK
+ * @param accessibilityLabel {string} Accessibility label, not applied: Web forwards it to a div that does not understand it and Native does not read it
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param iconClassname {string} Additional CSS Classes for icon
+ * @param iconClassname {string} Additional CSS classes for the icon
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const TimelineMarker = forwardRef<TimelineMarkerRef, TimelineMarkerWebProps>(
   ({ className, id, iconClassname, iconName, testId, ...others }, ref): JSX.Element => {
