@@ -4,10 +4,14 @@ import clsx from 'clsx'
 import { useTrilogyContext } from '@/context/TrilogyContext'
 
 /**
- * ProgressRadialItem Component - Represents a slice of the radial progress
- * @param color {string} Color of the slice (e.g., 'primary', 'secondary', 'success', etc.)
- * @param className {string} Additional CSS Classes
+ * ProgressRadialItem Component
+ * Slice of a radial progress, colored with the given color.
+ * @param children {ReactNode} No effect: not rendered by the component
+ * @param percent {number} No effect: not read by the component
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param color {'secondary' | 'warning' | 'empty' | 'tertiary' | TrilogyColor} Color of the slice, used in its `progress-circle-background-<color>` class
  * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const ProgressRadialItem = ({ color, className, id }: ProgressRadialItemProps): JSX.Element => {
   const { styled } = useTrilogyContext()

@@ -5,6 +5,7 @@ import { View } from 'react-native'
 import { ReactNode } from 'react'
 
 export interface PromptToolbarProps extends Accessibility, Dev, CommonProps {
+  /** Toolbar content (PromptTools, PromptMicrophone, PromptSubmit) */
   children?: ReactNode
 }
 

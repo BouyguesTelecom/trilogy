@@ -31,23 +31,24 @@ const getFirstDayFocusable = () => {
 
 /**
  * DatePicker Component
- * @param value {string} Selected date value (format: YYYY-MM-DD)
- * @param minDate {string} Minimum selectable date (format: YYYY-MM-DD)
- * @param maxDate {string} Maximum selectable date (format: YYYY-MM-DD)
- * @param disabled {boolean} Disabled DatePicker
- * @param disabledDates {Date[]} List of disabled/unavailable dates
- * @param onChange {Function} Callback when date changes, receives date string (YYYY-MM-DD) or null
- * @param label {string} Label text for DatePicker
+ * Date field filled by typing or by choosing a date in a Calendar.
+ * @param label {string} Label of the field
  * @param sample {string} Example text shown below the label
  * @param help {string} Help text shown below the field
- * @param required {boolean} Required field
- * @param status {DatePickerStatus} DatePicker status (SUCCESS | WARNING | ERROR | DEFAULT)
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
- * @param yearsOrder {CalendarYearsOrder} Order of years in the calendar year selector (asc by default, desc from most recent to oldest)
+ * @param required {boolean} Shows a required asterisk next to the label
+ * @param status {DatePickerStatus | DatePickerStatusValues} Field status (success|warning|error|default)
+ * @param value {string | null} Selected date (format: YYYY-MM-DD); a falsy value empties the field
+ * @param minDate {string} Minimum selectable date (format: YYYY-MM-DD). Native: also rejects typed dates before it
+ * @param maxDate {string} Maximum selectable date (format: YYYY-MM-DD). Native: also rejects typed dates after it
+ * @param disabledDates {Date[]} Dates that cannot be selected in the calendar
+ * @param yearsOrder {CalendarYearsOrder | CalendarYearsOrderValues} Order of the years in the calendar year selector (asc|desc). Default: asc
+ * @param disabled {boolean} Disables the DatePicker
+ * @param onChange {(date: string | null) => void} Called with the date (YYYY-MM-DD) when it changes; Native also calls it with `null` when the emptied field loses focus; there is no event
+ * @param testId {string} Test id (`data-testid` on the hidden input on Web, `testID` on the root view on Native)
+ * @param id {string} Custom id attribute (hidden input and label `htmlFor` on Web, default generated with `useId`; `nativeID` of the root view on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param name {string} Name attribute
+ * @param className {string} Additional CSS classes
+ * @param name {string} Name attribute of the hidden input
  */
 const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
   (

@@ -9,15 +9,16 @@ import { TimelineContentRef, TimelineContentWebProps } from '@/components/timeli
 
 /**
  * Timeline Content Component
- * @param children {ReactNode} Use it if you want custom children for content
+ * Heading, text and optional link of a timeline item.
+ * @param children {ReactNode} Custom content that replaces heading, content and link
+ * @param heading {string} Heading text
  * @param content {string} Text content
- * @param heading {string} Text heading
- * @param linkLabel {string} Text for content link
- * @param linkTo {string} href of link
- * @param id {string} Custom id
- * @param testId {string} Test Id for Test Integration
+ * @param linkLabel {string} Label of the link, shown only with linkTo
+ * @param linkTo {string} Link target, shown only with linkLabel
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const TimelineContent = forwardRef<TimelineContentRef, TimelineContentWebProps>(
   ({ children, className, id, heading, content, linkLabel, linkTo, testId, ...others }, ref): JSX.Element => {

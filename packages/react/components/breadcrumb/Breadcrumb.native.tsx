@@ -6,9 +6,14 @@ import { BreadcrumbNativeRef, BreadcrumbProps } from '@/components/breadcrumb/Br
 
 /**
  * Breadcrumb Component
- * @param children {ReactNode} Breadcrumb Children
- * @param testId {string} Test id
+ * Navigation trail made of BreadcrumbItem components.
+ * @param children {ReactNode} Breadcrumb items (BreadcrumbItem components). Native: an arrow icon is inserted between items when `children` is an array
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
  * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the view
  */
 const Breadcrumb = forwardRef<BreadcrumbNativeRef, BreadcrumbProps>(
   ({ children, testId, ...others }, ref): JSX.Element => {

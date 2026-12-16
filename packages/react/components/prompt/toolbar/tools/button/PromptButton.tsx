@@ -8,16 +8,22 @@ import { useContext, forwardRef } from 'react'
 import { PromptButtonProps, PromptButtonRef } from '@/components/prompt/toolbar/tools/button/PromptButtonProps'
 
 /**
- * PromptButton component - Customizable button for prompt toolbar
- * @param variant {ButtonVariant} Button variant style (primary, secondary, ghost, etc.)
- * @param rounded {boolean} Whether the button should have rounded corners
- * @param disabled {boolean} Whether the button is disabled
- * @param readOnly {boolean} Whether the button is read-only
- * @param onClick {Function} Click event handler
+ * PromptButton Component
+ * Button of a prompt toolbar, used for custom tools and actions.
  * @param children {ReactNode} Button content
- * @param className {string} Additional CSS classes (ONLY FOR WEB)
- * @param testId {string} Test Id for Test Integration
- * @param accessibilityLabel {string} Accessibility label
+ * @param rounded {boolean} Makes the button round (Web: `is-rounded` class; Native: 36 radius)
+ * @param disabled {boolean} Disables the button, also disabled when the prompt is disabled
+ * @param readOnly {boolean} Prevents `onClick` from being called, also read-only when the prompt is read-only
+ * @param onClick {(e?: OnClickEvent) => void} Called when the button is clicked, not when it is disabled or read-only. Web: receives the click event; Native: called without event (`e` is `undefined`).
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label`)
+ * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param iconName {IconName | IconNameValues} Icon displayed before the content
+ * @param variant {ButtonVariant} Visual variant (CONVERSION|PRIMARY|SECONDARY|GHOST). Default: GHOST.
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param active {boolean} Highlights the button with the main color
  */
 const PromptButton = forwardRef<PromptButtonRef, PromptButtonProps>(
   ({ className, variant, rounded, disabled, readOnly, onClick, ...others }, ref) => {

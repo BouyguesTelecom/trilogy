@@ -20,16 +20,21 @@ const staticStyles = StyleSheet.create({
 
 /**
  * Columns Component
- * @param scrollable {boolean} Make colomns scrollable to vertical
- * @param children {ReactNode}
- * @param marginless {boolean} delete margin
- * @param testId {string} Test Id for Test Integration
- * @param fullBleed {boolean} Full Bleed Columns
- * @param fullheight {boolean} Full Height Columns
- * @param gap {GapSize} Gap between columns
- * @param align {JustifyProps} Horizontal alignment of columns
- * @param verticalAlign {AlignProps} Vertical alignment of columns
- * @param id {string} Custom id attribute
+ * Horizontal layout that arranges Column children side by side.
+ * @param children {ReactNode} Column components
+ * @param gap {GapSize} Gap between columns (0 to 10). Web: `has-gap-<n>` class; Native: 0, 4, 8, 12, 16, 24, 32, 40, 48, 54 or 62 px, default 16 px
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Horizontal alignment of columns: Web handles CENTER, START and END (default START); Native only handles `ALIGNED_CENTER` (centered)
+ * @param verticalAlign {Align | AlignValues | Alignable | AlignableValues} Vertical alignment of columns: CENTER, START, END (Web also STRETCH)
+ * @param multiline {boolean} Lets columns wrap onto several lines
+ * @param scrollable {boolean} Makes the columns scrollable horizontally
+ * @param fullBleed {boolean} Extends the columns to the full width of the screen
+ * @param fullheight {boolean} Makes the columns take the full height of the parent
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute (`nativeID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes
+ * @param mobile {boolean} Keeps the columns side by side on mobile instead of stacking them
+ * @param marginless {boolean} Removes the margin of the columns
  */
 const Columns = forwardRef<ColumnsNativeRef, ColumnsProps>(
   ({ children, align, gap, verticalAlign, fullBleed, scrollable, multiline, fullheight, testId, ...others }, ref): JSX.Element => {

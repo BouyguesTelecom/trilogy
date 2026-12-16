@@ -6,8 +6,16 @@ import { getColorStyle, TrilogyColor } from "@/objects/facets/Color"
 import { ComponentName } from "@/components/enumsComponentsName"
 
 /**
- * Table TD Component
- * @param children {ReactNode} Table TD children
+ * TableTd Component
+ * Data cell of a table row.
+ * @param children {ReactNode} Cell content. Native: a string child is wrapped in a `Text`.
+ * @param id {string} Id of the cell.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param rowSpan {number} Number of rows the cell spans.
+ * @param colSpan {number} Number of columns the cell spans.
+ * @param onClick {(event?: OnClickEvent) => void} Called when the cell is clicked.
+ * @param testId {string} Test id set as `data-testid` on the `td`.
+ * @param className {string} Additional CSS classes on the `td`.
  */
 const TableTd = forwardRef<TableTdNativeRef, TableTdProps>(({ children, ...others }, ref): JSX.Element => {
   const styles = memoStyles({

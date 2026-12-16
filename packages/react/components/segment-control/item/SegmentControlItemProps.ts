@@ -8,8 +8,11 @@ import { ReactNode } from 'react'
  * SegmentedControl Item Interface
  */
 export interface SegmentControlItemProps extends Clickable, CommonProps, Dev {
+  /** Segment content; Native renders it only when it is a string */
   children: ReactNode
+  /** Marks the segment as active */
   active?: boolean
+  /** Disables the segment */
   disabled?: boolean
 }
 

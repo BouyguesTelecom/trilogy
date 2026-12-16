@@ -11,17 +11,18 @@ import { Text, TextMarkup } from '@/components/text'
 import { TypographyColor } from '@/objects/Typography/TypographyColor'
 
 /**
- * Checkbox List Component
- * @param children {ReactNode} CheckboxList children
- * @param label {string} Label for the CheckboxList group
+ * CheckboxList Component
+ * Group of Checkbox and Divider elements with an optional group label.
+ * @param children {ReactElement<CheckboxProps | DividerProps> | ReactElement<CheckboxProps | DividerProps>[]} Checkbox and Divider elements of the group.
+ * @param label {string} Label of the group; a red `*` is added when a child checkbox is required.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param align {boolean} align Checkboxes
- * @param verticalDesktop {boolean} Vertical Checkboxes
- * @param horizontalMobile {boolean} Expect mobile screen
- * @param accessibilityLabelledBy {string} aria-labelledby attribute
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Horizontal alignment of the checkboxes (START|CENTER|END).
+ * @param verticalDesktop {boolean} Stacks the checkboxes vertically on desktop.
+ * @param horizontalMobile {boolean} Lays the checkboxes out horizontally on mobile.
+ * @param accessibilityLabelledBy {string} Id of the element that labels the group (`aria-labelledby`).
+ * @param id {string} Custom id attribute.
+ * @param testId {string} Test id applied as `data-testid`.
+ * @param className {string} Additional CSS classes.
  */
 const CheckboxList = forwardRef<CheckboxListRef, CheckboxListWebProps>(
   ({ className, id, align, horizontalMobile, verticalDesktop, accessibilityLabelledBy, children, label, testId, ...others }, ref): JSX.Element => {

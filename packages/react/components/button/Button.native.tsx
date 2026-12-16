@@ -14,15 +14,25 @@ import { Theme } from '@/constants/theme'
 
 /**
  * Button Component
- * @param loading {boolean} Loading button
- * @param disabled {boolean} Disabled button
- * @param variant {ButtonVariant} Button variant : accent|primary|secondary|ghost
- * @param children {ReactNode} Button child
- * @param fullwidth {boolean} Fullwidth button
- * @param onClick {Function} Click Event
- * @param accessibilityLabel {string} Accessibility label
- * @param testId {string} Test Id for Test Integration
- * @param iconName {IconName} Icon displayed inside the button
+ * Clickable action element, rendered as a button, an input, or a link.
+ * @param children {ReactNode} Button content (Web: also the `value` of the `input` markup; Native: only strings are rendered, unless `iconName` is set)
+ * @param variant {ButtonVariant | ButtonVariantValues} Visual variant (CONVERSION|PRIMARY|SECONDARY|GHOST)
+ * @param fullwidth {boolean} Makes the button take the full width of its container
+ * @param loading {boolean} Loading state (Web: `is-loading` class; Native: shows a spinner in place of the content and disables the button)
+ * @param disabled {boolean} Disables the button (Web: also `aria-disabled` on a link, and `routerLink` is not used)
+ * @param iconName {IconName | IconNameValues} Icon displayed before the content (Web: not rendered with the `input` markup; Native: hidden while `loading`)
+ * @param onClick {(e?: OnClickEvent) => void} Called when the button is clicked or pressed, never when `disabled`. Web: also stops event propagation and is not called with `routerLink`
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label`). Default (Native): `children` when it is a string, otherwise `NotSpecified`
+ * @param testId {string} Test id (Web: `data-testid`; Native: `testID`, default: `children` when it is a string, otherwise `NotSpecified`)
+ * @param id {string} Custom id attribute (Web: not applied with `routerLink`; Native: set on the TouchableOpacity)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param markup {ButtonMarkup | ButtonMarkupValues} HTML element (button|input|a). Default: button
+ * @param type {ButtonType | ButtonTypeValues} Button type (button|reset|submit). Default: button, or submit with the `input` markup
+ * @param name {string} Name attribute of the button or input
+ * @param href {string} Url of the link. Renders an `<a>` element
+ * @param to {string} Router link destination, used with `routerLink`. Renders a link instead of a button
+ * @param routerLink {ElementType} Custom router link component, used with `to`
+ * @param className {string} Additional CSS classes
  */
 const Button = forwardRef<ButtonNativeRef, ButtonProps>(
   (

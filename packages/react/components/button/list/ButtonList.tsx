@@ -9,14 +9,15 @@ import { ButtonListDirectionEnum } from '@/components/button/list/ButtonListEnum
 import { ButtonListRef, ButtonListWebProps } from '@/components/button/list/ButtonListProps'
 
 /**
- * Button List Component
- * @param children {ReactNode} ButtonList children
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
+ * ButtonList Component
+ * Groups Button (and Divider) components.
+ * @param children {ButtonListChildrenTypes | ButtonListChildrenTypes[]} Buttons or dividers of the list
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param align {JustifiedAlign} Justified align
- * @param direction {ButtonListDirectionEnum} Button list direction
- * @param className {string} Additional CSS Classes
+ * @param direction {ButtonListDirectionEnum | ButtonListDirectionEnumValues} Layout direction (row|column). `column` stacks the buttons vertically
+ * @param align {AlignableProps['align']} Horizontal justification of the buttons (START|CENTER|END, or the deprecated ALIGNED_START|ALIGNED_CENTER|ALIGNED_END). Any other value justifies to the start
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const ButtonList = forwardRef<ButtonListRef, ButtonListWebProps>(
   ({ className, id, align, direction, testId, ...others }, ref): JSX.Element => {

@@ -39,13 +39,21 @@ const showToast: ToasterShowContext = (params: ToasterStatusProps) => {
 
 /**
  * Alert Component
- * @param iconName {IconName} Custom icon
- * @param title {string} Alert title content
- * @param description {string|ReactNode} Alert description content
- * @param status {StatusState} Status Variant (INFO|SUCCESS|WARNING|ERROR)
- * @param banner {boolean} Banner style alert (no border, full-width)
- * @param onClick {Function} onClick Event for all alert
- * @param display {boolean} Display Alert component
+ * Inline message that informs the user about a status.
+ * @param title {string | ReactNode} Alert title (Web: a string is rendered as a Title with the `markup` tag; Native: always rendered as text)
+ * @param description {string | ReactNode} Alert description (a string is rendered as text)
+ * @param iconName {IconName | IconNameValues} Custom icon. Default: icon matching `status`, or the info icon
+ * @param status {StatusState | StatusStateValues} Status variant (INFO|SUCCESS|WARNING|ERROR). Without it, Web applies no status class and Native uses the main color
+ * @param banner {boolean} Banner style (Web: `is-banner` class; Native: no border, no radius, centered text)
+ * @param display {boolean} Shows the alert, renders an empty element when `false`. Default: true
+ * @param onClick {(e?: OnClickEvent) => void} Called when the alert is clicked or pressed (Web: also stops event propagation)
+ * @param accessibilityLabel {string} No effect: not read by the component
+ * @param toaster {boolean} No effect: not read by the component
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param markup {AlertMarkup | AlertMarkupValues} Title tag (p|h2|h3|h4|h5|h6) applied to a string title
+ * @param testId {string} Test id set as `data-testid`
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const Alert = forwardRef<AlertNativeRef, AlertProps>(
   ({ banner, status, iconName, title, description, onClick, display = true, ...others }, ref): JSX.Element => {
@@ -125,13 +133,30 @@ const Alert = forwardRef<AlertNativeRef, AlertProps>(
 )
 
 /**
- * Ui of the toast
- * @param title {string} Notification title content
- * @param description {string|ReactNode} Notification description content
- * @param iconName {IconName} Custom icon
- * @param status {StatusState} Alert Variant (INFO|SUCCESS|WARNING|ERROR)
- * @param onClick {Function} onClick Event for all notification
- * @param closable {Function} onClick Event on cross icon
+ * ToasterAlert Component
+ * Toast UI displayed by `ToasterAlertProvider` (Native: the props are received through a single `props` object).
+ * @param title {string | ReactNode} Toast title (nothing is rendered without a title on Web)
+ * @param description {string | ReactNode} Toast description
+ * @param iconName {IconName | IconNameValues} Icon displayed in the toast
+ * @param status {StatusState | StatusStateValues} Status variant (INFO|SUCCESS|WARNING|ERROR). Without it, Web uses the info style and Native uses the main color
+ * @param closable {ClickEvent} Called with the click event when the close icon is clicked or pressed, which also closes the toast on Native
+ * @param onClick {(e?: OnClickEvent) => void} Called when the toast is clicked or pressed (Web: also stops event propagation)
+ * @param accessibilityLabel {string} No effect: not read by the component
+ * @param deletable {ClickEvent | boolean} No effect: not read by the component
+ * @param duration {number} No effect: not read by the component, the duration is handled by the provider
+ * @param onShow {() => void} No effect: not read by the component, it is called by the provider
+ * @param onHide {() => void} No effect: not read by the component, it is called by the provider
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param children {ReactNode} Custom toast content replacing the default layout
+ * @param toasterChildren {ReactNode} Extra content displayed below the description
+ * @param markup {AlertMarkup | AlertMarkupValues} Title tag (p|h2|h3|h4|h5|h6)
+ * @param position {ToasterAlertPosition} Vertical position of the toast (top|bottom). Default: top
+ * @param float {ToasterAlertFloat} Horizontal position of the toast (right|left). Default: left
+ * @param offset {number} Offset from the screen edge. Default: 0
+ * @param display {boolean} Shows the toast, hides it when `false`
+ * @param testId {string} Test id set as `data-testid`
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 export const ToasterAlert: FC<{ props: ToasterStatusProps }> = ({ props }) => {
   const { title, description, iconName, status, closable, onClick } = props
@@ -183,11 +208,29 @@ export const ToasterAlert: FC<{ props: ToasterStatusProps }> = ({ props }) => {
 }
 
 /**
- * Toaster provider
- * @param children {ReactNode} Custom Toast Content
- * @param duration {number} Duration in MS (Default: 5000)
- * @param offset {number} Offset position margin (Default: 10 dp)
- * @param others
+ * ToasterAlertProvider Component
+ * Provides the toaster context (`show` and `hide`) and displays the toast triggered through it.
+ * @param children {ReactNode} Application content wrapped by the provider
+ * @param title {string | ReactNode} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param description {string | ReactNode} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param toasterChildren {ReactNode} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param iconName {IconName | IconNameValues} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param status {StatusState | StatusStateValues} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param deletable {ClickEvent | boolean} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param closable {ClickEvent} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param position {ToasterAlertPosition} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param float {ToasterAlertFloat} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param duration {number} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param offset {number} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param display {boolean} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param markup {AlertMarkup | AlertMarkupValues} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param onClick {ClickEvent} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param onShow {() => void} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param onHide {() => void} No effect: the provider only reads `children`, toast options are passed to `show()`
+ * @param accessibilityLabel {string} No effect: the provider only reads `children`
+ * @param testId {string} No effect: the provider only reads `children`
+ * @param id {string} No effect: the provider only reads `children`
+ * @param className {string} No effect: the provider only reads `children`
  */
 export const ToasterAlertProvider = ({ children }: ToasterStatusProps): JSX.Element => {
   const toastConfig = {

@@ -3,16 +3,18 @@ import { View, ViewStyle, Animated } from 'react-native'
 import { SkeletonProps } from '@/components/skeleton/SkeletonProps'
 
 /**
- * Skeleton component to display a loading placeholder with shimmer effect.
- * @param style - Custom styles for the skeleton container.
- * @param width - Width of the skeleton. Default is '100%'.
- * @param height - Height of the skeleton. Default is 20.
- * @param backgroundColor - Background color of the skeleton.
- * @param shimmerColor - Color of the shimmer effect.
- * @param duration - Duration of the shimmer animation in milliseconds. Default is 1200.
- * @param borderRadius - Border radius of the skeleton. Default is 4.
- * @param children - Optional children to render inside the skeleton.
- * @param testID - Test identifier for testing purposes.
+ * Skeleton Component
+ * Loading placeholder with an animated shimmer; the Web component is a stub that renders nothing.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param children {ReactNode} Content the placeholder wraps and hides; the skeleton then takes the size of the content and `width`/`height` are not applied
+ * @param width {DimensionValue} Width of the placeholder. Default: '100%'
+ * @param height {DimensionValue} Height of the placeholder. Default: 20
+ * @param backgroundColor {string} Background color of the placeholder. Default: '#E1E9EE'
+ * @param shimmerColor {string} Color of the shimmer animation. Default: '#F7F8F8'
+ * @param duration {number} Duration of one shimmer animation loop in milliseconds. Default: 1200
+ * @param borderRadius {number} Border radius of the placeholder. Default: 4
+ * @param style {ViewStyle} Style merged last on the container, overriding the computed style
+ * @param testID {string} Test id set as `testID` on the container
  */
 const Skeleton: FC<SkeletonProps> = ({
   style,

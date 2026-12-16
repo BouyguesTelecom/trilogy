@@ -6,12 +6,13 @@ import { useTrilogyContext } from '@/context/TrilogyContext'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Modal Body Component
- * @param children {ReactNode}
+ * ModalBody Component
+ * Main content area of a Modal. Native: scrollable.
+ * @param children {ReactNode} Body content
  * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional css classes
+ * @param className {string} Additional CSS classes
  */
 const ModalBody = forwardRef<ModalBodyRef, ModalBodyProps>(({ children, className, id, testId }, ref): JSX.Element => {
   const { styled } = useTrilogyContext()

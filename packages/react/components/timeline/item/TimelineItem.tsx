@@ -8,13 +8,15 @@ import { TimelineItemWebProps } from '@/components/timeline/item/TimelineItemPro
 
 /**
  * Timeline Item Component
- * @param done {boolean} Done Timeline Item
- * @param active {boolean} Active Timeline Item
- * @param cancel {boolean} Cancel Timeline Item
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * Single step of a timeline, with a done, active or cancel state.
+ * @param children {ReactNode} Item content
+ * @param done {boolean} Marks the item as done
+ * @param active {boolean} Marks the item as active
+ * @param cancel {boolean} Marks the item as cancelled
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const TimelineItem = forwardRef<TimelineMarkerRef, TimelineItemWebProps>(
   ({ className, id, done, active, cancel, testId, ...others }, ref) => {

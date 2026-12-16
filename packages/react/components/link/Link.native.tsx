@@ -8,13 +8,25 @@ import { LinkNativeRef, LinkPropsNative } from '@/components/link/LinkProps'
 
 /**
  * Link Component
- * @param children {ReactNode} Content children for Link
- * @param to {string} Use for router navigation
- * @param onClick {Function} onClick Event
- * @param accessibilityLabel {string} Accessibility label
- * @param iconName {IconName} Adding Icon to Link
+ * Clickable text link that can open a URL, navigate through a router link or call a handler, with an optional icon.
+ * @param children {ReactNode} Link content. Native: only a string child is styled, any other child is rendered as is without icon, accessibility label or extra props.
+ * @param to {string} Destination. Web: route given to `routerLink`, not used without it. Native: URL opened with `Linking.openURL` on press.
+ * @param iconName {IconName | IconNameValues} Icon displayed after the content. Web: not rendered when `routerLink` and `to` are set.
  * @param inverted {boolean} Inverted link color
- * @param testId {string} Test Id for Test Integration
+ * @param role {AriaRole | Role} Accessibility role. Web: `AriaRole`. Native: `Role`.
+ * @param inline {boolean} Declared by the Link interface but not read by Link: no effect.
+ * @param onClick {(e?: OnClickEvent) => void} Called on click (press on Native)
+ * @param accessibilityLabel {string} Accessibility label (`aria-label` on Web)
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param id {string} Custom id attribute. Native: only applied when `children` is a string.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param href {string} Link URL. Not used when `routerLink` and `to` are set.
+ * @param routerLink {ElementType} Custom router link component, rendered when `to` is also set
+ * @param blank {boolean} Opens the link in a new tab (`target="_blank"`)
+ * @param small {boolean} Small link
+ * @param title {string} Title attribute. Not used when `routerLink` and `to` are set.
+ * @param rel {string} Rel attribute
+ * @param className {string} Additional CSS classes
  */
 const Link = forwardRef<LinkNativeRef, LinkPropsNative>(
   ({ children, to, onClick, testId, accessibilityLabel, iconName, inverted, ...others }, ref): JSX.Element => {

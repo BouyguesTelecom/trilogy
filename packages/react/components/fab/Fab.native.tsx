@@ -12,19 +12,23 @@ import { Text } from '@/components/text'
 import { Theme } from '@/constants/theme'
 
 /**
- * Fab Component - Floating Action Button
- * @param children {ReactNode} Text or content of the fab button
- * @param extended {boolean} Extended fab mode (shows text alongside icon)
- * @param iconName {IconName | IconNameValues} Icon to display inside the button
- * @param accessibilityLabel {string} Accessibility label
- * @param onClick {ClickEvent} Click event handler
- * @param top {number} Top position offset
- * @param bottom {number} Bottom position offset
- * @param left {number} Left position offset
- * @param right {number} Right position offset
- * @param disabled {boolean} Disabled state
- * @param testId {string} Test Id for Test Integration
+ * Fab Component
+ * Floating Action Button made of an icon and an optional label.
+ * @param children {string | ReactNode} Label of the fab; Native: only rendered when `extended` is `true`
+ * @param iconName {IconName | IconNameValues} Icon displayed inside the button
+ * @param extended {boolean} Extended mode: shows the label next to the icon
+ * @param disabled {boolean} Disables the button
+ * @param top {DimensionValue | number} Top offset; a falsy value (including 0) is ignored. Setting any offset positions the button absolutely (fixed on Web when `fixed` is `true`)
+ * @param bottom {DimensionValue | number} Bottom offset; same rules as `top`
+ * @param left {DimensionValue | number} Left offset; same rules as `top`
+ * @param right {DimensionValue | number} Right offset; same rules as `top`
+ * @param accessibilityLabel {string} Accessibility label (`aria-label` on Web)
+ * @param onClick {(e?: OnClickEvent) => void} Called when the button is pressed; `e` is the click event on Web (propagation is stopped afterwards) and the press event on Native
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param fixed {boolean} Uses `position: fixed` instead of `absolute` when an offset is set. Default: `true`
  * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
  */
 const Fab = forwardRef<FabNativeRef, FabProps>(
   (

@@ -8,6 +8,7 @@ import { ReactNode } from 'react'
  * Card Content Interface
  */
 export interface CardContentProps extends Accessibility, CommonProps, Dev {
+  /** Card content */
   children?: ReactNode
 }
 

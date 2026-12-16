@@ -7,8 +7,11 @@ import { IconName, IconNameValues } from '@/components/icon'
 import { View } from 'react-native'
 
 export interface StickerProps extends Small, VariantProps, CommonProps, Accessibility, Dev {
+  /** Text displayed in the sticker */
   label: string
+  /** Icon displayed before the label */
   iconName?: IconName | IconNameValues
+  /** Displays the sticker with an outline instead of a filled background */
   outlined?: boolean
 }
 

@@ -8,7 +8,9 @@ import { ReactNode } from 'react'
  * Rows Interface
  */
 export interface RowsProps extends CommonProps, Dev {
+  /** Rows content */
   children?: ReactNode
+  /** Gap size between rows (0 to 10). Native default: 16px; Web default: the stylesheet gap */
   gap?: GapSize
 }
 

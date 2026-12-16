@@ -7,8 +7,13 @@ import { ColumnsGapValue, GapSize } from '@/components/columns/ColumnsTypes'
 
 /**
  * Rows Component
- * @param children {ReactNode} Rows children
- * @param gapless {boolean} Delete margins between row
+ * Vertical container stacking Row elements with a configurable gap.
+ * @param children {ReactNode} Rows content
+ * @param gap {GapSize} Gap size between rows (0 to 10). Native default: 16px; Web default: the stylesheet gap
+ * @param id {string} Id set on the root element
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Rows = forwardRef<RowsNativeRef, RowsProps>(({ children, gap, ...others }, ref): JSX.Element => {
   const realGap = (typeof gap === 'undefined' && 16) || ColumnsGapValue[gap as GapSize]

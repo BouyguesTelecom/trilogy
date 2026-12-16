@@ -8,14 +8,17 @@ import { CheckboxTilesNativeRef, CheckboxTilesProps } from '@/components/checkbo
 import { CheckboxTilesContext } from '@/components/checkbox/tiles/context'
 
 /**
- * CheckboxTiles
- * @param id {string} Custom id attribute
- * @param align {Alignable}
- * @param verticalAlign {Alignable}
- * @param numberCols {GridSize | GridItemSize} number of columns for grid layout
- * @param accessibilityLabelledBy {string} Id of the element that labels the group of checkboxes for accessibility
- * @param children {ReactNode} CheckboxTile components as children
- * @param testId {string} Test Id for Test Integration
+ * CheckboxTiles Component
+ * Group of CheckboxTile elements laid out in a row or a grid.
+ * @param children {ReactNode} CheckboxTile elements of the group.
+ * @param numberCols {GridSize | GridItemSize} Number of columns of the grid (1-12), or per breakpoint. Web: any breakpoint (mobile|tablet|touch|desktop|widescreen|fullhd). Native: a number or the `mobile`/`tablet` value; 1 or unset keeps a wrapping row.
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Horizontal alignment of the tiles (START|CENTER|END). Native: used only without a grid (`numberCols` unset or 1).
+ * @param verticalAlign {Align | AlignValues | Alignable | AlignableValues} Vertical alignment of the tiles (START|CENTER|END, plus STRETCH on Web). Native: used only without a grid (`numberCols` unset or 1).
+ * @param accessibilityLabelledBy {string} Id of the element that labels the group. Web: `aria-labelledby`. Native: forwarded to the view (Android only).
+ * @param id {string} Custom id attribute.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native only when the grid layout is rendered.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes.
  */
 const CheckboxTiles = forwardRef<CheckboxTilesNativeRef, CheckboxTilesProps>(
   ({ children, align, verticalAlign, numberCols, id, testId, ...others }, ref): JSX.Element => {

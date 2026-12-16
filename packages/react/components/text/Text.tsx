@@ -9,19 +9,21 @@ import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
  * Text Component
- * @param children {string} Text content
- * @param level {TextLevels} Text size level (1-4)
- * @param typo {TypographyColor | TypographyTransform | TypographyBold | TypographyAlign} Typography variant(s)
- * @param inverted {boolean} Inverted text color (white)
- * @param skeleton {boolean} Text loading skeleton
- * @param marginless {boolean} Remove margin after text
- * @param numberOfLines {number} Max number of lines before ellipsis
- * @param accessibilityLabel {string} Accessibility label
- * @param testId {string} Test Id for Test Integration
+ * Typographic element that displays text with size, color, weight and alignment options.
+ * @param children {ReactNode} Content of the text.
+ * @param level {TextLevels | TextLevelValues} Size level (1|2|3|4). Native: font size 16|14|12|10, default 14.
+ * @param typo {TypographyColor | TypographyTransform | TypographyBold | TypographyAlign | Array<string>} Typography value(s) for color, weight, alignment and transform. Web: applied as CSS classes. Native: color, weight (medium|semibold|bold) and alignment only.
+ * @param inverted {boolean} Inverted (white) text color. Native: also inherited from the inverted state of the provider.
+ * @param skeleton {boolean} Displays the text as a loading skeleton.
+ * @param numberOfLines {number} Maximum number of lines before the text is truncated with an ellipsis. Native: default 0 (no limit).
+ * @param style {Record<string, any>} Inline style. Web: replaces the line clamp style set by `numberOfLines`. Native: merged after the default text style.
+ * @param accessibilityLabel {string} Accessibility label. Web: set as `aria-label`. Native: defaults to the children when they are a string.
+ * @param testId {string} Test id. Web: `data-testid`. Native: forwarded as `testID` and `nativeID`.
+ * @param id {string} Id of the text element.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
- * @param markup {TextMarkup} HTML markup element
+ * @param markup {TextMarkup | TextMarkupValues} HTML element used to render the text (P|SPAN). Default: `p`.
+ * @param marginless {boolean} Removes the margin after the text.
+ * @param className {string} Additional CSS classes on the text element.
  */
 const Text = forwardRef<TextRef, TextProps>(({
   level,

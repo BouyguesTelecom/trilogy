@@ -10,8 +10,11 @@ import { ReactNode } from 'react'
  * Hero Interface
  */
 export interface HeroProps extends Clickable, BackgroundProps, CommonProps, Dev {
+  /** Hero content */
   children?: ReactNode
+  /** Overlapping components (Native: up to two elements rendered over the bottom edge, give each a key). Web: only adds the `is-overlapped` class, the elements are not rendered. */
   overlap?: ReactNode[] | boolean
+  /** Hero height (SMALL=100|MEDIUM=150|LARGE=200|HUGE=300), also used to position the overlap (Native only) */
   backgroundHeight?: BackgroundHeight
 }
 

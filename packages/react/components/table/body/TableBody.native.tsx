@@ -6,7 +6,14 @@ import { ComponentName } from "@/components/enumsComponentsName"
 
 /**
  * TableBody Component
- * @param children {ReactNode} Children of Table Body
+ * Group of rows forming the body of a table.
+ * @param children {ReactNode} Rows of the body. Native: a string child is wrapped in a `Text`.
+ * @param id {string} Id of the element.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param color {TrilogyColor | TrilogyColorValues} Text color of the body.
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color of the body.
+ * @param testId {string} Test id set as `data-testid` on the `tbody`.
+ * @param className {string} Additional CSS classes on the `tbody`.
  */
 const TableBody = forwardRef<TableBodyNativeRef, TableBodyProps>(({ children, ...others }, ref): JSX.Element => {
   const styles = memoStyles({

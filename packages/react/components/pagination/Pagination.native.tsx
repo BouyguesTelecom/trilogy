@@ -11,11 +11,17 @@ import { Theme } from '@/constants/theme'
 
 /**
  * Pagination Component
- * @param length {number} Number of pages
- * @param defaultPage {number} Default active page (default: 1)
- * @param onClick {Function} Callback returning the pagination object
- * @param testId {string} Test Id for Test Integration
+ * Page navigation with previous/next arrows and a sliding window of page numbers.
+ * @param length {number} Total number of pages
+ * @param defaultPage {number} Initially active page. Default: 1. Web: changing it moves to that page; Native: read on mount only.
+ * @param onClick {(event: Pager) => void} Called with the pager (`currentPage`, `length`, `endPage`, `pages`) when the page changes. Web: the argument is also the click event (`Pager & MouseEvent<HTMLAnchorElement>`) and is not called for a disabled arrow; Native: the argument is the pager only.
+ * @param testId {string} Test id (Web: `data-testid`; Native: `testID`)
  * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param href {(page: number) => string} Builds the `href` of each arrow and page link from its target page number (SEO links)
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label set on the root view
  */
 const Pagination = forwardRef<PaginationNativeRef, PaginationNativeProps>(
   ({ length, defaultPage = 1, onClick, testId, ...others }, ref): JSX.Element => {

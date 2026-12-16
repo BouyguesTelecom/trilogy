@@ -8,16 +8,18 @@ import { ComponentName } from '@/components/enumsComponentsName'
 import { SectionProps, SectionRef } from '@/components/section/SectionProps'
 
 /**
- * Section Component - Manages the main margins of the page and takes up all the available width.
- * @param children {ReactNode} Section child elements
- * @param backgroundColor {TrilogyColor} Section Background Color
- * @param backgroundSrc {string} Source of background image
- * @param inverted {boolean} Inverted Section Color
- * @param id {string} Custom id attribute
+ * Section Component
+ * Manages the main margins of the page and takes up all the available width.
+ * @param children {ReactElementsWithNoText} Section content (no raw text)
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color of the section. Native default: the theme background color
+ * @param backgroundSrc {string} Source of the background image
+ * @param style {Styles} Inline style merged on the root element; on Web it overrides the `backgroundImage` set by `backgroundSrc`
+ * @param id {string} Id set on the root element
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param skeleton {boolean} Loading skeleton state
- * @param testId {string} Test Id for Test Integration
+ * @param inverted {boolean} Inverts the section colors
+ * @param skeleton {boolean} Displays the loading skeleton state
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Section = forwardRef<SectionRef, SectionProps>(
   ({ className, id, skeleton, backgroundColor, backgroundSrc, inverted, testId, ...others }, ref) => {

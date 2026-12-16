@@ -15,13 +15,16 @@ import { forwardRef } from 'react'
 import { PromptFileProps, PromptFileRef } from '@/components/prompt/files/file/PromptFileProps'
 
 /**
- * PromptFile component - Displays an individual file attachment with preview and delete option
- * @param src {string} Source URL for the file (required for images)
- * @param name {string} Display name of the file
- * @param type {string} File type (e.g., 'image', 'pdf', 'doc')
- * @param onDelete {Function} Callback function when delete button is clicked
- * @param className {string} Additional CSS classes (ONLY FOR WEB)
- * @param testId {string} Test Id for Test Integration
+ * PromptFile Component
+ * Attached file of a prompt, shown as an image preview or a document card with a delete icon.
+ * @param name {string} Display name of the file, also the alternative text of the image preview
+ * @param type {'image' | string} File type. `image` displays an image preview, any other value displays a document card showing this type.
+ * @param src {string | number} Source of the image preview, only used when `type` is `image`
+ * @param onDelete {(e?: OnClickEvent) => void} Called with the click (Web) or press (Native) event when the delete icon is clicked
+ * @param accessibilityLabel {string} No effect: not forwarded to the rendered elements
+ * @param testId {string} No effect: not forwarded to the rendered elements
+ * @param id {string} No effect: not forwarded to the rendered elements
+ * @param className {string} No effect: not forwarded to the rendered elements
  */
 const PromptFile = forwardRef<PromptFileRef, PromptFileProps>(({ onDelete, src, name, type }, ref) => {
   const { styled } = useTrilogyContext()

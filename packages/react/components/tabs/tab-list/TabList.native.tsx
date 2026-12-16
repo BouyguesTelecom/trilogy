@@ -9,9 +9,14 @@ import { LayoutChangeEvent, LayoutRectangle, NativeScrollEvent, NativeSyntheticE
 import { memoStyles } from '@/helpers/memoStyles'
 
 /**
- * Tabs Nav Component
- * @param children {ReactChild} React Child Element
- * @param id {string} Custom id attribute
+ * TabList Component
+ * Scrollable list of Tab items with scroll arrows when the tabs overflow.
+ * @param children {ReactNode} Tab elements; other children are not rendered.
+ * @param id {string} Id of the list element.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param align {Align | AlignValues | Alignable | AlignableValues} Alignment of the tabs (START|CENTER|END|STRETCH). Default: START.
+ * @param testId {string} Test id set as `data-testid` on the list.
+ * @param className {string} Additional CSS classes on the list.
  */
 const TabList = forwardRef<TabListNativeRef, TabListProps>(({ children, ...others }, ref) => {
   const { inverted, fullwidth } = useContext(TabsContext)

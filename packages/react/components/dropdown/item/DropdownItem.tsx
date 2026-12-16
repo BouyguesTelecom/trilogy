@@ -9,11 +9,13 @@ import { DropdownItemProps, DropdownItemRef } from '@/components/dropdown/item/D
 
 /**
  * DropdownItem Component
- * @param children {ReactNode} Children
- * @param iconName {string} Icon displayed on the left of the text
- * @param active {boolean} Active/selected item state
- * @param disabled {boolean} Disabled item state
- * @param onSelect {Function} Callback called when item is selected
+ * Selectable menu item of a Dropdown.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param children {ReactNode} Item content
+ * @param iconName {IconName | IconNameValues} Icon displayed on the left of the content
+ * @param active {boolean} Marks the item as active/selected
+ * @param disabled {boolean} Disables the item
+ * @param onSelect {() => void} Called without argument on click or Enter/Space key press; not called when the item is disabled
  */
 const DropdownItem = forwardRef<DropdownItemRef, DropdownItemProps>(
   (

@@ -7,11 +7,17 @@ import { Theme } from '@/constants/theme'
 
 /**
  * AutoCompleteMenu Component
- * @param children {ReactNode} Children
+ * List of suggestions displayed under an AutoComplete input.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param children {ReactNode} Menu items (AutoCompleteItem components)
+ * @param absolute {boolean} Absolute position of the menu
+ * @param fullwidth {boolean} Full width of the menu
+ * @param testId {string} Test id set as `data-testid`
  * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
- * @param suggestions {Array} Suggestions list for AutoComplete
- * @param handleSelectItem {Function} Callback when selecting an item
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param suggestions {string[]} Suggestions displayed in the list
+ * @param handleSelectItem {(text: string) => void} Called with the suggestion when it is pressed
  */
 const AutoCompleteMenuNative = ({ suggestions, handleSelectItem }: AutoCompleteMenuProps): JSX.Element => {
   const styles = memoStyles({

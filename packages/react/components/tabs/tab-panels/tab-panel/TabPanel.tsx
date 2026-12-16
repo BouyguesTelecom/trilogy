@@ -8,12 +8,13 @@ import clsx from 'clsx'
 import { forwardRef, useContext } from 'react'
 
 /**
- * Tab Panel Component
- * @param children {ReactChild} React Child Element
- * @param testId {string} Test Id for Test Integration
+ * TabPanel Component
+ * Content shown when its tab is active; the other panels are hidden.
+ * @param children {ReactNode} Content of the panel.
+ * @param id {string} Id of the panel element.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param id {string} Custom id attribute
- * @param className {string} Additional CSS Classes
+ * @param className {string} Additional CSS classes on the panel.
  */
 const TabPanel = forwardRef<TabPanelRef, TabPanelProps>(({ children, className, testId, ...others }, ref) => {
   const { styled } = useTrilogyContext()

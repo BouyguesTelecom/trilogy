@@ -14,10 +14,15 @@ import { View } from 'react-native'
  * Popover Interface
  */
 export interface PopoverProps {
+  /** Popover content */
   children: ReactNode
+  /** Side of the popover (BOTTOM|LEFT|RIGHT) */
   direction?: PopoverDirection | PopoverDirectionValues
+  /** Shows the popover */
   active?: boolean
+  /** Position of the arrow along the popover (START|END) */
   arrowPosition?: PopoverArrowPosition | PopoverArrowPositionValues
+  /** Element rendered before the popover content */
   trigger?: ReactNode
 }
 

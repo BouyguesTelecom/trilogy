@@ -43,12 +43,19 @@ export interface ViewProps
     AlignableProps,
     BackgroundProps,
     Accessibility, Dev {
+  /** View content */
   children?: ReactNode
+  /** Additional CSS classes */
   className?: string
+  /** Custom inline style */
   style?: Styles
+  /** Enables flex layout (Native: flex 1 instead of 0) */
   flexable?: boolean
+  /** Positions the view absolutely at the bottom */
   bottom?: boolean
+  /** Custom id attribute (Native: also used as testID and nativeID) */
   id?: string
+  /** HTML tag (BUTTON|INPUT|A|SPAN|DIV|P|UL|LI|LABEL|MAIN|SUMMARY|DETAILS|OL|DL|DT|DD|DIALOG). Default: div. */
   markup?: ViewMarkup | ViewMarkupValues
 }
 

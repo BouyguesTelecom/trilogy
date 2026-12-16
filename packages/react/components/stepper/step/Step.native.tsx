@@ -6,12 +6,18 @@ import { getColorStyle, TrilogyColor } from '@/objects/facets/Color'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Stepper Step Component
- * @param active {boolean} Active step
- * @param current {boolean} Current step
- * @param done {boolean} Step done
- * @param error {boolean} display error step
- * @param children {ReactNode} Stepper Step Children
+ * Step Component
+ * Single step of a Stepper.
+ * @param label {string} Label of the step, displayed by the parent Stepper when the step is current; also set as `data-label` on Web
+ * @param iconName {IconName | IconNameValues} Icon displayed by the parent Stepper when the step is current
+ * @param active {boolean} Marks the step as active
+ * @param current {boolean} Marks the step as the current one, displayed in the Stepper header
+ * @param done {boolean} Marks the step as done
+ * @param error {boolean} Marks the step as in error
+ * @param id {string} Id set on the root element
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Step = forwardRef<StepNativeRef, StepProps>(
   ({ active, current, done, error, ...others }, ref): JSX.Element => {

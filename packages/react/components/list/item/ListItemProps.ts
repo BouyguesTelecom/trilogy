@@ -18,8 +18,11 @@ export enum ListIconStatus {
 export type ListIconStatusValues = `${ListIconStatus}`
 
 export interface ListItemProps extends Accessibility, Dev, CommonProps {
+  /** Item content */
   children?: ReactNode
+  /** Icon displayed before the content */
   iconName?: IconName | IconNameValues
+  /** Status color of the icon (SUCCESS|INFO|WARNING|ERROR) */
   status?: ListIconStatus | ListIconStatusValues
 }
 

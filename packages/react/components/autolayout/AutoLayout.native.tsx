@@ -7,12 +7,14 @@ import { ComponentName } from '@/components/enumsComponentsName'
 import { Spacer, SpacerSize } from '@/components/spacer'
 
 /**
- * AutoLayout Component - Automatic layout wrapper with edge insets and spacing
- * @param children {ReactNode} Child components to layout
- * @param edges {EdgeType[]} Edges to apply spacing to ('top' | 'bottom')
- * @param edgeSize {SpacerSize} Spacing size for safe area edges
- * @param noSpace {boolean} Disable automatic spacing
- * @param matrix {SpacingMatrix} Custom spacing matrix for between children spacing (overrides default matrix)
+ * AutoLayout Component
+ * Wrapper that spaces its children automatically (Web: renders them in an `autolayout` container).
+ * @param children {ReactNode} Child components to lay out
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param edges {EdgeType[]} Edges that get a spacer of `edgeSize` (top|bottom)
+ * @param edgeSize {SpacerSize} Size of the spacer added on each edge. Default: SpacerSize.TWO
+ * @param noSpace {boolean} Disables the automatic spacing between children
+ * @param matrix {SpacingMatrix} Spacing rules applied between children. Default: DEFAULT_SPACING_MATRIX. Deprecated
  */
 const AutoLayout: FC<AutoLayoutProps> = ({
   children,

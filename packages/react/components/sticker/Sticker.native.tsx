@@ -13,12 +13,17 @@ import { Theme } from '@/constants/theme'
 
 /**
  * Sticker Component
- * @param variant {StatusState} Sticker variant : primary only
- * @param small {boolean} Small Sticker
- * @param outlined {boolean} Outlined sticker
- * @param iconName {IconName} Icon
- * @param label {string} Sticker label text
- * @param accessibilityLabel {string} Accessibility label
+ * Small rounded label used to highlight a piece of information, with an optional icon.
+ * @param label {string} Text displayed in the sticker
+ * @param iconName {IconName | IconNameValues} Icon displayed before the label
+ * @param variant {VariantState | VariantStateValues} Color variant (MAIN|ACCENT|INFO). Native default: MAIN
+ * @param small {boolean} Displays a smaller sticker
+ * @param outlined {boolean} Displays the sticker with an outline instead of a filled background
+ * @param accessibilityLabel {string} Accessibility label of the sticker (`aria-label` on Web)
+ * @param id {string} Id set on the root element
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Sticker = forwardRef<StickerNativeRef, StickerProps>(
   ({ variant, small, outlined, label, iconName, accessibilityLabel, ...others }, ref): JSX.Element => {

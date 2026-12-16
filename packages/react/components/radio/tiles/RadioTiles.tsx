@@ -9,16 +9,17 @@ import clsx from 'clsx'
 import { forwardRef } from 'react'
 
 /**
- * RadioTiles
- * @param id {string}
- * @param children {ReactNode}
- * @param align { Alignable | AlignableValues} align content
- * @param verticalAlign { Alignable | AlignableValues} align vertical content
- * @param numberCols {GridSize | GridItemSize} number of columns for grid layout
+ * RadioTiles Component
+ * Radio group displaying RadioTile children, optionally laid out as a grid.
+ * @param children {ReactNode} RadioTile elements of the group
+ * @param align {Alignable | AlignableValues | Align | AlignValues} Horizontal alignment of the tiles (START|CENTER|END). Native only handles the ALIGNED_START|ALIGNED_CENTER|ALIGNED_END values
+ * @param verticalAlign {Alignable | AlignableValues | Align | AlignValues} Vertical alignment of the tiles (START|CENTER|END, plus STRETCH on Web). Native only handles the ALIGNED_START|ALIGNED_CENTER|ALIGNED_END values
+ * @param numberCols {GridSize | GridItemSize} Number of grid columns, as a number (1-12) or per breakpoint. Native uses the number, or `mobile` then `tablet`, and shows no grid when the value is 1
+ * @param id {string} Id set on the group element
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param accessibilityLabelledBy {string} aria-labelledby attribute
- * @param testId {string} Test Id for Test Integration
+ * @param accessibilityLabelledBy {string} Id of the element labelling the group, set as `aria-labelledby`
+ * @param className {string} Additional CSS classes applied on the group element
+ * @param testId {string} Test id set as `data-testid` on the group element
  */
 const RadioTiles = forwardRef<RadioTilesRef, RadioTilesProps>(
   (

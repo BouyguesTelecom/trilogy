@@ -16,6 +16,18 @@ const HEIGHT_ITEM = 64
 const HEIGHT_IMG_FILE = 40
 const MAX_WIDTH_FILE = 264
 
+/**
+ * PromptFile Component
+ * Attached file of a prompt, shown as an image preview or a document card with a delete icon.
+ * @param name {string} Display name of the file, also the alternative text of the image preview
+ * @param type {'image' | string} File type. `image` displays an image preview, any other value displays a document card showing this type.
+ * @param src {string | number} Source of the image preview, only used when `type` is `image`
+ * @param onDelete {(e?: OnClickEvent) => void} Called with the click (Web) or press (Native) event when the delete icon is clicked
+ * @param accessibilityLabel {string} No effect: not forwarded to the rendered elements
+ * @param testId {string} No effect: not forwarded to the rendered elements
+ * @param id {string} No effect: not forwarded to the rendered elements
+ * @param className {string} No effect: not forwarded to the rendered elements
+ */
 const PromptFile = forwardRef<PromptFileNativeRef, PromptFileProps>(({ onDelete, src, name, type }, ref) => {
   const backgroundTimes = getColorStyle(TrilogyColor.MAIN_FADE)
 

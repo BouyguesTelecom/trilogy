@@ -7,17 +7,18 @@ import { forwardRef } from 'react'
 import { StepProps, StepRef } from '@/components/stepper/step/StepProps'
 
 /**
- * Stepper Step Component
- * @param active {boolean} Active step
- * @param current {boolean} Current step
- * @param done {boolean} Step done
- * @param error {boolean} Display error step
- * @param id {string} Custom id attribute
- * @param iconName {IconName} Step icon name
- * @param testId {string} Test Id for Test Integration
+ * Step Component
+ * Single step of a Stepper.
+ * @param label {string} Label of the step, displayed by the parent Stepper when the step is current; also set as `data-label` on Web
+ * @param iconName {IconName | IconNameValues} Icon displayed by the parent Stepper when the step is current
+ * @param active {boolean} Marks the step as active
+ * @param current {boolean} Marks the step as the current one, displayed in the Stepper header
+ * @param done {boolean} Marks the step as done
+ * @param error {boolean} Marks the step as in error
+ * @param id {string} Id set on the root element
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param label {string} Step label
+ * @param className {string} Additional CSS classes applied on the root element
+ * @param testId {string} Test id set as `data-testid` on the root element
  */
 const Step = forwardRef<StepRef, StepProps>(
   ({ className, id, active, current, done, label, iconName, error, testId, ...others }, ref) => {

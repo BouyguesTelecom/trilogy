@@ -10,25 +10,28 @@ import { forwardRef, useId, useRef, useEffect, useState } from 'react'
 import { CheckboxTileProps, CheckboxTileRef } from '@/components/checkbox/tiles/tile/CheckboxTileProps'
 
 /**
- * CheckboxTile
- * @param id {string} Custom id attribute
- * @param checked {Boolean} Checked state of the checkbox
- * @param disabled {Boolean} Disabled state of the checkbox
- * @param readonly {Boolean} Readonly state of the checkbox
- * @param label {string} Label for the checkbox tile
- * @param onChange {Function} Change event handler for the checkbox
- * @param name {string} Name attribute for the checkbox input
- * @param description {string} Description text for the checkbox tile
- * @param icon {IconName} Icon to display in the checkbox tile
- * @param horizontal {boolean} Horizontal layout for the checkbox tile
- * @param sticker {string} Sticker label for the checkbox tile
- * @param stickerVariant {VariantState} Sticker variant for the checkbox tile
- * @param required {boolean} Required input checkboxes
- * @param testId {string} Test Id for Test Integration
+ * CheckboxTile Component
+ * Selectable tile with a checkbox, label, optional icon, description and sticker.
+ * @param label {string | ReactNode} Title of the tile. Native wraps a plain string in a Text.
+ * @param description {string | ReactNode} Description shown under the label. Native vertical layout renders only string descriptions.
+ * @param icon {IconName | IconNameValues} Icon shown in the tile.
+ * @param sticker {string} Text of the sticker shown on the tile.
+ * @param stickerVariant {VariantState | VariantStateValues} Variant of the sticker (MAIN|ACCENT|INFO). Default: ACCENT.
+ * @param horizontal {boolean} Horizontal layout of the tile.
+ * @param checked {boolean} Checked state. Web: synced with the prop unless `readonly` is set. Native: read only on the first render.
+ * @param disabled {boolean} Disables the tile.
+ * @param readonly {boolean} Prevents the user from changing the checked state.
+ * @param name {string} Name of the checkbox. Web: set on the input. Native: sent as `checkboxName` to onChange (default empty string).
+ * @param id {string} Id of the checkbox. Default: auto-generated. Web: set on the input and the label. Native: sent as `checkboxId` to onChange and used as `testID` of the checkbox box.
+ * @param testId {string} Test id: `data-testid` on the input on Web, `testID` on the tile on Native.
+ * @param children {ReactNode} Has no effect: the tile content comes from label, description and icon.
+ * @param onChange {(event: { checkboxValue: string; checkboxName: string; checkboxChecked: boolean; checkboxId: string }) => void} Called when the checked state changes; `checkboxValue` is always an empty string.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param value {string} Value attribute for the checkbox input
- * @param required {boolean} Required input checkboxes
+ * @param value {string} Value of the checkbox input.
+ * @param required {boolean} Marks the input as required.
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label read by screen readers; applied only when `horizontal` is not set.
  */
 const CheckboxTile = forwardRef<CheckboxTileRef, CheckboxTileProps>(
   (

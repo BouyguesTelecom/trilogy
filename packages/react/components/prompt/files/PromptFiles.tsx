@@ -8,10 +8,13 @@ import { PromptContext } from '@/components/prompt/context'
 import { PromptFilesProps, PromptFilesRef } from '@/components/prompt/files/PromptFilesProps'
 
 /**
- * PromptFiles component - Container for displaying attached files in a prompt
- * @param children {ReactNode} PromptFile components to display
- * @param className {string} Additional CSS classes (ONLY FOR WEB)
- * @param testId {string} Test Id for Test Integration
+ * PromptFiles Component
+ * Container displaying the files attached to a prompt, in a horizontal scrollable row.
+ * @param children {ReactNode} `PromptFile` elements, their count is shared with the prompt (Web: nothing is rendered when empty)
+ * @param accessibilityLabel {string} No effect: not forwarded to the rendered container
+ * @param testId {string} No effect: not forwarded to the rendered container
+ * @param id {string} No effect: not forwarded to the rendered container
+ * @param className {string} No effect: not forwarded to the rendered container
  */
 const PromptFiles = forwardRef<PromptFilesRef, PromptFilesProps>(({ children }, ref) => {
   const { styled } = useTrilogyContext()

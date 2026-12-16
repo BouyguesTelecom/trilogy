@@ -9,7 +9,15 @@ import { ComponentName } from "@/components/enumsComponentsName"
 
 /**
  * TableTh Component
- * @param children {ReactNode} children of table TH
+ * Header cell of a table row.
+ * @param children {ReactNode} Cell content. Native: always rendered as text with `String(children)`.
+ * @param id {string} Id of the cell.
+ * @param onClick {(event?: OnClickEvent) => void} Called when the cell is clicked or pressed.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param rowSpan {number} Number of rows the cell spans.
+ * @param colSpan {number} Number of columns the cell spans.
+ * @param testId {string} Test id set as `data-testid` on the `th`.
+ * @param className {string} Additional CSS classes on the `th`.
  */
 const TableTh = forwardRef<TableThNativeRef, TableThProps>(({ children, ...others }, ref): JSX.Element => {
   const styles = memoStyles({

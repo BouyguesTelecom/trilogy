@@ -7,9 +7,13 @@ import { ReactNode } from 'react'
  * Timeline Item Interface
  */
 export interface TimelineItemProps extends Dev {
+  /** Item content */
   children: ReactNode
+  /** Marks the item as done */
   done?: boolean
+  /** Marks the item as active */
   active?: boolean
+  /** Marks the item as cancelled */
   cancel?: boolean
 }
 
@@ -17,8 +21,11 @@ export interface TimelineItemProps extends Dev {
  * Timeline Item Web Interface
  */
 export interface TimelineItemWebProps extends TimelineItemProps, CommonProps {
+  /** Marks the item as done */
   done?: boolean
+  /** Marks the item as active */
   active?: boolean
+  /** Marks the item as cancelled */
   cancel?: boolean
 }
 

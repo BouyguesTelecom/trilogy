@@ -7,12 +7,13 @@ import clsx from 'clsx'
 import { Children, forwardRef, isValidElement } from 'react'
 
 /**
- * Tabs Nav Component
- * @param children {ReactChild} React Child Element
- * @param id {string} Custom id attribute
- * @param testId {string} Test Id for Test Integration
+ * TabPanels Component
+ * Container of the TabPanel elements, one per tab.
+ * @param children {ReactNode} TabPanel elements; other children are not rendered.
+ * @param id {string} Id of the container.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param testId {string} Test id set as `data-testid` on the container.
+ * @param className {string} Additional CSS classes on the container.
  */
 const TabPanels = forwardRef<TabPanelsRef, TabPanelsProps>(({ children, className, id, testId, ...others }, ref) => {
   const { styled } = useTrilogyContext()

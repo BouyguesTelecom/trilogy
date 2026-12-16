@@ -5,6 +5,7 @@ import { ReactNode } from 'react'
 import { ScrollView } from 'react-native'
 
 export interface PromptFilesProps extends Accessibility, Dev, CommonProps {
+  /** `PromptFile` elements, their count is shared with the prompt */
   children?: ReactNode
 }
 

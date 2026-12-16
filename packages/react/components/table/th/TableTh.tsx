@@ -6,13 +6,16 @@ import { useTrilogyContext } from '@/context/TrilogyContext'
 import { ComponentName } from '@/components/enumsComponentsName'
 
 /**
- * Table TH Component
- * @param children {ReactNode} Children of Table TH
+ * TableTh Component
+ * Header cell of a table row.
+ * @param children {ReactNode} Cell content. Native: always rendered as text with `String(children)`.
+ * @param id {string} Id of the cell.
+ * @param onClick {(event?: OnClickEvent) => void} Called when the cell is clicked or pressed.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param rowSpan {number} Specifies the number of rows a cell should span
- * @param colSpan {number} Defines the number of columns a cell should span
- * @param onClick {ClickEvent} On click event
+ * @param rowSpan {number} Number of rows the cell spans.
+ * @param colSpan {number} Number of columns the cell spans.
+ * @param testId {string} Test id set as `data-testid` on the `th`.
+ * @param className {string} Additional CSS classes on the `th`.
  */
 const TableTh = forwardRef<TableThRef, TableThProps>(({ className, id, colSpan, rowSpan, testId, ...others }, ref): JSX.Element => {
   const { styled } = useTrilogyContext()

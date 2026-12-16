@@ -9,7 +9,9 @@ import { ReactNode } from 'react'
  * Tag list Interface
  */
 export interface TagListProps extends Marginless, CommonProps, Dev {
+  /** Horizontal alignment of the tags (Web only) */
   align?: AlignableProps['align']
+  /** Tag elements of the list */
   children?: ReactNode
 }
 

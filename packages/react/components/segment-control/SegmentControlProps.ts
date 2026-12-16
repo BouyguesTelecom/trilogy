@@ -9,8 +9,11 @@ import { ReactNode } from 'react'
  * SegmentedControl Interface
  */
 export interface SegmentControlProps extends Clickable, CommonProps, Dev {
+  /** SegmentControlItem elements (or strings); Native renders only the first 5 */
   children: ReactNode
+  /** Index of the initially active segment. Default: 0 */
   activeIndex?: number
+  /** Horizontal alignment of the segments (Web) */
   align?: AlignableProps['align']
 }
 

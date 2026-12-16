@@ -9,11 +9,15 @@ export const TimelineItemContext = createContext({ done: false, active: false, c
 
 /**
  * Timeline Item Component
- * @param children {ReactNode}
- * @param done {boolean} Done Timeline Item
- * @param active {boolean} Active Timeline Item
- * @param undone {boolean} Undone Timeline Item
- * @param cancel {boolean} Cancel Timeline Item
+ * Single step of a timeline, with a done, active or cancel state.
+ * @param children {ReactNode} Item content
+ * @param done {boolean} Marks the item as done
+ * @param active {boolean} Marks the item as active
+ * @param cancel {boolean} Marks the item as cancelled
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * @param testId {string} Test id for test integration (data-testid)
  */
 const TimelineItem = forwardRef<TimelineItemNativeRef, TimelineItemProps>(
   ({ children, done, active, cancel }, ref): JSX.Element => {

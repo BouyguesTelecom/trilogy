@@ -17,8 +17,11 @@ export interface FlexSize {
  * FlexItem Interface
  */
 export interface FlexItemProps extends AlignableProps, CommonProps, Dev {
+  /** FlexItem content */
   children?: ReactNode
+  /** Item width in 12 columns (FlexItemSize 1-12) or a responsive object. Native: only a number or `mobile` is read */
   size?: FlexSize | FlexItemSize
+  /** Sizes the item to its content instead of filling the available space */
   narrow?: boolean
 }
 

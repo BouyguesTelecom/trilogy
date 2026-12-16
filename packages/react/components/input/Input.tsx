@@ -1,6 +1,14 @@
 import translation from '@trilogy-ds/locales/lib/input'
 import clsx from 'clsx'
-import { useCallback, useEffect, useId, useState, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, forwardRef } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useState,
+  KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
+  forwardRef,
+} from 'react'
 import { Text, TextLevels, TextMarkup } from '@/components/text'
 import { useTrilogyContext } from '@/context/TrilogyContext'
 import { hashClass } from '@/helpers/hashClassesHelpers'
@@ -27,49 +35,59 @@ interface IconWrapper {
 
 /**
  * Input Component
- * @param name {string} Input name
- * @param label {string} Label for input
- * @param sample {string} Sample for input (below label)
- * @param disabled {boolean} Disabled input
- * @param onChange {Function} OnChange Input Event
- * @param onFocus {Function} onFocus Input Event
- * @param onBlur {Function} onBlur Input Event
- * @param placeholder {string} Placeholder Input
- * @param type {InputType} Type for input
- * @param defaultValue {string} Default Value for Input
- * @param status {InputStatus} Input with status - (SUCCESS|WARNING|ERROR|DEFAULT)
- * @param patternValidator {RegExp} regex validator
- * @param customValidator {Function} custom function validator
- * @param onStatusChange {Function} status change event
- * @param help {string} Help for input
- * @param onSubmit {Function} onSubmit Event
- * @param maxLength {number} Input max length
- * @param securityGauge {boolean} Add security gauge for input type password
- * @param readOnly {boolean} Read only input
- * @param autoCapitalize {InputAutoCapitalize} Auto capitalize input
- * @param formatPattern {Function} Custom formatter called on every value change
- * @param iconNameLeft {IconName | IconNameValues} Icon on the left of the input
- * @param iconNameRight {IconName | IconNameValues} Icon on the right of the input
- * @param securityRules {ISecurityRules} Security rules for password type input
- * @param validationRules {IValidationRules} Validation rules for password type input
- * @param autoCompleteType {InputAutoCompleteType} Auto complete input type
- * @param onIconClick {Function} onIconClick Input Event
- * @param accessibilityLabel {string} Accessibility label
- * @param required {boolean} Required input
- * @param testId {string} Test Id for Test Integration
+ * Text input field with label, help text, status, icons and an optional password security gauge.
+ * @param label {string} Label displayed above the input. Web: when set, `accessibilityLabel` is not applied.
+ * @param sample {string} Sample text displayed below the label. Native: only displayed when `label` is set.
+ * @param help {string | ReactNode} Help text displayed below the input (a string is rendered as styled text, a node as is)
+ * @param placeholder {string} Placeholder text. Native: also the default of `testId` and `accessibilityLabel`.
+ * @param type {InputType | InputTypeValues} Input type (TEXT|NUMBER|PASSWORD|SEARCH|DATE|DATETIME_LOCAL|EMAIL, plus any HTML input type on Web). Web default: TEXT. PASSWORD adds a show/hide toggle, SEARCH a search icon, EMAIL on Native suggests the domain (`gmail.com`, `bbox.fr`).
+ * @param status {InputStatus | InputStatusValues} Status style (SUCCESS|WARNING|ERROR|DEFAULT, DANGER is deprecated). Native: DANGER is not styled.
+ * @param iconNameLeft {IconName | IconNameValues} Icon displayed on the left of the input
+ * @param iconNameRight {IconName | IconNameValues} Icon displayed on the right of the input. Web: hidden while `loading` or when `type` is PASSWORD. Native: only displayed when `iconNameLeft` is not set and no status is shown.
+ * @param name {string} Input name, sent back in event payloads (`inputName`). Web: also the `name` attribute.
+ * @param defaultValue {string} Initial value
+ * @param value {string} Controlled value. Native: forwarded to the text input and overrides the internal value.
+ * @param disabled {boolean} Disables the input
+ * @param readOnly {boolean} Makes the input read only
+ * @param required {boolean} Marks the input as required (asterisk after the label, plus the `required` attribute on Web)
+ * @param maxLength {number} Maximum number of characters
+ * @param autoCapitalize {InputAutoCapitalize | InputAutoCapitalizeValues} Auto capitalization (NONE|SENTENCES|WORDS|CHARACTERS). Native default: NONE. Web: always `off` when `type` is PASSWORD.
+ * @param autoCompleteType {InputAutoCompleteType | InputAutoCompleteTypeValues} Autofill hint passed as `autoComplete`
+ * @param formatPattern {(value: string) => string} Formats the value on every change and the initial value
+ * @param securityGauge {boolean} Displays a security gauge below a PASSWORD input
+ * @param securityRules {ISecurityRules[]} Rules checked by the security gauge (label, regex, optional data attributes)
+ * @param validationRules {IValidationRules} Deprecated predefined rules (length, number, uppercase, lowercase, specialChars) checked by the security gauge. Use `securityRules` instead.
+ * @param onChange {(event: InputChangeEventWeb) => void} Called on every change. Web: payload `{ inputName, inputValue, inputSelectionStart, target, event }`. Native: `(event: InputChangeEventNative) => void` with payload `{ inputName, inputValue, inputSelectionStart }` (`inputSelectionStart` is always `null`).
+ * @param onFocus {(event) => void} Called on focus. Web: `FocusEventHandler<HTMLInputElement>`. Native: `(event: BaseSyntheticEvent) => void`.
+ * @param onBlur {(event) => void} Called on blur. Web: `FocusEventHandler<HTMLInputElement>`. Native: `(event: unknown) => void`.
+ * @param onIconClick {(event: InputClickEvent) => void} Called when an icon is pressed, with `{ inputName, inputValue, target }`. Web: `inputName` is the icon name. Native: also called on the password toggle and the search clear button (without `target`).
+ * @param accessibilityLabel {string} Accessibility label. Web: `aria-label`, only when `label` is not set. Native: set on the root view, default `placeholder` then `NotSpecified`.
+ * @param testId {string} Test id. Web: `data-testid` on the input. Native: `testID` on the root view, default `placeholder` then `NotSpecified`.
+ * @param id {string} Custom id attribute. Web: also linked to the label, auto-generated by default.
+ * @param onSubmit {(event: FormEvent<HTMLInputElement>) => void} Called when the return key is pressed
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param loading {boolean} Loading input
- * @param value {string} Controlled value for Input
- * @param focused {boolean} Focus mode
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute (auto-generated by default)
- * @param onMouseEnter {Function} onMouseEnter Input Event
- * @param onMouseLeave {Function} onMouseLeave Input Event
- * @param onKeyPress {Function} onKeyPress Input Event
- * @param onKeyUp {Function} onKeyUp Input Event
- * @param onClick {Function} onClick Input Event
- * @param forceControl {boolean} Force the control of the input value
- * @param minLength {number} Input min length
+ * @param loading {boolean} Displays a loader and hides the right icons
+ * @param focused {boolean} Focus state used to trigger the validators once the input was focused then blurred. It does not move the DOM focus.
+ * @param forceControl {boolean} Does not update the internal value on change, so the value only follows the `value` prop
+ * @param minLength {number} Minimum number of characters
+ * @param min {string | number} Minimum value (number and date types)
+ * @param max {string | number} Maximum value (number and date types)
+ * @param step {string | number} Step of the value (number and date types)
+ * @param patternValidator {RegExp} Regex used to set the status (SUCCESS or ERROR) once the input was focused then blurred. Used only when `customValidator` is not set.
+ * @param customValidator {(value: string) => InputStatus | InputStatusValues} Function returning the status once the input was focused then blurred. Takes precedence over `patternValidator`.
+ * @param onStatusChange {(status: InputStatus | InputStatusValues) => void} Called when the status changes, and once on mount with the initial status
+ * @param onClick {(event: InputClickEvent) => void} Called on click with `{ inputName, inputValue, target }`
+ * @param onKeyUp {(event: InputKeyboardEvent) => void} Called on key up with `{ inputName, inputValue, inputKeyCode, target, preventDefault }`
+ * @param onKeyPress {(event: InputKeyboardEvent) => void} Called on key press with `{ inputName, inputValue, inputKeyCode, target, preventDefault }`
+ * @param onMouseEnter {(event: ReactMouseEvent) => void} Called when the mouse enters the input
+ * @param onMouseLeave {(event: ReactMouseEvent) => void} Called when the mouse leaves the input
+ * @param className {string} Additional CSS classes, applied on the field wrapper
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param keyboardStyle {InputKeyboardAppearance | InputKeyboardAppearanceValues} Keyboard appearance (DEFAULT|LIGHT|DARK). Default: DEFAULT.
+ * @param autoCorrect {boolean} Enables auto correction. Default: false.
+ * @param textContentType {InputTextContentType | InputTextContentTypeValues} Content type hint for the system keyboard and autofill. Default: NONE.
+ * @param keyboardType {InputKeyboardType | InputKeyboardTypeValues} Keyboard type. Default: DEFAULT.
+ * @param keyType {KeyType} Return key type (done|go|next|search|send|none|default)
  */
 const Input = forwardRef<InputRef, InputProp>(
   (

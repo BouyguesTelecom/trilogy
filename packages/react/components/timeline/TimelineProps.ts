@@ -7,7 +7,9 @@ import { ReactNode } from 'react'
  * Timeline Interface
  */
 export interface TimelineProps extends CommonProps, Dev {
+  /** Timeline items */
   children: ReactNode
+  /** Lays the timeline out horizontally */
   horizontal?: boolean
 }
 

@@ -11,20 +11,23 @@ import { getJustifySelfClassName } from '@/objects/facets/Justifiable'
 
 /**
  * Icon Component
- * @param name {IconName} Icon name
- * @param size {IconSize} Size of Icon
- * @param circled {boolean} Display icon with circular background
- * @param stretched {boolean} Stretched icon
- * @param color {IconColor} Custom Icon Color
- * @param backgroundColor {TrilogyColor} Custom Background color (only if circled)
- * @param badgeContent {string} Icon with badge content
- * @param onClick {Function} onClick Event Icon
- * @param skeleton {boolean} Icon Skeleton
- * @param testId {string} Test Id for Test Integration
- * @param align { Alignable | AlignableValues} align content
+ * Displays a Trilogy icon, optionally circled, stretched, colored, clickable or as a loading skeleton.
+ * @param name {IconName | IconNameValues} Icon name
+ * @param size {IconSize | IconSizeValues} Icon size (SMALLER|SMALL|MEDIUM|LARGE|HUGE). Native: SMALLER=16, SMALL=20, MEDIUM=30, LARGE=44, HUGE=66, default SMALL.
+ * @param color {IconColor | IconColorValues | TrilogyColor | TrilogyColorValues | string} Icon color (IconColor: SUCCESS|ERROR|INFO|WARNING|MAIN|BACKGROUND|ACCENT|NEUTRAL|WHITE|GREY) or a Trilogy color. Native default: `BACKGROUND` when inverted by a parent, `MAIN` otherwise.
+ * @param circled {boolean} Displays the icon on a circular background (`MAIN` unless `backgroundColor` is set)
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color. Native: only applied when `circled`.
+ * @param stretched {boolean} Displays the icon in a stretched (skewed) shape. Native: ignored when `circled` is set, no stretched shape is rendered.
+ * @param skeleton {boolean} Displays a loading placeholder instead of the icon
+ * @param align {Alignable | AlignableValues | Align | AlignValues} Aligns the icon in its container (CENTER|START|END, plus deprecated ALIGNED_* values). Native: STRETCH falls back to START.
+ * @param onClick {(e?: OnClickEvent) => void} Called on click (press on Native)
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
+ * @param stacked {boolean} Declared by `Stacked` but not read by Icon: no effect.
+ * @param id {string} Custom id attribute. Native: only applied to the plain icon (not circled, stretched or skeleton).
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
- * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label, applied only to the plain icon (not circled, stretched or skeleton)
  */
 const Icon = forwardRef<IconRef, IconProps>(
   (

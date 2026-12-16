@@ -7,17 +7,19 @@ import { ElementType, forwardRef } from 'react'
 import { BreadcrumbItemPropsWeb, BreadcrumbItemRef } from '@/components/breadcrumb/item/BreadcrumbItemProps'
 
 /**
- * Breadcrumb Item Component
- * @param children {string} Breadcrumb Item Text
- * @param active {boolean} Active link
- * @param id {string} Custom id attribute
- * @param to {string} Url. Use React Router Link instead of a native-old <a> tag.
- * @param onClick {Function} Click Event
- * @param testId {string} Test Id for Test Integration
+ * BreadcrumbItem Component
+ * Single step of a Breadcrumb, rendered as a link or as plain text when active.
+ * @param children {string} Item text
+ * @param active {boolean} Marks the current page (Web: `aria-current="page"` and plain text instead of a link, except with `routerLink`; Native: no underline)
+ * @param to {string} Url (Web: passed to `routerLink`, only used together with it; Native: opened with `Linking.openURL` on press)
+ * @param onClick {(e?: OnClickEvent) => void} Called when the item is clicked or pressed. On Native it is called after `to` is opened
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label` of the link, not applied when `active` or with `routerLink`)
+ * @param testId {string} Test id (`data-testid` on Web, `testID` on Native)
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param routerLink Custom Router Link as props
- * @param href {string} Url. Use native-old <a> tag (only when the `to` property is not filled)
- * @param className {string} Additional CSS Classes
+ * @param href {string} Url rendered as a native `<a>` link, used when `routerLink` and `to` are not both set
+ * @param routerLink {ElementType} Custom router link component, used together with `to`
+ * @param id {string} Custom id attribute
+ * @param className {string} Additional CSS classes (applied to the link)
  */
 const BreadcrumbItem = forwardRef<BreadcrumbItemRef, BreadcrumbItemPropsWeb>(
   ({ children, active, id, href, to, routerLink, testId, onClick, ...others }, ref): JSX.Element => {

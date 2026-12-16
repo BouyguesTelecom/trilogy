@@ -8,6 +8,7 @@ import { ReactNode } from 'react'
  * DropdownTrigger Interface
  */
 export interface DropdownTriggerProps extends Clickable, CommonProps, Dev {
+  /** The trigger element (Button, etc.) */
   children?: ReactNode
 }
 

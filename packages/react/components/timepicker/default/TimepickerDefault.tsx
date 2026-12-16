@@ -30,6 +30,22 @@ const parseTime = (timeStr: string) => {
   }
 }
 
+/**
+ * TimepickerDefault Component
+ * Time field in "HH:MM" format with hour and minute scroll selectors.
+ * @param label {string} Label text
+ * @param sample {string} Example text shown below the label
+ * @param help {string} Help text shown below the field
+ * @param required {boolean} Marks the field as required
+ * @param value {string} Current time in "HH:MM" format, for example "14:30". Default: "00:00".
+ * @param disabled {boolean} Disables the field. Default: false.
+ * @param step {number} Minute increment. Default: 1.
+ * @param onChange {(time: string) => void} Called with the new "HH:MM" time when it changes; it receives no event.
+ * @param id {string} Custom id attribute of the input
+ * @param testId {string} Test id for test integration
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes applied on the field wrapper
+ */
 const TimepickerDefault = forwardRef<HTMLInputElement, Omit<TimepickerDefaultProps, 'circular'>>(
   ({ disabled, id, value = '00:00', onChange, step = 1, label, sample, help, required, testId, ...others }, ref) => {
     const [display, setDisplay] = useState<boolean>(false)

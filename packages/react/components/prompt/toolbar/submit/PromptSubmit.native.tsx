@@ -10,12 +10,18 @@ import { PromptSubmitNativeRef, PromptSubmitProps, PromptSubmitStatus } from '@/
 import { Theme } from '@/constants/theme'
 
 /**
- * PromptSubmit component - Submit button for prompt with streaming support
- * @param status {PromptSubmitStatus} Current status of the submit button (streaming on/off)
- * @param onSubmit {Function} Callback function when submit button is clicked
- * @param onCancelSubmit {Function} Callback function when cancel/stop streaming is clicked
- * @param disabled {boolean} Whether the submit button is disabled
- * @param readOnly {boolean} Whether the submit button is read-only
+ * PromptSubmit Component
+ * Submit button of a prompt toolbar, turned into a stop button while a response is streaming.
+ * @param status {PromptSubmitStatus} Streaming state (STREAMING_ON|STREAMING_OFF). With STREAMING_ON a stop icon is shown and a click calls `onCancelSubmit`, which then switches back to STREAMING_OFF until `status` changes. Default: STREAMING_OFF.
+ * @param disabled {boolean} Disables the button, also disabled when the prompt is disabled
+ * @param readOnly {boolean} Prevents `onSubmit` and `onCancelSubmit` from being called, also read-only when the prompt is read-only
+ * @param onSubmit {(e?: OnClickEvent) => void} Called when the button is clicked while not streaming, not when it is disabled or read-only. Always called without event (`e` is `undefined`).
+ * @param onCancelSubmit {(e?: OnClickEvent) => void} Called when the button is clicked while streaming, not when it is disabled or read-only. Always called without event (`e` is `undefined`).
+ * @param accessibilityLabel {string} Accessibility label (Web: `aria-label`)
+ * @param id {string} Custom id attribute
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param testId {string} Test id set as `data-testid`
+ * @param className {string} Additional CSS classes
  */
 const PromptSubmit = forwardRef<PromptSubmitNativeRef, PromptSubmitProps>(
   ({ status = PromptSubmitStatus.STREAMING_OFF, onSubmit, onCancelSubmit, disabled, readOnly, ...others }, ref) => {

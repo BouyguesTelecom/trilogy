@@ -11,22 +11,28 @@ import { Skeleton } from '@/components/skeleton'
 
 /**
  * Box Component
- * @param children {ReactNode} Box child
- * @param onClick {Function} onClick Event
- * @param skeleton {boolean} Box skeleton
- * @param backgroundColor {TrilogyColor} Box Content Background Color
- * @param inverted {boolean} Inverted Box Color
- * @param highlighted {TrilogyColor} Add Left Highlight Border With Semantic Color
- * @param shadowless {boolean} Remove box shadow
- * @param flat {boolean} Flat box, removes shadow and adds plain border
- * @param backgroundSrc {string} Source of background image
- * @param headerOffset {boolean} Add a header offset to the box
- * @param active {boolean} Activated box
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
- * @param fullheight {boolean} Full height box
- * @param radius {string} Box border radius
- * @param padding {string} Box padding
+ * Surface that groups related content, optionally clickable, usually composed of BoxHeader, BoxContent and BoxFooter.
+ * @param children {ReactNode} Box content.
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color of the box.
+ * @param backgroundSrc {string} Source of the background image.
+ * @param inverted {boolean} Applies the inverted color scheme to the box.
+ * @param highlighted {TrilogyColor | TrilogyColorValues} Adds a left highlight border with the given color.
+ * @param shadowless {boolean} Removes the box shadow.
+ * @param flat {boolean} Flat box: removes the shadow and adds a plain border.
+ * @param active {boolean} Marks the box as active (highlighted border). Native also shifts the header up to cover the border.
+ * @param radius {Radius | `${Radius}`} Border radius (xs|sm|md|lg|full). Web: no radius class when unset. Native: default `lg`.
+ * @param padding {Padding | `${Padding}`} Inner padding (none|xxs|xs|sm|md|lg|xl|xxl|xxxl). Web: applied as a class on the box. Native: shared with BoxHeader, BoxContent and BoxFooter, default `md`.
+ * @param headerOffset {boolean} Offsets the box so its header overlaps above it.
+ * @param fullheight {boolean} Box takes the full height of its container.
+ * @param skeleton {boolean} Shows a loading skeleton. Native renders a Skeleton around the children instead of the box.
+ * @param onClick {(event?: OnClickEvent) => void} Called on press; makes the box interactive (pointer cursor on Web, touchable on Native).
+ * @param accessibilityLabel {string} Has no effect: it is not forwarded to the rendered element on either platform.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native (default `NotSpecified`).
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param href {string} Link href, renders the box as an anchor.
+ * @param blank {boolean} Opens the link in a new tab when `href` is set.
+ * @param id {string} Custom id attribute.
+ * @param className {string} Additional CSS classes.
  */
 const Box = forwardRef<BoxNativeRef, BoxProps>(
   (

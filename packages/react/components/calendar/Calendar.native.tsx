@@ -28,16 +28,17 @@ const checkIsRange = (date: ChangeEventCalendar): date is [Date, Date] | [Date] 
 
 /**
  * Calendar Component
- * @param value {Date | [Date, Date] | [Date] | []} Calendar selected date(s)
- * @param minDate {Date} Minimum selectable date
- * @param maxDate {Date} Maximum selectable date
- * @param disabled {boolean} Disabled calendar
- * @param readOnly {boolean} Read only calendar
- * @param disabledDates {Date[]} List of disabled/unavailable dates
- * @param onChange {Function} Callback when selected date(s) change
- * @param onMonthChange {Function} Callback when the displayed month changes
- * @param yearsOrder {CalendarYearsOrder} Order of years in the year selector (asc by default, desc from most recent to oldest)
- * @param testId {string} Test Id for Test Integration
+ * Month calendar to pick a single date or a date range.
+ * @param value {ChangeEventCalendar} Selected date (`Date`) or range (`[Date, Date]`, `[Date]` or `[]`); a range value switches the calendar to range selection. Default: today.
+ * @param minDate {Date} Minimum selectable date. Default: January 1st, 10 years before the current year.
+ * @param maxDate {Date} Maximum selectable date. Default: December 31st, 10 years after the current year.
+ * @param disabledDates {Date[]} Dates that cannot be selected.
+ * @param disabled {boolean} Disables the whole calendar, including the month navigation.
+ * @param readOnly {boolean} Prevents changing the selection; the calendar stays navigable.
+ * @param yearsOrder {CalendarYearsOrder | CalendarYearsOrderValues} Order of the years in the year selector (asc|desc). Default: asc.
+ * @param onChange {(value: ChangeEventCalendar) => void} Called with the new date or range when the selection changes.
+ * @param onMonthChange {(month: Date) => void} Called with a date of the new visible month (same day of month as before) when the month or year changes.
+ * @param testId {string} Test id: `data-testid` on the table on Web, `testID` on every day button on Native.
  */
 const Calendar = forwardRef<View, CalendarProps>(
   (

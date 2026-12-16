@@ -7,7 +7,9 @@ import { ReactNode } from 'react'
  * Rows Interface
  */
 export interface RowProps extends CommonProps, Dev {
+  /** Row content */
   children?: ReactNode
+  /** Keeps the row at its content size instead of growing */
   narrow?: boolean
 }
 

@@ -5,12 +5,20 @@ import { forwardRef } from 'react'
 import { PromptSelectOptionRef } from '@/components/prompt/toolbar/tools/select/options/PromptSelectOptionProps'
 
 /**
- * PromptSelectOption component - Option item for PromptSelect dropdown
- * @param value {string} Option value
- * @param children {ReactNode} Option display text
- * @param disabled {boolean} Whether the option is disabled
- * @param className {string} Additional CSS classes (ONLY FOR WEB)
- * @param testId {string} Test Id for Test Integration
+ * PromptSelectOption Component
+ * Option of a PromptSelect, identified by its value.
+ * @param children {string} Option text, takes precedence over `label`
+ * @param label {string} Option text when `children` is not set; on Web also `aria-label` of the native `<option>`
+ * @param value {string | number} Value of the option, read by the parent PromptSelect. Default on Web: empty string
+ * @param disabled {boolean} Disables the option
+ * @param iconName {IconName | IconNameValues} Icon displayed in the option; on Web only with the custom or multiple dropdown
+ * @param onClick {(e?: OnClickEvent) => void} Called when the option is clicked; on Web only called by the native `<option>`, not by the custom or multiple dropdown; on Native called without event (`e` is `undefined`)
+ * @param id {string} Id of the option, sent as `selectId` in the PromptSelect event
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes, applied only with the custom or multiple dropdown
+ * @param testId {string} Test id set as `data-testid` on the option
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the option
  */
 const PromptSelectOption = forwardRef<PromptSelectOptionRef, SelectOptionProps>(({ ...others }, ref) => {
   return <SelectOption ref={ref} {...others} />

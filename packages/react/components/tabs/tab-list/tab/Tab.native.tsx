@@ -11,16 +11,24 @@ import { GestureResponderEvent, Linking, TouchableOpacity, View } from 'react-na
 import { memoStyles } from '@/helpers/memoStyles'
 
 /**
- * Tabs Item Component
- * @param active {boolean} active tab item
- * @param children {ReactChild} React Child Element
- * @param onClick onClick Event
- * @param iconName {IconNameValues | IconName} add icon name
- * @param disabled {boolean} disable tab item
- * @param label {string} Tab content
- * @param sticker {string | TabSticker} Sticker label, or { label, iconName, variant }, displayed above the tab
- * @param to {string} Link
- * @param href {string} Link
+ * Tab Component
+ * Single tab of a TabList; activates its panel, or acts as a link when `to` or `href` is set.
+ * @param label {string} Text of the tab.
+ * @param iconName {IconNameValues | IconName} Name of the icon displayed in the tab.
+ * @param sticker {string | TabSticker} Sticker displayed above the tab: a label, or `{ label, iconName, variant }`.
+ * @param active {boolean} Activates this tab when true.
+ * @param disabled {boolean} Disables the tab: click and press are ignored.
+ * @param to {string} Link target. Web: renders `routerLink` instead of a button and does not activate the tab. Native: opens the URL with `Linking` and does not activate the tab.
+ * @param href {string} Link target. Web: renders `routerLink` instead of a button and does not activate the tab. Native: opens the URL with `Linking` and does not activate the tab.
+ * @param onClick {(event?: OnClickEvent) => void} Called on click or press when the tab is not disabled.
+ * @param id {string} Id of the tab element.
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param routerLink {ElementType} Element used to render the tab when `to` or `href` is set. Default: `a`.
+ * @param ariaControls {string} Id of the panel controlled by the tab, set as `aria-controls`.
+ * @param testId {string} Test id set as `data-testid` on the tab.
+ * @param className {string} Additional CSS classes on the tab.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label of the touchable tab.
  */
 const Tab = forwardRef<TabNativeRef, TabProps>(
   ({ active, onClick, to, href, iconName, label, sticker, disabled, ...others }, ref) => {

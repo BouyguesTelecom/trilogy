@@ -13,19 +13,23 @@ import { PriceNativeRef, PriceProps } from '@/components/price/PriceProps'
 
 /**
  * Price Component
- * @param amount {number} Price amount
- * @param oldAmount {number} Old price amount (displayed as strikethrough)
- * @param mention {string} Mention text (e.g. "(1)*")
- * @param period {string} Period label (e.g. "/ month")
- * @param overline {string} Overline text above price
- * @param hideCents {boolean} Hide cents from displayed price
- * @param level {PriceLevel} Price custom size
- * @param inverted {boolean} Inverted Price Color
- * @param children {ReactNode} Price child elements
- * @param align {Alignable} Price alignment
- * @param accessibilityLabel {string} Accessibility label
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
+ * Displays a price in euros, with an optional struck-through old price, period, mention and overline.
+ * @param amount {number} Price amount, negative values are supported
+ * @param oldAmount {number} Previous price, displayed struck through before the amount
+ * @param mention {string} Mention displayed after the cents (e.g. "(1)*")
+ * @param period {string} Period label displayed after the cents (e.g. "month" renders "/month")
+ * @param overline {string} Text displayed above the price
+ * @param hideCents {boolean} Hides the cents. Default: false.
+ * @param level {PriceLevel} Size of the price (ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN, from largest to smallest). Default: ONE on Web, THREE on Native.
+ * @param inverted {boolean} Inverted colors for dark backgrounds (Web: `is-inverted` class; Native: also inherited from the inverted context)
+ * @param align {Alignable | AlignableValues | Align | AlignValues} Horizontal alignment of the price. Only ALIGNED_START, ALIGNED_CENTER and ALIGNED_END have an effect, Native default: ALIGNED_START.
+ * @param children {ReactNode} No effect: the content is built from the other props
+ * @param verticalAlign {Alignable | AlignableValues | Align | AlignValues} No effect: not read by the component
+ * @param accessibilityLabel {string} Accessibility label. Web: `aria-label` of the amount and text of a screen-reader-only paragraph; Native: label of the price view, default: the formatted price.
+ * @param testId {string} Test id (Web: `data-testid` on the amount; Native: `testID`, default: the formatted price)
+ * @param id {string} Custom id attribute (Web: root `<div>`; Native: price view)
+ * - -------------------------- WEB PROPERTIES -------------------------------
+ * @param className {string} Additional CSS classes, applied on the amount and the old amount
  */
 const Price = forwardRef<PriceNativeRef, PriceProps>(
   (

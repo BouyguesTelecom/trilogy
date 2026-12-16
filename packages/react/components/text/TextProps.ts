@@ -26,13 +26,21 @@ type Typo =
  * Text Interface
  */
 export interface TextProps extends Invertable, Accessibility, Dev, CommonProps {
+  /** Size level (1|2|3|4) */
   level?: TextLevels | TextLevelValues
+  /** Content of the text */
   children?: ReactNode
+  /** Typography value(s) for color, weight, alignment and transform */
   typo?: Typo | Array<string>
+  /** HTML element used to render the text (P|SPAN) (Web only) */
   markup?: TextMarkup | TextMarkupValues
+  /** Inline style */
   style?: Styles
+  /** Displays the text as a loading skeleton */
   skeleton?: boolean
+  /** Removes the margin after the text (Web only) */
   marginless?: boolean
+  /** Maximum number of lines before the text is truncated with an ellipsis */
   numberOfLines?: number
 }
 

@@ -8,13 +8,16 @@ import { forwardRef } from 'react'
 import { BoxFooterProps, BoxFooterRef } from '@/components/box/footer/BoxFooterProps'
 
 /**
- * Box Footer Component
- * @param children {ReactNode} Children
- * @param backgroundColor {TrilogyColor} Background for BoxFooter
- * @param testId {string} Test Id for Test Integration
- * @param id {string} Custom id attribute
+ * BoxFooter Component
+ * Footer area of a Box.
+ * @param children {ReactNode} Footer content. Native wraps a plain string in a Text.
+ * @param backgroundColor {TrilogyColor | TrilogyColorValues} Background color of the footer.
+ * @param testId {string} Test id: `data-testid` on Web, `testID` on Native.
+ * @param id {string} Custom id attribute.
  * - -------------------------- WEB PROPERTIES -------------------------------
- * @param className {string} Additional CSS Classes
+ * @param className {string} Additional CSS classes.
+ * - ------------------------- NATIVE PROPERTIES -----------------------------
+ * @param accessibilityLabel {string} Accessibility label read by screen readers.
  */
 const BoxFooter = forwardRef<BoxFooterRef, BoxFooterProps>(
   ({ className, children, backgroundColor, id, testId, ...others }, ref): JSX.Element => {
